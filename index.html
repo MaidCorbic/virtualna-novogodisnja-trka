@@ -4456,7 +4456,14 @@ html body #prijavi-problem.issue-report-section{
     // The activity form is a core action. Initialize it reliably after the DOM is parsed,
     // rather than relying on the section's IntersectionObserver to trigger a lazy import.
     await import("./activity-form-enhancements.js?v=20261226-mural-header-final-02");
-    await import("./activity-submit.js?v=20261226-offline-queue-01");
+    await import("./activity-submit.js?v=20261226-offline-queue-02");
+  </script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(error => {
+        console.warn("Offline režim nije moguće aktivirati.", error);
+      }));
+    }
   </script>
   <script type="module">
     // Keep the participant dashboard and public leaderboard independent: a failure in one
