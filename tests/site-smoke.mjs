@@ -380,7 +380,7 @@ async function inspect(label, contextOptions) {
       failures.push(`${label}: HTTP ${response.status()} ${response.url()}`);
     }
   });
-  await page.goto(base, { waitUntil: "domcontentloaded", timeout: 30000 });
+  await page.goto(base, { waitUntil: "load", timeout: 30000 });
   await page.waitForTimeout(1200);
   // This suite validates unrelated page controls; the wishes launcher has a dedicated suite.
   await page.locator("#wishes-launcher").evaluate(el => el?.remove()).catch(() => {});
@@ -1109,7 +1109,7 @@ async function inspectAdminPasswordRecovery() {
     await page.route(`**/${modulePath}*`, route => route.fulfill({ status: 200, contentType: "text/javascript", body: "export {};" }));
   }
   const url = new URL("admin.html#access_token=recovery-access&refresh_token=recovery-refresh&expires_in=3600&token_type=bearer&type=recovery", base).toString();
-  const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+  const response = await page.goto(url, { waitUntil: "load", timeout: 30000 });
   assert.ok(response && response.ok(), "admin-recovery: page response");
   await page.locator("#new-admin-password").waitFor({ state: "visible", timeout: 10000 });
   await page.waitForTimeout(150);
@@ -1135,7 +1135,7 @@ async function inspectAdminMobile() {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   const page = await context.newPage();
   page.on("pageerror", error => failures.push(`admin-mobile: JS error: ${error.message}`));
-  const response = await page.goto(new URL("admin.html", base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
+  const response = await page.goto(new URL("admin.html", base).toString(), { waitUntil: "load", timeout: 30000 });
   assert.ok(response && response.ok(), "admin-mobile: page response");
   await page.locator("#login-form").waitFor({ state: "visible", timeout: 10000 });
   const layout = await page.evaluate(() => ({
@@ -1204,7 +1204,7 @@ async function inspectAdminResponsiveWidths() {
     });
     const page = await context.newPage();
     page.on("pageerror", error => failures.push(`admin-${width}: JS error: ${error.message}`));
-    const response = await page.goto(new URL("admin.html", base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
+    const response = await page.goto(new URL("admin.html", base).toString(), { waitUntil: "load", timeout: 30000 });
     assert.ok(response && response.ok(), `admin-${width}: page response`);
     await page.locator("#login-form").waitFor({ state: "visible", timeout: 10000 });
     await inspectAdminThemeSwitching(page,`admin-${mobile?"mobile":"desktop"}-${width}`);
@@ -1277,7 +1277,7 @@ async function inspectAuxiliary(route, selector) {
       failures.push(`${route}: HTTP ${response.status()} ${response.url()}`);
     }
   });
-  const response = await page.goto(new URL(route, base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
+  const response = await page.goto(new URL(route, base).toString(), { waitUntil: "load", timeout: 30000 });
   assert.ok(response && response.ok(), `${route}: page response`);
   await page.locator(selector).waitFor({ state: "attached", timeout: 10000 });
   await page.waitForTimeout(500);
