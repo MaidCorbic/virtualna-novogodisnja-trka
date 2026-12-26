@@ -71,7 +71,9 @@ export async function syncPendingActivities(supabase, credentials = {}) {
   } finally { db.close(); }
   let sent = 0, needsAuth = 0;
   for (const record of records.sort((a,b) => a.saved_at.localeCompare(b.saved_at))) {
-    if (record.requires_auth && !(credentials.email_session_token ||
+    const method = String(record.entries?.find(entry => entry[0] === "submission_method")?.[1] || "evidence");
+    const requiresAuth = record.requires_auth ?? !["quick", "manual"].includes(method);
+    if (requiresAuth && !(credentials.email_session_token ||
         (credentials.participant_code && credentials.access_token))) { needsAuth++; continue; }
     try {
       const { data, error } = await supabase.functions.invoke("submit-activity", {
