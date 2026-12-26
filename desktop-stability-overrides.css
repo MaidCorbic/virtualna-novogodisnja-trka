@@ -333,3 +333,6 @@
 @media (prefers-reduced-motion:reduce) {
   html body header.site-header .desktop-header-action {transition:none!important}
 }
+
+/* The new action group is desktop-only; mobile header and drawer remain unchanged. */
+.desktop-header-actions {display:none!important}
