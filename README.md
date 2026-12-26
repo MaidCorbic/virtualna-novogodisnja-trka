@@ -19,7 +19,7 @@ Tačni rokovi, pravila, način dokazivanja aktivnosti i informacije o privatnost
 
 ## Web-stranica
 
-- [Objavljena stranica](https://maidcorbic.github.io/virtualna-novogodisnja-trka/)
+- [Objavljena stranica](https://virtualna-novogodisnja-trka.vercel.app/)
 - [GitHub repozitorij](https://github.com/MaidCorbic/virtualna-novogodisnja-trka)
 
 ## Tehnologije
@@ -108,7 +108,7 @@ Kontakt-forma i prijava problema šalju podatke na Supabase Edge Function `submi
 
 ## Administratorski panel
 
-- Administratorski panel: https://maidcorbic.github.io/virtualna-novogodisnja-trka/admin.html
+- Administratorski panel: https://virtualna-novogodisnja-trka.vercel.app/admin.html
 - Pristup je moguć samo postojećim Supabase Auth korisnicima koji su upisani u public.event_admins.
 - Panel omogućava pregled registracija, odobravanje/odbijanje učesnika, pregled prijavljenih aktivnosti, donošenje odluka o dokazima i generisanje vremenski ograničenih linkova za privatne dokaze.
 - Panel ne prikazuje niti čita pristupne tokene učesnika. Lični podaci i dokazi dostupni su samo kroz Supabase RLS pravila.
