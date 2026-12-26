@@ -17,7 +17,7 @@ try {
     await page.goto(base, { waitUntil: "domcontentloaded" });
     await page.locator("#rokovi .date-row").first().waitFor({ state: "visible" });
     await page.locator("#pocetak .hero-timeline-list li").first().waitFor({ state: "visible" });
-    await page.waitForFunction(() => [...document.styleSheets].some(s => s.href?.includes("dates-mural-redesign.css")), null, { timeout: 10000 });
+    await page.waitForFunction(() => [...document.styleSheets].some(s => s.href?.includes("dates-mural-redesign.css")) && [...document.styleSheets].some(s => s.href?.includes("street-art-homepage-refresh.css")), null, { timeout: 10000 });
 
     const audit = await page.evaluate(() => {
       const rect = el => { const r = el.getBoundingClientRect(); return { left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height }; };
@@ -35,12 +35,11 @@ try {
       const leaderboard = document.querySelector("#poredak");
       const kicker = leaderboard.querySelector(".leaderboard-heading .section-kicker");
       const experience = document.querySelector("#ny27-experience");
-      const experienceBackground = getComputedStyle(experience).backgroundColor;
-      const experienceGrid = getComputedStyle(experience, "::before").backgroundImage;
+      const experienceBackground = getComputedStyle(experience).backgroundImage;
       return {
         heroRows, dateRows,
         introPresent: !!document.querySelector("#dostava-aktivnosti .activity-submit-intro-line"),
-        experienceBackground, experienceGrid,
+        experienceBackground,
         
         rankingWordBreak: getComputedStyle(kicker).wordBreak,
         rankingOverflowWrap: getComputedStyle(kicker).overflowWrap,
@@ -50,8 +49,7 @@ try {
     });
 
     assert.equal(audit.introPresent, false, viewport.name + ": redundant post-registration paragraph is removed");
-    assert.equal(audit.experienceBackground, "rgb(8, 10, 11)", viewport.name + ": 2027 greeting experience uses the intended dark canvas");
-    assert.match(audit.experienceGrid, /linear-gradient/, viewport.name + ": greeting canvas retains its subtle grid texture");
+    assert.match(audit.experienceBackground, /linear-gradient/, viewport.name + ": 2027 greeting experience uses its layered mural background");
     assert.equal(audit.heroRows.length, 3, viewport.name + ": all three calendar cards remain visible");
     assert.equal(audit.dateRows.length, 4, viewport.name + ": all four date cards remain visible");
 
