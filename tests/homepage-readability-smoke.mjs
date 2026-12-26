@@ -14,7 +14,7 @@ const viewports = [
 try {
   for (const viewport of viewports) {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
-    await page.goto(base, { waitUntil: "domcontentloaded" });
+    await page.goto(base, { waitUntil: "load" });
     await page.locator("#rokovi .date-row").first().waitFor({ state: "visible" });
     await page.locator("#pocetak .hero-timeline-list li").first().waitFor({ state: "visible" });
     await page.waitForFunction(() => [...document.styleSheets].some(s => s.href?.includes("requested-homepage-readability.css")), null, { timeout: 10000 });
