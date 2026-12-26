@@ -65,7 +65,8 @@ try {
     return form?.dataset.eventSettingsLoaded === "true"
       && form?.dataset.activityWindowOpen === "true"
       && names?.options.length > 1
-      && form?.dataset.activityFormReady === "true";
+      && form?.dataset.activityFormReady === "true"
+      && form?.dataset.activitySubmitReady === "true";
   }, null, { timeout: 20000 });
 
   const state = await form.evaluate(form => {
