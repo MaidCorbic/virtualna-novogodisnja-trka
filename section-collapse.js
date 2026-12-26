@@ -8,17 +8,22 @@
       const selected = panel.querySelector(selector);
       if (selected) return selected;
     }
+    // Never borrow a heading from a nested section: each section keeps its own title.
     const headings = Array.from(panel.querySelectorAll("h1,h2,h3,h4"));
-    return headings.find(node => node.closest("section") === panel) || headings[0] || null;
+    return headings.find(node => node.closest("section") === panel) || null;
   }
 
-  function makeHeadingRow(panel, heading, button) {
+  function makeHeadingRow(panel, heading, button, title) {
     const row = document.createElement("div");
     row.className = "collapse-heading-row";
     if (heading && heading.parentNode) {
       heading.parentNode.insertBefore(row, heading);
       row.appendChild(heading);
     } else {
+      const label = document.createElement("span");
+      label.className = "collapse-generated-heading";
+      label.textContent = title;
+      row.appendChild(label);
       panel.insertBefore(row, panel.firstChild);
     }
     row.appendChild(button);
@@ -65,8 +70,11 @@
         display:flex!important;align-items:center!important;justify-content:space-between!important;
         gap:12px!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;
       }
-      html body #glavni-sadrzaj .collapse-heading-row > :is(h1,h2,h3,h4,.registration-card-heading,.organizer-subsection-heading,.tuzla-anthem__heading) {
+      html body #glavni-sadrzaj .collapse-heading-row > :is(h1,h2,h3,h4,.registration-card-heading,.organizer-subsection-heading,.tuzla-anthem__heading,.collapse-generated-heading) {
         flex:1 1 auto!important;min-width:0!important;margin-block:0!important;
+      }
+      html body #glavni-sadrzaj .collapse-generated-heading {
+        display:block!important;color:inherit!important;font:inherit!important;line-height:1.3!important;
       }
       html body #glavni-sadrzaj .collapse-heading-row > .section-collapse-toggle,
       html body #glavni-sadrzaj .collapse-heading-row > .panel-collapse-toggle {
@@ -134,7 +142,7 @@
 
   function makeToggle(panel, type, headingSelector, index) {
     const buttonClass = type + "-collapse-toggle";
-    if (!panel || panel.querySelector("." + buttonClass)) return;
+    if (!panel || panel.dataset.collapseControlInitialized === type) return;
 
     const heading = headingFor(panel, headingSelector);
     const titleNode = heading?.querySelector("h1,h2,h3,h4") || heading;
@@ -150,7 +158,8 @@
     button.title = "Sakrij: " + title;
 
     panel.classList.add(type + "-collapse-enabled");
-    const row = makeHeadingRow(panel, heading, button);
+    const row = makeHeadingRow(panel, heading, button, title);
+    panel.dataset.collapseControlInitialized = type;
 
     button.addEventListener("click", () => {
       const collapsed = panel.classList.toggle(type + "-is-collapsed");
@@ -171,7 +180,8 @@
     Array.from(main.querySelectorAll("section"))
       .filter(section =>
         !section.hidden &&
-        !section.closest("[hidden]") &&
+        !section.closest("[hidden],[data-no-collapse]") &&
+        !section.hasAttribute("data-no-collapse") &&
         !section.closest('[role="dialog"],.race-welcome-dialog') &&
         !section.matches("#leaderboard-participant-card,#activity-evidence-review")
       )
