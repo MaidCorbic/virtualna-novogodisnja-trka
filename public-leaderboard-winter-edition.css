@@ -2203,3 +2203,10 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ra
 @media(hover:hover){html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li:hover{transform:translateX(3px)!important;border-color:rgba(240,206,131,.48)!important;background:linear-gradient(105deg,rgba(240,206,131,.18),rgba(232,244,238,.09))!important}}
 @media(max-width:480px){html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking{padding:17px 14px 16px!important;border-radius:19px!important}html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li{min-height:54px!important;padding:11px 12px!important;font-size:12px!important}}
 @media(prefers-reduced-motion:reduce){html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li{transition:none!important}}
+
+/* Keep the public leaderboard age column neatly centred on every screen. */
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table thead th:nth-child(5),
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td.leaderboard-age {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
