@@ -50,7 +50,7 @@ try {
       const sticker = document.querySelector(".ny27-maker .ny27-sticker");
       return heading && sticker &&
         getComputedStyle(heading).color === "rgb(255, 255, 255)" &&
-        getComputedStyle(sticker).color === "rgb(16, 19, 35)";
+        getComputedStyle(sticker).color === "rgb(16, 24, 32)";
     });
     assert.equal(await maker.locator("h3").evaluate(node => getComputedStyle(node).color), "rgb(255, 255, 255)", width + "px: maker heading uses high-contrast white text");
     assert.equal(await maker.locator(".ny27-sticker").evaluate(node => getComputedStyle(node).color), "rgb(255, 255, 255)", width + "px: Tvoj potez sticker uses white text");
