@@ -217,3 +217,12 @@
   }
   html body header.site-header .desktop-header-actions {gap:8px!important}
 }
+
+
+/* Give the desktop masthead a little breathing room from the top edge. */
+@media (min-width:761px) {
+  html body header.site-header {
+    inset-block-start:12px!important;
+    margin-block-start:12px!important;
+  }
+}
