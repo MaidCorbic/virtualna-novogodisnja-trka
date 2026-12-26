@@ -7332,5 +7332,37 @@ html body #dostava-aktivnosti #activity-submit-primary[aria-busy="true"]{
   }
 }
 </style>
+
+<style id="mobile-leaderboard-pace-center-20261226">
+/* Keep the pace column visually centered and give it a deliberate gap from the club column on phones. */
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table thead th:nth-child(6),
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-child(6) {
+    box-sizing: border-box !important;
+    width: 112px !important;
+    min-width: 112px !important;
+    max-width: 112px !important;
+    padding: 12px 10px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table thead th:nth-child(6) {
+    white-space: normal !important;
+    line-height: 1.25 !important;
+    text-wrap: balance !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-child(6),
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-child(6) .leaderboard-pace {
+    text-align: center !important;
+    white-space: nowrap !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-child(6) .leaderboard-pace {
+    display: inline-block !important;
+    min-width: 100% !important;
+  }
+}
+</style>
+
 </body>
 </html>
