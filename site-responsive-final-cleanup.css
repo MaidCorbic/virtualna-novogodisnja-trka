@@ -350,3 +350,21 @@ html body .countdown-section.extended-countdown-section .countdown-intro
   html body header.site-header #glavna-navigacija>.nav-group-settings>.nav-tools{display:flex!important;visibility:visible!important;opacity:1!important}
   html body header.site-header #glavna-navigacija>.nav-group-settings>.nav-tools #nav-a11y-open-desktop{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 }
+
+
+@media(max-width:360px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__header{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    gap:6px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__heading{
+    width:100%!important;
+    overflow-wrap:anywhere!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__status{
+    width:auto!important;
+    max-width:100%!important;
+  }
+}
