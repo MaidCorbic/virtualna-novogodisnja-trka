@@ -7,7 +7,7 @@ const errors = [];
 try {
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   desktop.on("pageerror", error => errors.push(error.stack || error.message));
-  await desktop.goto(base, { waitUntil: "domcontentloaded" });
+  await desktop.goto(base, { waitUntil: "load" });
 
   assert.equal(await desktop.locator("#baric-notice").count(), 0,
     "the report journal is no longer mounted as a homepage modal");
@@ -18,7 +18,7 @@ try {
 
   const journal = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   journal.on("pageerror", error => errors.push(error.stack || error.message));
-  await journal.goto(new URL("./changelog.html", base).href, { waitUntil: "domcontentloaded" });
+  await journal.goto(new URL("./changelog.html", base).href, { waitUntil: "load" });
   await journal.locator("main h1").waitFor({ state: "visible" });
   assert.match(await journal.locator("main h1").innerText(), /dnevnik razvoja/i);
   assert.equal(await journal.locator("main > article[id^='dan']").count(), 9,
@@ -47,7 +47,7 @@ try {
       viewport: { width, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2
     });
     mobile.on("pageerror", error => errors.push(error.stack || error.message));
-    await mobile.goto(new URL("./changelog.html", base).href, { waitUntil: "domcontentloaded" });
+    await mobile.goto(new URL("./changelog.html", base).href, { waitUntil: "load" });
     await mobile.locator("main > article#dan20").waitFor({ state: "visible" });
     const bounds = await mobile.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,
