@@ -926,3 +926,7 @@ body:has(.site-header #glavna-navigacija.is-open) .wishes-launcher {
   }
   .wishes-launcher>span:nth-child(2){font-size:11px!important}
 }
+
+
+/* Keep the floating wishes launcher above reveal/scroll section overlays. */
+#wishes-launcher{z-index:9999!important;pointer-events:auto!important}
