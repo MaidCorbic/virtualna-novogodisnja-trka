@@ -6,6 +6,7 @@
     const section = document.getElementById('ucesce');
     const grid = section?.querySelector('.steps-grid-six');
     if (!section || !grid || grid.dataset.reorderReady === 'true') return;
+    grid.dataset.reorderReady = 'true';
 
     const cards = () => [...grid.children].filter(node => node.matches('article.step-card'));
     const initialCards = cards();
