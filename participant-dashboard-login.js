@@ -6,6 +6,9 @@ const legacyForm = document.querySelector("#participant-status-form");
 
 if (form && legacyForm) {
   const search = form.elements.namedItem("participant_search");
+  search?.style.setProperty("color", "#15364d", "important");
+  search?.style.setProperty("-webkit-text-fill-color", "#15364d", "important");
+  search?.style.setProperty("background-color", "#f8fbfd", "important");
   const results = form.querySelector("[data-directory-results]");
   const selectedView = form.querySelector("[data-selected-participant]");
   const email = form.elements.namedItem("participant_email");
