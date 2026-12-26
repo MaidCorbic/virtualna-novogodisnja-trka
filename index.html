@@ -7210,5 +7210,22 @@ html body #dostava-aktivnosti #activity-submit-primary[aria-busy="true"]{
 }
 </style>
 
+
+<style id="hide-privacy-quick-navigation-mobile-20261226">
+/* Keep the privacy highlights, but remove the separate quick-link menu on phones. */
+@media (max-width:760px){
+  html body #privatnost .ny-privacy-aside-heading,
+  html body #privatnost .ny-privacy-nav{
+    display:none!important;
+    visibility:hidden!important;
+    max-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    overflow:hidden!important;
+  }
+}
+</style>
+
 </body>
 </html>
