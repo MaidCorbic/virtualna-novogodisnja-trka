@@ -296,3 +296,8 @@ html body .countdown-section.extended-countdown-section .countdown-intro
     transition:none!important;
   }
 }
+
+
+@media(min-width:761px){
+  html body header.site-header #glavna-navigacija #theme-toggle{display:none!important}
+}
