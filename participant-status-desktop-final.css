@@ -1,0 +1,67 @@
+/* Desktop-only participant navigation and legacy/profile action alignment.
+   Phone layout (760px and below) is intentionally untouched. */
+@media (min-width: 761px) {
+  /* The four quick links repeat the six-step cards above and crowd the section. */
+  html body #glavni-sadrzaj #ucesce .race-workflow-quicklinks {
+    display: none !important;
+  }
+
+  /* Center the legacy code/token disclosure and its form copy. */
+  html body #glavni-sadrzaj #provjera-statusa .participant-legacy-login {
+    text-align: center !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .participant-legacy-login > summary {
+    display: block !important;
+    text-align: center !important;
+    cursor: pointer !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa #participant-status-form {
+    width: min(100%, 680px) !important;
+    margin-inline: auto !important;
+    justify-items: center !important;
+    text-align: center !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa #participant-status-form > .registration-field {
+    width: 100% !important;
+    text-align: center !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa #participant-status-form > .registration-field > span,
+  html body #glavni-sadrzaj #provjera-statusa #participant-status-form .participant-bib-hint {
+    display: block !important;
+    text-align: center !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa #participant-status-form > .registration-check {
+    justify-self: center !important;
+    text-align: left !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa #participant-status-form > button[type="submit"] {
+    display: flex !important;
+    width: min(100%, 340px) !important;
+    justify-self: center !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 4px auto 0 !important;
+    text-align: center !important;
+  }
+
+  /* Profile, appeal, diploma and session actions form one centered vertical stack. */
+  html body #glavni-sadrzaj #provjera-statusa #participant-status-result :is(
+    button,
+    a.participant-diploma-link
+  ) {
+    display: flex !important;
+    box-sizing: border-box !important;
+    width: min(100%, 360px) !important;
+    min-height: 46px !important;
+    margin: 12px auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa #participant-status-result .participant-profile-form {
+    justify-items: center !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa #participant-status-result .participant-profile-form > button {
+    justify-self: center !important;
+  }
+}
