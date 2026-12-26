@@ -7,7 +7,7 @@ const browser = await chromium.launch({ headless: true });
 try {
   for (const width of [1440, 390]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, isMobile: width <= 760, hasTouch: width <= 760 });
-    await page.goto(new URL("admin.html", base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.goto(new URL("admin.html", base).toString(), { waitUntil: "load", timeout: 30000 });
     await page.waitForFunction(() => [...document.styleSheets].some(sheet => sheet.href?.includes("wishes-admin.css")));
     const result = await page.evaluate(() => {
       const previous = document.querySelector("#admin-new-year-wishes");
