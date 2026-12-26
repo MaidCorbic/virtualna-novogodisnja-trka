@@ -48,7 +48,7 @@ try {
     });
 
     assert.equal(audit.introPresent, false, viewport.name + ": redundant post-registration paragraph is removed");
-    assert.ok(audit.photoBackground.includes("3840px-TZEKLR_2018.jpg"), viewport.name + ": greeting section uses the 3840px Tuzla panorama");
+    assert.ok(audit.photoBackground.includes("gradient") && !audit.photoBackground.includes("3840px-TZEKLR_2018.jpg"), viewport.name + ": greeting section uses the final clean mural background rather than the superseded panorama");
     assert.match(audit.photoCredit, /Irfan Huseinovic/);
     assert.equal(audit.heroRows.length, 3, viewport.name + ": all three calendar cards remain visible");
     assert.equal(audit.dateRows.length, 4, viewport.name + ": all four date cards remain visible");
