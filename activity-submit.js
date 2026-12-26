@@ -727,7 +727,9 @@ if (form) {
     if (closedNotice) closedNotice.hidden = true;
     if (activityWindowOpen) {
       message.classList.remove("activity-submit-error");
-      message.textContent = t("Obrazac podržava više uzastopnih prijava. Nakon svake uspješne dostave možeš poslati sljedeću aktivnost.");
+      message.textContent = settings.offline_snapshot
+        ? t("Koristimo lokalno sačuvane postavke događaja. Prijava će biti konačno provjerena na serveru kada veza bude dostupna.")
+        : t("Obrazac podržava više uzastopnih prijava. Nakon svake uspješne dostave možeš poslati sljedeću aktivnost.");
     } else {
       message.textContent = settings.maintenance_mode
         ? settings.maintenance_message
@@ -976,7 +978,7 @@ if (form) {
       if (retryableFailure && data.get("submission_request_id")) {
         try {
           await savePendingActivity(data);
-          messageText = t("Veza sa serverom trenutno nije dostupna. Aktivnost je sačuvana na ovom uređaju i automatski će biti ponovo poslana kada se veza vrati. Nemoj ponovo slati istu aktivnost.");
+          messageText = t("Veza sa serverom trenutno nije dostupna. Aktivnost je sačuvana na ovom uređaju. Kada se veza vrati, pošalji je iz odjeljka sa sačuvanim prijavama; za prijavu s dokazom ponovo potvrdi identitet. Nemoj slati istu aktivnost drugi put.");
         } catch (queueError) {
           messageText += " " + t("Lokalno čuvanje nije uspjelo: ") + (queueError?.message || "nepoznata greška");
         }
