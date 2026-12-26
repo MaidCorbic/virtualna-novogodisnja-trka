@@ -46,8 +46,7 @@ async function loadLiveStats() {
   }
 }
 
-loadLiveStats();
-window.addEventListener("race-language-change", loadLiveStats);
+
 
 const countryListRoot = document.querySelector("[data-country-list]");
 
@@ -118,8 +117,7 @@ async function loadCountryStats() {
   }
 }
 
-loadCountryStats();
-window.addEventListener("race-language-change", loadCountryStats);
+
 
 
 
@@ -183,12 +181,34 @@ async function loadPublicApprovedParticipants() {
     publicParticipantsBody.append(row);
   }
 }
-loadPublicApprovedParticipants();
-window.addEventListener("race-language-change", loadPublicApprovedParticipants);
-window.addEventListener("focus", loadPublicApprovedParticipants);
+// Batch public refreshes and keep a short in-memory freshness window.
+// This avoids several overlapping requests when focus, visibility and timers fire together.
+const PUBLIC_DATA_REFRESH_MS = 5 * 60 * 1000;
+let publicDataRefreshAt = 0;
+let publicDataRefreshPromise = null;
+
+async function refreshPublicData(force = false) {
+  if (publicDataRefreshPromise) return publicDataRefreshPromise;
+  if (!force && Date.now() - publicDataRefreshAt < PUBLIC_DATA_REFRESH_MS) return;
+
+  publicDataRefreshPromise = Promise.all([
+    loadLiveStats(),
+    loadCountryStats(),
+    loadPublicApprovedParticipants()
+  ]).then(() => {
+    publicDataRefreshAt = Date.now();
+  }).finally(() => {
+    publicDataRefreshPromise = null;
+  });
+  return publicDataRefreshPromise;
+}
+
+refreshPublicData(true);
+window.addEventListener("race-language-change", () => refreshPublicData(true));
+window.addEventListener("focus", () => refreshPublicData());
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") loadPublicApprovedParticipants();
+  if (document.visibilityState === "visible") refreshPublicData();
 });
 window.setInterval(() => {
-  if (document.visibilityState === "visible") loadPublicApprovedParticipants();
-}, 60000);
+  if (document.visibilityState === "visible") refreshPublicData();
+}, PUBLIC_DATA_REFRESH_MS);

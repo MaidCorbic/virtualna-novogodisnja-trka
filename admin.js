@@ -672,13 +672,15 @@ async function verifyAdministrator(user) {
 }
 
 
-let adminAutoRefreshTimer=null,adminRefreshBusy=false;
+let adminAutoRefreshTimer=null,adminRefreshBusy=false,lastAdminRefreshAt=0;
+const ADMIN_REFRESH_MIN_INTERVAL_MS=10*60*1000;
 function isAdminSectionNearViewport(selector,margin=450){
  const section=$(selector);if(!section||section.hidden)return false;
  const rect=section.getBoundingClientRect();return rect.bottom>=-margin&&rect.top<=window.innerHeight+margin;
 }
 async function refreshAdminQuietly(){
  if(!currentUser||document.hidden||dashboard.hidden||adminRefreshBusy)return;
+ if(Date.now()-lastAdminRefreshAt<ADMIN_REFRESH_MIN_INTERVAL_MS)return;
  const active=document.activeElement;
  if(active&&(/^(INPUT|SELECT|TEXTAREA)$/.test(active.tagName)))return;
  adminRefreshBusy=true;
@@ -706,13 +708,14 @@ async function refreshAdminQuietly(){
   const refreshResults=await Promise.allSettled(tasks);
   const refreshFailures=refreshResults.filter(result=>result.status==="rejected");
   if(refreshFailures.length)console.warn("Some visible admin sections could not be refreshed.",refreshFailures.map(result=>result.reason?.message||result.reason));
+  lastAdminRefreshAt=Date.now();
   const stamp=$("#admin-last-updated");if(stamp)stamp.textContent="Sažetak osvježen: "+formatDate(new Date().toISOString(),true);
  }catch(error){console.warn("Automatsko osvježavanje nije uspjelo.",error);}
  finally{adminRefreshBusy=false;}
 }
 function startAdminAutoRefresh(){
  if(adminAutoRefreshTimer)clearInterval(adminAutoRefreshTimer);
- const interval=window.matchMedia("(max-width: 700px)").matches?300000:180000;
+ const interval=window.matchMedia("(max-width: 700px)").matches?900000:600000;
  adminAutoRefreshTimer=setInterval(refreshAdminQuietly,interval);
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&currentUser)refreshAdminQuietly();});

@@ -41,9 +41,70 @@ async function loadCreateClient() {
   throw new Error("Supabase biblioteka nije dostupna ni preko rezervnih izvora. " + failures.join(" | "));
 }
 
+
+// Cache small anonymous PostgREST reads briefly in the browser.
+// This shares identical public GET responses across page modules, reloads and tabs,
+// while never caching authenticated requests, writes, RPC POSTs, or Auth endpoints.
+const PUBLIC_READ_CACHE_TTL_MS = 60 * 1000;
+const PUBLIC_READ_CACHE_MAX_BYTES = 96 * 1024;
+const PUBLIC_READ_CACHE_PREFIX = "vnt-public-read-v1:";
+
+function headerValue(headers, name) {
+  try { return new Headers(headers || {}).get(name) || ""; } catch { return ""; }
+}
+
+async function cachedPublicFetch(input, init = {}) {
+  const requestUrl = typeof input === "string" || input instanceof URL
+    ? String(input)
+    : input.url;
+  const method = String(init.method || (input instanceof Request ? input.method : "GET")).toUpperCase();
+  const headers = new Headers(input instanceof Request ? input.headers : undefined);
+  new Headers(init.headers || {}).forEach((value, key) => headers.set(key, value));
+
+  const isAnonymousRead =
+    method === "GET" &&
+    requestUrl.startsWith(SUPABASE_URL + "/rest/v1/") &&
+    headers.get("authorization") === "Bearer " + SUPABASE_PUBLISHABLE_KEY &&
+    !/\\/(auth|storage|realtime)\\/v1\\//i.test(new URL(requestUrl).pathname) &&
+    !/no-store/i.test(headers.get("cache-control") || "") &&
+    !headers.has("range");
+
+  if (!isAnonymousRead) return fetch(input, init);
+
+  const cacheKey = PUBLIC_READ_CACHE_PREFIX + encodeURIComponent(requestUrl);
+  try {
+    const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+    if (cached && cached.expiresAt > Date.now() && typeof cached.body === "string") {
+      return new Response(cached.body, {
+        status: cached.status || 200,
+        headers: cached.headers || { "Content-Type": "application/json" }
+      });
+    }
+    if (cached) localStorage.removeItem(cacheKey);
+  } catch {}
+
+  const response = await fetch(input, init);
+  if (!response.ok) return response;
+
+  try {
+    const body = await response.clone().text();
+    if (new TextEncoder().encode(body).byteLength <= PUBLIC_READ_CACHE_MAX_BYTES) {
+      const entry = {
+        expiresAt: Date.now() + PUBLIC_READ_CACHE_TTL_MS,
+        status: response.status,
+        headers: { "Content-Type": response.headers.get("content-type") || "application/json" },
+        body
+      };
+      localStorage.setItem(cacheKey, JSON.stringify(entry));
+    }
+  } catch {}
+  return response;
+}
+
 const createClient = await loadCreateClient();
 
 export const raceSupabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  global: { fetch: cachedPublicFetch },
   auth: {
     persistSession: true,
     autoRefreshToken: true,
