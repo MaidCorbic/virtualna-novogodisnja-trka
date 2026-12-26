@@ -18,7 +18,7 @@ try {
     await page.goto(base, { waitUntil: "domcontentloaded" });
     await page.locator("#rokovi .date-row").first().waitFor({ state: "visible", timeout: 15000 });
     await page.locator("#pocetak .hero-timeline-list li").first().waitFor({ state: "visible" });
-    await page.waitForFunction(() => document.querySelector('link[rel="stylesheet"][href*="race-street-timeline.css"]')?.media === "all", null, { timeout: 10000 });
+    await page.waitForFunction(() => [...document.styleSheets].some(sheet => sheet.href?.includes("dates-mural-redesign.css")), null, { timeout: 10000 });
 
     const audit = await page.evaluate(() => {
       const timeline = document.querySelector("#rokovi .date-timeline");
