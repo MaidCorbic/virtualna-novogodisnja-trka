@@ -43,17 +43,16 @@ try {
 
     const maker = page.locator(".ny27-maker");
     await maker.waitFor({ state: "visible" });
-    // The page intentionally loads non-critical stylesheets asynchronously; wait for
-    // the final theme colors before checking the rendered card maker.
+    // Wait until the maker stylesheet has been applied before checking its palette.
     await page.waitForFunction(() => {
-      const heading = document.querySelector(".ny27-maker h3");
-      const sticker = document.querySelector(".ny27-maker .ny27-sticker");
-      return heading && sticker &&
-        getComputedStyle(heading).color === "rgb(215, 255, 0)" &&
-        getComputedStyle(sticker).color === "rgb(255, 255, 255)";
-    });
-    assert.equal(await maker.locator("h3").evaluate(node => getComputedStyle(node).color), "rgb(215, 255, 0)", width + "px: maker heading uses acid green text");
-    assert.equal(await maker.locator(".ny27-sticker").evaluate(node => getComputedStyle(node).color), "rgb(255, 255, 255)", width + "px: Tvoj potez sticker uses white text");
+      const link = [...document.querySelectorAll('link[rel="stylesheet"]')]
+        .find(item => item.href.includes("new-year-2027.css"));
+      return link && link.media !== "print";
+    }, null, { timeout: 15000 });
+    const headingColor = await maker.locator("h3").evaluate(node => getComputedStyle(node).color);
+    const stickerColor = await maker.locator(".ny27-sticker").evaluate(node => getComputedStyle(node).color);
+    assert.equal(headingColor, "rgb(215, 255, 0)", width + "px: maker heading uses acid green text (actual " + headingColor + ")");
+    assert.equal(stickerColor, "rgb(255, 255, 255)", width + "px: Tvoj potez sticker uses white text (actual " + stickerColor + ")");
     await page.locator("#ny27-custom-message").fill("Neka 2027. bude godina hrabrih odluka i dobrih ljudi.");
     await page.locator("#ny27-custom-name").fill("Tuzla");
     for (const theme of ["blue", "red", "violet", "orange", "ice", "pink", "mono"]) {
