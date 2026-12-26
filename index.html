@@ -7225,6 +7225,41 @@ html body #dostava-aktivnosti #activity-submit-primary[aria-busy="true"]{
     overflow:hidden!important;
   }
 }
+
+<style id="compact-privacy-mobile-after-nav-hide-20261226">
+/* On phones, keep only the useful privacy highlights and pull the policy content up. */
+@media (max-width:760px){
+  html body #privatnost .ny-privacy-aside-note,
+  html body #privatnost .ny-privacy-aside-mail{
+    display:none!important;
+    margin:0!important;
+    padding:0!important;
+    max-height:0!important;
+  }
+  html body #privatnost .ny-privacy-aside-card{
+    padding:10px 12px 8px!important;
+    margin:0!important;
+    min-height:0!important;
+  }
+  html body #privatnost .ny-privacy-aside .ny-privacy-highlights{
+    margin:0!important;
+    gap:9px!important;
+  }
+  html body #privatnost .ny-privacy-layout{
+    gap:12px!important;
+    margin-top:14px!important;
+  }
+  html body #privatnost .ny-privacy-main{
+    margin-top:0!important;
+    padding-top:0!important;
+  }
+}
+@media(max-width:620px){
+  html body #privatnost .ny-privacy-aside-card{padding:8px 10px 6px!important}
+  html body #privatnost .ny-privacy-layout{gap:10px!important;margin-top:12px!important}
+}
+</style>
+
 </style>
 
 </body>
