@@ -130,6 +130,7 @@ try {
     await openWall(page, () => page.evaluate(value => {
       sessionStorage.setItem("vnt27-participant-session", JSON.stringify(value));
       window.raceParticipantChatSession = value;
+      document.dispatchEvent(new Event("race-participant-authenticated"));
     }, participant));
     const remove = page.locator(".wish-owner-delete");
     await remove.waitFor({ state: "visible" });
