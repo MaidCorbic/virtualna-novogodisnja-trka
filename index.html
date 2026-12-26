@@ -4434,6 +4434,23 @@ html body #prijavi-problem.issue-report-section{
   <script src="./footer-version.js?v=20261226-mural-header-final-02" defer></script>
   <script src="./theme-ui.js?v=20261226-mural-header-final-02" defer></script>
   <script src="./sky-effects.js?v=20261226-mural-header-final-02" defer></script>
+  <script>
+    // Fail closed if the submission module does not initialize: never fall back to a
+    // native form navigation that could expose participant data or appear successful.
+    (() => {
+      const form = document.querySelector("#activity-submit-form");
+      if (!form) return;
+      form.addEventListener("submit", (event) => {
+        if (form.dataset.activitySubmitReady === "true") return;
+        event.preventDefault();
+        const message = document.querySelector("#activity-submit-message");
+        if (message) {
+          message.textContent = "Slanje trenutno nije dostupno. Osvježi stranicu i pokušaj ponovo.";
+          message.classList.add("activity-submit-error");
+        }
+      }, true);
+    })();
+  </script>
   <script type="module">
     // The activity form is a core action. Initialize it reliably after the DOM is parsed,
     // rather than relying on the section's IntersectionObserver to trigger a lazy import.
