@@ -97,6 +97,7 @@ try {
     });
 
     await page.goto(base, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => [...document.styleSheets].some(sheet => sheet.href?.includes("participant-progress-contrast.css")), null, { timeout: 10000 });
     // Pingu is a floating assistant; keep it out of the dashboard interaction viewport.
     await page.locator("#pingu-mascot").evaluate(el => {
       if (el) el.remove();
