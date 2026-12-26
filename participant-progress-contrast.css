@@ -1031,3 +1031,9 @@ html body #glavni-sadrzaj #provjera-statusa .participant-selected-name:not([hidd
 html body #glavni-sadrzaj #provjera-statusa .participant-directory-option {
   background-color:#fff!important;
 }
+
+/* Match the documented high-contrast heading token used by the participant dashboard. */
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
+  color:#fbfdff!important;
+  -webkit-text-fill-color:#fbfdff!important;
+}
