@@ -16,7 +16,7 @@ create table public.participants (
   bib_number integer not null unique,
   public_name_consent boolean not null default false,
   full_name text not null,
-  age integer,
+  age smallint,
   club_name text,
   registration_status text not null,
   achievement_approved boolean not null default false
@@ -62,7 +62,7 @@ insert into public.activity_submissions (
 select
   ('10000000-0000-0000-0000-' || lpad(greatest(1, day_no)::text, 12, '0'))::uuid,
   '00000000-0000-0000-0000-000000000001'::uuid,
-  1, 'approved', 'running', 360, date '2026-12-10' + (day_no - 1)
+  1, 'approved', 'running', 360, current_date - 13 + (day_no - 1)
 from generate_series(1, 14) as series(day_no);
 
 insert into public.activity_submissions values
