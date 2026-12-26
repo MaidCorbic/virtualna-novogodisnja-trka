@@ -381,7 +381,20 @@ async function inspect(label, contextOptions) {
     }
   });
   await page.goto(base, { waitUntil: "load", timeout: 30000 });
-  await page.waitForTimeout(1200);
+  await page.waitForFunction(() => {
+    const links = [...document.querySelectorAll('link[rel="stylesheet"]')];
+    const applied = name => links.some(link => link.href.includes(name) && link.media !== "print");
+    return [
+      "desktop-header-mural-final.css",
+      "site-responsive-final-cleanup.css",
+      "mobile-menu-street-art.css",
+      "support-dates.css",
+      "activity-section-polish.css",
+      "activity-gallery.css",
+      "public-leaderboard-winter-edition.css"
+    ].every(applied);
+  }, null, { timeout: 20000 });
+  await page.waitForTimeout(300);
   // This suite validates unrelated page controls; the wishes launcher has a dedicated suite.
   await page.locator("#wishes-launcher").evaluate(el => el?.remove()).catch(() => {});
 
