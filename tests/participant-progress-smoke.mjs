@@ -100,6 +100,7 @@ try {
     // startup callback runs, so it cannot cover the participant dashboard.
     await page.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
     await page.goto(base, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => [...document.styleSheets].some(sheet => sheet.href?.includes("participant-progress-contrast.css")), null, { timeout: 10000 });
     const panel = page.locator("#provjera-statusa");
     await panel.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
     const search = page.locator('#participant-email-login-form input[name="participant_search"]');
