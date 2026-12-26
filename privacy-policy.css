@@ -415,3 +415,46 @@ html body #privatnost .ny-privacy-highlights{
     background:transparent!important;box-shadow:none!important;
   }
 }
+
+
+/* MOBILE NAVIGATION FIX — keep the green kicker left-aligned and remove
+   the intrusive white/fixed navigation panel from the privacy section. */
+@media(max-width:760px){
+  html body #glavni-sadrzaj #privatnost .ny-privacy-aside-heading{
+    display:grid!important;justify-items:start!important;
+    align-items:start!important;text-align:left!important;
+    width:100%!important;margin:0 0 14px!important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-aside-heading small,
+  html body #glavni-sadrzaj #privatnost .ny-privacy-aside-heading strong,
+  html body #glavni-sadrzaj #privatnost .ny-privacy-aside-heading>span{
+    width:100%!important;text-align:left!important;margin-inline:0!important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-nav{
+    position:static!important;inset:auto!important;transform:none!important;
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;max-width:100%!important;height:auto!important;
+    max-height:none!important;overflow:visible!important;
+    margin:0!important;padding:0!important;
+    border:0!important;border-radius:0!important;
+    background:transparent!important;background-color:transparent!important;
+    box-shadow:none!important;filter:none!important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-nav::before,
+  html body #glavni-sadrzaj #privatnost .ny-privacy-nav::after{
+    content:none!important;display:none!important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-nav a{
+    position:static!important;display:flex!important;align-items:center!important;
+    width:100%!important;min-height:42px!important;box-sizing:border-box!important;
+    margin:0!important;padding:10px 11px!important;
+    border:1px solid rgba(72,223,208,.22)!important;border-radius:3px 9px!important;
+    background:rgba(255,255,255,.035)!important;background-color:transparent!important;
+    color:#edf2fa!important;-webkit-text-fill-color:#edf2fa!important;
+    text-align:left!important;box-shadow:none!important;transform:none!important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-nav a span{
+    flex:0 0 25px!important;text-align:left!important;
+    color:#48dfd0!important;-webkit-text-fill-color:#48dfd0!important;
+  }
+}
