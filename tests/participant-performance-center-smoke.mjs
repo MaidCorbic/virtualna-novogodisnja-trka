@@ -228,6 +228,7 @@ try {
   // The homepage no longer mounts the report journal as a modal.
   await emptyPage.locator("#provjera-statusa").evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
   await emptyPage.locator("details.participant-legacy-login summary").click();
+  await emptyPage.waitForFunction(() => window.__participantStatusReady === true, undefined, { timeout: 10000 });
   await emptyPage.locator('#participant-status-form input[name="participant_code"]').fill("VNT27-000321");
   await emptyPage.locator('#participant-status-form input[name="access_token"]').fill("a".repeat(64));
   await emptyPage.locator('#participant-status-form button[type="submit"]').click();
