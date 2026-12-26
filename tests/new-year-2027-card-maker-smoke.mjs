@@ -36,7 +36,7 @@ try {
     });
     page.on("pageerror", error => errors.push(width + "px: " + error.message));
     const response = await page.goto(new URL("index.html", base).toString(), {
-      waitUntil: "domcontentloaded",
+      waitUntil: "load",
       timeout: 30000
     });
     assert.ok(response?.ok(), width + "px: homepage loads");
