@@ -1,19 +1,19 @@
 /* Site visual refinement — December 2026. */
-.site-header .brand-logo{
+.site-header .brand-logo {
   width: clamp(58px, 4.6vw, 70px) !important;
   height: auto !important;
   max-height: 70px;
   object-fit: contain;
 }
-.site-header .brand{ gap: 11px !important; }
-.site-footer .footer-brand .brand-logo{
+.site-header .brand { gap: 11px !important; }
+.site-footer .footer-brand .brand-logo {
   width: clamp(112px, 10vw, 138px) !important;
   height: auto !important;
   max-height: 138px;
   object-fit: contain;
 }
-.site-footer .footer-brand{ gap: 15px !important; align-items: center; }
-.challenge-glow-card .challenge-distance-panel{
+.site-footer .footer-brand { gap: 15px !important; align-items: center; }
+.challenge-glow-card .challenge-distance-panel {
   display: grid !important;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important;
   align-items: center !important;
@@ -29,15 +29,15 @@
     linear-gradient(135deg, rgba(10, 30, 49, .98), rgba(24, 52, 72, .98)) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 26px rgba(3,15,29,.18) !important;
 }
-.challenge-glow-card .challenge-distance-copy{ display: grid; gap: 5px; min-width: 0; }
-.challenge-glow-card .challenge-distance-copy > span{
+.challenge-glow-card .challenge-distance-copy { display: grid; gap: 5px; min-width: 0; }
+.challenge-glow-card .challenge-distance-copy > span {
   color: #e8d2a5 !important;
   font-size: 10px !important;
   font-weight: 850 !important;
   letter-spacing: .14em !important;
   line-height: 1.45;
 }
-.challenge-glow-card .challenge-distance-copy strong{
+.challenge-glow-card .challenge-distance-copy strong {
   display: flex !important;
   align-items: baseline !important;
   gap: 7px !important;
@@ -48,12 +48,12 @@
   line-height: .98 !important;
   text-shadow: 0 4px 18px rgba(0,0,0,.25);
 }
-.challenge-glow-card .challenge-distance-copy strong small{
+.challenge-glow-card .challenge-distance-copy strong small {
   color: #e9c87f !important;
   font-size: 15px !important;
   letter-spacing: .1em !important;
 }
-.challenge-glow-card .challenge-distance-panel > p{
+.challenge-glow-card .challenge-distance-panel > p {
   margin: 0 !important;
   padding-left: 14px;
   border-left: 1px solid rgba(226, 202, 157, .32);
@@ -61,7 +61,7 @@
   font-size: 12px !important;
   line-height: 1.75 !important;
 }
-.challenge-glow-card .challenge-late-period{
+.challenge-glow-card .challenge-late-period {
   position: relative !important;
   isolation: isolate;
   display: grid !important;
@@ -79,7 +79,7 @@
   box-shadow: 0 9px 24px rgba(4, 20, 36, .20), inset 0 1px 0 rgba(255,255,255,.08) !important;
   text-align: left !important;
 }
-.challenge-glow-card .challenge-late-period::before{
+.challenge-glow-card .challenge-late-period::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -91,7 +91,7 @@
   border-radius: 50%;
   box-shadow: 0 0 0 15px rgba(219,239,255,.035), 0 0 0 31px rgba(219,239,255,.025);
 }
-.challenge-glow-card .challenge-late-period > span{
+.challenge-glow-card .challenge-late-period > span {
   display: inline-flex !important;
   align-items: center;
   width: fit-content;
@@ -104,48 +104,48 @@
   font-weight: 900 !important;
   letter-spacing: .16em !important;
 }
-.challenge-glow-card .challenge-late-period > strong{
+.challenge-glow-card .challenge-late-period > strong {
   color: #fff !important;
   font-size: clamp(18px, 2vw, 22px) !important;
   font-weight: 850 !important;
   letter-spacing: -.025em !important;
   line-height: 1.25 !important;
 }
-.challenge-glow-card .challenge-late-period > small{
+.challenge-glow-card .challenge-late-period > small {
   color: rgba(235, 245, 255, .78) !important;
   font-size: 11px !important;
   line-height: 1.55 !important;
 }
 @media (max-width: 760px) {
-  .site-header .brand-logo{ width: 62px !important; max-height: 62px; }
-  .site-header .brand{ gap: 8px !important; }
-  .site-footer .footer-brand .brand-logo{ width: 116px !important; }
-  .challenge-glow-card .challenge-distance-panel{
+  .site-header .brand-logo { width: 62px !important; max-height: 62px; }
+  .site-header .brand { gap: 8px !important; }
+  .site-footer .footer-brand .brand-logo { width: 116px !important; }
+  .challenge-glow-card .challenge-distance-panel {
     grid-template-columns: 1fr !important;
     gap: 10px !important;
     padding: 15px !important;
   }
-  .challenge-glow-card .challenge-distance-copy strong{ font-size: 48px !important; }
-  .challenge-glow-card .challenge-distance-panel > p{
+  .challenge-glow-card .challenge-distance-copy strong { font-size: 48px !important; }
+  .challenge-glow-card .challenge-distance-panel > p {
     padding: 9px 0 0 !important;
     border-left: 0;
     border-top: 1px solid rgba(226, 202, 157, .32);
   }
-  .challenge-glow-card .challenge-late-period{ padding: 14px 14px 14px 16px !important; }
-  .challenge-glow-card .challenge-late-period > strong{ font-size: 19px !important; }
+  .challenge-glow-card .challenge-late-period { padding: 14px 14px 14px 16px !important; }
+  .challenge-glow-card .challenge-late-period > strong { font-size: 19px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .challenge-glow-card .challenge-late-period::before{ animation: none !important; }
+  .challenge-glow-card .challenge-late-period::before { animation: none !important; }
 }
 
 
 /* Desktop header alignment: shift the complete brand group left without affecting mobile. */
 @media (min-width: 761px) {
-  .site-header .brand{ transform: translateX(-20px) !important; }
+  .site-header .brand { transform: translateX(-20px) !important; }
 }
 
 /* Refined glass treatment for the main virtual-sports challenge card. */
-.challenge-glow-card{
+.challenge-glow-card {
   position: relative !important;
   isolation: isolate;
   overflow: hidden !important;
@@ -158,7 +158,7 @@
   backdrop-filter: blur(22px) saturate(145%) !important;
   box-shadow: 0 24px 70px rgba(3, 15, 29, .34), inset 0 1px 0 rgba(255,255,255,.19), inset 0 -1px 0 rgba(255,255,255,.06) !important;
 }
-.challenge-glow-card::after{
+.challenge-glow-card::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -172,9 +172,9 @@
 .challenge-glow-card .challenge-main-period,
 .challenge-glow-card .challenge-distance-panel,
 .challenge-glow-card .challenge-late-period,
-.challenge-glow-card .challenge-card-facts{ position: relative; z-index: 1; }
+.challenge-glow-card .challenge-card-facts { position: relative; z-index: 1; }
 
-.challenge-glow-card .challenge-late-period{
+.challenge-glow-card .challenge-late-period {
   border: 1px solid rgba(175, 220, 249, .42) !important;
   background:
     radial-gradient(circle at 100% 0%, rgba(165, 218, 249, .22), transparent 48%),
@@ -183,7 +183,7 @@
   backdrop-filter: blur(14px);
   box-shadow: 0 13px 32px rgba(4, 22, 40, .24), inset 0 1px 0 rgba(255,255,255,.22) !important;
 }
-.challenge-glow-card .challenge-late-period::before{
+.challenge-glow-card .challenge-late-period::before {
   width: 180px !important;
   height: 180px !important;
   border: 1px solid rgba(220, 241, 255, .15);
@@ -197,38 +197,38 @@
 /* The requested supporting copy is intentionally omitted from the public homepage. */
 .new-year-countdown__content > [data-ny-copy],
 .registration-open-banner .countdown-intro > p,
-.extended-countdown-section .countdown-intro > p{ display: none !important; }
+.extended-countdown-section .countdown-intro > p { display: none !important; }
 
 @media (max-width: 760px) {
-  .site-header .brand{ transform: none !important; }
+  .site-header .brand { transform: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .challenge-glow-card .challenge-late-period::before{ animation: none !important; }
+  .challenge-glow-card .challenge-late-period::before { animation: none !important; }
 }
 
 
 /* Participant area: remove redundant intro copy while strengthening key instructions. */
 .participant-zone-heading > p,
-#registracijski-obrazac > .registration-card-heading > p{
+#registracijski-obrazac > .registration-card-heading > p {
   display: none !important;
 }
 #dostava-aktivnosti > .registration-card-heading > p,
 .activity-review-heading > p,
 .activity-review-steps article > div > p,
 .activity-review-note,
-#provjera-statusa > .registration-card-heading > p{
+#provjera-statusa > .registration-card-heading > p {
   font-weight: 750 !important;
   color: inherit;
 }
-.activity-review-steps article > div > p{
+.activity-review-steps article > div > p {
   line-height: 1.7;
 }
 .activity-review-heading > p,
 #dostava-aktivnosti > .registration-card-heading > p,
-#provjera-statusa > .registration-card-heading > p{
+#provjera-statusa > .registration-card-heading > p {
   line-height: 1.7;
 }
-.activity-review-note{
+.activity-review-note {
   padding: 12px 15px;
   border-left: 3px solid var(--accent, #b88b45);
   border-radius: 0 10px 10px 0;
@@ -237,7 +237,7 @@
 
 
 /* Participant status — dark glass interface, no white input frames. */
-#provjera-statusa.participant-status-card{
+#provjera-statusa.participant-status-card {
   position:relative!important;
   isolation:isolate;
   overflow:hidden!important;
@@ -251,38 +251,38 @@
     linear-gradient(145deg,#081a2b 0%,#102b43 54%,#091a2b 100%)!important;
   box-shadow:0 22px 52px rgba(1,12,24,.24),inset 0 1px rgba(255,255,255,.07)!important;
 }
-#provjera-statusa.participant-status-card::before{
+#provjera-statusa.participant-status-card::before {
   content:"";position:absolute;z-index:-1;width:280px;height:280px;
   right:-145px;top:-170px;border:1px solid rgba(164,218,248,.15);
   border-radius:50%;box-shadow:0 0 0 28px rgba(123,190,225,.025),0 0 0 58px rgba(123,190,225,.018);
   pointer-events:none;
 }
-#provjera-statusa .registration-card-heading{margin-bottom:24px!important}
-#provjera-statusa .registration-card-heading .section-kicker{
+#provjera-statusa .registration-card-heading {margin-bottom:24px!important}
+#provjera-statusa .registration-card-heading .section-kicker {
   color:#e3c88f!important;font-size:10px!important;font-weight:900!important;
   letter-spacing:.18em!important;
 }
-#provjera-statusa .registration-card-heading h2{
+#provjera-statusa .registration-card-heading h2 {
   color:#fff!important;font-family:Sora,Inter,sans-serif!important;
   font-size:clamp(25px,3vw,34px)!important;font-weight:850!important;
   letter-spacing:-.04em!important;line-height:1.15!important;
 }
-#provjera-statusa .registration-card-heading>p{
+#provjera-statusa .registration-card-heading>p {
   max-width:760px;margin:10px 0 0!important;padding:0!important;
   color:#b9cddd!important;background:transparent!important;border:0!important;
   font-size:14px!important;line-height:1.75!important;
 }
-#provjera-statusa .participant-status-form{
+#provjera-statusa .participant-status-form {
   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
   gap:16px!important;padding:0!important;border:0!important;border-radius:0!important;
   background:transparent!important;box-shadow:none!important;
 }
-#provjera-statusa .participant-status-form .registration-field{min-width:0!important;gap:8px!important}
-#provjera-statusa .participant-status-form .registration-field>span{
+#provjera-statusa .participant-status-form .registration-field {min-width:0!important;gap:8px!important}
+#provjera-statusa .participant-status-form .registration-field>span {
   color:#c5d9e9!important;font-size:10px!important;font-weight:850!important;
   letter-spacing:.13em!important;
 }
-#provjera-statusa .participant-status-form input:not([type="checkbox"]){
+#provjera-statusa .participant-status-form input:not([type="checkbox"]) {
   width:100%!important;min-height:54px!important;padding:0 16px!important;
   border:1px solid rgba(133,190,224,.28)!important;border-radius:13px!important;
   background:linear-gradient(135deg,rgba(7,25,42,.96),rgba(13,43,65,.92))!important;
@@ -290,24 +290,24 @@
   box-shadow:inset 0 1px rgba(255,255,255,.035)!important;
   transition:border-color .18s ease,box-shadow .18s ease,background .18s ease!important;
 }
-#provjera-statusa .participant-status-form input::placeholder{
+#provjera-statusa .participant-status-form input::placeholder {
   color:#8199ac!important;opacity:1!important;font-weight:450!important;
 }
-#provjera-statusa .participant-status-form input:focus-visible{
+#provjera-statusa .participant-status-form input:focus-visible {
   outline:0!important;border-color:#75c9f2!important;
   box-shadow:0 0 0 3px rgba(91,183,232,.17),inset 0 1px rgba(255,255,255,.05)!important;
   background:#0b2942!important;
 }
 #provjera-statusa .participant-status-form .registration-check,
-#provjera-statusa .participant-status-form .registration-submit{grid-column:1/-1}
-#provjera-statusa .participant-status-form .registration-check{
+#provjera-statusa .participant-status-form .registration-submit {grid-column:1/-1}
+#provjera-statusa .participant-status-form .registration-check {
   display:flex!important;align-items:center!important;gap:11px!important;
   padding:3px 0!important;color:#c5d8e7!important;font-size:12px!important;line-height:1.55!important;
 }
-#provjera-statusa .participant-status-form .registration-check input{
+#provjera-statusa .participant-status-form .registration-check input {
   width:18px!important;height:18px!important;accent-color:#6fc5ed!important;flex:0 0 auto;
 }
-#provjera-statusa .participant-status-form .registration-submit{
+#provjera-statusa .participant-status-form .registration-submit {
   justify-self:center!important;display:flex!important;align-items:center!important;
   justify-content:center!important;width:min(100%,320px)!important;min-height:54px!important;
   border:1px solid rgba(161,220,248,.52)!important;border-radius:13px!important;
@@ -315,37 +315,37 @@
   color:#fff!important;font-size:12px!important;font-weight:900!important;
   letter-spacing:.11em!important;box-shadow:0 10px 25px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.12)!important;
 }
-#provjera-statusa .participant-status-form .registration-submit:hover{
+#provjera-statusa .participant-status-form .registration-submit:hover {
   border-color:#c3e9fb!important;filter:brightness(1.1);
 }
-#provjera-statusa .registration-form-status{
+#provjera-statusa .registration-form-status {
   margin:18px 0 0!important;padding:0!important;border:0!important;
   background:transparent!important;color:#a9c1d3!important;font-size:12px!important;line-height:1.7!important;
 }
-#provjera-statusa .participant-status-legend{
+#provjera-statusa .participant-status-legend {
   margin-top:26px!important;padding:19px 0 0!important;
   border:0!important;border-top:1px solid rgba(141,190,219,.18)!important;
   border-radius:0!important;background:transparent!important;box-shadow:none!important;
 }
 #provjera-statusa .participant-status-legend :where(h3, strong){color:#f3f8fc!important}
-#provjera-statusa .participant-status-legend :where(p){color:#afc3d3!important}
-#provjera-statusa .participant-status-result{color:#f3f8fc!important}
+#provjera-statusa .participant-status-legend :where(p) {color:#afc3d3!important}
+#provjera-statusa .participant-status-result {color:#f3f8fc!important}
 @media(max-width:640px) {
-  #provjera-statusa.participant-status-card{padding:20px 16px!important;border-radius:20px!important}
-  #provjera-statusa .registration-card-heading{margin-bottom:19px!important}
-  #provjera-statusa .registration-card-heading h2{font-size:26px!important}
-  #provjera-statusa .registration-card-heading>p{font-size:13px!important}
-  #provjera-statusa .participant-status-form{grid-template-columns:1fr!important;gap:14px!important}
+  #provjera-statusa.participant-status-card {padding:20px 16px!important;border-radius:20px!important}
+  #provjera-statusa .registration-card-heading {margin-bottom:19px!important}
+  #provjera-statusa .registration-card-heading h2 {font-size:26px!important}
+  #provjera-statusa .registration-card-heading>p {font-size:13px!important}
+  #provjera-statusa .participant-status-form {grid-template-columns:1fr!important;gap:14px!important}
   #provjera-statusa .participant-status-form .registration-check,
-  #provjera-statusa .participant-status-form .registration-submit{grid-column:auto}
-  #provjera-statusa .participant-status-form input:not([type="checkbox"]){min-height:52px!important;font-size:16px!important}
+  #provjera-statusa .participant-status-form .registration-submit {grid-column:auto}
+  #provjera-statusa .participant-status-form input:not([type="checkbox"]) {min-height:52px!important;font-size:16px!important}
 }
 @media(prefers-reduced-motion:reduce) {
-  #provjera-statusa .participant-status-form input:not([type="checkbox"]){transition:none!important}
+  #provjera-statusa .participant-status-form input:not([type="checkbox"]) {transition:none!important}
 }
 
 /* Rules: editorial, numbered rule system with responsive cards. */
-#pravila.rules-section{
+#pravila.rules-section {
   position: relative;
   overflow: hidden;
   padding-block: clamp(54px, 7vw, 92px) !important;
@@ -353,83 +353,83 @@
     radial-gradient(ellipse at 4% 10%, rgba(63, 137, 184, .13), transparent 36%),
     linear-gradient(180deg, rgba(7, 22, 39, .98), rgba(12, 34, 53, .98)) !important;
 }
-#pravila .section-heading{ max-width: 780px; margin-inline: auto; }
-#pravila .section-heading .section-kicker{
+#pravila .section-heading { max-width: 780px; margin-inline: auto; }
+#pravila .section-heading .section-kicker {
   display: inline-flex; padding: 7px 12px;
   border: 1px solid rgba(206, 174, 111, .42); border-radius: 4px;
   background: rgba(206, 174, 111, .1); color: #e8c98d !important;
   font-size: 10px !important; font-weight: 900 !important; letter-spacing: .2em !important;
 }
-#pravila .section-heading h2{
+#pravila .section-heading h2 {
   margin-top: 15px !important; color: #fff !important;
   font-size: clamp(34px, 5vw, 54px) !important; font-weight: 900 !important;
   letter-spacing: -.055em !important;
 }
-#pravila .section-heading > p{ color: #c8d8e5 !important; font-size: 15px !important; line-height: 1.8 !important; }
-#pravila .rules-groups{ display: grid; gap: 25px; margin-top: 38px; }
-#pravila .rules-group{
+#pravila .section-heading > p { color: #c8d8e5 !important; font-size: 15px !important; line-height: 1.8 !important; }
+#pravila .rules-groups { display: grid; gap: 25px; margin-top: 38px; }
+#pravila .rules-group {
   padding: clamp(16px, 2.5vw, 27px) !important;
   border: 1px solid rgba(158, 197, 225, .2) !important;
   border-radius: 20px !important;
   background: linear-gradient(135deg, rgba(22, 48, 70, .88), rgba(9, 27, 44, .94)) !important;
   box-shadow: 0 18px 42px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.06) !important;
 }
-#pravila .rules-group-heading{
+#pravila .rules-group-heading {
   display: flex; align-items: flex-start; gap: 15px;
   margin-bottom: 19px !important; padding-bottom: 17px;
   border-bottom: 1px solid rgba(177, 207, 229, .17);
 }
-#pravila .rules-group-heading > span{
+#pravila .rules-group-heading > span {
   flex: 0 0 auto; display: grid; place-items: center; min-width: 66px; min-height: 40px;
   border: 1px solid rgba(228, 194, 129, .5); border-radius: 7px;
   background: rgba(207, 163, 91, .13); color: #f0d39d !important;
   font-size: 12px !important; font-weight: 900 !important; letter-spacing: .08em;
 }
-#pravila .rules-group-heading h3{ margin: 0 0 5px !important; color: #fff !important; font-size: clamp(18px, 2vw, 22px) !important; font-weight: 850 !important; }
-#pravila .rules-group-heading p{ margin: 0 !important; color: #b9ccdc !important; font-size: 13px !important; line-height: 1.65 !important; }
-#pravila .rules-grid{ display: grid !important; grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 12px !important; }
-#pravila .rule-card{
+#pravila .rules-group-heading h3 { margin: 0 0 5px !important; color: #fff !important; font-size: clamp(18px, 2vw, 22px) !important; font-weight: 850 !important; }
+#pravila .rules-group-heading p { margin: 0 !important; color: #b9ccdc !important; font-size: 13px !important; line-height: 1.65 !important; }
+#pravila .rules-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 12px !important; }
+#pravila .rule-card {
   display: grid !important; grid-template-columns: 42px minmax(0,1fr) !important; gap: 13px !important;
   align-items: start !important; min-width: 0; padding: 17px !important;
   border: 1px solid rgba(165, 199, 222, .17) !important; border-radius: 13px !important;
   background: rgba(3, 17, 30, .48) !important;
   transition: border-color .2s ease, transform .2s ease, background .2s ease;
 }
-#pravila .rule-card > span{
+#pravila .rule-card > span {
   display: grid; place-items: center; width: 38px; height: 38px;
   border: 1px solid rgba(225, 190, 126, .5); border-radius: 9px;
   background: rgba(207, 163, 91, .13); color: #f0d39d !important;
   font-size: 12px !important; font-weight: 900 !important;
 }
-#pravila .rule-card h3{ margin: 1px 0 8px !important; color: #fff !important; font-size: 15px !important; font-weight: 850 !important; line-height: 1.35 !important; }
-#pravila .rule-card p{ margin: 0 !important; color: #c9d9e6 !important; font-size: 13px !important; line-height: 1.75 !important; }
-#pravila .rule-card:hover{ transform: translateY(-2px); border-color: rgba(112, 190, 235, .52) !important; background: rgba(15, 49, 74, .68) !important; }
-#pravila .fair-play{
+#pravila .rule-card h3 { margin: 1px 0 8px !important; color: #fff !important; font-size: 15px !important; font-weight: 850 !important; line-height: 1.35 !important; }
+#pravila .rule-card p { margin: 0 !important; color: #c9d9e6 !important; font-size: 13px !important; line-height: 1.75 !important; }
+#pravila .rule-card:hover { transform: translateY(-2px); border-color: rgba(112, 190, 235, .52) !important; background: rgba(15, 49, 74, .68) !important; }
+#pravila .fair-play {
   margin-top: 22px !important; padding: 17px 20px !important;
   border: 1px solid rgba(226, 187, 116, .35) !important; border-left: 4px solid #d7ae68 !important;
   border-radius: 0 13px 13px 0 !important; background: rgba(205, 159, 83, .1) !important;
 }
-#pravila .fair-play p{ margin: 0 !important; color: #f1e5d0 !important; font-size: 13px !important; line-height: 1.75 !important; }
+#pravila .fair-play p { margin: 0 !important; color: #f1e5d0 !important; font-size: 13px !important; line-height: 1.75 !important; }
 @media (max-width: 760px) {
-  #pravila.rules-section{ padding-block: 48px !important; }
-  #pravila .rules-groups{ gap: 17px; margin-top: 27px; }
-  #pravila .rules-group{ padding: 15px !important; border-radius: 16px !important; }
-  #pravila .rules-group-heading{ gap: 11px; }
-  #pravila .rules-group-heading > span{ min-width: 56px; min-height: 36px; font-size: 11px !important; }
-  #pravila .rules-grid{ grid-template-columns: 1fr !important; gap: 10px !important; }
-  #pravila .rule-card{ grid-template-columns: 35px minmax(0,1fr) !important; gap: 10px !important; padding: 14px !important; }
-  #pravila .rule-card > span{ width: 33px; height: 33px; }
-  #pravila .rule-card h3{ font-size: 14px !important; }
-  #pravila .rule-card p{ font-size: 13px !important; line-height: 1.72 !important; }
+  #pravila.rules-section { padding-block: 48px !important; }
+  #pravila .rules-groups { gap: 17px; margin-top: 27px; }
+  #pravila .rules-group { padding: 15px !important; border-radius: 16px !important; }
+  #pravila .rules-group-heading { gap: 11px; }
+  #pravila .rules-group-heading > span { min-width: 56px; min-height: 36px; font-size: 11px !important; }
+  #pravila .rules-grid { grid-template-columns: 1fr !important; gap: 10px !important; }
+  #pravila .rule-card { grid-template-columns: 35px minmax(0,1fr) !important; gap: 10px !important; padding: 14px !important; }
+  #pravila .rule-card > span { width: 33px; height: 33px; }
+  #pravila .rule-card h3 { font-size: 14px !important; }
+  #pravila .rule-card p { font-size: 13px !important; line-height: 1.72 !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #pravila .rule-card{ transition: none !important; }
+  #pravila .rule-card { transition: none !important; }
 }
 
 /* Keep long below-the-fold sections cheap to render without hiding their content. */
 @supports (content-visibility: auto) {
   main > section:not(.hero),
-  .site-footer{
+  .site-footer {
     content-visibility: auto;
     contain-intrinsic-size: auto 760px;
   }
@@ -437,21 +437,21 @@
 
 
 /* Accessibility panel header and close affordance. */
-.a11y-panel-header{
+.a11y-panel-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
   margin: 0 0 12px;
 }
-.a11y-panel-header h2{ margin: 3px 0 0 !important; }
-.a11y-panel-kicker{
+.a11y-panel-header h2 { margin: 3px 0 0 !important; }
+.a11y-panel-kicker {
   color: #647a90;
   font-size: 9px;
   font-weight: 900;
   letter-spacing: .16em;
 }
-.a11y-panel-content .a11y-panel-close{
+.a11y-panel-content .a11y-panel-close {
   display: grid !important;
   flex: 0 0 38px;
   place-items: center;
@@ -470,14 +470,14 @@
   line-height: 1 !important;
   cursor: pointer;
 }
-.a11y-panel-content .a11y-panel-close:hover{
+.a11y-panel-content .a11y-panel-close:hover {
   border-color: #8babc4 !important;
   background: #dceaf5 !important;
 }
 
 
 /* Extended-period message: centered, crisp, deliberate type hierarchy. */
-.challenge-glow-card .challenge-late-period{
+.challenge-glow-card .challenge-late-period {
   justify-items: center !important;
   align-content: center !important;
   gap: 9px !important;
@@ -491,7 +491,7 @@
     linear-gradient(145deg, #0b2034 0%, #153b58 52%, #102b43 100%) !important;
   text-align: center !important;
 }
-.challenge-glow-card .challenge-late-period > span{
+.challenge-glow-card .challenge-late-period > span {
   justify-content: center !important;
   padding: 6px 12px !important;
   border-color: rgba(185, 222, 248, .45) !important;
@@ -500,7 +500,7 @@
   font-size: 10px !important;
   letter-spacing: .2em !important;
 }
-.challenge-glow-card .challenge-late-period > strong{
+.challenge-glow-card .challenge-late-period > strong {
   display: block;
   color: #fff !important;
   font-family: Inter, "Segoe UI", sans-serif !important;
@@ -512,7 +512,7 @@
   text-align: center !important;
   text-shadow: 0 2px 16px rgba(100, 190, 245, .24);
 }
-.challenge-glow-card .challenge-late-period > small{
+.challenge-glow-card .challenge-late-period > small {
   max-width: 34ch;
   color: #d3e5f3 !important;
   font-size: 13px !important;
@@ -520,25 +520,25 @@
   line-height: 1.6 !important;
   text-align: center !important;
 }
-.challenge-glow-card .challenge-late-period::before{
+.challenge-glow-card .challenge-late-period::before {
   right: -60px !important;
   top: -105px !important;
 }
 @media (max-width: 640px) {
-  .challenge-glow-card .challenge-late-period{
+  .challenge-glow-card .challenge-late-period {
     gap: 8px !important;
     padding: 16px 13px !important;
   }
-  .challenge-glow-card .challenge-late-period > strong{
+  .challenge-glow-card .challenge-late-period > strong {
     font-size: clamp(20px, 6vw, 24px) !important;
   }
-  .challenge-glow-card .challenge-late-period > small{
+  .challenge-glow-card .challenge-late-period > small {
     font-size: 12px !important;
   }
 }
 
 /* Precisely center the X glyph inside its square hit target. */
-.a11y-panel-content .a11y-panel-close{
+.a11y-panel-content .a11y-panel-close {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -552,14 +552,14 @@
   vertical-align: middle !important;
   transform: none !important;
 }
-.a11y-panel-content .a11y-panel-close:focus-visible{
+.a11y-panel-content .a11y-panel-close:focus-visible {
   outline: 3px solid #378fca !important;
   outline-offset: 3px !important;
 }
 
 
 /* In light theme, keep the original blue participant panel and use white typography throughout. */
-html[data-theme="light"] #provjera-statusa.participant-status-card{
+html[data-theme="light"] #provjera-statusa.participant-status-card {
   color: #fff !important;
   border-color: rgba(104, 177, 224, .62) !important;
   background:
@@ -568,91 +568,91 @@ html[data-theme="light"] #provjera-statusa.participant-status-card{
     linear-gradient(138deg, #071827 0%, #102d45 52%, #081b2d 100%) !important;
   box-shadow: 0 24px 60px rgba(2, 13, 25, .28), inset 0 1px 0 rgba(255,255,255,.12) !important;
 }
-html[data-theme="light"] #provjera-statusa :where(*){
+html[data-theme="light"] #provjera-statusa :where(*) {
   color: #fff !important;
 }
-html[data-theme="light"] #provjera-statusa .registration-card-heading{
+html[data-theme="light"] #provjera-statusa .registration-card-heading {
   border-bottom-color: rgba(204, 227, 245, .2) !important;
 }
-html[data-theme="light"] #provjera-statusa .registration-card-heading .section-kicker{
+html[data-theme="light"] #provjera-statusa .registration-card-heading .section-kicker {
   color: #d9f0ff !important;
   background: rgba(57, 137, 190, .2) !important;
   border-color: rgba(130, 195, 235, .45) !important;
 }
-html[data-theme="light"] #provjera-statusa .registration-card-heading > p{
+html[data-theme="light"] #provjera-statusa .registration-card-heading > p {
   color: #fff !important;
   background: rgba(75, 160, 211, .16) !important;
   border-left-color: #67c2f2 !important;
 }
 html[data-theme="light"] #provjera-statusa .participant-activity-item,
 html[data-theme="light"] #provjera-statusa .participant-progress,
-html[data-theme="light"] #provjera-statusa .participant-appeal-form{
+html[data-theme="light"] #provjera-statusa .participant-appeal-form {
   border-color: rgba(164, 205, 234, .24) !important;
   background: rgba(3, 16, 29, .58) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.06) !important;
 }
 html[data-theme="light"] #provjera-statusa .participant-status-form input:not([type="checkbox"]),
-html[data-theme="light"] #provjera-statusa .participant-appeal-form textarea{
+html[data-theme="light"] #provjera-statusa .participant-appeal-form textarea {
   color: #fff !important;
   caret-color: #fff !important;
   background: rgba(7, 28, 46, .96) !important;
   border-color: rgba(168, 205, 232, .48) !important;
 }
 html[data-theme="light"] #provjera-statusa .participant-status-form input::placeholder,
-html[data-theme="light"] #provjera-statusa .participant-appeal-form textarea::placeholder{
+html[data-theme="light"] #provjera-statusa .participant-appeal-form textarea::placeholder {
   color: rgba(255,255,255,.68) !important;
   opacity: 1 !important;
 }
 html[data-theme="light"] #provjera-statusa .participant-status-form input:focus-visible,
-html[data-theme="light"] #provjera-statusa .participant-appeal-form textarea:focus-visible{
+html[data-theme="light"] #provjera-statusa .participant-appeal-form textarea:focus-visible {
   outline: 3px solid #83d4ff !important;
   outline-offset: 3px !important;
 }
 html[data-theme="light"] #provjera-statusa .registration-form-status,
 html[data-theme="light"] #provjera-statusa .participant-status-note,
-html[data-theme="light"] #provjera-statusa .participant-appeal-status{
+html[data-theme="light"] #provjera-statusa .participant-appeal-status {
   color: #fff !important;
   border-color: rgba(174, 211, 237, .24) !important;
   background: rgba(4, 18, 31, .48) !important;
 }
-html[data-theme="light"] #provjera-statusa .participant-status-result{
+html[data-theme="light"] #provjera-statusa .participant-status-result {
   color: #fff !important;
 }
-html[data-theme="light"] #provjera-statusa .participant-status-result :where(*){
+html[data-theme="light"] #provjera-statusa .participant-status-result :where(*) {
   color: #fff !important;
 }
 html[data-theme="light"] #provjera-statusa .participant-status-result :where(.participant-progress-track, .participant-progress-bar){
   color: #fff !important;
 }
-.site-footer .footer-brand .brand-logo{
+.site-footer .footer-brand .brand-logo {
   width: clamp(104px, 9.2vw, 128px) !important;
   max-height: 128px !important;
 }
 @media (max-width: 760px) {
-  .site-footer .footer-brand .brand-logo{ width: 108px !important; max-height: 108px !important; }
+  .site-footer .footer-brand .brand-logo { width: 108px !important; max-height: 108px !important; }
 }
 
 
 /* Center every title block in the participant support/status heading. */
-#provjera-statusa .registration-card-heading{
+#provjera-statusa .registration-card-heading {
   width: 100% !important;
   max-width: 100% !important;
   margin-inline: auto !important;
   text-align: center !important;
 }
-#provjera-statusa .registration-card-heading .section-kicker{
+#provjera-statusa .registration-card-heading .section-kicker {
   display: flex !important;
   width: fit-content !important;
   margin-inline: auto !important;
   justify-content: center !important;
   text-align: center !important;
 }
-#provjera-statusa .registration-card-heading h2{
+#provjera-statusa .registration-card-heading h2 {
   width: 100% !important;
   margin: 13px auto 0 !important;
   text-align: center !important;
 }
-#provjera-statusa .registration-card-heading > p{
+#provjera-statusa .registration-card-heading > p {
   display: block !important;
   width: 100% !important;
   max-width: 100% !important;
@@ -662,46 +662,46 @@ html[data-theme="light"] #provjera-statusa .participant-status-result :where(.pa
 }
 
 /* Status explanations: compact dark-glass cards instead of white tiles. */
-#provjera-statusa .status-legend-grid > article{
+#provjera-statusa .status-legend-grid > article {
   padding:16px 18px!important;
   border:1px solid rgba(123,184,218,.2)!important;
   border-radius:14px!important;
   background:linear-gradient(140deg,rgba(17,51,75,.88),rgba(8,29,47,.92))!important;
   box-shadow:inset 0 1px rgba(255,255,255,.045)!important;
 }
-#provjera-statusa .status-legend-grid > article > div > strong{
+#provjera-statusa .status-legend-grid > article > div > strong {
   display:block;margin-bottom:5px!important;color:#f1f7fc!important;
   font-size:14px!important;font-weight:850!important;
 }
-#provjera-statusa .status-legend-grid > article > div > p{
+#provjera-statusa .status-legend-grid > article > div > p {
   margin:0!important;color:#b8ccda!important;font-size:12px!important;
   font-weight:500!important;line-height:1.65!important;
 }
 @media(max-width:640px) {
-  #provjera-statusa .status-legend-grid > article{padding:14px!important}
+  #provjera-statusa .status-legend-grid > article {padding:14px!important}
 }
 
 /* Hide the optional “Mali koraci · Veliki rezultati” community section. */
-#dnevni-izazovi.community-section{
+#dnevni-izazovi.community-section {
   display: none !important;
 }
 
 
 /* Activity evidence guidance: emphasize every instruction and number. */
 #dostava-aktivnosti .activity-proof-points article strong,
-#dostava-aktivnosti .activity-proof-points article p{
+#dostava-aktivnosti .activity-proof-points article p {
   color: #172b40 !important;
   font-weight: 800 !important;
   line-height: 1.65 !important;
 }
-#dostava-aktivnosti .activity-submit-closed > strong{
+#dostava-aktivnosti .activity-submit-closed > strong {
   display: block;
   font-weight: 900 !important;
   line-height: 1.65 !important;
 }
 
 /* Match the light-theme activity submission frame to the volunteer section. */
-html[data-theme="light"] .activity-submit-card{
+html[data-theme="light"] .activity-submit-card {
   margin-top: 22px !important;
   padding: clamp(24px, 4vw, 42px) !important;
   border: 1px solid var(--line) !important;
@@ -711,7 +711,7 @@ html[data-theme="light"] .activity-submit-card{
 }
 
 /* Center the participant status action button on desktop and mobile. */
-#provjera-statusa .participant-status-form .registration-submit{
+#provjera-statusa .participant-status-form .registration-submit {
   justify-self: center !important;
   width: min(100%, 320px) !important;
   min-width: 0 !important;
@@ -720,23 +720,23 @@ html[data-theme="light"] .activity-submit-card{
 
 
 /* Bold the complete activity-proof guidance and submission notes. */
-#dostava-aktivnosti .activity-submit-closed > strong{
+#dostava-aktivnosti .activity-submit-closed > strong {
   font-weight: 900 !important;
 }
-#dostava-aktivnosti .activity-proof-guide-heading > p{
+#dostava-aktivnosti .activity-proof-guide-heading > p {
   color: #20364b !important;
   font-weight: 800 !important;
   line-height: 1.7 !important;
 }
 #dostava-aktivnosti .activity-proof-points article > span,
 #dostava-aktivnosti .activity-proof-points article strong,
-#dostava-aktivnosti .activity-proof-points article p{
+#dostava-aktivnosti .activity-proof-points article p {
   font-weight: 900 !important;
 }
 
 
 /* Center the participant status action label, not only the button surface. */
-#provjera-statusa .participant-status-form .registration-submit{
+#provjera-statusa .participant-status-form .registration-submit {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -745,13 +745,13 @@ html[data-theme="light"] .activity-submit-card{
 
 /* Keep the three opening race rules in one horizontal row on phones. */
 @media (max-width: 760px) {
-  #pravila .rules-group:first-child .rules-grid{
+  #pravila .rules-group:first-child .rules-grid {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     align-items: stretch !important;
     gap: 7px !important;
   }
-  #pravila .rules-group:first-child .rule-card{
+  #pravila .rules-group:first-child .rule-card {
     display: flex !important;
     flex-direction: column !important;
     align-items: flex-start !important;
@@ -760,24 +760,24 @@ html[data-theme="light"] .activity-submit-card{
     padding: 10px 8px !important;
     border-radius: 10px !important;
   }
-  #pravila .rules-group:first-child .rule-card > span{
+  #pravila .rules-group:first-child .rule-card > span {
     flex: 0 0 27px !important;
     width: 27px !important;
     height: 27px !important;
     min-width: 27px !important;
     font-size: 10px !important;
   }
-  #pravila .rules-group:first-child .rule-card > div{
+  #pravila .rules-group:first-child .rule-card > div {
     min-width: 0 !important;
     width: 100% !important;
   }
-  #pravila .rules-group:first-child .rule-card h3{
+  #pravila .rules-group:first-child .rule-card h3 {
     margin: 0 0 6px !important;
     font-size: clamp(9px, 2.7vw, 11px) !important;
     line-height: 1.35 !important;
     overflow-wrap: anywhere !important;
   }
-  #pravila .rules-group:first-child .rule-card p{
+  #pravila .rules-group:first-child .rule-card p {
     font-size: clamp(8px, 2.35vw, 9.5px) !important;
     line-height: 1.48 !important;
     overflow-wrap: anywhere !important;
@@ -785,7 +785,7 @@ html[data-theme="light"] .activity-submit-card{
 }
 
 /* Pin the Ostanimo povezani snowflake divider to the true section center. */
-#kontakt.contact-section::after{
+#kontakt.contact-section::after {
   content: "✧   ❄   ✧" !important;
   display: block !important;
   left: 50% !important;
@@ -799,7 +799,7 @@ html[data-theme="light"] .activity-submit-card{
 
 
 /* Tuzla air quality: integrated beside temperature without adding another header column. */
-.site-meta-bar .site-meta-weather{
+.site-meta-bar .site-meta-weather {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -808,13 +808,13 @@ html[data-theme="light"] .activity-submit-card{
   min-width: 0 !important;
 }
 .site-meta-bar .site-meta-weather-current,
-.site-meta-bar .site-meta-air{
+.site-meta-bar .site-meta-air {
   display: inline-flex;
   align-items: center;
   min-width: 0;
   white-space: nowrap;
 }
-.site-meta-bar .site-meta-air{
+.site-meta-bar .site-meta-air {
   padding-left: clamp(8px, 1vw, 13px);
   border-left: 1px solid rgba(120, 145, 168, .3);
   color: #54718a;
@@ -822,25 +822,25 @@ html[data-theme="light"] .activity-submit-card{
   font-weight: 750;
   font-variant-numeric: tabular-nums;
 }
-.site-meta-bar .site-meta-air[data-level="good"]{ color: #21845c; }
-.site-meta-bar .site-meta-air[data-level="fair"]{ color: #63833d; }
-.site-meta-bar .site-meta-air[data-level="moderate"]{ color: #a07825; }
+.site-meta-bar .site-meta-air[data-level="good"] { color: #21845c; }
+.site-meta-bar .site-meta-air[data-level="fair"] { color: #63833d; }
+.site-meta-bar .site-meta-air[data-level="moderate"] { color: #a07825; }
 .site-meta-bar .site-meta-air[data-level="poor"],
 .site-meta-bar .site-meta-air[data-level="very-poor"],
-.site-meta-bar .site-meta-air[data-level="extreme"]{ color: #b64d43; }
-html[data-theme="dark"] .site-meta-bar .site-meta-air{ color: #b6c9d9; border-left-color: rgba(180,205,225,.25); }
-html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="good"]{ color: #75d6a9; }
-html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="fair"]{ color: #b9d78b; }
-html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="moderate"]{ color: #e4c16e; }
+.site-meta-bar .site-meta-air[data-level="extreme"] { color: #b64d43; }
+html[data-theme="dark"] .site-meta-bar .site-meta-air { color: #b6c9d9; border-left-color: rgba(180,205,225,.25); }
+html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="good"] { color: #75d6a9; }
+html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="fair"] { color: #b9d78b; }
+html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="moderate"] { color: #e4c16e; }
 html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="poor"],
 html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="very-poor"],
-html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="extreme"]{ color: #ff9a8d; }
+html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="extreme"] { color: #ff9a8d; }
 @media (min-width: 601px) and (max-width: 980px) {
-  .site-meta-bar .site-meta-weather{ gap: 6px !important; }
-  .site-meta-bar .site-meta-air{ padding-left: 6px; font-size: .88em; }
+  .site-meta-bar .site-meta-weather { gap: 6px !important; }
+  .site-meta-bar .site-meta-air { padding-left: 6px; font-size: .88em; }
 }
 @media (max-width: 760px) {
-  .site-meta-bar .site-meta-weather{
+  .site-meta-bar .site-meta-weather {
     flex-direction: column !important;
     align-items: flex-start !important;
     justify-content: center !important;
@@ -848,7 +848,7 @@ html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="extreme"]{ col
     white-space: nowrap !important;
     line-height: 1.2 !important;
   }
-  .site-meta-bar .site-meta-air{
+  .site-meta-bar .site-meta-air {
     padding-left: 0;
     border-left: 0;
     font-size: .9em;
@@ -856,18 +856,18 @@ html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="extreme"]{ col
   }
 }
 @media (max-width: 360px) {
-  .site-meta-bar .site-meta-weather{ gap: 2px !important; }
-  .site-meta-bar .site-meta-air{ font-size: 7px; }
+  .site-meta-bar .site-meta-weather { gap: 2px !important; }
+  .site-meta-bar .site-meta-air { font-size: 7px; }
 }
 
 /* Keep the original desktop spacing; only fine-align the air-quality text. */
 @media (min-width: 981px) {
-  .site-meta-bar .site-meta-air{ position: relative; top: 1px; }
+  .site-meta-bar .site-meta-air { position: relative; top: 1px; }
 }
 
 
 /* Final polish: readable participation metrics and a clean emphasis on the rules notice. */
-#pravila .fair-play p strong{
+#pravila .fair-play p strong {
   color: #fff !important;
 }
 @media (max-width: 760px) {
@@ -897,7 +897,7 @@ html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="extreme"]{ col
   width: min(320px, 70vw) !important;
   margin-inline: auto !important;
 }
-#kontakt.contact-section::after{
+#kontakt.contact-section::after {
   left: 50% !important;
   right: auto !important;
   transform: translateX(-50%) !important;
@@ -907,16 +907,16 @@ html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="extreme"]{ col
 
 /* Contact section finishing pass: remove the gold kicker ornament, lower the
    direct email card slightly, and center the message submit action on desktop. */
-#kontakt .contact-copy > .section-kicker::before{
+#kontakt .contact-copy > .section-kicker::before {
   content: none !important;
   display: none !important;
 }
 
-#kontakt .contact-copy > a.contact-direct[href^="mailto:"]{
+#kontakt .contact-copy > a.contact-direct[href^="mailto:"] {
   margin-top: 35px !important;
 }
 
-#kontakt #contact-form .contact-submit{
+#kontakt #contact-form .contact-submit {
   position: relative !important;
   display: flex !important;
   justify-content: center !important;
@@ -925,23 +925,23 @@ html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="extreme"]{ col
   padding-inline: 44px !important;
 }
 
-#kontakt #contact-form .contact-submit > b{
+#kontakt #contact-form .contact-submit > b {
   position: absolute !important;
   right: 17px !important;
 }
 
 @media (max-width: 760px) {
-  #kontakt .contact-copy > a.contact-direct[href^="mailto:"]{
+  #kontakt .contact-copy > a.contact-direct[href^="mailto:"] {
     margin-top: 29px !important;
   }
 
-  #kontakt #contact-form .contact-submit{
+  #kontakt #contact-form .contact-submit {
     justify-content: center !important;
     text-align: center !important;
   }
 }
 
-#kontakt .contact-form-top > span{
+#kontakt .contact-form-top > span {
   display: none !important;
 }
 
@@ -950,12 +950,12 @@ html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="extreme"]{ col
 /* Remove the blue snowflake divider only from the named sections. */
 #pravila > .winter-section-end,
 #poredak > .winter-section-end,
-#dostava-aktivnosti .activity-review-guide > .winter-section-end{
+#dostava-aktivnosti .activity-review-guide > .winter-section-end {
   display: none !important;
 }
 
 /* Add a restrained snowflake above the FAQ kicker ("Dobro je znati"). */
-#pitanja .section-heading.centered::before{
+#pitanja .section-heading.centered::before {
   content: "❄" !important;
   display: block !important;
   width: 100% !important;
@@ -968,29 +968,29 @@ html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="extreme"]{ col
   text-align: center !important;
   text-shadow: 0 3px 12px rgba(85, 145, 184, .18) !important;
 }
-html[data-theme="dark"] #pitanja .section-heading.centered::before{
+html[data-theme="dark"] #pitanja .section-heading.centered::before {
   color: #a9d5ef !important;
 }
 
 /* Keep the message heading and submit label optically centered on desktop. */
-#kontakt .contact-form-top{
+#kontakt .contact-form-top {
   justify-content: center !important;
   text-align: center !important;
 }
-#kontakt #contact-form .contact-submit{
+#kontakt #contact-form .contact-submit {
   justify-content: center !important;
   text-align: center !important;
 }
 
 /* Larger copyright line on desktop and mobile. */
-.site-footer .footer-bottom span{
+.site-footer .footer-bottom span {
   display: inline-block !important;
   font-size: clamp(15px, 1.2vw, 18px) !important;
   font-weight: 800 !important;
   line-height: 1.55 !important;
 }
 @media (max-width: 760px) {
-  .site-footer .footer-bottom span{
+  .site-footer .footer-bottom span {
     font-size: 14px !important;
     line-height: 1.6 !important;
     text-align: center !important;
@@ -998,29 +998,29 @@ html[data-theme="dark"] #pitanja .section-heading.centered::before{
 }
 
 /* Accessibility control: keep the floating launcher clear of page content on all screens. */
-.a11y-widget{
+.a11y-widget {
   right: max(12px, calc((100vw - 1440px) / 2)) !important;
   bottom: 88px !important;
 }
-.a11y-widget summary{
+.a11y-widget summary {
   min-width: 150px !important;
   justify-content: center !important;
 }
-.a11y-panel-content{
+.a11y-panel-content {
   z-index: 1202 !important;
   border-radius: 18px !important;
 }
 @media (max-width: 640px) {
-  .a11y-widget{
+  .a11y-widget {
     right: 10px !important;
     bottom: 82px !important;
   }
-  .a11y-widget summary{
+  .a11y-widget summary {
     min-width: 0 !important;
     min-height: 44px !important;
     padding: 6px 11px !important;
   }
-  .a11y-panel-content{
+  .a11y-panel-content {
     right: 10px !important;
     bottom: 136px !important;
     width: min(320px, calc(100vw - 20px)) !important;
@@ -1031,23 +1031,23 @@ html[data-theme="dark"] #pitanja .section-heading.centered::before{
 
 
 /* Corrected selectors: dividers live inside section wrappers, not as direct children. */
-#pravila .winter-section-end{
+#pravila .winter-section-end {
   display: none !important;
 }
-#poredak .winter-section-end{
+#poredak .winter-section-end {
   display: none !important;
 }
 
 
 /* Footer markup uses .footer-bottom directly; do not depend on a footer class. */
-.footer-bottom span{
+.footer-bottom span {
   display: inline-block !important;
   font-size: clamp(15px, 1.2vw, 18px) !important;
   font-weight: 800 !important;
   line-height: 1.55 !important;
 }
 @media (max-width: 760px) {
-  .footer-bottom span{
+  .footer-bottom span {
     font-size: 14px !important;
     line-height: 1.6 !important;
     text-align: center !important;
@@ -1060,67 +1060,67 @@ main form label,
 main form .form-field,
 main form .registration-field,
 main form .field,
-main form .form-group{
+main form .form-group {
   text-align: left;
 }
 main input:not([type="checkbox"]):not([type="radio"]),
 main select,
-main textarea{
+main textarea {
   text-align: left;
 }
 main input::placeholder,
-main textarea::placeholder{ text-align: left; }
+main textarea::placeholder { text-align: left; }
 main form label,
 main form .form-field > label,
 main form .registration-field > label,
-main form .field > label{
+main form .field > label {
   justify-items: start;
   align-items: start;
 }
 main form label > span,
 main form label > small,
 main form .form-help,
-main form .field-hint{ text-align: left; }
+main form .field-hint { text-align: left; }
 main input:not([type="checkbox"]):not([type="radio"]),
 main select,
-main textarea{
+main textarea {
   box-sizing: border-box;
   max-width: 100%;
 }
 @media (max-width: 760px) {
-  main form{ gap: 14px; }
+  main form { gap: 14px; }
   main form input:not([type="checkbox"]):not([type="radio"]),
   main form select,
-  main form textarea{ min-height: 44px; font-size: 16px; }
+  main form textarea { min-height: 44px; font-size: 16px; }
 }
 
 /* More consistent vertical rhythm and card spacing without changing content. */
-main section:not(.hero){ scroll-margin-top: 92px; }
-main .wrap{ min-width: 0; }
-main .section-heading{ text-wrap: balance; }
+main section:not(.hero) { scroll-margin-top: 92px; }
+main .wrap { min-width: 0; }
+main .section-heading { text-wrap: balance; }
 main .card,
 main .panel,
-main .form-card{ min-width: 0; }
+main .form-card { min-width: 0; }
 
 
 /* Mobile finishing pass — December 2026.
    Keep the New Year timer visually separated from the heading above it. */
 @media (max-width: 760px) {
-  .new-year-countdown__timer{
+  .new-year-countdown__timer {
     margin-top: 18px !important;
   }
-  .new-year-countdown__content > p:not(.new-year-countdown__final){
+  .new-year-countdown__content > p:not(.new-year-countdown__final) {
     margin-bottom: 16px !important;
   }
 
   /* Three rule cards remain three complete, consistently aligned blocks. */
-  #pravila .rules-group:first-child .rules-grid{
+  #pravila .rules-group:first-child .rules-grid {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 10px !important;
     align-items: stretch !important;
   }
-  #pravila .rules-group:first-child .rule-card{
+  #pravila .rules-group:first-child .rule-card {
     display: grid !important;
     grid-template-columns: 34px minmax(0, 1fr) !important;
     align-items: start !important;
@@ -1131,24 +1131,24 @@ main .form-card{ min-width: 0; }
     padding: 15px 14px !important;
     box-sizing: border-box !important;
   }
-  #pravila .rules-group:first-child .rule-card > span{
+  #pravila .rules-group:first-child .rule-card > span {
     width: 30px !important;
     height: 30px !important;
     min-width: 30px !important;
     flex: 0 0 30px !important;
     font-size: 11px !important;
   }
-  #pravila .rules-group:first-child .rule-card > div{
+  #pravila .rules-group:first-child .rule-card > div {
     min-width: 0 !important;
     width: 100% !important;
   }
-  #pravila .rules-group:first-child .rule-card h3{
+  #pravila .rules-group:first-child .rule-card h3 {
     margin: 0 0 6px !important;
     font-size: 14px !important;
     line-height: 1.35 !important;
     overflow-wrap: break-word !important;
   }
-  #pravila .rules-group:first-child .rule-card p{
+  #pravila .rules-group:first-child .rule-card p {
     margin: 0 !important;
     font-size: 12px !important;
     line-height: 1.65 !important;
@@ -1170,16 +1170,16 @@ main .form-card{ min-width: 0; }
   #kontakt .contact-copy h2,
   #kontakt .contact-copy > p,
   #kontakt .contact-direct-copy,
-  #kontakt .contact-social-links{
+  #kontakt .contact-social-links {
     text-align: left !important;
     justify-items: start !important;
   }
-  #kontakt .contact-copy{
+  #kontakt .contact-copy {
     width: 100% !important;
     max-width: none !important;
     margin-inline: 0 !important;
   }
-  #kontakt .contact-social-links{
+  #kontakt .contact-social-links {
     justify-content: flex-start !important;
   }
 }
@@ -1229,9 +1229,7 @@ main .form-card{ min-width: 0; }
 #registracijski-obrazac .registration-card-heading h2{margin:13px 0 0!important;color:#173b58!important;font-size:clamp(27px,3.3vw,36px)!important;font-weight:900!important;line-height:1.15!important;letter-spacing:-.035em!important}
 #registracijski-obrazac #registration-form,
 #registracijski-obrazac #registration-form :where(label, span, small, p, legend, .registration-form-status){text-align:left!important}
-#registracijski-obrazac #registration-form input:not([type=checkbox]):not([type=radio]),
-#registracijski-obrazac #registration-form select,
-#registracijski-obrazac #registration-form textarea{text-align:left!important}
+#registracijski-obrazac #registration-form input:not([type=checkbox]):not([type=radio]),#registracijski-obrazac #registration-form select,#registracijski-obrazac #registration-form textarea{text-align:left!important}
 @media(max-width:760px){
   #registracijski-obrazac.registration-card{margin-top:20px!important;padding:23px 16px 19px!important;border-radius:19px!important;box-shadow:0 17px 38px rgba(13,48,75,.14),inset 0 1px 0 rgba(255,255,255,.95)!important}
   #registracijski-obrazac .registration-card-heading{margin-bottom:19px!important;padding-bottom:17px!important}
@@ -1239,25 +1237,15 @@ main .form-card{ min-width: 0; }
   #registracijski-obrazac #registration-form{padding:15px 13px!important;border:1px solid rgba(96,151,185,.22)!important;border-radius:15px!important;background:rgba(255,255,255,.72)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)!important}
   #registracijski-obrazac #registration-form .registration-field{margin-bottom:14px!important}
   #registracijski-obrazac #registration-form .registration-field>span{display:block!important;margin-bottom:7px!important;color:#385b74!important;font-size:10px!important;font-weight:900!important;letter-spacing:.09em!important;line-height:1.45!important}
-  #registracijski-obrazac #registration-form input:not([type=checkbox]):not([type=radio]),
-#registracijski-obrazac #registration-form select,
-#registracijski-obrazac #registration-form textarea{min-height:48px!important;border:1px solid #cbdce8!important;border-radius:10px!important;background:#fff!important;color:#18364d!important;font-size:16px!important;text-align:left!important;box-shadow:0 3px 9px rgba(20,57,82,.045)!important}
-  #registracijski-obrazac #registration-form input::placeholder,
-#registracijski-obrazac #registration-form textarea::placeholder{color:#8496a5!important;text-align:left!important;opacity:1!important}
-  #registracijski-obrazac #registration-form .registration-check,
-#registracijski-obrazac #registration-form p,
-#registracijski-obrazac #registration-form small,
-#registracijski-obrazac #registration-form .registration-form-status{color:#52697c!important;font-size:12px!important;line-height:1.65!important;text-align:left!important}
+  #registracijski-obrazac #registration-form input:not([type=checkbox]):not([type=radio]),#registracijski-obrazac #registration-form select,#registracijski-obrazac #registration-form textarea{min-height:48px!important;border:1px solid #cbdce8!important;border-radius:10px!important;background:#fff!important;color:#18364d!important;font-size:16px!important;text-align:left!important;box-shadow:0 3px 9px rgba(20,57,82,.045)!important}
+  #registracijski-obrazac #registration-form input::placeholder,#registracijski-obrazac #registration-form textarea::placeholder{color:#8496a5!important;text-align:left!important;opacity:1!important}
+  #registracijski-obrazac #registration-form .registration-check,#registracijski-obrazac #registration-form p,#registracijski-obrazac #registration-form small,#registracijski-obrazac #registration-form .registration-form-status{color:#52697c!important;font-size:12px!important;line-height:1.65!important;text-align:left!important}
   html[data-theme=dark] #registracijski-obrazac.registration-card{border-color:rgba(103,168,207,.4)!important;background:radial-gradient(ellipse at 100% 0%,rgba(79,157,205,.13),transparent 38%),linear-gradient(145deg,#1a344b,#142a3e 68%,#10263a)!important}
   html[data-theme=dark] #registracijski-obrazac .registration-card-heading h2{color:#f1f7fc!important}
   html[data-theme=dark] #registracijski-obrazac #registration-form{border-color:rgba(140,183,211,.2)!important;background:rgba(6,22,36,.38)!important}
   html[data-theme=dark] #registracijski-obrazac #registration-form .registration-field>span{color:#c4d9e8!important}
-  html[data-theme=dark] #registracijski-obrazac #registration-form input:not([type=checkbox]):not([type=radio]),
-html[data-theme=dark] #registracijski-obrazac #registration-form select,
-html[data-theme=dark] #registracijski-obrazac #registration-form textarea{border-color:#3b5870!important;background:#10283e!important;color:#f1f7fc!important}
-  html[data-theme=dark] #registracijski-obrazac #registration-form .registration-check,
-html[data-theme=dark] #registracijski-obrazac #registration-form p,
-html[data-theme=dark] #registracijski-obrazac #registration-form small{color:#c4d4e1!important}
+  html[data-theme=dark] #registracijski-obrazac #registration-form input:not([type=checkbox]):not([type=radio]),html[data-theme=dark] #registracijski-obrazac #registration-form select,html[data-theme=dark] #registracijski-obrazac #registration-form textarea{border-color:#3b5870!important;background:#10283e!important;color:#f1f7fc!important}
+  html[data-theme=dark] #registracijski-obrazac #registration-form .registration-check,html[data-theme=dark] #registracijski-obrazac #registration-form p,html[data-theme=dark] #registracijski-obrazac #registration-form small{color:#c4d4e1!important}
 }
 
 /* Keep all explanatory and status text beneath forms left-aligned. */
@@ -1272,7 +1260,7 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
 /* Extended period — complete mobile redesign.
    Replace the previous compact treatment with a clear, stacked countdown card. */
 @media (max-width:760px) {
-  .extended-countdown-section{
+  .extended-countdown-section {
     display:block!important;
     width:100%!important;
     max-width:100%!important;
@@ -1284,7 +1272,7 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
     background:transparent!important;
     box-shadow:none!important;
   }
-  .extended-countdown-section .extended-countdown-shell{
+  .extended-countdown-section .extended-countdown-shell {
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
     align-items:stretch!important;
@@ -1304,7 +1292,7 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
     box-shadow:0 16px 36px rgba(7,28,47,.2),inset 0 1px rgba(255,255,255,.09)!important;
     color:#f7fbff!important;
   }
-  .extended-countdown-section .countdown-intro{
+  .extended-countdown-section .countdown-intro {
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
     justify-items:start!important;
@@ -1316,7 +1304,7 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
     border-bottom:1px solid rgba(206,226,241,.18)!important;
     text-align:left!important;
   }
-  .extended-countdown-section .countdown-eyebrow{
+  .extended-countdown-section .countdown-eyebrow {
     display:inline-flex!important;
     align-items:center!important;
     width:fit-content!important;
@@ -1333,7 +1321,7 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
     letter-spacing:.12em!important;
     white-space:normal!important;
   }
-  .extended-countdown-section .countdown-intro h2{
+  .extended-countdown-section .countdown-intro h2 {
     margin:0 0 9px!important;
     color:#fff!important;
     font-size:clamp(25px,7.2vw,31px)!important;
@@ -1342,8 +1330,8 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
     text-align:left!important;
     text-wrap:balance!important;
   }
-  .extended-countdown-section .countdown-intro h2 em{ color:#f0ce82!important; }
-  .extended-countdown-section .countdown-intro>p{
+  .extended-countdown-section .countdown-intro h2 em { color:#f0ce82!important; }
+  .extended-countdown-section .countdown-intro>p {
     display:block!important;
     max-width:38ch!important;
     margin:0!important;
@@ -1353,7 +1341,7 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
     line-height:1.65!important;
     text-align:left!important;
   }
-  .extended-countdown-section .registration-countdown{
+  .extended-countdown-section .registration-countdown {
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
     gap:11px!important;
@@ -1362,7 +1350,7 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
     margin:0!important;
     padding:0!important;
   }
-  .extended-countdown-section .countdown-label{
+  .extended-countdown-section .countdown-label {
     display:block!important;
     max-width:none!important;
     margin:0!important;
@@ -1373,7 +1361,7 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
     letter-spacing:.11em!important;
     text-align:left!important;
   }
-  .extended-countdown-section .countdown-units{
+  .extended-countdown-section .countdown-units {
     display:grid!important;
     grid-template-columns:repeat(4,minmax(0,1fr))!important;
     gap:7px!important;
@@ -1381,7 +1369,7 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
     min-width:0!important;
     margin:0!important;
   }
-  .extended-countdown-section .countdown-unit{
+  .extended-countdown-section .countdown-unit {
     display:flex!important;
     flex-direction:column!important;
     align-items:center!important;
@@ -1397,7 +1385,7 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
     background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045))!important;
     box-shadow:inset 0 1px rgba(255,255,255,.08),0 6px 15px rgba(0,0,0,.12)!important;
   }
-  .extended-countdown-section .countdown-unit strong{
+  .extended-countdown-section .countdown-unit strong {
     display:block!important;
     color:#fff!important;
     font-size:clamp(22px,6.4vw,29px)!important;
@@ -1406,7 +1394,7 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
     letter-spacing:-.04em!important;
     font-variant-numeric:tabular-nums!important;
   }
-  .extended-countdown-section .countdown-unit small{
+  .extended-countdown-section .countdown-unit small {
     display:block!important;
     color:#c9d9e6!important;
     font-size:8px!important;
@@ -1414,44 +1402,44 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
     line-height:1.2!important;
     letter-spacing:.09em!important;
   }
-  html[data-theme="dark"] .extended-countdown-section .extended-countdown-shell{
+  html[data-theme="dark"] .extended-countdown-section .extended-countdown-shell {
     border-color:rgba(157,194,220,.3)!important;
     background:linear-gradient(145deg,#10283d,#173b55 58%,#102b43)!important;
   }
 }
 @media(max-width:360px) {
-  .extended-countdown-section .extended-countdown-shell{ padding:20px 12px 16px!important; gap:17px!important; }
-  .extended-countdown-section .countdown-units{ gap:5px!important; }
-  .extended-countdown-section .countdown-unit{ min-height:69px!important; padding-inline:2px!important; }
-  .extended-countdown-section .countdown-unit strong{ font-size:22px!important; }
-  .extended-countdown-section .countdown-unit small{ font-size:7px!important; letter-spacing:.06em!important; }
+  .extended-countdown-section .extended-countdown-shell { padding:20px 12px 16px!important; gap:17px!important; }
+  .extended-countdown-section .countdown-units { gap:5px!important; }
+  .extended-countdown-section .countdown-unit { min-height:69px!important; padding-inline:2px!important; }
+  .extended-countdown-section .countdown-unit strong { font-size:22px!important; }
+  .extended-countdown-section .countdown-unit small { font-size:7px!important; letter-spacing:.06em!important; }
 }
 
 
 /* Simplified registration and compact mobile navigation. */
-.registration-fields-simple{
+.registration-fields-simple {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   max-width: 760px;
 }
-.registration-fields-simple .registration-field:first-child{
+.registration-fields-simple .registration-field:first-child {
   grid-column: 1 / -1;
 }
 @media (max-width: 640px) {
-  .registration-fields-simple{
+  .registration-fields-simple {
     grid-template-columns: minmax(0, 1fr) !important;
   }
-  .registration-fields-simple .registration-field:first-child{
+  .registration-fields-simple .registration-field:first-child {
     grid-column: auto;
   }
 }
 @media (max-width: 760px) {
-  #glavna-navigacija .nav-mobile-group > a:not(.nav-cta){
+  #glavna-navigacija .nav-mobile-group > a:not(.nav-cta) {
     min-height: 34px !important;
     padding: 6px 10px !important;
     font-size: 12px !important;
     line-height: 1.25 !important;
   }
-  #glavna-navigacija .nav-group-participant > .nav-cta{
+  #glavna-navigacija .nav-group-participant > .nav-cta {
     min-height: 46px !important;
     padding: 10px 16px !important;
     font-size: 15px !important;
@@ -1459,20 +1447,20 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
     letter-spacing: .035em !important;
     line-height: 1.2 !important;
   }
-  .site-header .menu-toggle{
+  .site-header .menu-toggle {
     width: 44px !important;
     height: 44px !important;
     min-width: 44px !important;
     padding: 10px !important;
   }
 }
-.public-participants-section .public-participants-updated{
+.public-participants-section .public-participants-updated {
   font-weight: 700;
 }
 
 
 /* Public leaderboard — prominent, readable event ranking. */
-.public-leaderboard{
+.public-leaderboard {
   position:relative!important;
   isolation:isolate!important;
   display:grid!important;
@@ -1488,7 +1476,7 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
     linear-gradient(145deg,#fff 0%,#f7f9fc 62%,#f4f0e6 100%)!important;
   box-shadow:0 20px 48px rgba(12,34,57,.11),inset 0 1px rgba(255,255,255,.96)!important;
 }
-.public-leaderboard::before{
+.public-leaderboard::before {
   content:""!important;
   position:absolute!important;
   z-index:-1!important;
@@ -1499,14 +1487,14 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
   border-radius:0 0 8px 8px!important;
   background:linear-gradient(90deg,transparent,#b9975b 18%,#e4cf9f 50%,#b9975b 82%,transparent)!important;
 }
-.public-leaderboard .leaderboard-heading{
+.public-leaderboard .leaderboard-heading {
   display:flex!important;
   align-items:flex-end!important;
   justify-content:space-between!important;
   gap:24px!important;
 }
-.public-leaderboard .leaderboard-heading>div:first-child{ min-width:0!important; }
-.public-leaderboard .leaderboard-heading .section-kicker{
+.public-leaderboard .leaderboard-heading>div:first-child { min-width:0!important; }
+.public-leaderboard .leaderboard-heading .section-kicker {
   display:inline-flex!important;
   align-items:center!important;
   margin-bottom:9px!important;
@@ -1519,7 +1507,7 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
   font-weight:900!important;
   letter-spacing:.13em!important;
 }
-.public-leaderboard #leaderboard-title{
+.public-leaderboard #leaderboard-title {
   margin:0 0 9px!important;
   color:#142f49!important;
   font-size:clamp(25px,3vw,34px)!important;
@@ -1527,14 +1515,14 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
   line-height:1.12!important;
   letter-spacing:-.035em!important;
 }
-.public-leaderboard [data-leaderboard-description]{
+.public-leaderboard [data-leaderboard-description] {
   max-width:66ch!important;
   margin:0!important;
   color:#607286!important;
   font-size:13px!important;
   line-height:1.65!important;
 }
-.public-leaderboard .leaderboard-controls{
+.public-leaderboard .leaderboard-controls {
   display:grid!important;
   grid-template-columns:auto minmax(150px,190px)!important;
   align-items:center!important;
@@ -1545,12 +1533,12 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
   border-radius:15px!important;
   background:rgba(255,255,255,.72)!important;
 }
-.public-leaderboard .leaderboard-controls label{
+.public-leaderboard .leaderboard-controls label {
   color:#536b80!important;
   font-size:11px!important;
   font-weight:850!important;
 }
-.public-leaderboard .leaderboard-controls select{
+.public-leaderboard .leaderboard-controls select {
   min-height:40px!important;
   padding:8px 32px 8px 11px!important;
   border:1px solid #cbd8e3!important;
@@ -1560,7 +1548,7 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
   font-size:13px!important;
   font-weight:750!important;
 }
-.public-leaderboard .leaderboard-state{
+.public-leaderboard .leaderboard-state {
   grid-column:1/-1!important;
   justify-self:start!important;
   padding:5px 9px!important;
@@ -1572,7 +1560,7 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
   font-weight:900!important;
   letter-spacing:.04em!important;
 }
-.public-leaderboard .leaderboard-table-wrap{
+.public-leaderboard .leaderboard-table-wrap {
   width:100%!important;
   overflow-x:auto!important;
   border:1px solid rgba(160,177,193,.38)!important;
@@ -1580,14 +1568,14 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
   background:rgba(255,255,255,.88)!important;
   box-shadow:0 10px 25px rgba(15,40,64,.055)!important;
 }
-.public-leaderboard .leaderboard-table{
+.public-leaderboard .leaderboard-table {
   width:100%!important;
   min-width:500px!important;
   margin:0!important;
   border-collapse:separate!important;
   border-spacing:0!important;
 }
-.public-leaderboard .leaderboard-table thead th{
+.public-leaderboard .leaderboard-table thead th {
   padding:14px 16px!important;
   border:0!important;
   border-bottom:1px solid #dce4eb!important;
@@ -1601,8 +1589,8 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
   text-transform:uppercase!important;
   white-space:nowrap!important;
 }
-.public-leaderboard .leaderboard-table thead th:first-child{ width:64px!important; text-align:center!important; }
-.public-leaderboard .leaderboard-table tbody td{
+.public-leaderboard .leaderboard-table thead th:first-child { width:64px!important; text-align:center!important; }
+.public-leaderboard .leaderboard-table tbody td {
   padding:15px 16px!important;
   border:0!important;
   border-bottom:1px solid #edf1f5!important;
@@ -1614,10 +1602,10 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
   text-align:left!important;
   vertical-align:middle!important;
 }
-.public-leaderboard .leaderboard-table tbody tr:last-child td{ border-bottom:0!important; }
-.public-leaderboard .leaderboard-table tbody tr{ transition:background .18s ease!important; }
-.public-leaderboard .leaderboard-table tbody tr:hover td{ background:rgba(215,185,125,.11)!important; }
-.public-leaderboard .leaderboard-table tbody td.leaderboard-rank{
+.public-leaderboard .leaderboard-table tbody tr:last-child td { border-bottom:0!important; }
+.public-leaderboard .leaderboard-table tbody tr { transition:background .18s ease!important; }
+.public-leaderboard .leaderboard-table tbody tr:hover td { background:rgba(215,185,125,.11)!important; }
+.public-leaderboard .leaderboard-table tbody td.leaderboard-rank {
   width:64px!important;
   color:#8c6a32!important;
   font-size:15px!important;
@@ -1627,20 +1615,20 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
 }
 .public-leaderboard .leaderboard-table tbody tr:nth-child(1) td.leaderboard-rank,
 .public-leaderboard .leaderboard-table tbody tr:nth-child(2) td.leaderboard-rank,
-.public-leaderboard .leaderboard-table tbody tr:nth-child(3) td.leaderboard-rank{
+.public-leaderboard .leaderboard-table tbody tr:nth-child(3) td.leaderboard-rank {
   position:relative!important;
   color:#8b682d!important;
 }
-.public-leaderboard .leaderboard-table tbody tr:nth-child(1) td{ background:rgba(215,185,125,.13)!important; }
-.public-leaderboard .leaderboard-table tbody tr:nth-child(1) td:first-child{ box-shadow:inset 4px 0 #c39a52!important; }
-.public-leaderboard .leaderboard-table tbody td.leaderboard-distance{
+.public-leaderboard .leaderboard-table tbody tr:nth-child(1) td { background:rgba(215,185,125,.13)!important; }
+.public-leaderboard .leaderboard-table tbody tr:nth-child(1) td:first-child { box-shadow:inset 4px 0 #c39a52!important; }
+.public-leaderboard .leaderboard-table tbody td.leaderboard-distance {
   color:#173d5d!important;
   font-size:15px!important;
   font-weight:900!important;
   font-variant-numeric:tabular-nums!important;
   white-space:nowrap!important;
 }
-.public-leaderboard .leaderboard-footnote{
+.public-leaderboard .leaderboard-footnote {
   margin:0!important;
   padding:12px 14px!important;
   border-left:3px solid #c3a36a!important;
@@ -1650,61 +1638,61 @@ main form :where(p, small, .contact-form-status, .registration-form-status, .com
   font-size:11px!important;
   line-height:1.6!important;
 }
-.public-leaderboard .leaderboard-status:empty{ display:none!important; }
-html[data-theme="dark"] .public-leaderboard{
+.public-leaderboard .leaderboard-status:empty { display:none!important; }
+html[data-theme="dark"] .public-leaderboard {
   border-color:rgba(190,157,99,.34)!important;
   background:radial-gradient(ellipse at 100% 0%,rgba(215,185,125,.1),transparent 38%),linear-gradient(145deg,#142d43,#10263a 65%,#1b3042)!important;
   box-shadow:0 20px 48px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.05)!important;
 }
-html[data-theme="dark"] .public-leaderboard #leaderboard-title{ color:#f3f7fb!important; }
+html[data-theme="dark"] .public-leaderboard #leaderboard-title { color:#f3f7fb!important; }
 html[data-theme="dark"] .public-leaderboard [data-leaderboard-description],
-html[data-theme="dark"] .public-leaderboard .leaderboard-footnote{ color:#c1d2df!important; }
-html[data-theme="dark"] .public-leaderboard .leaderboard-controls{
+html[data-theme="dark"] .public-leaderboard .leaderboard-footnote { color:#c1d2df!important; }
+html[data-theme="dark"] .public-leaderboard .leaderboard-controls {
   border-color:rgba(135,168,193,.28)!important;
   background:rgba(7,23,37,.48)!important;
 }
-html[data-theme="dark"] .public-leaderboard .leaderboard-controls label{ color:#c4d5e2!important; }
-html[data-theme="dark"] .public-leaderboard .leaderboard-controls select{
+html[data-theme="dark"] .public-leaderboard .leaderboard-controls label { color:#c4d5e2!important; }
+html[data-theme="dark"] .public-leaderboard .leaderboard-controls select {
   border-color:#3c5870!important;
   background:#10283e!important;
   color:#f2f7fb!important;
 }
-html[data-theme="dark"] .public-leaderboard .leaderboard-table-wrap{
+html[data-theme="dark"] .public-leaderboard .leaderboard-table-wrap {
   border-color:rgba(135,168,193,.28)!important;
   background:#10283e!important;
 }
-html[data-theme="dark"] .public-leaderboard .leaderboard-table thead th{
+html[data-theme="dark"] .public-leaderboard .leaderboard-table thead th {
   border-color:#314b61!important;
   background:linear-gradient(180deg,#203b52,#193248)!important;
   color:#c4d5e2!important;
 }
-html[data-theme="dark"] .public-leaderboard .leaderboard-table tbody td{
+html[data-theme="dark"] .public-leaderboard .leaderboard-table tbody td {
   border-color:rgba(135,168,193,.16)!important;
   color:#dce8f1!important;
 }
-html[data-theme="dark"] .public-leaderboard .leaderboard-table tbody tr:nth-child(1) td{ background:rgba(215,185,125,.09)!important; }
-html[data-theme="dark"] .public-leaderboard .leaderboard-table tbody td.leaderboard-distance{ color:#f0d49a!important; }
-html[data-theme="dark"] .public-leaderboard .leaderboard-footnote{
+html[data-theme="dark"] .public-leaderboard .leaderboard-table tbody tr:nth-child(1) td { background:rgba(215,185,125,.09)!important; }
+html[data-theme="dark"] .public-leaderboard .leaderboard-table tbody td.leaderboard-distance { color:#f0d49a!important; }
+html[data-theme="dark"] .public-leaderboard .leaderboard-footnote {
   border-left-color:#d1b478!important;
   background:rgba(215,185,125,.08)!important;
 }
 @media(max-width:760px) {
-  .public-leaderboard{ gap:16px!important; margin:22px 0 28px!important; padding:19px 13px!important; border-radius:19px!important; }
-  .public-leaderboard .leaderboard-heading{ display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:15px!important; align-items:stretch!important; }
-  .public-leaderboard .leaderboard-controls{ grid-template-columns:auto minmax(0,1fr)!important; min-width:0!important; width:100%!important; box-sizing:border-box!important; }
-  .public-leaderboard .leaderboard-controls select{ width:100%!important; min-width:0!important; }
-  .public-leaderboard .leaderboard-table thead th{ padding:12px 11px!important; font-size:9px!important; }
-  .public-leaderboard .leaderboard-table tbody td{ padding:13px 11px!important; font-size:12px!important; }
-  .public-leaderboard .leaderboard-table tbody td.leaderboard-distance{ font-size:13px!important; }
+  .public-leaderboard { gap:16px!important; margin:22px 0 28px!important; padding:19px 13px!important; border-radius:19px!important; }
+  .public-leaderboard .leaderboard-heading { display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:15px!important; align-items:stretch!important; }
+  .public-leaderboard .leaderboard-controls { grid-template-columns:auto minmax(0,1fr)!important; min-width:0!important; width:100%!important; box-sizing:border-box!important; }
+  .public-leaderboard .leaderboard-controls select { width:100%!important; min-width:0!important; }
+  .public-leaderboard .leaderboard-table thead th { padding:12px 11px!important; font-size:9px!important; }
+  .public-leaderboard .leaderboard-table tbody td { padding:13px 11px!important; font-size:12px!important; }
+  .public-leaderboard .leaderboard-table tbody td.leaderboard-distance { font-size:13px!important; }
 }
 @media(max-width:390px) {
-  .public-leaderboard{ padding:16px 10px!important; }
-  .public-leaderboard .leaderboard-table{ min-width:450px!important; }
+  .public-leaderboard { padding:16px 10px!important; }
+  .public-leaderboard .leaderboard-table { min-width:450px!important; }
 }
 
 
 /* Center the registration eyebrow above the form title. */
-#registracijski-obrazac .registration-card-heading > .section-kicker{
+#registracijski-obrazac .registration-card-heading > .section-kicker {
   width:100%!important;
   text-align:center!important;
   justify-content:center!important;
@@ -1714,7 +1702,7 @@ html[data-theme="dark"] .public-leaderboard .leaderboard-footnote{
 
 
 /* Extended deadline heading alignment and clear two-line countdown label. */
-.extended-countdown-section .countdown-eyebrow{
+.extended-countdown-section .countdown-eyebrow {
   display:flex!important;
   justify-content:center!important;
   width:fit-content!important;
@@ -1722,30 +1710,30 @@ html[data-theme="dark"] .public-leaderboard .leaderboard-footnote{
   margin-right:auto!important;
   text-align:center!important;
 }
-.extended-countdown-section .countdown-label{
+.extended-countdown-section .countdown-label {
   display:block!important;
   width:100%!important;
   text-align:center!important;
   line-height:1.55!important;
 }
 @media(max-width:760px) {
-  .extended-countdown-section .countdown-eyebrow{
+  .extended-countdown-section .countdown-eyebrow {
     justify-self:center!important;
     text-align:center!important;
   }
-  .extended-countdown-section .countdown-label{
+  .extended-countdown-section .countdown-label {
     text-align:center!important;
   }
 }
 
 /* Compact mobile leaderboard columns to prevent header text collisions. */
 @media(max-width:760px) {
-  .public-leaderboard .leaderboard-table{
+  .public-leaderboard .leaderboard-table {
     width:100%!important;
     min-width:0!important;
     table-layout:fixed!important;
   }
-  .public-leaderboard .leaderboard-table thead th{
+  .public-leaderboard .leaderboard-table thead th {
     padding:10px 4px!important;
     font-size:8px!important;
     line-height:1.3!important;
@@ -1755,34 +1743,34 @@ html[data-theme="dark"] .public-leaderboard .leaderboard-footnote{
     word-break:normal!important;
     vertical-align:bottom!important;
   }
-  .public-leaderboard .leaderboard-table thead th:nth-child(1){ width:9%!important; }
-  .public-leaderboard .leaderboard-table thead th:nth-child(2){ width:29%!important; }
-  .public-leaderboard .leaderboard-table thead th:nth-child(3){ width:35%!important; }
-  .public-leaderboard .leaderboard-table thead th:nth-child(4){ width:27%!important; }
-  .public-leaderboard .leaderboard-table tbody td{
+  .public-leaderboard .leaderboard-table thead th:nth-child(1) { width:9%!important; }
+  .public-leaderboard .leaderboard-table thead th:nth-child(2) { width:29%!important; }
+  .public-leaderboard .leaderboard-table thead th:nth-child(3) { width:35%!important; }
+  .public-leaderboard .leaderboard-table thead th:nth-child(4) { width:27%!important; }
+  .public-leaderboard .leaderboard-table tbody td {
     padding:11px 5px!important;
     font-size:10px!important;
     overflow-wrap:anywhere!important;
     word-break:normal!important;
   }
-  .public-leaderboard .leaderboard-table tbody td.leaderboard-rank{
+  .public-leaderboard .leaderboard-table tbody td.leaderboard-rank {
     width:auto!important;
     font-size:11px!important;
   }
-  .public-leaderboard .leaderboard-table tbody td.leaderboard-distance{
+  .public-leaderboard .leaderboard-table tbody td.leaderboard-distance {
     font-size:11px!important;
     white-space:normal!important;
   }
 }
 @media(max-width:390px) {
-  .public-leaderboard .leaderboard-table{ min-width:0!important; }
-  .public-leaderboard .leaderboard-table thead th{ padding:9px 3px!important; font-size:7.5px!important; }
-  .public-leaderboard .leaderboard-table tbody td{ padding:10px 3px!important; font-size:9px!important; }
+  .public-leaderboard .leaderboard-table { min-width:0!important; }
+  .public-leaderboard .leaderboard-table thead th { padding:9px 3px!important; font-size:7.5px!important; }
+  .public-leaderboard .leaderboard-table tbody td { padding:10px 3px!important; font-size:9px!important; }
 }
 
 /* Extra accessibility preferences. */
 html.a11y-large-cursor,
-html.a11y-large-cursor *{ cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 2 L5 25 L11 19 L16 29 L20 27 L15 17 L24 17 Z' fill='black' stroke='white' stroke-width='2'/%3E%3C/svg%3E") 5 2, auto!important; }
+html.a11y-large-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 2 L5 25 L11 19 L16 29 L20 27 L15 17 L24 17 Z' fill='black' stroke='white' stroke-width='2'/%3E%3C/svg%3E") 5 2, auto!important; }
 html.a11y-highlight-controls :where(a, button, input, select, textarea, [tabindex]):not([tabindex="-1"]){
   outline:2px solid #b87916!important;
   outline-offset:3px!important;
@@ -1796,16 +1784,16 @@ html.a11y-flat-display :where(*,  *::before,  *::after){
 
 
 /* Center the extended-challenge headline. */
-.extended-countdown-section .countdown-intro{
+.extended-countdown-section .countdown-intro {
   text-align:center!important;
 }
-.extended-countdown-section .countdown-intro h2{
+.extended-countdown-section .countdown-intro h2 {
   width:100%!important;
   margin-left:auto!important;
   margin-right:auto!important;
   text-align:center!important;
 }
-.extended-countdown-section .countdown-intro h2 em{
+.extended-countdown-section .countdown-intro h2 em {
   display:inline!important;
 }
 
@@ -1813,25 +1801,25 @@ html.a11y-flat-display :where(*,  *::before,  *::after){
 /* Hide public live totals and club summary on every viewport. */
 #rezultati .event-results-grid,
 #rezultati .club-statistics,
-#rezultati .event-results-note{
+#rezultati .event-results-note {
   display:none!important;
 }
 
 
 /* Hide the public success map on desktop and mobile; retain the finisher wall. */
-#mapa-uspjeha{
+#mapa-uspjeha {
   display: none !important;
 }
 
 /* Move the shared-result section closer to the preceding leaderboard. */
-#rezultati.event-results-section{
+#rezultati.event-results-section {
   padding-top: clamp(28px, 3.2vw, 42px) !important;
 }
-#rezultati > .wrap > .section-heading{
+#rezultati > .wrap > .section-heading {
   margin-top: 0 !important;
   margin-bottom: clamp(14px, 1.8vw, 22px) !important;
 }
-#rezultati .community-goal{
+#rezultati .community-goal {
   margin-top: 0 !important;
 }
 
@@ -1839,7 +1827,7 @@ html.a11y-flat-display :where(*,  *::before,  *::after){
 @media (max-width: 1279px) {
   #glavna-navigacija .nav-mobile-group > a,
   #glavna-navigacija .nav-group-settings > .nav-tools > button,
-  #glavna-navigacija .nav-group-settings > .nav-admin{
+  #glavna-navigacija .nav-group-settings > .nav-admin {
     font-family: inherit !important;
     font-size: 13px !important;
     font-weight: 700 !important;
@@ -1849,12 +1837,12 @@ html.a11y-flat-display :where(*,  *::before,  *::after){
     text-transform: none !important;
     font-variant: normal !important;
   }
-  #glavna-navigacija .nav-mobile-group > a{
+  #glavna-navigacija .nav-mobile-group > a {
     min-height: 40px !important;
     padding: 9px 12px !important;
   }
   #glavna-navigacija .nav-group-participant > .nav-cta,
-  #glavna-navigacija .nav-group-settings > .nav-admin{
+  #glavna-navigacija .nav-group-settings > .nav-admin {
     min-height: 40px !important;
     padding: 9px 12px !important;
   }
@@ -1862,19 +1850,19 @@ html.a11y-flat-display :where(*,  *::before,  *::after){
 
 /* Reduce off-screen rendering work while preserving normal document flow. */
 @media (min-width: 761px) {
-  main > section:not(#pocetak):not(#rezultati){
+  main > section:not(#pocetak):not(#rezultati) {
     content-visibility: auto;
     contain-intrinsic-size: auto 720px;
   }
 }
 @media (max-width: 760px) {
-  main > section:not(#pocetak):not(#rezultati){
+  main > section:not(#pocetak):not(#rezultati) {
     content-visibility: auto;
     contain-intrinsic-size: auto 560px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  #glavna-navigacija .nav-mobile-group > a{
+  #glavna-navigacija .nav-mobile-group > a {
     transition: none !important;
     animation: none !important;
   }
@@ -1889,10 +1877,10 @@ html.a11y-flat-display :where(*,  *::before,  *::after){
 .awards-section .award-copy,
 .awards-section .award-copy .award-label,
 .awards-section .award-copy h3,
-.awards-section .award-copy p{
+.awards-section .award-copy p {
   text-align: center !important;
 }
-.awards-section .award-copy{
+.awards-section .award-copy {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -1901,10 +1889,10 @@ html.a11y-flat-display :where(*,  *::before,  *::after){
   padding: 12px 14px 16px !important;
 }
 .awards-section .award-copy h3,
-.awards-section .award-copy p{
+.awards-section .award-copy p {
   margin-inline: auto !important;
 }
-.awards-section .awards-note{
+.awards-section .awards-note {
   box-sizing: border-box !important;
   width: 100% !important;
   margin: 22px auto 0 !important;
@@ -1914,10 +1902,10 @@ html.a11y-flat-display :where(*,  *::before,  *::after){
   border-radius: 13px !important;
 }
 @media (max-width: 760px) {
-  .awards-section .award-copy{
+  .awards-section .award-copy {
     padding: 14px 16px 18px !important;
   }
-  .awards-section .awards-note{
+  .awards-section .awards-note {
     margin-top: 18px !important;
     padding: 16px 17px !important;
     text-align: center !important;
@@ -1926,21 +1914,14 @@ html.a11y-flat-display :where(*,  *::before,  *::after){
 
 
 /* Prevent copying public page text; keep form entry and explicitly copyable data usable. */
-html,
-body,
-body *{
+html, body, body * {
   -webkit-user-select: none !important;
   user-select: none !important;
   -webkit-touch-callout: none;
 }
-input,
-textarea,
-select,
-option,
-[contenteditable="true"],
-[contenteditable=""],
-.allow-copy,
-.allow-copy *{
+input, textarea, select, option,
+[contenteditable="true"], [contenteditable=""],
+.allow-copy, .allow-copy * {
   -webkit-user-select: text !important;
   user-select: text !important;
   -webkit-touch-callout: default;
@@ -1951,7 +1932,7 @@ option,
   #glavna-navigacija .nav-mobile-group > a,
   #glavna-navigacija .nav-group-settings > .nav-tools > button,
   #glavna-navigacija .nav-group-settings > .nav-tools .language-picker select,
-  #glavna-navigacija .nav-group-settings > .nav-admin{
+  #glavna-navigacija .nav-group-settings > .nav-admin {
     min-height: 34px !important;
     height: auto !important;
     padding: 7px 9px !important;
@@ -1967,22 +1948,22 @@ option,
   }
   #glavna-navigacija .nav-mobile-group > a,
   #glavna-navigacija .nav-group-settings > .nav-tools > button,
-  #glavna-navigacija .nav-group-settings > .nav-admin{
+  #glavna-navigacija .nav-group-settings > .nav-admin {
     justify-content: center !important;
     text-align: center !important;
   }
-  #glavna-navigacija .nav-group-settings > .nav-tools{
+  #glavna-navigacija .nav-group-settings > .nav-tools {
     gap: 5px !important;
   }
 }
 
 /* Keep the typewriter readable and animated within narrow mobile hero widths. */
 @media (max-width: 760px) {
-  .hero-copy{
+  .hero-copy {
     min-width: 0 !important;
     width: 100% !important;
   }
-  .hero-lead.hero-typewriter{
+  .hero-lead.hero-typewriter {
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -1993,13 +1974,13 @@ option,
     overflow-wrap: anywhere !important;
     word-break: normal !important;
   }
-  .hero-typewriter-text{
+  .hero-typewriter-text {
     display: inline !important;
     white-space: normal !important;
     overflow-wrap: anywhere !important;
     word-break: normal !important;
   }
-  .hero-typewriter-caret{
+  .hero-typewriter-caret {
     display: inline-block !important;
     vertical-align: -0.12em !important;
   }
@@ -2007,7 +1988,7 @@ option,
 
 
 /* Premium hero challenge card: clearer hierarchy, spacing and responsive composition. */
-.hero-event-card.challenge-glow-card{
+.hero-event-card.challenge-glow-card {
   border: 1px solid rgba(231, 201, 145, .48) !important;
   border-radius: 25px !important;
   padding: clamp(20px, 2.5vw, 30px) !important;
@@ -2017,8 +1998,8 @@ option,
     linear-gradient(145deg, #071a2b 0%, #102f49 52%, #0a2035 100%) !important;
   box-shadow: 0 25px 65px rgba(1, 13, 25, .36), inset 0 1px 0 rgba(255,255,255,.16) !important;
 }
-.challenge-glow-card .challenge-card-head{ margin-bottom: 9px !important; }
-.challenge-glow-card .challenge-card-brand{
+.challenge-glow-card .challenge-card-head { margin-bottom: 9px !important; }
+.challenge-glow-card .challenge-card-brand {
   display: inline-flex !important;
   align-items: center !important;
   padding: 7px 11px !important;
@@ -2030,62 +2011,62 @@ option,
   font-weight: 900 !important;
   letter-spacing: .16em !important;
 }
-.challenge-glow-card .challenge-main-period{
+.challenge-glow-card .challenge-main-period {
   padding: 16px 17px !important;
   border: 1px solid rgba(178, 208, 230, .22) !important;
   border-radius: 15px !important;
   background: rgba(3, 17, 30, .40) !important;
 }
-.challenge-glow-card .challenge-period-label{
+.challenge-glow-card .challenge-period-label {
   margin: 0 0 10px !important;
   color: #d6e8f6 !important;
   font-size: 10px !important;
   font-weight: 850 !important;
   letter-spacing: .13em !important;
 }
-.challenge-glow-card .challenge-dates{
+.challenge-glow-card .challenge-dates {
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: baseline !important;
   gap: 8px 12px !important;
 }
-.challenge-glow-card .challenge-date{
+.challenge-glow-card .challenge-date {
   color: #fff !important;
   font-size: clamp(19px, 2.2vw, 25px) !important;
   font-weight: 900 !important;
   letter-spacing: -.035em !important;
 }
-.challenge-glow-card .challenge-date-separator{
+.challenge-glow-card .challenge-date-separator {
   color: #e8c477 !important;
   font-size: 12px !important;
   font-weight: 800 !important;
 }
-.challenge-glow-card .challenge-distance-panel{
+.challenge-glow-card .challenge-distance-panel {
   margin-top: 13px !important;
   border-radius: 16px !important;
 }
-.challenge-glow-card .challenge-late-period{
+.challenge-glow-card .challenge-late-period {
   margin-top: 12px !important;
   border-radius: 15px !important;
 }
 @media (max-width: 760px) {
-  .hero-event-card.challenge-glow-card{
+  .hero-event-card.challenge-glow-card {
     padding: 17px !important;
     border-radius: 20px !important;
   }
-.challenge-glow-card .challenge-main-period{
+.challenge-glow-card .challenge-main-period {
     padding: 14px !important;
   }
-  .challenge-glow-card .challenge-dates{
+  .challenge-glow-card .challenge-dates {
     gap: 5px 8px !important;
   }
-  .challenge-glow-card .challenge-date{
+  .challenge-glow-card .challenge-date {
     font-size: clamp(18px, 5.1vw, 22px) !important;
   }
 }
 
 /* Remove direct email and social actions; retain the contact form and offer accessibility settings. */
-.contact-accessibility-link{
+.contact-accessibility-link {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -2103,24 +2084,23 @@ option,
   text-decoration: none !important;
 }
 .contact-accessibility-link:hover,
-.contact-accessibility-link:focus-visible{
+.contact-accessibility-link:focus-visible {
   border-color: #c6a66d !important;
   background: rgba(196, 164, 105, .18) !important;
   outline-offset: 3px !important;
 }
-.contact-direct,
-.contact-social-links{ display: none !important; }
+.contact-direct, .contact-social-links { display: none !important; }
 
 /* Pull the shared result section closer to the awards above it. */
-#rezultati.event-results-section{
+#rezultati.event-results-section {
   padding-top: 8px !important;
 }
-#rezultati > .wrap > .section-heading{
+#rezultati > .wrap > .section-heading {
   margin-bottom: 10px !important;
 }
 
 /* Make the public ranking heading, description, controls and table unambiguously centered. */
-#poredak .leaderboard-heading{
+#poredak .leaderboard-heading {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -2128,39 +2108,39 @@ option,
   gap: 14px !important;
   text-align: center !important;
 }
-#poredak .leaderboard-heading > div:first-child{
+#poredak .leaderboard-heading > div:first-child {
   width: 100% !important;
   text-align: center !important;
 }
 #poredak .leaderboard-heading .section-kicker,
 #poredak .leaderboard-heading h3,
-#poredak .leaderboard-heading p{
+#poredak .leaderboard-heading p {
   display: block !important;
   width: 100% !important;
   margin-inline: auto !important;
   text-align: center !important;
 }
-#poredak .leaderboard-controls{
+#poredak .leaderboard-controls {
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
   justify-content: center !important;
   text-align: center !important;
 }
-#poredak .leaderboard-status{
+#poredak .leaderboard-status {
   width: 100% !important;
   text-align: center !important;
 }
 #poredak .leaderboard-table th,
-#poredak .leaderboard-table td{
+#poredak .leaderboard-table td {
   vertical-align: middle !important;
 }
 
 
 /* Mobile-only Facebook and Instagram links in the contact section. */
-.contact-mobile-social{ display:none !important; }
+.contact-mobile-social { display:none !important; }
 @media (max-width:760px) {
-  .contact-mobile-social{
+  .contact-mobile-social {
     display:flex !important;
     flex-wrap:wrap !important;
     align-items:center !important;
@@ -2169,7 +2149,7 @@ option,
     width:100% !important;
     margin:18px 0 0 !important;
   }
-  .contact-mobile-social .contact-social-link{
+  .contact-mobile-social .contact-social-link {
     display:inline-flex !important;
     align-items:center !important;
     justify-content:center !important;
@@ -2187,7 +2167,7 @@ option,
     transition:background .18s ease,border-color .18s ease,transform .18s ease !important;
   }
   .contact-mobile-social .contact-social-link:hover,
-  .contact-mobile-social .contact-social-link:focus-visible{
+  .contact-mobile-social .contact-social-link:focus-visible {
     border-color:#c6a66d !important;
     background:rgba(196,164,105,.18) !important;
     outline-offset:3px !important;
@@ -2197,15 +2177,15 @@ option,
 
 /* Mobile refinements: restore the original rules layout and align social links right. */
 @media (max-width:760px) {
-  .contact-mobile-social{
+  .contact-mobile-social {
     justify-content:flex-end !important;
     margin-left:auto !important;
   }
-  .contact-mobile-social .contact-social-link{
+  .contact-mobile-social .contact-social-link {
     flex:0 0 auto !important;
     min-width:112px !important;
   }
-  .section{
+  .section {
     padding-top:60px !important;
   }
 }
@@ -2213,17 +2193,17 @@ option,
 
 /* Phone refinement: remove the decorative FAQ snowflake and lift the section slightly. */
 @media (max-width:760px) {
-  #pitanja .section-heading.centered::before{
+  #pitanja .section-heading.centered::before {
     content:none!important;
     display:none!important;
     width:0!important;
     height:0!important;
     margin:0!important;
   }
-  #pitanja.section{
+  #pitanja.section {
     padding-top:38px!important;
   }
-  #pitanja .faq-heading{
+  #pitanja .faq-heading {
     margin-top:0!important;
     margin-bottom:18px!important;
   }
@@ -2231,7 +2211,7 @@ option,
 
 /* Phone-only breathing room around the review notice, keeping the following panel distinct. */
 @media (max-width:760px) {
-  #dostava-aktivnosti .activity-review-note{
+  #dostava-aktivnosti .activity-review-note {
     box-sizing:border-box!important;
     margin:14px 4px 18px!important;
     padding:11px 13px!important;
@@ -2244,7 +2224,7 @@ option,
    HOME CONVERSION CARDS — organiser, registration and status
    Unified card language for desktop, tablet and mobile.
    ========================================================== */
-:root{
+:root {
   --home-card-radius: 24px;
   --home-card-border: #dce5ee;
   --home-card-ink: #173653;
@@ -2285,7 +2265,7 @@ option,
 
 /* Status checker: retain a subtle deep-blue identity, but give it the same card
    proportions, border language and responsive spacing as the other panels. */
-#provjera-statusa.participant-status-card{
+#provjera-statusa.participant-status-card {
   box-sizing: border-box !important;
   width: min(100%, 1080px) !important;
   max-width: 1080px !important;
@@ -2298,17 +2278,17 @@ option,
     linear-gradient(145deg, #102a42 0%, #0b2034 58%, #102b43 100%) !important;
   box-shadow: 0 18px 46px rgba(7, 25, 42, .18), inset 0 1px rgba(255,255,255,.06) !important;
 }
-#provjera-statusa .registration-card-heading{
+#provjera-statusa .registration-card-heading {
   max-width: 780px !important;
   margin: 0 0 24px !important;
 }
-#provjera-statusa .registration-card-heading .section-kicker{
+#provjera-statusa .registration-card-heading .section-kicker {
   color: #e4c78f !important;
   font-size: 9px !important;
   font-weight: 900 !important;
   letter-spacing: .15em !important;
 }
-#provjera-statusa .registration-card-heading h2{
+#provjera-statusa .registration-card-heading h2 {
   color: #f4f7fa !important;
   font-family: Sora, Inter, sans-serif !important;
   font-size: clamp(26px, 3vw, 36px) !important;
@@ -2316,7 +2296,7 @@ option,
   letter-spacing: -.04em !important;
   line-height: 1.15 !important;
 }
-#provjera-statusa .registration-card-heading > p{
+#provjera-statusa .registration-card-heading > p {
   max-width: 720px !important;
   margin: 10px 0 0 !important;
   padding: 0 !important;
@@ -2326,7 +2306,7 @@ option,
   font-size: 13px !important;
   line-height: 1.75 !important;
 }
-#provjera-statusa .participant-status-form{
+#provjera-statusa .participant-status-form {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   align-items: end !important;
@@ -2337,14 +2317,14 @@ option,
   background: transparent !important;
   box-shadow: none !important;
 }
-#provjera-statusa .participant-status-form .registration-field{ min-width: 0 !important; gap: 8px !important; }
-#provjera-statusa .participant-status-form .registration-field > span{
+#provjera-statusa .participant-status-form .registration-field { min-width: 0 !important; gap: 8px !important; }
+#provjera-statusa .participant-status-form .registration-field > span {
   color: #d0deea !important;
   font-size: 10px !important;
   font-weight: 850 !important;
   letter-spacing: .11em !important;
 }
-#provjera-statusa .participant-status-form input:not([type="checkbox"]){
+#provjera-statusa .participant-status-form input:not([type="checkbox"]) {
   box-sizing: border-box !important;
   width: 100% !important;
   min-height: 52px !important;
@@ -2355,18 +2335,18 @@ option,
   color: #f5f8fb !important;
   box-shadow: inset 0 1px 2px rgba(0,0,0,.10) !important;
 }
-#provjera-statusa .participant-status-form input::placeholder{ color: #8fa6b9 !important; }
-#provjera-statusa .participant-status-form input:focus{
+#provjera-statusa .participant-status-form input::placeholder { color: #8fa6b9 !important; }
+#provjera-statusa .participant-status-form input:focus {
   border-color: #d8b878 !important;
   outline: 3px solid rgba(216, 184, 120, .18) !important;
   outline-offset: 1px !important;
 }
-#provjera-statusa .participant-status-form .registration-check{
+#provjera-statusa .participant-status-form .registration-check {
   grid-column: 1 / -1 !important;
   color: #c7d6e2 !important;
   font-size: 12px !important;
 }
-#provjera-statusa .participant-status-form .registration-submit{
+#provjera-statusa .participant-status-form .registration-submit {
   grid-column: 1 / -1 !important;
   width: 100% !important;
   min-height: 50px !important;
@@ -2378,7 +2358,7 @@ option,
   font-weight: 900 !important;
   box-shadow: 0 8px 20px rgba(0,0,0,.16) !important;
 }
-#provjera-statusa > .registration-form-status{
+#provjera-statusa > .registration-form-status {
   margin: 15px 0 0 !important;
   color: #b9cbd9 !important;
   font-size: 11px !important;
@@ -2402,7 +2382,7 @@ option,
 @media (max-width: 980px) {
   
   
-  #provjera-statusa.participant-status-card{ width: min(calc(100% - 48px), 760px) !important; }
+  #provjera-statusa.participant-status-card { width: min(calc(100% - 48px), 760px) !important; }
 }
 @media (max-width: 760px) {
   
@@ -2419,27 +2399,27 @@ option,
   
   
   
-  #provjera-statusa.participant-status-card{
+  #provjera-statusa.participant-status-card {
     width: min(calc(100% - 32px), 560px) !important;
     margin: 18px auto 0 !important;
     padding: 22px 18px !important;
     border-radius: 20px !important;
   }
-  #provjera-statusa .registration-card-heading{ margin-bottom: 18px !important; }
-  #provjera-statusa .registration-card-heading h2{ font-size: 26px !important; }
-  #provjera-statusa .registration-card-heading > p{ font-size: 12px !important; }
-  #provjera-statusa .participant-status-form{
+  #provjera-statusa .registration-card-heading { margin-bottom: 18px !important; }
+  #provjera-statusa .registration-card-heading h2 { font-size: 26px !important; }
+  #provjera-statusa .registration-card-heading > p { font-size: 12px !important; }
+  #provjera-statusa .participant-status-form {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 13px !important;
   }
   #provjera-statusa .participant-status-form .registration-check,
-  #provjera-statusa .participant-status-form .registration-submit{
+  #provjera-statusa .participant-status-form .registration-submit {
     grid-column: 1 !important;
   }
 }
 @media (max-width: 370px) {
   
-  #provjera-statusa.participant-status-card{
+  #provjera-statusa.participant-status-card {
     padding: 18px 15px !important;
     border-radius: 18px !important;
   }
@@ -2526,8 +2506,7 @@ option,
 #provjera-statusa .registration-card-heading h2{font-size:26px!important}
 #provjera-statusa .registration-card-heading>p{font-size:12px!important}
 #provjera-statusa .participant-status-form{grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
-#provjera-statusa .participant-status-form .registration-check,
-#provjera-statusa .participant-status-form .registration-submit{grid-column:1!important}
+#provjera-statusa .participant-status-form .registration-check,#provjera-statusa .participant-status-form .registration-submit{grid-column:1!important}
 }
 @media(max-width:370px){#provjera-statusa.participant-status-card{padding:18px 15px!important;border-radius:18px!important}}
 @media(prefers-reduced-motion:reduce){}
@@ -2536,19 +2515,19 @@ option,
 /* Desktop-only requested refinements — 07 Dec 2026. */
 @media (hover:hover) and (pointer:fine) and (min-width:761px) {
   /* Lift the free-entry facts within the hero card without changing its content. */
-  .challenge-glow-card .challenge-card-facts{
+  .challenge-glow-card .challenge-card-facts {
     margin-top: -12px !important;
     transform: translateY(-10px) !important;
   }
 
   /* Bring the FAQ/support section closer to the preceding event information. */
-  #pitanja.faq-section{
+  #pitanja.faq-section {
     margin-top: -26px !important;
     padding-top: 0 !important;
   }
 
   /* Refined desktop radio identity: a compact broadcast badge with warm accent. */
-  #race-radio .race-radio__station-icon{
+  #race-radio .race-radio__station-icon {
     position: relative !important;
     display: grid !important;
     place-items: center !important;
@@ -2561,7 +2540,7 @@ option,
     background: linear-gradient(145deg,rgba(215,185,120,.18),rgba(33,76,105,.58)) !important;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.12),0 7px 18px rgba(5,20,35,.22) !important;
   }
-  #race-radio .race-radio__station-icon::after{
+  #race-radio .race-radio__station-icon::after {
     content: "" !important;
     position: absolute !important;
     right: 7px !important;
@@ -2572,7 +2551,7 @@ option,
     background: #d6b36f !important;
     box-shadow: 0 0 0 3px rgba(214,179,111,.14),0 0 10px rgba(214,179,111,.45) !important;
   }
-  #race-radio .race-radio__station-icon svg{
+  #race-radio .race-radio__station-icon svg {
     width: 26px !important;
     height: 26px !important;
     stroke: currentColor !important;
@@ -2581,13 +2560,13 @@ option,
     stroke-linejoin: round !important;
     fill: none !important;
   }
-  #race-radio .race-radio__restore{
+  #race-radio .race-radio__restore {
     border: 1px solid rgba(215,185,120,.5) !important;
     background: linear-gradient(145deg,#163d5a,#0c263e) !important;
     color: #f1d39a !important;
     box-shadow: 0 10px 28px rgba(7,25,43,.28),inset 0 1px 0 rgba(255,255,255,.14) !important;
   }
-  #race-radio .race-radio__restore svg{
+  #race-radio .race-radio__restore svg {
     stroke: currentColor !important;
     stroke-width: 1.65 !important;
     stroke-linecap: round !important;
@@ -2597,10 +2576,10 @@ option,
 
 
 /* Desktop-only header, hero and radio refinements — 07 Dec 2026. */
-#race-radio .radio-icon-desktop{ display:none !important; }
+#race-radio .radio-icon-desktop { display:none !important; }
 @media (hover:hover) and (pointer:fine) and (min-width:761px) {
   /* The new header shortcut shares the same visual language as Aurora. */
-  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .nav-a11y-desktop{
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .nav-a11y-desktop {
     display:inline-flex !important;
     flex:0 0 35px !important;
     align-items:center !important;
@@ -2619,20 +2598,20 @@ option,
     transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease !important;
   }
   .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .nav-a11y-desktop:hover,
-  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .nav-a11y-desktop:focus-visible{
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .nav-a11y-desktop:focus-visible {
     border-color:#8ab8d8 !important;
     background:linear-gradient(145deg,#fff 0%,#dceefa 100%) !important;
     box-shadow:0 7px 16px rgba(25,89,130,.15) !important;
     transform:translateY(-2px) !important;
   }
-  .site-header .nav-a11y-desktop .nav-tool-icon{
+  .site-header .nav-a11y-desktop .nav-tool-icon {
     display:grid !important;
     place-items:center !important;
     width:19px !important;
     height:19px !important;
     color:currentColor !important;
   }
-  .site-header .nav-a11y-desktop .nav-tool-icon svg{
+  .site-header .nav-a11y-desktop .nav-tool-icon svg {
     display:block !important;
     width:19px !important;
     height:19px !important;
@@ -2644,7 +2623,7 @@ option,
   }
 
   /* Balanced two-column hero: more breathing room and clearer reading order. */
-  #pocetak .hero-content{
+  #pocetak .hero-content {
     width:min(1240px,calc(100% - 72px)) !important;
     max-width:1240px !important;
     grid-template-columns:minmax(0,1.08fr) minmax(350px,.82fr) !important;
@@ -2652,47 +2631,47 @@ option,
     align-items:center !important;
     padding-block:clamp(42px,5vw,72px) !important;
   }
-  #pocetak .hero-copy{
+  #pocetak .hero-copy {
     max-width:680px !important;
     padding-block:8px !important;
   }
-  #pocetak .hero-copy h1{
+  #pocetak .hero-copy h1 {
     max-width:11.5ch !important;
     font-size:clamp(54px,5.5vw,78px) !important;
     line-height:1.02 !important;
     letter-spacing:-.055em !important;
     text-wrap:balance !important;
   }
-  #pocetak .hero-lead.hero-typewriter{
+  #pocetak .hero-lead.hero-typewriter {
     max-width:58ch !important;
     min-height:3.25em !important;
     margin-top:22px !important;
     font-size:clamp(16px,1.18vw,18px) !important;
     line-height:1.72 !important;
   }
-  #pocetak .hero-actions{
+  #pocetak .hero-actions {
     justify-content:flex-start !important;
     margin-top:26px !important;
     gap:12px !important;
   }
   #pocetak .hero-challenge-carousel,
-  #pocetak .hero-challenge-track{
+  #pocetak .hero-challenge-track {
     width:100% !important;
     max-width:540px !important;
     justify-self:end !important;
   }
-  #pocetak .hero-event-card.challenge-glow-card{
+  #pocetak .hero-event-card.challenge-glow-card {
     width:100% !important;
     box-sizing:border-box !important;
     padding:clamp(22px,2.2vw,30px) !important;
     border-radius:24px !important;
   }
-  #pocetak .challenge-glow-card .challenge-card-facts{
+  #pocetak .challenge-glow-card .challenge-card-facts {
     margin-top:14px !important;
   }
 
   /* A simple broadcast glyph: clean linework, no oversized decorative badge. */
-  #race-radio .race-radio__station-icon{
+  #race-radio .race-radio__station-icon {
     display:grid !important;
     place-items:center !important;
     width:40px !important;
@@ -2705,10 +2684,10 @@ option,
     color:#d8e8f4 !important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.09) !important;
   }
-  #race-radio .race-radio__station-icon::after{ content:none !important; }
-  #race-radio .race-radio__station-icon .radio-icon-mobile{ display:none !important; }
-  #race-radio .race-radio__station-icon .radio-icon-desktop{ display:block !important; }
-  #race-radio .race-radio__station-icon svg{
+  #race-radio .race-radio__station-icon::after { content:none !important; }
+  #race-radio .race-radio__station-icon .radio-icon-mobile { display:none !important; }
+  #race-radio .race-radio__station-icon .radio-icon-desktop { display:block !important; }
+  #race-radio .race-radio__station-icon svg {
     display:block !important;
     width:23px !important;
     height:23px !important;
@@ -2720,22 +2699,19 @@ option,
   }
 }
 @media (max-width:760px) {
-  .site-header #glavna-navigacija .nav-a11y-desktop{ display:none !important; }
+  .site-header #glavna-navigacija .nav-a11y-desktop { display:none !important; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .site-header #glavna-navigacija .nav-a11y-desktop{ transition:none !important; }
+  .site-header #glavna-navigacija .nav-a11y-desktop { transition:none !important; }
 }
 
 /* Desktop radio settings: more deliberate station and volume controls. */
 @media(hover:hover) and (pointer:fine) and (min-width:761px){
 #race-radio .race-radio__details{grid-template-columns:minmax(0,1fr) auto!important;gap:12px 14px!important;margin-top:8px!important;padding:16px 2px 2px!important;border-top-color:rgba(211,226,238,.22)!important}
 #race-radio .race-radio__station-picker{display:grid!important;grid-column:1/-1!important;gap:8px!important;padding:13px!important;border:1px solid rgba(205,222,235,.16)!important;border-radius:14px!important;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important}
-#race-radio .race-radio__station-picker label,
-#race-radio #race-radio-volume-label{color:#e5edf4!important;font-size:10px!important;font-weight:800!important;letter-spacing:.09em!important;text-transform:uppercase!important}
+#race-radio .race-radio__station-picker label,#race-radio #race-radio-volume-label{color:#e5edf4!important;font-size:10px!important;font-weight:800!important;letter-spacing:.09em!important;text-transform:uppercase!important}
 #race-radio #race-radio-station{display:block!important;width:100%!important;min-height:44px!important;box-sizing:border-box!important;padding:0 40px 0 13px!important;border:1px solid rgba(197,218,235,.24)!important;border-radius:11px!important;background:#102b42!important;color:#f5f8fb!important;color-scheme:dark!important;font:650 13px/1.3 Inter,system-ui,sans-serif!important;cursor:pointer!important}
-#race-radio #race-radio-station:focus-visible,
-#race-radio .race-radio__station-nav button:focus-visible,
-#race-radio #race-radio-volume:focus-visible{outline:3px solid #f0d49e!important;outline-offset:3px!important}
+#race-radio #race-radio-station:focus-visible,#race-radio .race-radio__station-nav button:focus-visible,#race-radio #race-radio-volume:focus-visible{outline:3px solid #f0d49e!important;outline-offset:3px!important}
 #race-radio .race-radio__station-nav{display:flex!important;grid-column:1/-1!important;gap:8px!important}
 #race-radio .race-radio__station-nav button{flex:1 1 0!important;min-height:38px!important;padding:8px 12px!important;border:1px solid rgba(209,225,237,.2)!important;border-radius:11px!important;background:rgba(255,255,255,.07)!important;color:#e9f1f7!important;font:700 11px/1.25 Inter,system-ui,sans-serif!important;transition:border-color .18s ease,background .18s ease,transform .18s ease!important}
 #race-radio .race-radio__station-nav button:hover{border-color:rgba(240,212,158,.6)!important;background:rgba(240,212,158,.12)!important;transform:translateY(-1px)!important}
@@ -2744,12 +2720,11 @@ option,
 #race-radio .race-radio__external-link{display:inline-flex!important;align-items:center!important;justify-self:start!important;min-height:34px!important;padding:0 12px!important;border:1px solid rgba(240,212,158,.34)!important;border-radius:10px!important;background:rgba(240,212,158,.09)!important;color:#f3d99f!important;text-decoration:none!important;transition:background .18s ease,border-color .18s ease!important}
 #race-radio .race-radio__external-link:hover{border-color:rgba(240,212,158,.66)!important;background:rgba(240,212,158,.16)!important}
 }
-@media(prefers-reduced-motion:reduce){#race-radio .race-radio__station-nav button,
-#race-radio .race-radio__external-link{transition:none!important}}
+@media(prefers-reduced-motion:reduce){#race-radio .race-radio__station-nav button,#race-radio .race-radio__external-link{transition:none!important}}
 
 
 /* Public leaderboard: light visual refinement only; data and interactions remain unchanged. */
-#poredak{
+#poredak {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -2759,40 +2734,40 @@ option,
   background: radial-gradient(ellipse at 100% 0%, rgba(218,190,130,.12), transparent 42%), linear-gradient(145deg, rgba(255,255,255,.96), rgba(239,246,250,.94));
   box-shadow: 0 16px 42px rgba(16,44,68,.09), inset 0 1px 0 rgba(255,255,255,.9);
 }
-#poredak .leaderboard-heading{
+#poredak .leaderboard-heading {
   gap: 18px;
   align-items: center;
   padding-bottom: 17px;
   border-bottom: 1px solid rgba(125,157,180,.2);
 }
-#poredak .leaderboard-heading h3{
+#poredak .leaderboard-heading h3 {
   margin: 5px 0 7px;
   color: #173b59;
   font-size: clamp(21px,2.3vw,29px);
   font-weight: 850;
   letter-spacing: -.035em;
 }
-#poredak .leaderboard-heading p{
+#poredak .leaderboard-heading p {
   max-width: 68ch;
   margin: 0;
   color: #62788b;
   font-size: 13px;
   line-height: 1.65;
 }
-#poredak .leaderboard-controls{
+#poredak .leaderboard-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: 9px;
 }
-#poredak .leaderboard-sort-switch{
+#poredak .leaderboard-sort-switch {
   padding: 4px;
   border: 1px solid #d5e2eb;
   border-radius: 13px;
   background: #edf3f7;
 }
-#poredak .leaderboard-sort-option{
+#poredak .leaderboard-sort-option {
   min-height: 36px;
   padding: 8px 12px;
   border-radius: 9px;
@@ -2801,12 +2776,12 @@ option,
   font-weight: 800;
   transition: background .18s ease,color .18s ease,box-shadow .18s ease;
 }
-#poredak .leaderboard-sort-option.is-active{
+#poredak .leaderboard-sort-option.is-active {
   background: linear-gradient(135deg,#214f70,#123650);
   color: #fff;
   box-shadow: 0 4px 11px rgba(15,48,73,.2);
 }
-#poredak .leaderboard-state{
+#poredak .leaderboard-state {
   padding: 7px 10px;
   border: 1px solid #eadcb9;
   border-radius: 999px;
@@ -2816,15 +2791,15 @@ option,
   font-weight: 850;
   letter-spacing: .04em;
 }
-#poredak .leaderboard-status{ margin: 15px 0 10px; color: #657b8d; font-size: 12px; }
-#poredak .leaderboard-table-wrap{
+#poredak .leaderboard-status { margin: 15px 0 10px; color: #657b8d; font-size: 12px; }
+#poredak .leaderboard-table-wrap {
   overflow: auto;
   border: 1px solid #dce7ee;
   border-radius: 15px;
   background: rgba(255,255,255,.82);
 }
-#poredak .leaderboard-table{ width: 100%; border-collapse: separate; border-spacing: 0; }
-#poredak .leaderboard-table thead th{
+#poredak .leaderboard-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+#poredak .leaderboard-table thead th {
   padding: 13px 15px;
   background: #eef4f7;
   color: #49677f;
@@ -2834,67 +2809,64 @@ option,
   text-transform: uppercase;
   white-space: nowrap;
 }
-#poredak .leaderboard-table tbody td{
+#poredak .leaderboard-table tbody td {
   padding: 13px 15px;
   border-top: 1px solid #edf1f4;
   color: #28475f;
   font-size: 13px;
 }
-#poredak .leaderboard-table tbody tr:nth-child(even) td{ background: rgba(239,245,249,.58); }
-#poredak .leaderboard-table tbody tr:hover td{ background: rgba(224,237,246,.65); }
+#poredak .leaderboard-table tbody tr:nth-child(even) td { background: rgba(239,245,249,.58); }
+#poredak .leaderboard-table tbody tr:hover td { background: rgba(224,237,246,.65); }
 html[data-theme="dark"] #poredak,
-html[data-palette="dark"] #poredak{
+html[data-palette="dark"] #poredak {
   border-color: #36536b;
   background: radial-gradient(ellipse at 100% 0%, rgba(195,160,93,.1), transparent 42%), linear-gradient(145deg,#152d43,#102439);
   box-shadow: 0 16px 42px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.04);
 }
 html[data-theme="dark"] #poredak .leaderboard-heading h3,
-html[data-palette="dark"] #poredak .leaderboard-heading h3{ color: #f0f5f9; }
+html[data-palette="dark"] #poredak .leaderboard-heading h3 { color: #f0f5f9; }
 html[data-theme="dark"] #poredak .leaderboard-heading p,
 html[data-palette="dark"] #poredak .leaderboard-heading p,
 html[data-theme="dark"] #poredak .leaderboard-status,
-html[data-palette="dark"] #poredak .leaderboard-status{ color: #bdcbd7; }
+html[data-palette="dark"] #poredak .leaderboard-status { color: #bdcbd7; }
 html[data-theme="dark"] #poredak .leaderboard-sort-switch,
-html[data-palette="dark"] #poredak .leaderboard-sort-switch{ border-color:#3a566d; background:#10243a; }
+html[data-palette="dark"] #poredak .leaderboard-sort-switch { border-color:#3a566d; background:#10243a; }
 html[data-theme="dark"] #poredak .leaderboard-sort-option,
-html[data-palette="dark"] #poredak .leaderboard-sort-option{ color:#c5d2dc; }
+html[data-palette="dark"] #poredak .leaderboard-sort-option { color:#c5d2dc; }
 html[data-theme="dark"] #poredak .leaderboard-state,
-html[data-palette="dark"] #poredak .leaderboard-state{ border-color:#67573b; background:#302d25; color:#ead29c; }
+html[data-palette="dark"] #poredak .leaderboard-state { border-color:#67573b; background:#302d25; color:#ead29c; }
 html[data-theme="dark"] #poredak .leaderboard-table-wrap,
-html[data-palette="dark"] #poredak .leaderboard-table-wrap{ border-color:#36516a; background:#132a40; }
+html[data-palette="dark"] #poredak .leaderboard-table-wrap { border-color:#36516a; background:#132a40; }
 html[data-theme="dark"] #poredak .leaderboard-table thead th,
-html[data-palette="dark"] #poredak .leaderboard-table thead th{ background:#1b3851; color:#d4e3ee; }
+html[data-palette="dark"] #poredak .leaderboard-table thead th { background:#1b3851; color:#d4e3ee; }
 html[data-theme="dark"] #poredak .leaderboard-table tbody td,
-html[data-palette="dark"] #poredak .leaderboard-table tbody td{ border-color:#2b445a; color:#e1ebf3; }
+html[data-palette="dark"] #poredak .leaderboard-table tbody td { border-color:#2b445a; color:#e1ebf3; }
 html[data-theme="dark"] #poredak .leaderboard-table tbody tr:nth-child(even) td,
-html[data-palette="dark"] #poredak .leaderboard-table tbody tr:nth-child(even) td{ background:rgba(255,255,255,.025); }
+html[data-palette="dark"] #poredak .leaderboard-table tbody tr:nth-child(even) td { background:rgba(255,255,255,.025); }
 @media (max-width:760px) {
-  #poredak{ padding:17px 13px; border-radius:17px; }
-  #poredak .leaderboard-heading{ align-items:stretch; gap:13px; }
-  #poredak .leaderboard-controls{ justify-content:flex-start; }
-  #poredak .leaderboard-sort-option{ padding-inline:9px; font-size:10px; }
+  #poredak { padding:17px 13px; border-radius:17px; }
+  #poredak .leaderboard-heading { align-items:stretch; gap:13px; }
+  #poredak .leaderboard-controls { justify-content:flex-start; }
+  #poredak .leaderboard-sort-option { padding-inline:9px; font-size:10px; }
   #poredak .leaderboard-table thead th,
-  #poredak .leaderboard-table tbody td{ padding:11px 10px; }
+  #poredak .leaderboard-table tbody td { padding:11px 10px; }
 }
-@media (prefers-reduced-motion:reduce) { #poredak .leaderboard-sort-option{ transition:none; } }
+@media (prefers-reduced-motion:reduce) { #poredak .leaderboard-sort-option { transition:none; } }
 
 
 /* Section heading color system and FAQ alignment — 08 Dec 2026. */
-#pitanja .faq-heading{
+#pitanja .faq-heading {
   text-align: center !important;
   justify-content: center !important;
   align-items: center !important;
 }
 #pitanja .faq-heading h2,
-#pitanja h2#faq-title{
+#pitanja h2#faq-title {
   width: 100% !important;
   text-align: center !important;
   margin-inline: auto !important;
 }
-#novagodina > h2,
-#ucesce > h2,
-#prijava > h2,
-#aktivnosti > h2{
+#novagodina > h2, #ucesce > h2, #prijava > h2, #aktivnosti > h2 {
   color: #2376a8 !important;
   -webkit-text-fill-color: #2376a8 !important;
 }
@@ -2903,35 +2875,27 @@ html[data-palette="dark"] #poredak .leaderboard-table tbody tr:nth-child(even) t
   color: #218477 !important;
   -webkit-text-fill-color: #218477 !important;
 }
-#nagrade > h2,
-#rezultati > h2,
-#poredak h2,
-#activity-feed > h2{
+#nagrade > h2, #rezultati > h2, #poredak h2, #activity-feed > h2 {
   color: #8a65b5 !important;
   -webkit-text-fill-color: #8a65b5 !important;
 }
-#odobreni-ucesnici > h2,
-#zona-za-ucesnike > h2,
-#prijavi-problem > h2{
+#odobreni-ucesnici > h2, #zona-za-ucesnike > h2, #prijavi-problem > h2 {
   color: #bd7835 !important;
   -webkit-text-fill-color: #bd7835 !important;
 }
-#dnevni-izazovi > h2,
-#volonteri > h2,
-#kontakt > h2,
-#privatnost > h2{
+#dnevni-izazovi > h2, #volonteri > h2, #kontakt > h2, #privatnost > h2 {
   color: #b45d68 !important;
   -webkit-text-fill-color: #b45d68 !important;
 }
 @media (max-width: 760px) {
   #pitanja .faq-heading,
   #pitanja .faq-heading h2,
-  #pitanja h2#faq-title{ text-align: center !important; }
+  #pitanja h2#faq-title { text-align: center !important; }
 }
 @media (min-width: 761px) and (max-width: 1100px) {
   #pitanja .faq-heading,
   #pitanja .faq-heading h2,
-  #pitanja h2#faq-title{ text-align: center !important; }
+  #pitanja h2#faq-title { text-align: center !important; }
 }
 
 
@@ -2985,7 +2949,7 @@ html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj :is(
 
 /* White headline overrides and responsive team-form alignment — 08 Dec 2026. */
 html body #glavni-sadrzaj .hero-copy h1,
-html body #glavni-sadrzaj .hero-copy h1 em{
+html body #glavni-sadrzaj .hero-copy h1 em {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   background: none !important;
@@ -2996,39 +2960,39 @@ html body #glavni-sadrzaj #novagodina #new-year-title em,
 html body #glavni-sadrzaj .registration-open-banner .countdown-intro h2,
 html body #glavni-sadrzaj .registration-open-banner .countdown-intro h2 em,
 html body #glavni-sadrzaj .extended-countdown-section .countdown-intro h2,
-html body #glavni-sadrzaj .extended-countdown-section .countdown-intro h2 em{
+html body #glavni-sadrzaj .extended-countdown-section .countdown-intro h2 em {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   background: none !important;
   text-shadow: 0 2px 14px rgba(4,18,34,.3) !important;
 }
 html body #glavni-sadrzaj #registration-cta-title,
-html body #glavni-sadrzaj #registration-cta-title em{
+html body #glavni-sadrzaj #registration-cta-title em {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   background: none !important;
   text-shadow: 0 2px 14px rgba(4,18,34,.28) !important;
 }
 html body #glavni-sadrzaj #pravila .section-heading h2,
-html body #glavni-sadrzaj #pravila .section-heading h2 em{
+html body #glavni-sadrzaj #pravila .section-heading h2 em {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   background: none !important;
   text-shadow: 0 2px 12px rgba(4,18,34,.24) !important;
 }
-html body #glavni-sadrzaj #volonteri .volunteer-form-heading{
+html body #glavni-sadrzaj #volonteri .volunteer-form-heading {
   width: 100% !important;
   text-align: center !important;
   justify-items: center !important;
   align-items: center !important;
   margin-inline: auto !important;
 }
-html body #glavni-sadrzaj #volonteri .volunteer-form-heading > *{
+html body #glavni-sadrzaj #volonteri .volunteer-form-heading > * {
   margin-inline: auto !important;
   text-align: center !important;
 }
 @media (max-width: 760px) {
-  html body #glavni-sadrzaj .hero-copy h1{
+  html body #glavni-sadrzaj .hero-copy h1 {
     max-width: 12ch !important;
     margin-inline: auto !important;
     font-size: clamp(42px, 11vw, 58px) !important;
@@ -3039,21 +3003,21 @@ html body #glavni-sadrzaj #volonteri .volunteer-form-heading > *{
   html body #glavni-sadrzaj .registration-open-banner .countdown-intro h2,
   html body #glavni-sadrzaj .extended-countdown-section .countdown-intro h2,
   html body #glavni-sadrzaj #registration-cta-title,
-  html body #glavni-sadrzaj #pravila .section-heading h2{
+  html body #glavni-sadrzaj #pravila .section-heading h2 {
     text-wrap: balance !important;
     line-height: 1.12 !important;
   }
-  html body #glavni-sadrzaj #volonteri .volunteer-form-heading{
+  html body #glavni-sadrzaj #volonteri .volunteer-form-heading {
     padding-inline: 12px !important;
     box-sizing: border-box !important;
   }
 }
 @media (min-width: 761px) and (max-width: 1100px) {
-  html body #glavni-sadrzaj .hero-copy h1{
+  html body #glavni-sadrzaj .hero-copy h1 {
     font-size: clamp(48px, 6.2vw, 68px) !important;
     text-wrap: balance !important;
   }
-  html body #glavni-sadrzaj #volonteri .volunteer-form-heading{
+  html body #glavni-sadrzaj #volonteri .volunteer-form-heading {
     text-align: center !important;
   }
 }
@@ -3061,14 +3025,14 @@ html body #glavni-sadrzaj #volonteri .volunteer-form-heading > *{
 
 /* Requested visual refinements — 08 Dec 2026. */
 /* Finisher wall and organizer statement use white headings. */
-html body #glavni-sadrzaj #zid-finishera > h3{
+html body #glavni-sadrzaj #zid-finishera > h3 {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   background: none !important;
   text-shadow: 0 2px 14px rgba(4,18,34,.3) !important;
 }
 /* Give the second hero line a distinct, quieter typographic treatment. */
-html body #glavni-sadrzaj #pocetak .hero-copy h1 em{
+html body #glavni-sadrzaj #pocetak .hero-copy h1 em {
   display: inline-block !important;
   margin-top: .08em !important;
   font-family: Inter, system-ui, sans-serif !important;
@@ -3083,27 +3047,27 @@ html body #glavni-sadrzaj #pocetak .hero-copy h1 em{
 /* Keep the main privacy title white; render all supporting copy in black. */
 /* White headings in the participant status panel and status guide. */
 html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2,
-html body #glavni-sadrzaj #provjera-statusa .status-legend-heading h3{
+html body #glavni-sadrzaj #provjera-statusa .status-legend-heading h3 {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   background: none !important;
   text-shadow: 0 2px 12px rgba(4,18,34,.28) !important;
 }
 /* Center the complete "before submitting results" introduction. */
-html body #glavni-sadrzaj .activity-proof-guide .activity-proof-guide-heading{
+html body #glavni-sadrzaj .activity-proof-guide .activity-proof-guide-heading {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   text-align: center !important;
   margin-inline: auto !important;
 }
-html body #glavni-sadrzaj .activity-proof-guide .activity-proof-guide-heading > *{
+html body #glavni-sadrzaj .activity-proof-guide .activity-proof-guide-heading > * {
   width: 100% !important;
   text-align: center !important;
   margin-inline: auto !important;
 }
 /* Refine the second hero line: distinct serif face, compact line spacing. */
-html body #glavni-sadrzaj #pocetak .hero-copy h1 em{
+html body #glavni-sadrzaj #pocetak .hero-copy h1 em {
   display: inline !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -3115,11 +3079,11 @@ html body #glavni-sadrzaj #pocetak .hero-copy h1 em{
   line-height: .94 !important;
 }
 @media (max-width:760px) {
-  html body #glavni-sadrzaj #pocetak .hero-copy h1 em{
+  html body #glavni-sadrzaj #pocetak .hero-copy h1 em {
     font-size: .72em !important;
     line-height: .92 !important;
   }
-  html body #glavni-sadrzaj .activity-proof-guide .activity-proof-guide-heading{
+  html body #glavni-sadrzaj .activity-proof-guide .activity-proof-guide-heading {
     padding-inline: 10px !important;
     box-sizing: border-box !important;
   }
@@ -3134,33 +3098,33 @@ html body #glavni-sadrzaj #pravila :is(h1, h2, h3, h4, p, span, strong, em, li, 
   -webkit-text-fill-color: #fff !important;
 }
 /* Increase the breathing room after the volunteer introduction paragraph. */
-html body #glavni-sadrzaj #volonteri .volunteer-intro{
+html body #glavni-sadrzaj #volonteri .volunteer-intro {
   margin-bottom: 26px !important;
 }
 @media (max-width:760px) {
-  html body #glavni-sadrzaj #volonteri .volunteer-intro{
+  html body #glavni-sadrzaj #volonteri .volunteer-intro {
     margin-bottom: 22px !important;
   }
 }
 /* Emphasize the verifiable-distance requirement. */
-html body #glavni-sadrzaj .activity-proof-panel > div > strong{
+html body #glavni-sadrzaj .activity-proof-panel > div > strong {
   display: inline-block !important;
   font-size: clamp(16px,1.25vw,19px) !important;
   font-weight: 850 !important;
   line-height: 1.4 !important;
 }
-html body #glavni-sadrzaj .activity-proof-panel > div > p{
+html body #glavni-sadrzaj .activity-proof-panel > div > p {
   font-size: clamp(14px,1.05vw,16px) !important;
   font-weight: 700 !important;
   line-height: 1.65 !important;
 }
 /* Pulse the location indicator in the hero on every viewport. */
-html body #glavni-sadrzaj #pocetak .location-tag .location-dot{
+html body #glavni-sadrzaj #pocetak .location-tag .location-dot {
   position: relative !important;
   animation: hero-location-pulse 1.8s ease-in-out infinite !important;
   transform-origin: center !important;
 }
-html body #glavni-sadrzaj #pocetak .location-tag .location-dot::after{
+html body #glavni-sadrzaj #pocetak .location-tag .location-dot::after {
   content: "" !important;
   position: absolute !important;
   inset: -5px !important;
@@ -3180,14 +3144,14 @@ html body #glavni-sadrzaj #pocetak .location-tag .location-dot::after{
 }
 @media (prefers-reduced-motion: reduce) {
   html body #glavni-sadrzaj #pocetak .location-tag .location-dot,
-  html body #glavni-sadrzaj #pocetak .location-tag .location-dot::after{
+  html body #glavni-sadrzaj #pocetak .location-tag .location-dot::after {
     animation: none !important;
   }
 }
 
 
 /* Center the volunteer and ambassador introduction copy; keep rule ranges on one line. */
-html body #glavni-sadrzaj #volonteri .community-volunteer-copy{
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy {
   text-align: center !important;
 }
 html body #glavni-sadrzaj #volonteri .community-volunteer-copy > :is(.section-kicker,  h2,  p),
@@ -3195,25 +3159,25 @@ html body #glavni-sadrzaj #volonteri .community-volunteer-copy .volunteer-proces
 html body #glavni-sadrzaj #volonteri .community-volunteer-copy .volunteer-process > p{
   text-align: center !important;
 }
-html body #glavni-sadrzaj #volonteri .volunteer-contributions{
+html body #glavni-sadrzaj #volonteri .volunteer-contributions {
   justify-content: center !important;
   justify-items: center !important;
   text-align: center !important;
   padding-inline: 0 !important;
 }
-html body #glavni-sadrzaj #volonteri .volunteer-contributions li{
+html body #glavni-sadrzaj #volonteri .volunteer-contributions li {
   text-align: center !important;
 }
-html body #glavni-sadrzaj #volonteri .volunteer-process{
+html body #glavni-sadrzaj #volonteri .volunteer-process {
   text-align: center !important;
 }
-html body #glavni-sadrzaj #volonteri .volunteer-process-list{
+html body #glavni-sadrzaj #volonteri .volunteer-process-list {
   text-align: center !important;
 }
-html body #glavni-sadrzaj #volonteri .volunteer-process-list li > div{
+html body #glavni-sadrzaj #volonteri .volunteer-process-list li > div {
   text-align: center !important;
 }
-html body #glavni-sadrzaj #pravila .rules-group-heading > span{
+html body #glavni-sadrzaj #pravila .rules-group-heading > span {
   white-space: nowrap !important;
   overflow-wrap: normal !important;
   word-break: keep-all !important;
@@ -3224,7 +3188,7 @@ html body #glavni-sadrzaj #pravila .rules-group-heading > span{
   flex-shrink: 0 !important;
 }
 @media (max-width: 760px) {
-  html body #glavni-sadrzaj #pravila .rules-group-heading > span{
+  html body #glavni-sadrzaj #pravila .rules-group-heading > span {
     min-width: 56px !important;
     padding-inline: 7px !important;
   }
@@ -3233,42 +3197,42 @@ html body #glavni-sadrzaj #pravila .rules-group-heading > span{
 
 /* FAQ title accent, slightly larger copy for evidence and recognition topics,
    and a tighter support-form layout without the three supporting callouts. */
-html body #glavni-sadrzaj #pitanja .faq-heading h2{
+html body #glavni-sadrzaj #pitanja .faq-heading h2 {
   color: #7656a2 !important;
   -webkit-text-fill-color: #7656a2 !important;
 }
 html body #glavni-sadrzaj #pitanja .faq-topic[aria-labelledby="faq-topic-proof"] .faq-topic-header p,
-html body #glavni-sadrzaj #pitanja .faq-topic[aria-labelledby="faq-topic-finish"] .faq-topic-header p{
+html body #glavni-sadrzaj #pitanja .faq-topic[aria-labelledby="faq-topic-finish"] .faq-topic-header p {
   font-size: 12px !important;
 }
 html body #glavni-sadrzaj #pitanja .faq-topic[aria-labelledby="faq-topic-proof"] .faq-item > summary,
-html body #glavni-sadrzaj #pitanja .faq-topic[aria-labelledby="faq-topic-finish"] .faq-item > summary{
+html body #glavni-sadrzaj #pitanja .faq-topic[aria-labelledby="faq-topic-finish"] .faq-item > summary {
   font-size: 13px !important;
 }
 html body #glavni-sadrzaj #pitanja .faq-topic[aria-labelledby="faq-topic-proof"] .faq-item > p,
-html body #glavni-sadrzaj #pitanja .faq-topic[aria-labelledby="faq-topic-finish"] .faq-item > p{
+html body #glavni-sadrzaj #pitanja .faq-topic[aria-labelledby="faq-topic-finish"] .faq-item > p {
   font-size: 13px !important;
   line-height: 1.75 !important;
 }
 /* The activity form is not open yet: emphasize its explanatory line. */
-html body #glavni-sadrzaj #dostava-aktivnosti .activity-submit-closed > span{
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-submit-closed > span {
   font-weight: 750 !important;
 }
 /* Remove the three issue-report callouts and use the freed space to bring
    the form closer to the explanatory copy on every viewport. */
-html body #glavni-sadrzaj #prijavi-problem .issue-report-points{
+html body #glavni-sadrzaj #prijavi-problem .issue-report-points {
   display: none !important;
 }
-html body #glavni-sadrzaj #prijavi-problem.issue-report-section{
+html body #glavni-sadrzaj #prijavi-problem.issue-report-section {
   grid-template-columns: minmax(220px, .62fr) minmax(0, 1.38fr) !important;
   gap: clamp(18px, 2.4vw, 30px) !important;
 }
-html body #glavni-sadrzaj #prijavi-problem .issue-report-card{
+html body #glavni-sadrzaj #prijavi-problem .issue-report-card {
   align-self: center !important;
   margin-top: 0 !important;
 }
 @media (max-width: 980px) {
-  html body #glavni-sadrzaj #prijavi-problem.issue-report-section{
+  html body #glavni-sadrzaj #prijavi-problem.issue-report-section {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 20px !important;
   }
@@ -3276,7 +3240,7 @@ html body #glavni-sadrzaj #prijavi-problem .issue-report-card{
 
 
 /* Distinctive footer composition: sculpted top edge, layered aurora and raised link panels. */
-.site-footer{
+.site-footer {
   isolation: isolate !important;
   position: relative !important;
   overflow: hidden !important;
@@ -3287,7 +3251,7 @@ html body #glavni-sadrzaj #prijavi-problem .issue-report-card{
     linear-gradient(145deg, #071426 0%, #101a35 54%, #081b2b 100%) !important;
   border-top: 0 !important;
 }
-.site-footer::before{
+.site-footer::before {
   content: "" !important;
   position: absolute !important;
   z-index: -1 !important;
@@ -3300,7 +3264,7 @@ html body #glavni-sadrzaj #prijavi-problem .issue-report-card{
   opacity: .9 !important;
   transform: rotate(-1.5deg) !important;
 }
-.site-footer::after{
+.site-footer::after {
   content: "" !important;
   position: absolute !important;
   z-index: -1 !important;
@@ -3313,18 +3277,18 @@ html body #glavni-sadrzaj #prijavi-problem .issue-report-card{
   box-shadow: 0 0 0 22px rgba(220,196,145,.025), 0 0 0 46px rgba(220,196,145,.018) !important;
   pointer-events: none !important;
 }
-.site-footer .footer-main{
+.site-footer .footer-main {
   position: relative !important;
   z-index: 1 !important;
   align-items: stretch !important;
   gap: clamp(16px, 2vw, 28px) !important;
   padding-bottom: 42px !important;
 }
-.site-footer .footer-brand-block{
+.site-footer .footer-brand-block {
   align-self: center !important;
   padding: 24px 20px 24px 0 !important;
 }
-.site-footer .footer-column{
+.site-footer .footer-column {
   position: relative !important;
   min-width: 0 !important;
   padding: 22px 18px 20px !important;
@@ -3334,60 +3298,60 @@ html body #glavni-sadrzaj #prijavi-problem .issue-report-card{
   box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 14px 34px rgba(0,0,0,.13) !important;
   backdrop-filter: blur(10px) !important;
 }
-.site-footer .footer-column h3{
+.site-footer .footer-column h3 {
   display: inline-flex !important;
   align-items: center !important;
   gap: 8px !important;
   margin: 0 0 9px !important;
   color: #e8cb91 !important;
 }
-.site-footer .footer-column h3::before{
+.site-footer .footer-column h3::before {
   content: "" !important;
   width: 17px !important;
   height: 2px !important;
   border-radius: 2px !important;
   background: linear-gradient(90deg, #e8cb91, #9c83d2) !important;
 }
-.site-footer .footer-column a{
+.site-footer .footer-column a {
   transition: color .2s ease, transform .2s ease !important;
 }
-.site-footer .footer-column a:hover{
+.site-footer .footer-column a:hover {
   color: #f3d99f !important;
   transform: translateX(3px) !important;
 }
-.site-footer .footer-bottom{
+.site-footer .footer-bottom {
   position: relative !important;
   z-index: 1 !important;
   border-top: 1px solid rgba(225, 214, 244, .16) !important;
 }
 @media (max-width: 760px) {
-  .site-footer{ padding-top: 66px !important; }
-  .site-footer::before{ top: -88px !important; height: 126px !important; }
-  .site-footer::after{ top: 25px !important; right: -220px !important; width: 290px !important; height: 290px !important; }
-  .site-footer .footer-main{ gap: 13px 11px !important; }
-  .site-footer .footer-brand-block{
+  .site-footer { padding-top: 66px !important; }
+  .site-footer::before { top: -88px !important; height: 126px !important; }
+  .site-footer::after { top: 25px !important; right: -220px !important; width: 290px !important; height: 290px !important; }
+  .site-footer .footer-main { gap: 13px 11px !important; }
+  .site-footer .footer-brand-block {
     padding: 6px 0 12px !important;
     text-align: center !important;
   }
-  .site-footer .footer-brand{ justify-content: center !important; }
-  .site-footer .footer-column{
+  .site-footer .footer-brand { justify-content: center !important; }
+  .site-footer .footer-column {
     padding: 16px 13px !important;
     border-radius: 16px 16px 6px 16px !important;
   }
-  .site-footer .footer-column h3{ font-size: 9px !important; }
-  .site-footer .footer-column a{ font-size: 10px !important; }
-  .site-footer .footer-bottom{ gap: 8px !important; }
+  .site-footer .footer-column h3 { font-size: 9px !important; }
+  .site-footer .footer-column a { font-size: 10px !important; }
+  .site-footer .footer-bottom { gap: 8px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-footer .footer-column a{ transition: none !important; }
+  .site-footer .footer-column a { transition: none !important; }
 }
 
 
 /* Small footer brand alignment and a cleaner photo-gallery heading. */
-.site-footer .footer-brand .brand-logo{
+.site-footer .footer-brand .brand-logo {
   transform: translateY(-6px) !important;
 }
-#activity-gallery .activity-gallery-status{
+#activity-gallery .activity-gallery-status {
   position: absolute !important;
   width: 1px !important;
   height: 1px !important;
