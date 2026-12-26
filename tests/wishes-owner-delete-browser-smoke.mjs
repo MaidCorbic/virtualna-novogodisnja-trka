@@ -6,7 +6,7 @@ const browser = await chromium.launch({ headless: true });
 
 async function openWall(page) {
   const response = await page.goto(new URL("index.html", base).toString(), {
-    waitUntil: "domcontentloaded",
+    waitUntil: "load",
     timeout: 30000
   });
   assert.ok(response?.ok(), "homepage loads");
