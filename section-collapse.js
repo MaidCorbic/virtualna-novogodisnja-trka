@@ -89,6 +89,20 @@
       }
       html body #glavni-sadrzaj .section-collapse-enabled,
       html body #glavni-sadrzaj .panel-collapse-enabled {min-width:0!important}
+      html body #glavni-sadrzaj #organizator .organizer-subsection .collapse-heading-row > .panel-collapse-toggle {
+        position:relative!important;inset:auto!important;top:auto!important;right:auto!important;left:auto!important;
+        display:inline-flex!important;min-width:104px!important;min-height:40px!important;margin:0!important;
+        transform:none!important;
+      }
+      html body #glavni-sadrzaj #organizator .organizer-subsection.panel-is-collapsed > .collapse-heading-row {
+        display:flex!important;align-items:center!important;justify-content:space-between!important;
+      }
+      html body #glavni-sadrzaj #organizator .organizer-subsection.panel-is-collapsed > :not(.collapse-heading-row) {
+        display:none!important;
+      }
+      html body #glavni-sadrzaj #organizator .organizer-subsection.panel-is-collapsed .organizer-subsection-heading {
+        max-width:none!important;margin:0!important;
+      }
       html body #glavni-sadrzaj .section-collapse-enabled.section-is-collapsed,
       html body #glavni-sadrzaj .panel-collapse-enabled.panel-is-collapsed {
         min-height:58px!important;max-height:none!important;height:auto!important;
@@ -123,7 +137,7 @@
     const heading = headingFor(panel, headingSelector);
     const titleNode = heading?.querySelector("h1,h2,h3,h4") || heading;
     const title = (titleNode?.textContent || panel.getAttribute("aria-label") || panel.id || ("Sekcija " + index))
-      .replace(/\\s+/g, " ").trim().slice(0, 70);
+      .replace(/\s+/g, " ").trim().slice(0, 70);
 
     const button = document.createElement("button");
     button.type = "button";
