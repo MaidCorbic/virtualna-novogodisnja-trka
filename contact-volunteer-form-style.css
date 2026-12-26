@@ -1,0 +1,81 @@
+/* Contact form styled to match the volunteer application card. */
+#kontakt .contact-form-card{
+  position:relative!important;isolation:isolate;overflow:hidden!important;
+  padding:clamp(22px,3vw,34px)!important;
+  border:3px solid #11131b!important;border-radius:4px 18px 4px 18px!important;
+  background:linear-gradient(145deg,#fff0f6,#f1eaff)!important;
+  box-shadow:7px 7px 0 #b49aff,0 18px 42px rgba(32,20,48,.12)!important;
+}
+#kontakt .contact-form-card:before{
+  content:"";position:absolute!important;inset:0 0 auto!important;height:8px!important;
+  background:repeating-linear-gradient(135deg,#ff68a8 0 12px,#b49aff 12px 24px)!important;
+  pointer-events:none;
+}
+#kontakt .contact-form-top{
+  position:relative;margin:5px 0 22px!important;padding:0 0 13px!important;
+  border-bottom:1px solid rgba(49,38,61,.2)!important;
+  color:#8a3e8c!important;font-size:10px!important;font-weight:950!important;
+  letter-spacing:.16em!important;
+}
+#kontakt .contact-form-top span{color:#ff68a8!important;font-size:18px!important}
+#kontakt .contact-fields-row{gap:14px!important}
+#kontakt .contact-field{display:block!important;margin:0 0 15px!important;color:#3d2d55!important}
+#kontakt .contact-field>span{
+  display:block;margin:0 0 7px!important;color:#4b365f!important;
+  font-size:9px!important;font-weight:900!important;letter-spacing:.13em!important;
+}
+#kontakt .contact-field :is(input,textarea){
+  display:block;width:100%;min-width:0;min-height:48px!important;
+  padding:12px 13px!important;border:2px solid #31263d!important;
+  border-radius:3px 10px 3px 10px!important;background:#fff!important;
+  color:#241b3e!important;font:inherit!important;font-size:13px!important;
+  box-shadow:3px 3px 0 rgba(180,154,255,.6)!important;
+}
+#kontakt .contact-field textarea{min-height:118px!important;resize:vertical}
+#kontakt .contact-field :is(input,textarea)::placeholder{color:#9588a4!important;opacity:1}
+#kontakt .contact-field :is(input,textarea):focus{
+  outline:3px solid #ff68a8!important;outline-offset:2px!important;border-color:#241b3e!important;
+}
+#kontakt .contact-consent{
+  align-items:flex-start!important;margin:3px 0 18px!important;padding:12px!important;
+  border:1px dashed #9a78d8!important;border-radius:3px 10px 3px 10px!important;
+  background:#f9f3ff!important;color:#59456d!important;font-size:11px!important;line-height:1.65!important;
+}
+#kontakt .contact-consent input{margin-top:2px;accent-color:#a84d91}
+#kontakt .contact-consent a{color:#8a3e8c!important;font-weight:850!important}
+#kontakt .contact-submit{
+  min-height:52px!important;padding:14px 17px!important;
+  border:2px solid #11131b!important;border-radius:3px 12px 3px 12px!important;
+  background:#ff68a8!important;color:#171321!important;font-weight:950!important;
+  box-shadow:5px 5px 0 #b49aff!important;letter-spacing:.1em!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+#kontakt .contact-submit:hover:not(:disabled){
+  transform:translate(-2px,-2px)!important;box-shadow:7px 7px 0 #b49aff!important;
+  filter:saturate(1.12)!important;
+}
+#kontakt .contact-form-status{min-height:17px;margin:13px 0 0!important;color:#4b365f!important}
+#kontakt .contact-form-status.is-error{color:#a34444!important}
+#kontakt .contact-form-status.is-success{color:#28734e!important}
+html[data-theme="dark"] #kontakt .contact-form-card,
+html[data-palette="dark"] #kontakt .contact-form-card{background:#241b3e!important;border-color:#11131b!important}
+html[data-theme="dark"] #kontakt .contact-form-top,
+html[data-palette="dark"] #kontakt .contact-form-top{color:#f2b7dc!important;border-color:rgba(255,255,255,.2)!important}
+html[data-theme="dark"] #kontakt .contact-field>span,
+html[data-palette="dark"] #kontakt .contact-field>span{color:#eadff7!important}
+html[data-theme="dark"] #kontakt .contact-field :is(input,textarea),
+html[data-palette="dark"] #kontakt .contact-field :is(input,textarea){background:#171326!important;color:#fff!important;border-color:#b49aff!important}
+html[data-theme="dark"] #kontakt .contact-field :is(input,textarea)::placeholder,
+html[data-palette="dark"] #kontakt .contact-field :is(input,textarea)::placeholder{color:#b9a9ca!important}
+html[data-theme="dark"] #kontakt .contact-consent,
+html[data-palette="dark"] #kontakt .contact-consent{background:#302447!important;color:#f1e8ff!important;border-color:#b49aff!important}
+html[data-theme="dark"] #kontakt .contact-consent a,
+html[data-palette="dark"] #kontakt .contact-consent a{color:#ff9bd0!important}
+html[data-theme="dark"] #kontakt .contact-form-status,
+html[data-palette="dark"] #kontakt .contact-form-status{color:#eadff7!important}
+@media(max-width:700px){
+  #kontakt .contact-form-card{padding:22px 16px!important;border-radius:4px 15px 4px 15px!important}
+  #kontakt .contact-fields-row{grid-template-columns:1fr!important;gap:0!important}
+  #kontakt .contact-field :is(input,textarea){font-size:16px!important}
+}
+@media(prefers-reduced-motion:reduce){#kontakt .contact-submit{transition:none!important}}
