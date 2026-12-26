@@ -270,3 +270,59 @@ html body #glavni-sadrzaj #zona-za-ucesnike :is(input:not([type=checkbox]):not([
 @media(max-width:760px){html body #glavni-sadrzaj #prijava.participant-zone{width:calc(100% - 28px)!important}html body #glavni-sadrzaj #ucesce .steps-grid-six{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card{min-width:0!important;min-height:0!important}html body #glavni-sadrzaj #ucesce .race-workflow-quicklinks{grid-template-columns:minmax(0,1fr)!important}html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti .activity-submit-fields{grid-template-columns:minmax(0,1fr)!important}html body #glavni-sadrzaj #zona-za-ucesnike :is(.activity-submit-form,.participant-status-form){width:100%!important}}
 @media(max-width:390px){html body #glavni-sadrzaj #ucesce .steps-grid-six{grid-template-columns:minmax(0,1fr)!important}html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti{padding:17px 12px!important}}
 @media(prefers-reduced-motion:reduce){html body #glavni-sadrzaj #ucesce .step-card,html body #glavni-sadrzaj #ucesce .race-workflow-quicklinks a{transition:none!important}}
+
+
+/* Drag-and-drop ordering is deliberately scoped to the six cards in #ucesce. */
+#ucesce .workflow-reorder-tools{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:10px 16px;margin:18px 0 0;padding:12px 14px;
+  border:1px solid rgba(72,223,208,.38);border-radius:4px;
+  background:rgba(3,15,25,.72);color:#e6f0f5;
+}
+#ucesce .workflow-reorder-tools p{
+  flex:1 1 320px;margin:0;color:#d6e4ec;font-size:12px;line-height:1.5;
+}
+#ucesce .workflow-reorder-reset{
+  min-height:38px;padding:8px 12px;border:1px solid #48dfd0;border-radius:3px;
+  background:#102b3c;color:#fff;font:800 11px/1.3 Inter,system-ui,sans-serif;
+  cursor:pointer;
+}
+#ucesce .workflow-reorder-reset:hover{background:#19465a}
+#ucesce .steps-grid-six > .step-card{position:relative!important}
+#ucesce .workflow-drag-handle{
+  position:absolute!important;top:12px!important;left:12px!important;z-index:4!important;
+  display:grid!important;place-items:center!important;width:34px!important;height:34px!important;
+  padding:0!important;border:2px solid #14283d!important;border-radius:4px!important;
+  background:rgba(255,255,255,.94)!important;color:#14283d!important;
+  font:1000 19px/1 Inter,system-ui,sans-serif!important;
+  cursor:grab!important;touch-action:none!important;user-select:none!important;
+  box-shadow:3px 3px 0 rgba(20,40,61,.24)!important;
+}
+#ucesce .workflow-drag-handle:active{cursor:grabbing!important}
+#ucesce .workflow-drag-handle:focus-visible,
+#ucesce .workflow-reorder-reset:focus-visible{
+  outline:3px solid #fff!important;outline-offset:3px!important;
+}
+#ucesce .steps-grid-six > .step-card.workflow-card-dragging{
+  opacity:.76!important;z-index:8!important;outline:3px dashed #fff!important;
+  transform:scale(.985)!important;cursor:grabbing!important;
+}
+#ucesce .steps-grid-six > .step-card.workflow-drop-before{
+  outline:3px solid #48dfd0!important;outline-offset:2px!important;
+}
+#ucesce .steps-grid-six > .step-card.workflow-drop-after{
+  outline:3px solid #ff6685!important;outline-offset:2px!important;
+}
+#ucesce .workflow-reorder-status{
+  position:absolute!important;width:1px!important;height:1px!important;padding:0!important;
+  margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;border:0!important;
+}
+@media(max-width:760px){
+  #ucesce .workflow-reorder-tools{align-items:stretch;flex-direction:column;padding:11px}
+  #ucesce .workflow-reorder-reset{width:100%;min-height:44px}
+  #ucesce .workflow-drag-handle{top:9px!important;left:9px!important;width:31px!important;height:31px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #ucesce .workflow-drag-handle,#ucesce .workflow-reorder-reset{transition:none!important}
+}
