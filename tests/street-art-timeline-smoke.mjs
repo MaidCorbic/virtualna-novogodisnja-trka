@@ -49,6 +49,8 @@ try {
       const nodes = [section, timeline, ...cards, ...metrics];
       return {
         columns: getComputedStyle(timeline).gridTemplateColumns.split(" ").length,
+        display: getComputedStyle(timeline).display,
+        flexDirection: getComputedStyle(timeline).flexDirection,
         cardCount: cards.length,
         markerCount: section.querySelectorAll(".date-marker").length,
         metricsCount: metrics.length,
@@ -73,8 +75,13 @@ try {
       };
     });
 
-    assert.equal(audit.columns, check.columns,
-      check.name + ": dates use the intended responsive column count");
+    if (check.width > 760) {
+      assert.equal(audit.display, "flex", check.name + ": desktop timeline uses the final stacked card layout");
+      assert.equal(audit.flexDirection, "column", check.name + ": desktop timeline cards remain in chronological order");
+    } else {
+      assert.equal(audit.display, "grid", check.name + ": mobile timeline uses the responsive grid layout");
+      assert.equal(audit.columns, 1, check.name + ": mobile timeline uses one readable column");
+    }
     assert.equal(audit.cardCount, 4, check.name + ": all four date milestones remain present");
     assert.equal(audit.markerCount, 4, check.name + ": all numbered markers remain visible");
     assert.equal(audit.metricsCount, 3, check.name + ": all three key metrics remain visible");
