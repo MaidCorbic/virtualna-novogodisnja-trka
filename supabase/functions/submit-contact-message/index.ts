@@ -2,6 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const allowedOrigin = "https://maidcorbic.github.io";
+const allowedOrigins = new Set([allowedOrigin, "https://virtualna-novogodisnja-trka.vercel.app"]);
 const bucket = "activity-proofs";
 const maxAttachmentBytes = 6 * 1024 * 1024;
 const problemTypes = new Set([
@@ -13,7 +14,7 @@ const problemTypes = new Set([
   "Drugo"
 ]);
 const corsHeaders = {
-  "Access-Control-Allow-Origin": allowedOrigin,
+  "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Vary": "Origin"
