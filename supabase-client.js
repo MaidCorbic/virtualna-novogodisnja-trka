@@ -65,7 +65,7 @@ async function cachedPublicFetch(input, init = {}) {
     method === "GET" &&
     requestUrl.startsWith(SUPABASE_URL + "/rest/v1/") &&
     headers.get("authorization") === "Bearer " + SUPABASE_PUBLISHABLE_KEY &&
-    !/\\/(auth|storage|realtime)\\/v1\\//i.test(new URL(requestUrl).pathname) &&
+    !/\/(auth|storage|realtime)\/v1\//i.test(new URL(requestUrl).pathname) &&
     !/no-store/i.test(headers.get("cache-control") || "") &&
     !headers.has("range");
 
