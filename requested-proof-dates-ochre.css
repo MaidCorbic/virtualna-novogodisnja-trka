@@ -4,81 +4,51 @@
 html body #glavni-sadrzaj #dostava-aktivnosti,
 html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide,
 html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples,
-html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-grid
-{
-
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-grid{
   min-width:0!important;
   max-width:100%!important;
-
 }
-html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide
-{
-
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide{
   width:100%!important;
   overflow:visible!important;
-
 }
-html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples
-{
-
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples{
   width:100%!important;
   overflow:visible!important;
-
 }
-html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-grid
-{
-
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-grid{
   grid-template-columns:repeat(2,minmax(0,1fr))!important;
-
 }
-html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example
-{
-
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example{
   min-width:0!important;
   max-width:100%!important;
-
 }
 html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app,
 html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-body,
 html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-header,
 html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-footer,
 html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-date,
-html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-date-copy
-{
-
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-date-copy{
   min-width:0!important;
   max-width:100%!important;
-
 }
 html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-date-copy strong,
 html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-footer span,
-html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-copy li
-{
-
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-copy li{
   overflow-wrap:anywhere!important;
   word-break:normal!important;
-
 }
-@media(max-width:760px) {
-
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide
-{
-
+@media(max-width:760px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide{
     margin:16px 0 20px!important;
     padding:14px 11px!important;
     border-radius:16px!important;
-  
-}
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples
-{
-
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples{
     padding:0!important;
     margin:0!important;
-  
-}
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-summary
-{
-
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-summary{
     width:100%!important;
     max-width:100%!important;
     min-height:46px!important;
@@ -86,131 +56,79 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-copy li
     white-space:normal!important;
     line-height:1.45!important;
     border-radius:12px!important;
-  
-}
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-grid
-{
-
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-grid{
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
     gap:12px!important;
     width:100%!important;
-  
-}
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example
-{
-
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example{
     width:100%!important;
     padding:12px!important;
     overflow:visible!important;
-  
-}
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-topline
-{
-
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-topline{
     flex-wrap:wrap!important;
     align-items:center!important;
-  
-}
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-status
-{
-
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-status{
     max-width:100%!important;
     white-space:normal!important;
     overflow-wrap:anywhere!important;
-  
-}
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app
-{
-
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app{
     width:100%!important;
     overflow:hidden!important;
-  
-}
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-header
-{
-
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-header{
     gap:7px!important;
     padding:9px 10px!important;
-  
-}
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-brand strong
-{
-
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-brand strong{
     font-size:10px!important;
     letter-spacing:.07em!important;
-  
-}
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-body
-{
-
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-body{
     gap:9px!important;
     padding:11px!important;
-  
-}
+  }
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-overline,
-html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-type
-{
-
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-type{
     flex-wrap:wrap!important;
     align-items:flex-start!important;
-  
-}
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-distance strong
-{
-
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-distance strong{
     font-size:clamp(34px,10vw,42px)!important;
     letter-spacing:-.055em!important;
-  
-}
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-date
-{
-
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-date{
     gap:8px!important;
     padding:8px!important;
-  
-}
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-date-copy strong
-{
-
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-date-copy strong{
     font-size:11px!important;
-  
-}
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-footer
-{
-
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-footer{
     flex-wrap:wrap!important;
     justify-content:flex-start!important;
     gap:5px 10px!important;
     padding:8px 10px!important;
     font-size:7px!important;
     line-height:1.4!important;
-  
-}
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-copy
-{
-
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-copy{
     margin-top:13px!important;
-  
+  }
 }
-
-}
-@media(max-width:380px) {
-
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-status
-{
-
+@media(max-width:380px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-status{
     font-size:9px!important;
     padding:6px 8px!important;
-  
-}
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-overline
-{
-
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-overline{
     font-size:7px!important;
-  
-}
-
+  }
 }
 
 /* Key dates: unmistakable amber/ochre identity, readable on desktop and mobile. */
@@ -242,8 +160,30 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-type
 
 
 /* Phone layout: stacked cards, larger date labels, no narrow clipped columns. */
-
-
+@media(max-width:760px){
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+}
+@media(max-width:420px){
+  
+  
+  
+  
+  
+  
+}
 
 
 /* Keep the "Tvoj izazov. Jasno isplaniran." heading white on desktop and mobile. */
