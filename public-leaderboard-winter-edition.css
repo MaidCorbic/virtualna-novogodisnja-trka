@@ -2210,3 +2210,40 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-ta
   text-align: center !important;
   vertical-align: middle !important;
 }
+
+
+/* Desktop: keep all seven public ranking fields inside the available table viewport. */
+@media(min-width:761px){
+  html body #poredak .leaderboard-table-wrap{
+    width:100%!important;
+    max-width:100%!important;
+    overflow-x:hidden!important;
+  }
+  html body #poredak .leaderboard-table{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    table-layout:fixed!important;
+  }
+  html body #poredak .leaderboard-table th,
+  html body #poredak .leaderboard-table td{
+    box-sizing:border-box!important;
+    min-width:0!important;
+    max-width:none!important;
+    overflow-wrap:anywhere!important;
+  }
+  html body #poredak .leaderboard-table th:nth-child(1),
+  html body #poredak .leaderboard-table td:nth-child(1){width:6%!important;}
+  html body #poredak .leaderboard-table th:nth-child(2),
+  html body #poredak .leaderboard-table td:nth-child(2){width:32%!important;min-width:285px!important;}
+  html body #poredak .leaderboard-table th:nth-child(3),
+  html body #poredak .leaderboard-table td:nth-child(3){width:16%!important;}
+  html body #poredak .leaderboard-table th:nth-child(4),
+  html body #poredak .leaderboard-table td:nth-child(4){width:10%!important;}
+  html body #poredak .leaderboard-table th:nth-child(5),
+  html body #poredak .leaderboard-table td:nth-child(5){width:14%!important;}
+  html body #poredak .leaderboard-table th:nth-child(6),
+  html body #poredak .leaderboard-table td:nth-child(6){width:9%!important;}
+  html body #poredak .leaderboard-table th:nth-child(7),
+  html body #poredak .leaderboard-table td:nth-child(7){width:13%!important;}
+}
