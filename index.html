@@ -2810,7 +2810,7 @@ html body #prijavi-problem.issue-report-section{
       </button>
       <nav id="glavna-navigacija" aria-label="Glavna navigacija">
         <div class="nav-mobile-group nav-group-explore">
-          <span class="nav-mobile-heading" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">ISTRAŽI</span>
+          <span class="nav-mobile-heading" tabindex="0" aria-haspopup="true" aria-expanded="false">ISTRAŽI</span>
           <a href="#pocetak">Početna</a>
           <a href="#ucesce">Učešće</a>
           <a href="#aktivnosti">Aktivnosti</a>
@@ -4624,6 +4624,13 @@ html body #prijavi-problem.issue-report-section{
   if (!nav) return;
   const groups = [...nav.querySelectorAll(".nav-mobile-group:not(.nav-group-settings)")];
   const desktop = () => window.matchMedia("(min-width: 761px)").matches;
+  const syncSemantics = () => groups.forEach(group => {
+    const trigger = group.querySelector(".nav-mobile-heading");
+    if (!trigger) return;
+    if (desktop()) trigger.setAttribute("role","button");
+    else trigger.removeAttribute("role");
+  });
+  syncSemantics();
   const closeGroups = (except) => groups.forEach(group => {
     if (group === except) return;
     group.classList.remove("is-open");
@@ -4663,7 +4670,7 @@ html body #prijavi-problem.issue-report-section{
   document.addEventListener("keydown",event => {
     if (event.key === "Escape") closeGroups();
   });
-  window.addEventListener("resize",() => { if (!desktop()) closeGroups(); },{passive:true});
+  window.addEventListener("resize",() => { syncSemantics(); if (!desktop()) closeGroups(); },{passive:true});
 })();
 </script>
 
