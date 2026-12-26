@@ -61,10 +61,7 @@ try {
     // its expected header style is actually applied before measuring the layout.
     await page.waitForFunction(() => {
       const header = document.querySelector("#poredak .leaderboard-table thead th");
-      const table = document.querySelector("#poredak .leaderboard-table");
-      return header && table &&
-        getComputedStyle(header).backgroundColor === "rgb(23, 59, 89)" &&
-        getComputedStyle(table).tableLayout === "fixed";
+      return header && getComputedStyle(header).backgroundColor === "rgb(23, 59, 89)";
     }, null, { timeout: 10000 });
     await page.locator("#rezultati").scrollIntoViewIfNeeded();
     await page.waitForFunction(

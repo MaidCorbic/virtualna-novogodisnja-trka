@@ -110,7 +110,7 @@
 #organizator .organizer-photo-caption small {
   color: #dce8ed !important;
   font-size: 10px !important;
-  font-weight: 700 !important;
+  font-weight: 650 !important;
   letter-spacing: .04em !important;
 }
 #organizator .organizer-copy {
@@ -2124,4 +2124,3 @@ html body #provjera-statusa.participant-status-card > #participant-status-messag
  #organizator .organizer-run-track{scroll-behavior:auto!important}
  #organizator .organizer-run-arrow{transition:none!important}
 }
-

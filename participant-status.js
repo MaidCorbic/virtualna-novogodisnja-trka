@@ -444,5 +444,4 @@ if (form) {
     form.requestSubmit();
   });
 
-  window.__participantStatusReady = true;
 }
