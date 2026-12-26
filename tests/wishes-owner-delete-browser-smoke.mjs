@@ -112,6 +112,7 @@ try {
     await page.addInitScript(value => {
       localStorage.setItem("vnt27-whats-new-seen-v1", "1");
       window.raceParticipantChatSession = value;
+      sessionStorage.setItem("vnt27-participant-session", JSON.stringify(value));
     }, participant);
     await page.route("**/rest/v1/rpc/**", async route => {
       const name = new URL(route.request().url()).pathname.split("/").pop();
