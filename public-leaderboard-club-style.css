@@ -239,3 +239,51 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-ta
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
 }
+
+
+/* Mobile: remove the blue tap/pressed flash from the entire public leaderboard. */
+@media (hover:none), (pointer:coarse) {
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard * {
+    -webkit-tap-highlight-color:transparent!important;
+  }
+
+  /* Keep each row's normal palette while it is touched; no blue pressed state. */
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr:active td,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr:focus td,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr:focus-within td,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:active,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:focus,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:focus-within {
+    background:linear-gradient(110deg,rgba(17,39,69,.98),rgba(25,57,91,.96))!important;
+    color:#f5f7fb!important;
+    -webkit-text-fill-color:#f5f7fb!important;
+    outline:none!important;
+    box-shadow:none!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr:nth-child(3n+2):active td,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr:nth-child(3n+2):focus td,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr:nth-child(3n+2):focus-within td {
+    background:linear-gradient(110deg,rgba(21,51,82,.98),rgba(29,73,111,.96))!important;
+  }
+
+  /* No blue flash or blue focus fill on controls either. */
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-option:active,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-option:focus,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-option:focus-visible {
+    outline:none!important;
+    box-shadow:none!important;
+    background:rgba(255,255,255,.07)!important;
+    color:#f4f6fa!important;
+    -webkit-text-fill-color:#f4f6fa!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-option.is-active,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-option[aria-pressed="true"] {
+    background:linear-gradient(135deg,#ffd18a,#e6a94f)!important;
+    color:#142b49!important;
+    -webkit-text-fill-color:#142b49!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard :focus {
+    outline:none!important;
+  }
+}
