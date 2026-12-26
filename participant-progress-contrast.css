@@ -1026,3 +1026,13 @@ html body #glavni-sadrzaj #provjera-statusa .participant-selected-name:not([hidd
     transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease!important;
   }
 }
+
+
+/* Keep the public participant search field readable above legacy theme overrides. */
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form input[name="participant_search"] {
+  color:#15364d!important;
+  -webkit-text-fill-color:#15364d!important;
+  background:#f8fbfd!important;
+  background-color:#f8fbfd!important;
+  caret-color:#167c8c!important;
+}
