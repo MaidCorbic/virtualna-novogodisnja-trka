@@ -890,3 +890,21 @@ html.race-temporary-lock-active body {
   border-color: #d7ff73 !important;
   color: #d7ff73 !important;
 }
+
+
+@media(max-width:760px){
+  #prijavi-problem .issue-report-copy,
+  #prijavi-problem .issue-report-card,
+  #prijavi-problem #issue-report-form,
+  #prijavi-problem #issue-report-form .contact-field,
+  #prijavi-problem #issue-report-form .problem-description-field,
+  #prijavi-problem #issue-report-form .problem-attachment-field{
+    box-sizing:border-box!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  #prijavi-problem .issue-report-card,
+  #prijavi-problem #issue-report-form{
+    width:100%!important;
+  }
+}
