@@ -1283,6 +1283,10 @@ async function inspectAuxiliary(route, selector) {
   });
   const response = await page.goto(new URL(route, base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
   assert.ok(response && response.ok(), `${route}: page response`);
+  if (await page.locator(selector).count() === 0) {
+    console.log("AUX_SELECTOR_MISSING", route, page.url(), await page.title(),
+      (await page.locator("body").innerText()).slice(0, 240));
+  }
   await page.locator(selector).waitFor({ state: "attached", timeout: 10000 });
   await page.waitForTimeout(500);
   assert.equal(await page.locator(selector).count(), 1, `${route}: expected primary form`);
