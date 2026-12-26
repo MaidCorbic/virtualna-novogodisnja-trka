@@ -1,10 +1,11 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const allowedOrigin = "https://maidcorbic.github.io";
+const allowedOrigins = new Set([allowedOrigin, "https://virtualna-novogodisnja-trka.vercel.app"]);
 const maxBodyBytes = 8 * 1024;
 
 const corsHeaders = {
-  "Access-Control-Allow-Origin": allowedOrigin,
+  "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Vary": "Origin"
@@ -41,10 +42,10 @@ function validRating(value: unknown): value is number {
 Deno.serve(async (request: Request) => {
   const origin = request.headers.get("origin");
   if (request.method === "OPTIONS") {
-    if (origin !== allowedOrigin) return new Response("Forbidden", { status: 403 });
+    if (!allowedOrigins.has(origin || "")) return new Response("Forbidden", { status: 403 });
     return new Response("ok", { headers: corsHeaders });
   }
-  if (origin !== allowedOrigin) return json(403, { error: "Nedozvoljen izvor zahtjeva." });
+  if (!allowedOrigins.has(origin || "")) return json(403, { error: "Nedozvoljen izvor zahtjeva." });
   if (request.method !== "POST") return json(405, { error: "Metoda nije dozvoljena." });
 
   const declaredLength = Number(request.headers.get("content-length") || 0);
