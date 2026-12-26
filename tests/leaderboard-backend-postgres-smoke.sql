@@ -43,6 +43,7 @@ $function$;
 
 \i supabase/migrations/20261223100000_leaderboard_periods_and_rare_badges.sql
 \i supabase/migrations/20261226130000_public_leaderboard_participant_age.sql
+\i supabase/migrations/20261226160000_public_leaderboard_fast_query.sql
 
 insert into public.event_control_settings (id, event_start_date, event_end_date)
 values (true, date '2026-11-01', date '2027-01-15');
