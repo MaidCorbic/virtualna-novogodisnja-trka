@@ -170,8 +170,8 @@
 @media (min-width:761px) {
   html body header.site-header .header-inner {
     display:grid!important;
-    grid-template-columns:minmax(0,1fr) auto auto!important;
-    grid-template-areas:"brand utilities actions"!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,auto) auto!important;
+    grid-template-areas:"brand navigation actions"!important;
     align-items:center!important;
     justify-content:space-between!important;
     gap:24px!important;
@@ -186,10 +186,10 @@
   html body header.site-header .brand-edition-mark,
   html body header.site-header .brand-edition-separator,
   html body header.site-header #glavna-navigacija>.nav-group-settings {
-    grid-area:utilities!important;
+    grid-area:auto!important;
     display:flex!important;
     align-items:center!important;
-    justify-self:end!important;
+    justify-self:auto!important;
     margin:0!important;
   }
   html body header.site-header #glavna-navigacija>.nav-group-settings>.nav-mobile-heading,
@@ -236,4 +236,38 @@
     padding-block:7px!important;
   }
   html body header.site-header .desktop-header-actions {gap:8px!important}
+}
+
+
+/* Restore the three primary desktop navigation groups; keep the utility rail limited to accessibility. */
+@media (min-width:761px) {
+  html body header.site-header #glavna-navigacija {
+    grid-area:navigation!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:clamp(8px,1.15vw,18px)!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-mobile-group.nav-group-explore,
+  html body header.site-header #glavna-navigacija>.nav-mobile-group.nav-group-participant {
+    display:flex!important;
+    align-items:center!important;
+    flex:0 1 auto!important;
+    min-width:0!important;
+    width:auto!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-mobile-group.nav-group-settings {
+    display:flex!important;
+    align-items:center!important;
+    flex:0 0 auto!important;
+    grid-area:auto!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-mobile-group.nav-group-support {
+    display:none!important;
+  }
 }
