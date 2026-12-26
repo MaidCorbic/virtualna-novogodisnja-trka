@@ -920,6 +920,7 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review[data-sta
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-remove{min-height:40px!important;font-size:10px!important}
 }
 @media(max-width:360px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review::before{width:100px!important;height:100px!important;right:0!important}
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__heading h3{font-size:16px!important}
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__heading p{font-size:10px!important}
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview,
