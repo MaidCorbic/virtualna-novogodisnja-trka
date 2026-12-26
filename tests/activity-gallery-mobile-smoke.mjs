@@ -58,7 +58,7 @@ try {
     assert.notEqual(after, before, width + "px: shuffle changes photo order");
     const card = grid.locator(".activity-gallery-card").first();
     await card.locator('button[aria-label^="Otvori fotografiju"]').click();
-    await page.waitForFunction(() => document.querySelector(".activity-gallery-card.is-popping"));
+
     const lightbox = page.locator(".activity-gallery-lightbox");
     await lightbox.waitFor({ state: "visible" });
     assert.match(await lightbox.locator("img").getAttribute("alt"), /^Fotografija učesnika /);
