@@ -1,6 +1,10 @@
 /* Final desktop header authority — loaded after all page styles to prevent cascade overrides.
    Phone/tablet layout is deliberately excluded. */
 @media (min-width:761px) {
+  /* Palette JS adds data-palette after first paint. Its generic .site-header surface rule
+     otherwise wins the cascade and turns this masthead pale after load. */
+  html[data-palette] body header.site-header,
+  html[data-theme] body header.site-header,
   html body header.site-header {
     display:block!important; position:sticky!important; inset-block-start:0!important;
     z-index:1800!important; isolation:isolate!important; overflow:visible!important;
