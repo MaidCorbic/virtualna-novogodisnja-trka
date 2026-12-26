@@ -242,3 +242,57 @@ html body #glavni-sadrzaj .hero .hero-actions a.button.button-register-open:focu
 @media(prefers-reduced-motion:reduce){
   html body #glavni-sadrzaj .hero .hero-actions a.button.button-register-open{transition:none!important}
 }
+
+
+/* EXTENDED DEADLINE CTA — dedicated street-art mural button. */
+html body .countdown-section.extended-countdown-section .extended-countdown-shell
+.countdown-intro > a.extended-countdown-cta{
+  position:relative!important;isolation:isolate!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:12px!important;width:max-content!important;max-width:100%!important;
+  min-height:54px!important;margin:22px 0 0!important;padding:13px 22px!important;
+  border:2px solid #101827!important;border-radius:3px 14px 3px 14px!important;
+  background:linear-gradient(112deg,#d8ff3e 0%,#48dfd0 56%,#8bd5ff 100%)!important;
+  background-color:#d8ff3e!important;
+  color:#101827!important;-webkit-text-fill-color:#101827!important;
+  font:950 13px/1.25 Inter,system-ui,sans-serif!important;
+  letter-spacing:.07em!important;text-transform:uppercase!important;
+  text-decoration:none!important;text-shadow:none!important;
+  box-shadow:5px 5px 0 #ff6685,8px 8px 0 rgba(0,0,0,.28)!important;
+  transform:rotate(-1deg)!important;
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+html body .countdown-section.extended-countdown-section .extended-countdown-shell
+.countdown-intro > a.extended-countdown-cta span{
+  display:inline-grid!important;place-items:center!important;
+  width:25px!important;height:25px!important;flex:0 0 25px!important;
+  border:1px solid #101827!important;border-radius:2px 8px!important;
+  background:#101827!important;color:#d8ff3e!important;
+  -webkit-text-fill-color:#d8ff3e!important;font-size:19px!important;line-height:1!important;
+}
+html body .countdown-section.extended-countdown-section .extended-countdown-shell
+.countdown-intro > a.extended-countdown-cta:hover{
+  background:linear-gradient(112deg,#eaff8a 0%,#78f4e7 56%,#a4ddff 100%)!important;
+  color:#101827!important;-webkit-text-fill-color:#101827!important;
+  transform:translateY(-2px) rotate(0)!important;
+  box-shadow:7px 7px 0 #ff6685,10px 10px 0 rgba(0,0,0,.28)!important;
+}
+html body .countdown-section.extended-countdown-section .countdown-intro
+>a.extended-countdown-cta:focus-visible{
+  outline:3px solid #d8ff3e!important;outline-offset:5px!important;
+}
+@media(max-width:760px){
+  html body .countdown-section.extended-countdown-section .extended-countdown-shell
+  .countdown-intro > a.extended-countdown-cta{
+    display:flex!important;width:100%!important;min-height:56px!important;
+    margin-top:17px!important;padding:14px 16px!important;
+    font-size:13px!important;letter-spacing:.055em!important;
+    box-shadow:4px 4px 0 #ff6685,6px 6px 0 rgba(0,0,0,.25)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body .countdown-section.extended-countdown-section .extended-countdown-cta{
+    transition:none!important;
+  }
+}
