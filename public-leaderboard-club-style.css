@@ -199,3 +199,43 @@ html body #poredak.public-leaderboard .leaderboard-table tbody tr td:nth-child(2
   -webkit-text-fill-color:#fff!important;
   opacity:1!important;
 }
+
+
+/* MOBILE TAP / ACTIVE ROW FIX — blue pressed row always keeps readable white text. */
+@media (hover:none), (pointer:coarse) {
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr:active td,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr:focus td,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr:focus-within td,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:active,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:focus,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:focus-within {
+    background:#286ba8!important;
+    background-image:linear-gradient(110deg,#286ba8,#174d7d)!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    text-decoration:none!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr:active td *,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr:focus td *,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr:focus-within td *,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:active *,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:focus *,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:focus-within * {
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    text-decoration:none!important;
+    text-decoration-line:none!important;
+    opacity:1!important;
+    text-shadow:0 1px 2px rgba(0,0,0,.45)!important;
+  }
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr:active,
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr:focus-within {
+  outline:2px solid #8fc8ff!important;
+  outline-offset:1px!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr:active td:first-child,
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr:focus-within td:first-child {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
