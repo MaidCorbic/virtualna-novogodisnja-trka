@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10283e">
+<title>Rezervni javni poredak · Virtualna novogodišnja trka</title>
+<style>
+:root{color-scheme:light;--navy:#10283e;--teal:#126f70;--lime:#c7f34a;--pink:#ff6e9e;--ink:#1c2b3a;--muted:#637587;--line:#dce6e8;--paper:#f5f8f6}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f5f8f6,#eaf4ef);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+header{padding:28px 18px;background:linear-gradient(120deg,#10283e,#126f70);color:#fff;border-bottom:5px solid var(--lime)}
+.wrap{width:min(1100px,calc(100% - 28px));margin:auto}h1{margin:0;font-size:clamp(25px,5vw,38px);line-height:1.1}header p{margin:9px 0 0;color:#d8edf0}
+main{padding:22px 0 48px}.notice{padding:13px 15px;border:1px solid #b8d6c8;border-left:5px solid #16845f;border-radius:10px;background:#fff;margin-bottom:16px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.toolbar button,.file-label{border:0;border-radius:10px;padding:12px 15px;background:var(--navy);color:#fff;font-weight:800;cursor:pointer}.toolbar button.primary{background:linear-gradient(110deg,#126f70,#17445b);box-shadow:3px 3px 0 var(--lime)}.toolbar button:disabled{opacity:.6;cursor:wait}.file-label{background:#e8f0f2;color:var(--navy);border:1px solid #c6d7dc}.file-label input{position:absolute;width:1px;height:1px;opacity:0}
+.status{color:var(--muted);font-size:13px;margin:8px 0 14px}.stats{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:130px}.stat strong{display:block;font-size:23px;color:var(--teal)}.stat span{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.controls input{flex:1;min-width:220px;border:1px solid #cbd8dc;border-radius:10px;padding:12px;font:inherit;background:#fff}
+.table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px #163b4a12}.table{border-collapse:collapse;width:100%;min-width:760px}.table th,.table td{padding:12px 13px;border-bottom:1px solid #e7edef;text-align:left;white-space:nowrap}.table th{background:#eaf3ef;color:#29485a;font-size:11px;text-transform:uppercase;letter-spacing:.05em}.table tbody tr:nth-child(even){background:#f7faf8}.rank{font-weight:900;color:#126f70}.name{font-weight:800}.tag{display:inline-block;border-radius:999px;padding:3px 8px;background:#e1f6eb;color:#08764f;font-size:10px;font-weight:900}.empty{padding:25px;text-align:center;color:var(--muted)}
+.clubs{margin-top:24px;background:#14283d;color:#fff;border-radius:14px;padding:18px}.clubs h2{margin:0 0 12px;font-size:22px}.clubs ol{margin:0;padding-left:24px}.clubs li{padding:6px 0;color:#d9f57a}.clubs strong{color:#fff}.foot{font-size:12px;color:var(--muted);margin-top:18px}
+@media(max-width:600px){header{padding:22px 14px}.wrap{width:calc(100% - 20px)}.toolbar>*{width:100%;text-align:center}.stat{flex:1}.table th,.table td{padding:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Rezervni javni poredak</h1><p>Virtualna novogodišnja trka · Tuzla 2026/2027</p></div></header>
+<main class="wrap">
+<div class="notice"><strong>Rezervni prikaz.</strong> Ova stranica može prikazati posljednju sačuvanu kopiju poretka i bez veze sa Supabaseom. Podaci u kopiji važe do vremena kada je napravljena.</div>
+<div class="toolbar">
+<button class="primary" id="fetch-live">Preuzmi aktuelne podatke iz Supabasea</button>
+<button id="download-json">Preuzmi JSON kopiju</button>
+<button id="download-csv">Preuzmi CSV tabelu</button>
+<label class="file-label">Učitaj rezervnu kopiju<input id="upload-json" type="file" accept=".json,application/json"></label>
+</div>
+<p class="status" id="status" role="status" aria-live="polite">Učitavanje posljednje rezervne kopije…</p>
+<div class="stats">
+<div class="stat"><strong id="count">0</strong><span>Učesnika</span></div>
+<div class="stat"><strong id="finishers">0</strong><span>Finishers (4+ km)</span></div>
+<div class="stat"><strong id="km-total">0</strong><span>Ukupno km</span></div>
+</div>
+<div class="controls"><input id="search" type="search" placeholder="Pretraži ime, startni broj ili klub…" aria-label="Pretraži poredak"></div>
+<div class="table-wrap"><table class="table"><thead><tr><th>#</th><th>Učesnik</th><th>Startni broj</th><th>Aktivnosti</th><th>Odobreni km</th><th>Godine</th><th>Pace</th><th>Klub</th><th>Status</th></tr></thead><tbody id="rows"><tr><td colspan="9" class="empty">Rezervna kopija još nije učitana.</td></tr></tbody></table></div>
+<section class="clubs"><h2>Najbrojniji klubovi · TOP 5</h2><ol id="club-list"><li>Klubovi će biti prikazani nakon učitavanja podataka.</li></ol></section>
+<p class="foot" id="snapshot-meta">Kopija nije učitana.</p>
+</main>
+<script type="module">
+const SUPABASE_URL="https://cuuroeapokapqdxclxku.supabase.co";
+const SUPABASE_KEY="sb_publishable_5n8by1Vhfq3kPkHxKbTDng_A4uxHQ6O";
+const $=id=>document.getElementById(id);
+let snapshot={schema_version:1,generated_at:null,source:"empty",rankings:[],clubs:[]};
+let visibleRows=[];
+const number=(v,d=2)=>new Intl.NumberFormat("bs-BA",{maximumFractionDigits:d}).format(Number(v)||0);
+const escapeCsv=v=>'"'+String(v??"").replaceAll('"','""')+'"';
+function pace(v){if(v==null||!Number.isFinite(Number(v)))return "—";const n=Math.round(Number(v));return Math.floor(n/60)+":"+String(n%60).padStart(2,"0");}
+function render(){
+ const q=$("search").value.trim().toLocaleLowerCase("bs-BA");
+ visibleRows=snapshot.rankings.filter(r=>[r.display_name,r.bib_number,r.club_name].some(v=>String(v??"").toLocaleLowerCase("bs-BA").includes(q)));
+ $("count").textContent=number(snapshot.rankings.length,0);
+ $("finishers").textContent=number(snapshot.rankings.filter(r=>Number(r.total_km)>=4).length,0);
+ $("km-total").textContent=number(snapshot.rankings.reduce((s,r)=>s+(Number(r.total_km)||0),0));
+ const body=$("rows");body.replaceChildren();
+ if(!visibleRows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=9;td.className="empty";td.textContent=snapshot.rankings.length?"Nema rezultata za ovu pretragu.":"Rezervna kopija još ne sadrži podatke.";tr.append(td);body.append(tr);}
+ visibleRows.forEach(r=>{const tr=document.createElement("tr");const vals=[r.rank_no,r.display_name||"Učesnik",r.bib_number??"—",r.activity_count??0,number(r.total_km),r.age??"—",pace(r.average_pace_seconds_per_km),r.club_name||"—"];
+ vals.forEach((v,i)=>{const td=document.createElement("td");td.textContent=String(v);if(i===0)td.className="rank";if(i===1)td.className="name";tr.append(td);});
+ const td=document.createElement("td");if(Number(r.total_km)>=4){const tag=document.createElement("span");tag.className="tag";tag.textContent="FINISHER";td.append(tag);}else td.textContent="U toku";tr.append(td);body.append(tr);});
+ const clubs=$("club-list");clubs.replaceChildren();
+ if(!snapshot.clubs.length){const li=document.createElement("li");li.textContent="Klubovi nisu dostupni u ovoj kopiji.";clubs.append(li);}
+ snapshot.clubs.forEach(c=>{const li=document.createElement("li");const strong=document.createElement("strong");strong.textContent=c.club_name+" · "+number(c.participant_count,0)+" članova · "+number(c.approved_km)+" km";li.append(strong);clubs.append(li);});
+ $("snapshot-meta").textContent=snapshot.generated_at?"Posljednje ažuriranje kopije: "+new Date(snapshot.generated_at).toLocaleString("bs-BA")+" · Izvor: "+snapshot.source:"Nema datuma kopije.";
+}
+function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+async function rpc(name,args){const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/"+name,{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(args)});if(!response.ok)throw new Error(name+" nije dostupan (HTTP "+response.status+").");return response.json();}
+async function loadLive(){
+ const button=$("fetch-live");button.disabled=true;$("status").textContent="Preuzimanje javno dostupnih podataka…";
+ try{
+  const rankings=[];let offset=0,total=null;
+  while(total===null||offset<total){const batch=await rpc("get_public_rankings",{p_sort_by:"km",p_limit:50,p_offset:offset,p_period:"all"});if(!Array.isArray(batch))throw new Error("Neispravan odgovor poretka.");if(batch.length&&total===null)total=Number(batch[0].total_count)||batch.length;rankings.push(...batch);if(batch.length<50)break;offset+=batch.length;if(offset>10000)throw new Error("Previše zapisa za sigurnu kopiju.");}
+  const clubs=await rpc("get_public_club_leaderboard",{});
+  if(!Array.isArray(clubs))throw new Error("Neispravan odgovor klupske statistike.");
+  snapshot={schema_version:1,generated_at:new Date().toISOString(),source:"Supabase javne RPC funkcije",rankings,clubs};
+  render();$("status").textContent="Uspješno preuzeto "+rankings.length+" javnih zapisa. Preuzmi JSON kopiju i sačuvaj je kao rezervu.";
+ }catch(e){$("status").textContent="Nije moguće preuzeti aktuelne podatke: "+e.message+". Prikazujemo posljednju učitanu kopiju."; }
+ finally{button.disabled=false;}
+}
+$("fetch-live").addEventListener("click",loadLive);
+$("download-json").addEventListener("click",()=>{if(!snapshot.rankings.length){$("status").textContent="Nema podataka za izvoz.";return;}download("rezervni-poredak-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(snapshot,null,2),"application/json");});
+$("download-csv").addEventListener("click",()=>{if(!snapshot.rankings.length){$("status").textContent="Nema podataka za izvoz.";return;}const cols=["rank_no","display_name","bib_number","activity_count","total_km","age","average_pace_seconds_per_km","club_name"];const lines=[cols.map(escapeCsv).join(","),...snapshot.rankings.map(r=>cols.map(k=>escapeCsv(r[k])).join(","))];download("rezervni-poredak-"+new Date().toISOString().slice(0,10)+".csv","\ufeff"+lines.join("\r\n"),"text/csv;charset=utf-8");});
+$("upload-json").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.schema_version!==1||!Array.isArray(data.rankings)||!Array.isArray(data.clubs))throw new Error("Format kopije nije podržan.");snapshot=data;render();$("status").textContent="Učitana kopija iz fajla: "+file.name;}catch(err){$("status").textContent="Ne mogu učitati fajl: "+err.message;}e.target.value="";});
+$("search").addEventListener("input",render);
+async function loadHostedSnapshot(){try{const response=await fetch("./rezervni-poredak.json",{cache:"no-store"});if(!response.ok)throw new Error("Snapshot nije dostupan.");const data=await response.json();if(data.schema_version===1&&Array.isArray(data.rankings)&&Array.isArray(data.clubs)){snapshot=data;render();$("status").textContent=snapshot.rankings.length?"Prikazana je posljednja objavljena rezervna kopija.":"Rezervna kopija je postavljena, ali još nije popunjena. Klikni na preuzimanje aktuelnih podataka.";}}catch(e){$("status").textContent="Nema objavljene JSON kopije. Možeš učitati lokalni JSON fajl."}}
+loadHostedSnapshot();
+</script>
+</body></html>
