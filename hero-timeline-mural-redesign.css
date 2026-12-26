@@ -184,3 +184,39 @@ html body #glavni-sadrzaj .hero .hero-timeline-list li p{
 @media(prefers-reduced-motion:reduce){
   html body #glavni-sadrzaj .hero .hero-actions .button{transition:none!important}
 }
+
+
+/* Hero location tag — Tuzla street-art lettering to match the mural identity. */
+html body #glavni-sadrzaj #pocetak .hero-copy .location-tag {
+  position:relative!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  padding:9px 15px 10px!important;
+  border:2px solid #101323!important;
+  border-radius:3px 12px 3px 12px!important;
+  background:linear-gradient(105deg,#d8ff3e 0 58%,#48dfd0 58% 100%)!important;
+  color:#101323!important;
+  -webkit-text-fill-color:#101323!important;
+  font-family:"Permanent Marker","Bangers",Impact,sans-serif!important;
+  font-size:clamp(11px,1vw,14px)!important;
+  font-weight:400!important;
+  line-height:1.2!important;
+  letter-spacing:.045em!important;
+  text-shadow:1px 1px 0 rgba(255,255,255,.55)!important;
+  box-shadow:4px 4px 0 #ff6685,7px 7px 0 rgba(16,19,35,.72)!important;
+  transform:rotate(-1.2deg)!important;
+}
+html body #glavni-sadrzaj #pocetak .hero-copy .location-tag .location-dot {
+  flex:0 0 9px!important;
+  width:9px!important;height:9px!important;
+  border:2px solid #101323!important;
+  background:#ff6685!important;
+  box-shadow:0 0 0 3px rgba(255,102,133,.18)!important;
+}
+@media(max-width:760px) {
+  html body #glavni-sadrzaj #pocetak .hero-copy .location-tag {
+    font-size:11px!important;
+    padding:8px 12px 9px!important;
+  }
+}

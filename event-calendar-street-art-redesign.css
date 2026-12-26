@@ -215,3 +215,59 @@ html body main#glavni-sadrzaj section#pocetak aside.hero-timeline .hero-timeline
  html body main#glavni-sadrzaj section#pocetak aside.hero-timeline .hero-timeline-list>li time{font-size:14px!important}
  html body main#glavni-sadrzaj section#pocetak aside.hero-timeline .hero-timeline-list>li p{font-size:13px!important}
 }
+
+
+/* White event-calendar surface with dark, high-contrast text. */
+html body #glavni-sadrzaj #event-calendar-grid.event-calendar-grid {
+  background:#fff!important;
+  border:2px solid #d9e2e8!important;
+  box-shadow:inset 0 0 0 3px rgba(16,35,51,.035),7px 7px 0 rgba(16,35,51,.16)!important;
+}
+html body #glavni-sadrzaj #event-calendar-grid .event-calendar-day,
+html body #glavni-sadrzaj #event-calendar-grid .event-calendar-day.has-challenge {
+  background:#fff!important;
+  color:#172536!important;
+  border:1px solid #d7e0e7!important;
+  border-top:4px solid #48bfb7!important;
+  box-shadow:0 2px 8px rgba(16,35,51,.08)!important;
+}
+html body #glavni-sadrzaj #event-calendar-grid .event-calendar-day time,
+html body #glavni-sadrzaj #event-calendar-grid .event-calendar-day.has-challenge time {
+  color:#536575!important;-webkit-text-fill-color:#536575!important;
+}
+html body #glavni-sadrzaj #event-calendar-grid .event-calendar-day strong,
+html body #glavni-sadrzaj #event-calendar-grid .event-calendar-day.has-challenge strong {
+  background:#f0f5f7!important;
+  color:#172536!important;-webkit-text-fill-color:#172536!important;
+  border:2px solid #48bfb7!important;
+  box-shadow:none!important;
+}
+html body #glavni-sadrzaj #event-calendar-grid .event-calendar-day > span {
+  color:#18394c!important;-webkit-text-fill-color:#18394c!important;
+}
+html body #glavni-sadrzaj #event-calendar-grid .event-calendar-day small {
+  color:#526474!important;-webkit-text-fill-color:#526474!important;
+}
+html body #glavni-sadrzaj #event-calendar-grid .event-calendar-day .calendar-rest {
+  color:#687987!important;-webkit-text-fill-color:#687987!important;
+}
+html body #glavni-sadrzaj #event-calendar-grid .event-calendar-day.has-challenge {
+  border-top:5px solid #c7d94a!important;
+  background:#fff!important;
+}
+html body #glavni-sadrzaj #event-calendar-grid .event-calendar-day:hover {
+  background:#f7fbfc!important;
+  border-color:#48bfb7!important;
+  transform:translateY(-2px)!important;
+}
+
+
+/* The requested white text applies to the calendar label, not the calendar tiles. */
+html body #glavni-sadrzaj #dnevni-izazovi .calendar-kicker {
+  background:transparent!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:0!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
