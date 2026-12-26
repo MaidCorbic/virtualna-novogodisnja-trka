@@ -89,3 +89,15 @@
 #ny27-experience .ny27-card-front{overflow:hidden}
 #ny27-experience .ny27-card-front .ny27-card-message{overflow-wrap:anywhere;word-break:normal}
 @media(max-width:760px){#ny27-experience .ny27-maker{width:100%;min-width:0}#ny27-experience .ny27-maker-controls{min-width:0}#ny27-experience .ny27-maker-controls textarea,#ny27-experience .ny27-maker-controls input,#ny27-experience .ny27-maker-controls select{width:100%;min-width:0}}
+
+
+/* Keep the maker heading green regardless of the hero headline palette. */
+#ny27-experience .ny27-maker-heading h3,
+#ny27-experience .ny27-maker-heading h3 * {
+  color: #d7ff00 !important;
+  -webkit-text-fill-color: #d7ff00 !important;
+}
+#ny27-experience .ny27-maker-heading .ny27-sticker {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
