@@ -171,7 +171,40 @@
         countLine.textContent = "Prikazano " + visible.length + " od " + rows.length + " aktivnosti.";
       };
 
-      history.insertBefore(summary, historyList);
+      const insight = document.createElement("section");
+      insight.className = "participant-mural-insights";
+      insight.setAttribute("aria-label", "Dodatni uvid u evidenciju aktivnosti");
+      const distances = rows.map(row => {
+        const match = (row.textContent || "").match(/(\\d+(?:[.,]\\d+)?)\\s*km\\b/i);
+        return match ? Number(match[1].replace(",", ".")) : 0;
+      }).filter(value => Number.isFinite(value) && value > 0);
+      const activityDays = new Set(rows.map(row =>
+        (row.querySelector("p")?.textContent || "").split("·")[0].trim()
+      ).filter(Boolean));
+      const insightItems = [
+        ["NAJDUŽA EVIDENTIRANA AKTIVNOST", distances.length
+          ? Math.max(...distances).toLocaleString("bs-BA", { maximumFractionDigits: 2 }) + " km"
+          : "—"],
+        ["DANI S EVIDENTIRANOM AKTIVNOŠĆU", String(activityDays.size)],
+        ["UKUPNO EVIDENCIJA", String(rows.length)]
+      ];
+      const insightHeading = document.createElement("h4");
+      insightHeading.textContent = "MURALNI UVIDI";
+      const insightGrid = document.createElement("div");
+      insightGrid.className = "participant-mural-insights__grid";
+      insightItems.forEach(([label, value]) => {
+        const item = document.createElement("article");
+        item.className = "participant-mural-insights__item";
+        const metric = document.createElement("strong");
+        metric.textContent = value;
+        const caption = document.createElement("span");
+        caption.textContent = label;
+        item.append(metric, caption);
+        insightGrid.append(item);
+      });
+      insight.append(insightHeading, insightGrid);
+
+      history.insertBefore(insight, historyList);
       history.insertBefore(toolbar, historyList);
       historyList.insertAdjacentElement("afterend", countLine);
       search.addEventListener("input", applyFilters);
