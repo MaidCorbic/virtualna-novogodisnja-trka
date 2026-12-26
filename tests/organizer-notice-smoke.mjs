@@ -13,7 +13,7 @@ try {
     "the report journal is no longer mounted as a homepage modal");
   assert.equal(await desktop.locator('script[src*="baric-notice.js"]').count(), 0,
     "the automatic notice script is not loaded on the homepage");
-  assert.equal(await desktop.locator('a[href="./changelog.html"]').count(), 2,
+  assert.equal(await desktop.locator('a[href^="./changelog.html"]').count(), 2,
     "the dedicated journal is linked from the main navigation and footer");
 
   const journal = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
