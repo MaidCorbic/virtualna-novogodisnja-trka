@@ -929,4 +929,4 @@ body:has(.site-header #glavna-navigacija.is-open) .wishes-launcher {
 
 
 /* Keep the floating wishes launcher above reveal/scroll section overlays. */
-#wishes-launcher{z-index:9999!important;pointer-events:auto!important}
+#wishes-launcher{position:fixed!important;z-index:2147483647!important;pointer-events:auto!important;isolation:isolate!important}
