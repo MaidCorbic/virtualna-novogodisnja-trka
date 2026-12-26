@@ -5,11 +5,22 @@ import { savePendingActivity, syncPendingActivities } from "./activity-offline-q
 
 const t = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
 
-// Retry device-saved submissions when the connection returns; request IDs make retries idempotent.
-const syncOfflineActivityQueue = async () => {
+// Only quick/manual entries sync automatically; evidence entries need fresh participant credentials.
+const syncOfflineActivityQueue = async ({ withCurrentCredentials = false } = {}) => {
   try {
-    const result = await syncPendingActivities(raceSupabase);
-    if (result.sent) window.dispatchEvent(new CustomEvent("activity-offline-queue-synced", { detail: result }));
+    const form = document.querySelector("#activity-submit-form");
+    const credentials = withCurrentCredentials && form ? {
+      participant_code: String(form.elements.namedItem("participant_code")?.value || "").trim().toUpperCase(),
+      access_token: String(form.elements.namedItem("access_token")?.value || "").trim(),
+      email_session_token: String(form.elements.namedItem("email_session_token")?.value || "").trim()
+    } : {};
+    const result = await syncPendingActivities(raceSupabase, credentials);
+    if (result.sent || result.remaining) window.dispatchEvent(new CustomEvent("activity-offline-queue-synced", { detail: result }));
+    const status = document.querySelector("#activity-offline-queue-status");
+    if (status) status.textContent = result.remaining
+      ? result.remaining + " sačuvanih prijava čeka slanje" + (result.needsAuth ? "; potvrdi identitet u obrascu pa pokreni slanje." : ".")
+      : "Nema prijava koje čekaju slanje.";
+    return result;
   } catch (error) { console.warn("Offline activity queue could not be checked.", error); }
 };
 window.addEventListener("online", syncOfflineActivityQueue);
@@ -29,6 +40,28 @@ if (form) {
   const result = document.querySelector("#activity-submit-result");
   const button = form.querySelector('button[type="submit"]');
   const buttonOriginalLabel = button?.textContent?.trim() || "POŠALJI AKTIVNOST";
+  const offlineQueuePanel = document.createElement("div");
+  offlineQueuePanel.className = "activity-offline-queue";
+  const offlineQueueStatus = document.createElement("p");
+  offlineQueueStatus.id = "activity-offline-queue-status";
+  offlineQueueStatus.setAttribute("role", "status");
+  offlineQueueStatus.setAttribute("aria-live", "polite");
+  offlineQueueStatus.textContent = "Provjeravamo sačuvane prijave…";
+  const offlineSyncButton = document.createElement("button");
+  offlineSyncButton.type = "button";
+  offlineSyncButton.id = "activity-offline-sync";
+  offlineSyncButton.className = "activity-submit-button";
+  offlineSyncButton.textContent = "POŠALJI SAČUVANE PRIJAVE";
+  offlineQueuePanel.append(offlineQueueStatus, offlineSyncButton);
+  message?.insertAdjacentElement("afterend", offlineQueuePanel);
+  offlineSyncButton.addEventListener("click", async () => {
+    if (!navigator.onLine) { offlineQueueStatus.textContent = "Nema internet veze. Prijave ostaju sačuvane na ovom uređaju."; return; }
+    offlineSyncButton.disabled = true;
+    offlineQueueStatus.textContent = "Provjeravamo identitet i šaljemo sačuvane prijave…";
+    await syncOfflineActivityQueue({ withCurrentCredentials: true });
+    offlineSyncButton.disabled = false;
+  });
+  void syncOfflineActivityQueue();
   const methodSelect = form.elements.namedItem("submission_method");
   const proofField = document.querySelector("#activity-proof-field");
   const proofInput = form.elements.namedItem("proof");
