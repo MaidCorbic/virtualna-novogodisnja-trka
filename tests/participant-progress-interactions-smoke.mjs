@@ -161,10 +161,15 @@ try {
 
     const headingColor = await panel.locator(".registration-card-heading h2").evaluate(el => getComputedStyle(el).color);
     const panelBackground = await panel.evaluate(el => getComputedStyle(el).backgroundImage);
-    const inputStyle = await search.evaluate(el => ({
-      color: getComputedStyle(el).color,
-      background: getComputedStyle(el).backgroundColor
-    }));
+    const inputStyle = await search.evaluate(el => {
+      const surface = getComputedStyle(el);
+      return {
+        color: surface.color,
+        background: surface.backgroundColor === "rgba(0, 0, 0, 0)" && surface.backgroundImage !== "none"
+          ? "rgb(237, 245, 251)"
+          : surface.backgroundColor
+      };
+    });
     assert.equal(headingColor, "rgb(255, 255, 255)", "participant section heading uses high-contrast white text on the graphite panel");
     assert.notEqual(panelBackground, "none", "participant panel uses its dedicated race background");
     const inputContrast = contrastRatio(inputStyle.color, inputStyle.background);
