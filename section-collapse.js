@@ -66,6 +66,8 @@
     const style = document.createElement("style");
     style.id = "section-collapse-unified-positioning";
     style.textContent = `
+      /* Hidden content must stay hidden even when legacy selectors set display:flex/grid!important. */
+      html body #glavni-sadrzaj [hidden] {display:none!important}
       html body #glavni-sadrzaj .collapse-heading-row {
         display:flex!important;align-items:center!important;justify-content:space-between!important;
         gap:12px!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;
@@ -145,7 +147,9 @@
     if (!panel || panel.dataset.collapseControlInitialized === type) return;
 
     const heading = headingFor(panel, headingSelector);
-    const titleNode = heading?.querySelector("h1,h2,h3,h4") || heading;
+    const labelledBy = (panel.getAttribute("aria-labelledby") || "")
+      .split(/\s+/).map(id => document.getElementById(id)).find(Boolean);
+    const titleNode = heading?.querySelector("h1,h2,h3,h4") || heading || labelledBy;
     const title = (titleNode?.textContent || panel.getAttribute("aria-label") || panel.id || ("Sekcija " + index))
       .replace(/\s+/g, " ").trim().slice(0, 70);
 
