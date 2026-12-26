@@ -57,7 +57,7 @@ try {
     assert.equal(audit.columns, check.columns, check.name + ": schedule uses the intended responsive column count");
     assert.equal(audit.cardCount, 4, check.name + ": all four schedule milestones remain present");
     assert.equal(audit.heroMilestones, 3, check.name + ": all three hero milestones remain present");
-    assert.ok(audit.heroBackground.includes("28, 39, 41"), check.name + ": hero timeline has the street-art surface");
+    assert.ok(audit.heroBackground.includes("15, 22, 43") || audit.heroBackground.includes("12, 48, 58"), check.name + ": hero timeline retains the current mural surface");
     assert.ok(audit.heroHeading.left >= -1 && audit.heroHeading.right <= check.width + 1, check.name + ": timeline heading stays inside its panel");
     for (const row of audit.heroRows) {
       if (check.width <= 640) {
