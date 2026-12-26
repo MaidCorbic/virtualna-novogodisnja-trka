@@ -87,7 +87,7 @@ try {
     page.on("pageerror", error => errors.push(error.message));
     await installRoutes(page);
     await page.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
-    await page.goto(base, { waitUntil: "domcontentloaded" });
+    await page.goto(base, { waitUntil: "load" });
     // Hide the floating assistant so it cannot intercept participant dashboard controls.
     await page.locator("#pingu-mascot").evaluate(el => {
       if (el) { el.hidden = true; el.style.display = "none"; el.setAttribute("aria-hidden", "true"); }
@@ -223,7 +223,7 @@ try {
   emptyPage.on("pageerror", error => emptyErrors.push(error.message));
   await installRoutes(emptyPage, true);
   await emptyPage.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
-  await emptyPage.goto(base, { waitUntil: "domcontentloaded" });
+  await emptyPage.goto(base, { waitUntil: "load" });
   // The homepage no longer mounts the report journal as a modal.
   await emptyPage.locator("#provjera-statusa").evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
   await emptyPage.locator("details.participant-legacy-login summary").click();
