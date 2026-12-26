@@ -45,9 +45,9 @@ try {
     await maker.waitFor({ state: "visible" });
     // Wait until the maker stylesheet has been applied before checking its palette.
     await page.waitForFunction(() => {
-      const link = [...document.querySelectorAll('link[rel="stylesheet"]')]
-        .find(item => item.href.includes("new-year-2027.css"));
-      return link && link.media !== "print";
+      const links = [...document.querySelectorAll('link[rel="stylesheet"]')];
+      const applied = name => links.some(item => item.href.includes(name) && item.media !== "print");
+      return applied("new-year-2027.css") && applied("site-responsive-final-cleanup.css");
     }, null, { timeout: 15000 });
     const headingColor = await maker.locator("h3").evaluate(node => getComputedStyle(node).color);
     const stickerColor = await maker.locator(".ny27-sticker").evaluate(node => getComputedStyle(node).color);
