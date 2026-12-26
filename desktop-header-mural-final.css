@@ -170,8 +170,8 @@
 @media (min-width:761px) {
   html body header.site-header .header-inner {
     display:grid!important;
-    grid-template-columns:minmax(0,1fr) auto!important;
-    grid-template-areas:"brand actions"!important;
+    grid-template-columns:auto minmax(0,1fr) auto!important;
+    grid-template-areas:"brand navigation actions"!important;
     align-items:center!important;
     justify-content:space-between!important;
     gap:24px!important;
@@ -186,7 +186,27 @@
   html body header.site-header .brand-edition-mark,
   html body header.site-header .brand-edition-separator,
   html body header.site-header #glavna-navigacija>.nav-group-settings {
+    grid-area:auto!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-self:auto!important;
+    margin:0!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-group-settings>.nav-mobile-heading,
+  html body header.site-header #glavna-navigacija>.nav-group-settings>.nav-admin,
+  html body header.site-header #glavna-navigacija>.nav-group-settings>.nav-tools>button:not(#nav-a11y-open-desktop),
+  html body header.site-header #glavna-navigacija>.nav-group-settings>.nav-tools>.language-picker {
     display:none!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-group-settings>.nav-tools {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-group-settings>.nav-tools>#nav-a11y-open-desktop {
+    display:inline-flex!important;
   }
   html body header.site-header .desktop-header-actions {
     grid-area:actions!important;
@@ -217,3 +237,41 @@
   }
   html body header.site-header .desktop-header-actions {gap:8px!important}
 }
+
+
+/* Restore the three primary desktop navigation groups; keep the utility rail limited to accessibility. */
+@media (min-width:761px) {
+  html body header.site-header #glavna-navigacija {
+    grid-area:navigation!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:clamp(8px,1.15vw,18px)!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-mobile-group.nav-group-explore,
+  html body header.site-header #glavna-navigacija>.nav-mobile-group.nav-group-participant {
+    display:flex!important;
+    align-items:center!important;
+    flex:0 1 auto!important;
+    min-width:0!important;
+    width:auto!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-mobile-group.nav-group-settings {
+    display:flex!important;
+    align-items:center!important;
+    flex:0 0 auto!important;
+    grid-area:auto!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-mobile-group.nav-group-support {
+    display:none!important;
+  }
+}
+
+
+/* Keep the live event status visually emphasized in the compact header. */
+html body #event-countdown #event-status{font-weight:700!important}

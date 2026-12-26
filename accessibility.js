@@ -59,4 +59,5 @@ document.addEventListener("keydown",event=>{
  if(event.shiftKey&&(document.activeElement===first||document.activeElement===panel)){event.preventDefault();last.focus();}
  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
 });
+window.__a11yPanelReady = true;
 })();

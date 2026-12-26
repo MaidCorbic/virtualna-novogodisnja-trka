@@ -15,11 +15,17 @@ const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage({ deviceScaleFactor: 1 });
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto(new URL("admin-redesign-prototype.html", baseUrl).toString(), { waitUntil: "networkidle" });
+  await page.goto(new URL("admin.html", baseUrl).toString(), { waitUntil: "networkidle" });
+  await page.evaluate(() => {
+    const login = document.querySelector("#login-panel");
+    const dashboard = document.querySelector("#dashboard");
+    if (login) login.hidden = true;
+    if (dashboard) dashboard.hidden = false;
+  });
 
-  assert.match(await page.title(), /Prototip admin panela/);
+  assert.match(await page.title(), /Administracija/);
   assert.equal(await page.locator(".dashboard-heading h1").textContent().then(text => text.replace(/\s+/g, " ").trim()), "Pregled događaja.");
-  assert.equal(await page.locator(".stat-card").count(), 11, "All 11 KPI cards should be present");
+  assert.equal(await page.locator(".stat-card").count(), 12, "All 12 KPI cards should be present");
 
   const desktopColumns = await page.locator(".stats-grid").evaluate(node =>
     getComputedStyle(node).gridTemplateColumns.trim().split(/\s+/).length

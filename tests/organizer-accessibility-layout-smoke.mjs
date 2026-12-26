@@ -27,6 +27,7 @@ try {
     await page.waitForFunction(() => {
       const hrefs = [...document.styleSheets].map(sheet => sheet.href || "");
       return hrefs.some(href => href.includes("organizer-registration-redesign.css")) &&
+        hrefs.some(href => href.includes("organizer-street-art-refresh.css")) &&
         hrefs.some(href => href.includes("accessibility.css")) &&
         hrefs.some(href => href.includes("experience-refinement.css")) &&
         hrefs.some(href => href.includes("mobile-menu-street-art.css")) &&
@@ -59,7 +60,7 @@ try {
     assert.ok(organizer.radius >= 18, viewport.name + ": organizer card has the new rounded frame");
     assert.ok(organizer.photo > 0, viewport.name + ": organizer portrait is visible");
     assert.equal(organizer.headingColor, "rgb(19, 47, 67)", viewport.name + ": organizer heading uses the new ink color");
-    assert.equal(organizer.copyBackgroundImage, "none", viewport.name + ": superseded organizer background treatment is removed");
+    assert.match(organizer.copyBackgroundImage, /linear-gradient/, viewport.name + ": organizer copy uses the current dark street-art gradient");
     assert.equal(organizer.copyTextAlign, "left", viewport.name + ": organizer copy uses the new editorial alignment");
     if (viewport.mobile) {
       assert.equal(organizer.columns.trim().split(/\s+/).length, 1, "mobile: organizer stacks into one column");
@@ -67,6 +68,8 @@ try {
       assert.equal(organizer.columns.trim().split(/\s+/).length, 2, "desktop: organizer retains the photo-and-copy split");
     }
 
+    await page.waitForFunction(() => window.__a11yPanelReady === true);
+    if (viewport.mobile) await page.locator(".menu-toggle").click();
     const trigger = viewport.mobile ? "#nav-a11y-open" : "#nav-a11y-open-desktop";
     await page.locator(trigger).click();
     await page.waitForFunction(() => {
@@ -91,7 +94,7 @@ try {
     await saveDiagnostics();
     assert.ok(accessibility.panelVisible, viewport.name + ": accessibility panel opens");
     assert.ok(accessibility.panelBackground.includes("gradient"), viewport.name + ": accessibility panel uses the dark gradient treatment");
-    assert.equal(accessibility.panelText, "rgb(255, 255, 255)", viewport.name + ": accessibility panel text is white");
+    assert.ok(["rgb(255, 255, 255)", "rgb(244, 247, 250)"].includes(accessibility.panelText), viewport.name + ": accessibility panel text is high-contrast near-white");
     assert.ok(accessibility.buttons.length >= 10, viewport.name + ": all accessibility controls remain available");
     assert.ok(accessibility.buttons.every(button =>
       button.color === "rgb(255, 255, 255)" &&

@@ -6,6 +6,9 @@ const legacyForm = document.querySelector("#participant-status-form");
 
 if (form && legacyForm) {
   const search = form.elements.namedItem("participant_search");
+  search?.style.setProperty("color", "#15364d", "important");
+  search?.style.setProperty("-webkit-text-fill-color", "#15364d", "important");
+  search?.style.setProperty("background-color", "#f8fbfd", "important");
   const results = form.querySelector("[data-directory-results]");
   const selectedView = form.querySelector("[data-selected-participant]");
   const email = form.elements.namedItem("participant_email");
@@ -848,11 +851,15 @@ if (form && legacyForm) {
         option.setAttribute("aria-selected", "false");
         option.type = "button";
         option.className = "participant-directory-option";
+        option.style.setProperty("background-color", "#fff", "important");
+        option.style.setProperty("color", "#18394f", "important");
         option.setAttribute("role", "option");
         const identity = document.createElement("span");
         identity.className = "participant-directory-option__identity";
         const name = document.createElement("strong");
         name.className = "participant-directory-option__name";
+        name.style.setProperty("color", "#17374d", "important");
+        name.style.setProperty("-webkit-text-fill-color", "#17374d", "important");
         name.textContent = String(person.display_name).trim();
         identity.append(name);
         const meta = document.createElement("span");

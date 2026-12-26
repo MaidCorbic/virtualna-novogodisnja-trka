@@ -920,9 +920,13 @@ body:has(.site-header #glavna-navigacija.is-open) .wishes-launcher {
 @media(max-width:390px){
   .wishes-launcher{
     right:78px!important;
-    min-width:0!important;
+    min-width:180px!important;
     padding:9px 11px!important;
     gap:7px!important;
   }
   .wishes-launcher>span:nth-child(2){font-size:11px!important}
 }
+
+
+/* Keep the floating wishes launcher above reveal/scroll section overlays. */
+html body #wishes-launcher{position:fixed!important;z-index:2147483647!important;pointer-events:auto!important;isolation:isolate!important}

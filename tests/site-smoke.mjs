@@ -504,6 +504,10 @@ async function inspect(label, contextOptions) {
       await page.locator(selector).evaluate(input => input.click());
     }
     await page.waitForFunction(() => document.querySelector("#activity-evidence-review")?.dataset.checksComplete === "true");
+    await page.waitForFunction(() => {
+      const node = document.querySelector("#activity-evidence-review");
+      return node && getComputedStyle(node).overflow === "hidden";
+    });
     const evidenceReviewLayout = await page.locator("#activity-evidence-review").evaluate((node) => {
       const rect = (element) => { const r=element.getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width}; };
       return {
@@ -1277,8 +1281,21 @@ async function inspectAuxiliary(route, selector) {
       failures.push(`${route}: HTTP ${response.status()} ${response.url()}`);
     }
   });
+  if (route.startsWith("verify.html")) {
+    await page.route("**/rest/v1/rpc/get_public_finisher_card", async request => {
+      await request.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ valid: false })
+      });
+    });
+  }
   const response = await page.goto(new URL(route, base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
   assert.ok(response && response.ok(), `${route}: page response`);
+  if (await page.locator(selector).count() === 0) {
+    console.log("AUX_SELECTOR_MISSING", route, page.url(), await page.title(),
+      (await page.locator("body").innerText()).slice(0, 240));
+  }
   await page.locator(selector).waitFor({ state: "attached", timeout: 10000 });
   await page.waitForTimeout(500);
   assert.equal(await page.locator(selector).count(), 1, `${route}: expected primary form`);

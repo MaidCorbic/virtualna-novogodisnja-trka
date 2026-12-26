@@ -25,9 +25,16 @@ try {
       waitUntil: "domcontentloaded", timeout: 30000
     });
     assert.ok(response?.ok(), width + "px: homepage loads");
+    await page.waitForFunction(() => [...document.querySelectorAll('link[rel="stylesheet"]')].some(link => link.href.includes("activity-gallery.css") && link.media !== "print"));
     const section = page.locator("#activity-gallery");
     await section.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelectorAll("#activity-gallery .activity-gallery-card").length === 3);
+    await page.waitForFunction(() => {
+      const image = document.querySelector("#activity-gallery .activity-gallery-card img");
+      if (!image || !image.complete) return false;
+      const rect = image.getBoundingClientRect();
+      return rect.height > 0 && Math.abs(rect.width / rect.height - 1) < 0.05;
+    });
     const grid = page.locator("[data-gallery-grid]");
     const metrics = await page.evaluate(() => {
       const section = document.querySelector("#activity-gallery");
@@ -57,13 +64,14 @@ try {
     const after = await grid.locator(".activity-gallery-card").evaluateAll(nodes => nodes.map(node => node.dataset.participant).join("|"));
     assert.notEqual(after, before, width + "px: shuffle changes photo order");
     const card = grid.locator(".activity-gallery-card").first();
-    await card.locator('button[aria-label^="Otvori fotografiju"]').click();
-    await page.waitForFunction(() => document.querySelector(".activity-gallery-card.is-popping"));
-    const lightbox = page.locator(".activity-gallery-lightbox");
-    await lightbox.waitFor({ state: "visible" });
-    assert.match(await lightbox.locator("img").getAttribute("alt"), /^Fotografija učesnika /);
-    await lightbox.locator(".activity-gallery-close").click();
-    await lightbox.waitFor({ state: "hidden" });
+    const photoButton = card.locator('button[aria-label^="Otvori fotografiju"]');
+    await photoButton.click();
+    // Mobile intentionally keeps photos inline: a full-screen lightbox would
+    // cover the gallery and make the compact Polaroid layout harder to browse.
+    assert.equal(await card.isVisible(), true, width + "px: tapped photo remains in the gallery");
+    assert.match(await photoButton.locator("img").getAttribute("alt"), /^Fotografija učesnika /);
+    assert.equal(await page.locator(".activity-gallery-lightbox").count(), 0,
+      width + "px: mobile photo tap does not create a desktop lightbox");
     await context.close();
     console.log("PASS Polaroid photo cluster at " + width + "px");
   }
