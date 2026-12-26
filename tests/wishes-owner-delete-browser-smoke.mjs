@@ -4,12 +4,13 @@ import assert from "node:assert/strict";
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
 const browser = await chromium.launch({ headless: true });
 
-async function openWall(page) {
+async function openWall(page, beforeOpen = null) {
   const response = await page.goto(new URL("index.html", base).toString(), {
     waitUntil: "domcontentloaded",
     timeout: 30000
   });
   assert.ok(response?.ok(), "homepage loads");
+  if (beforeOpen) await beforeOpen();
   await page.locator("#wishes-launcher").click();
   await page.locator("#new-year-wishes-dialog").waitFor({ state: "visible" });
 }
@@ -126,7 +127,10 @@ try {
       }
     });
     page.on("dialog", dialog => dialog.accept());
-    await openWall(page);
+    await openWall(page, () => page.evaluate(value => {
+      sessionStorage.setItem("vnt27-participant-session", JSON.stringify(value));
+      window.raceParticipantChatSession = value;
+    }, participant));
     const remove = page.locator(".wish-owner-delete");
     await remove.waitFor({ state: "visible" });
     await remove.click();
