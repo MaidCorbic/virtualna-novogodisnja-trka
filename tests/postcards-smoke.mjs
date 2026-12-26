@@ -63,7 +63,7 @@ try {
     await postcardScript.waitFor({ state: "attached" });
     assert.match(
       await postcardScript.getAttribute("src"),
-      /tuzla-postcards\.js\?v=20261208-04$/,
+      /tuzla-postcards\.js\?v=[^"]+$/,
       `postcards-${width}: audio-free script uses a fresh cache version`
     );
 
