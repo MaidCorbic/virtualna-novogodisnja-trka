@@ -368,3 +368,72 @@ html body .countdown-section.extended-countdown-section .countdown-intro
     max-width:100%!important;
   }
 }
+
+
+/* CI follow-up: keep the final public layout stable after deferred styles load. */
+#ny27-experience .ny27-maker-heading h3 {
+  color: #d7ff00 !important;
+  -webkit-text-fill-color: #d7ff00 !important;
+}
+.extended-countdown-section .extended-countdown-remaining {
+  display: block !important;
+  min-height: 1em;
+  font-size: clamp(12px, 1.15vw, 16px) !important;
+  line-height: 1.35 !important;
+}
+#prijavi-problem.issue-report-section {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  justify-items: center !important;
+  box-sizing: border-box !important;
+  width: min(1120px, calc(100% - 32px)) !important;
+  max-width: calc(100% - 32px) !important;
+  margin-inline: auto !important;
+}
+#prijavi-problem .issue-art-content {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 24px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#prijavi-problem .issue-art-content > * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+#prijavi-problem .issue-report-card,
+#prijavi-problem .issue-art-side {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+#prijavi-problem #issue-report-form {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+@media (max-width: 980px) {
+  #prijavi-problem .issue-art-content {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@media (max-width: 760px) {
+  #prijavi-problem.issue-report-section {
+    width: calc(100% - 28px) !important;
+    max-width: calc(100% - 28px) !important;
+  }
+}
+#activity-evidence-review,
+#activity-evidence-review * {
+  box-sizing: border-box !important;
+}
+#activity-evidence-review {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow-x: clip !important;
+}
+#activity-evidence-review :is(.activity-evidence-preview, .activity-evidence-review__details, .activity-evidence-review__layout) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
