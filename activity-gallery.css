@@ -1058,3 +1058,11 @@ html body #activity-gallery .activity-gallery-load-more{
 }
 html body #activity-gallery .activity-gallery-load-more[hidden]{display:none!important}
 html body #activity-gallery .activity-gallery-load-more:disabled{opacity:.65;cursor:progress}
+
+
+@media(max-width:360px){
+  html body #activity-gallery .activity-gallery-card img{
+    aspect-ratio:1/1.04!important;
+    object-fit:cover!important;
+  }
+}
