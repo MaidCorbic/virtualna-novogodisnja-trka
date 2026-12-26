@@ -8,7 +8,7 @@ try {
     const page = await browser.newPage({ viewport, isMobile: viewport.width < 500, hasTouch: viewport.width < 500 });
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.goto(new URL("tests/fixtures/pingu-launcher.html", base).toString(), { waitUntil: "domcontentloaded" });
+    await page.goto(new URL("tests/fixtures/pingu-launcher.html", base).toString(), { waitUntil: "load" });
     const launcher = page.locator("#pingu-mascot > .pingu-launcher");
     const panel = page.locator("#pingu-chat-panel");
     await panel.waitFor({ state: "hidden", timeout: 5000 });
