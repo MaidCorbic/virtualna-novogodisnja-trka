@@ -52,7 +52,7 @@ as $function$
       p.bib_number,
       p.public_name_consent,
       p.full_name,
-      case when p.public_name_consent then p.age else null end as public_age,
+      case when p.public_name_consent then p.age::integer else null::integer end as public_age,
       case
         when p.public_name_consent
           then coalesce(nullif(btrim(p.club_name), ''), 'Samostalno')
