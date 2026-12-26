@@ -1,8 +1,19 @@
 // Sequential activity submissions plus a private, local evidence preflight preview.
 import { raceSupabase } from "./supabase-client.js";
 import { getSarajevoDateKey, isDateWithinRange, loadEventSettings } from "./event-config.js";
+import { savePendingActivity, syncPendingActivities } from "./activity-offline-queue.js";
 
 const t = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
+
+// Retry device-saved submissions when the connection returns; request IDs make retries idempotent.
+const syncOfflineActivityQueue = async () => {
+  try {
+    const result = await syncPendingActivities(raceSupabase);
+    if (result.sent) window.dispatchEvent(new CustomEvent("activity-offline-queue-synced", { detail: result }));
+  } catch (error) { console.warn("Offline activity queue could not be checked.", error); }
+};
+window.addEventListener("online", syncOfflineActivityQueue);
+if (navigator.onLine) void syncOfflineActivityQueue();
 // Keep the actual submission form before the long proof examples so participants see the action first.
 const submissionCard = document.querySelector("#dostava-aktivnosti");
 const proofGuide = document.querySelector(".activity-proof-guide");
@@ -927,6 +938,16 @@ if (form) {
         const payload = await error?.context?.clone?.().json?.();
         if (payload?.error) messageText = payload.error;
       } catch {}
+      const failureStatus = Number(error?.context?.status || error?.status || 0);
+      const retryableFailure = !failureStatus || [408, 425, 429, 500, 502, 503, 504].includes(failureStatus);
+      if (retryableFailure && data.get("submission_request_id")) {
+        try {
+          await savePendingActivity(data);
+          messageText = t("Veza sa serverom trenutno nije dostupna. Aktivnost je sačuvana na ovom uređaju i automatski će biti ponovo poslana kada se veza vrati. Nemoj ponovo slati istu aktivnost.");
+        } catch (queueError) {
+          messageText += " " + t("Lokalno čuvanje nije uspjelo: ") + (queueError?.message || "nepoznata greška");
+        }
+      }
       message.textContent = messageText;
     } finally {
       button.textContent = buttonOriginalLabel;
