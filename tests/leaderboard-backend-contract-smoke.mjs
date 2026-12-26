@@ -43,7 +43,7 @@ assert.match(achievementCss, /\.participant-badge\.is-legendary:after\{content:"
   "legendary medals have a distinct label");
 assert.ok(!indexHtml.includes("\\n  <link rel=\"stylesheet\""),
   "homepage head does not contain a visible literal backslash-n before stylesheet links");
-assert.ok(indexHtml.includes("dates-mural-redesign.css?v=20261226-mural-01"),
+assert.ok(/dates-mural-redesign\.css\?v=[^"\s]+/.test(indexHtml),
   "homepage loads the standalone mural stylesheet for key dates");
 assert.ok(!indexHtml.includes("dates-street-art.css") &&
   !indexHtml.includes("registration-opening-contrast.css"),
