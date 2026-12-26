@@ -3,6 +3,7 @@ import { raceSupabase } from "./supabase-client.js";
 
 const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
 const CACHE_MS = 30_000;
+const SETTINGS_CACHE_KEY = "vnt-event-settings-v1";
 let cachedSettings = null;
 let cacheExpiresAt = 0;
 let pendingRequest = null;
@@ -44,7 +45,7 @@ export function formatDateKey(dateKey, locale = "bs-BA", options = { day: "numer
     .format(new Date(dateKey + "T12:00:00.000Z"));
 }
 
-function normalizeSettings(raw) {
+function normalizeSettings(raw, offlineSnapshot = false) {
   if (!raw || typeof raw !== "object") throw new Error("Postavke događaja nisu dostupne.");
   const dateFields = ["event_start_date", "event_end_date", "registration_start_date", "registration_end_date"];
   if (!dateFields.every((field) => isValidDateKey(raw[field]))) {
@@ -65,7 +66,8 @@ function normalizeSettings(raw) {
     registration_end_date: raw.registration_end_date,
     min_distance_km: minDistance,
     maintenance_mode: raw.maintenance_mode === true,
-    maintenance_message: String(raw.maintenance_message || "Prijave i slanje aktivnosti su privremeno pauzirani zbog održavanja.")
+    maintenance_message: String(raw.maintenance_message || "Prijave i slanje aktivnosti su privremeno pauzirani zbog održavanja."),
+    offline_snapshot: offlineSnapshot
   });
 }
 
@@ -80,7 +82,8 @@ export async function loadEventSettings({ force = false } = {}) {
       .limit(1)
       .maybeSingle();
     if (error) throw error;
-    const settings = normalizeSettings(data);
+    const settings = normalizeSettings(data, false);
+    try { localStorage.setItem(SETTINGS_CACHE_KEY, JSON.stringify({ saved_at: new Date().toISOString(), settings: data })); } catch {}
     cachedSettings = settings;
     cacheExpiresAt = Date.now() + CACHE_MS;
     return settings;
@@ -89,9 +92,30 @@ export async function loadEventSettings({ force = false } = {}) {
   try {
     return await pendingRequest;
   } catch (error) {
-    cachedSettings = null;
-    cacheExpiresAt = 0;
-    throw error;
+    // Validated public settings may open the offline form; the Edge Function remains authoritative.
+    try {
+      const saved = JSON.parse(localStorage.getItem(SETTINGS_CACHE_KEY) || "null");
+      if (saved?.settings) {
+        const settings = normalizeSettings(saved.settings, true);
+        cachedSettings = settings;
+        cacheExpiresAt = Date.now() + CACHE_MS;
+        return settings;
+      }
+    } catch {}
+    try {
+      const response = await fetch("./offline-event-settings.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("Offline postavke nisu dostupne.");
+      const raw = await response.json();
+      const settings = normalizeSettings(raw, true);
+      try { localStorage.setItem(SETTINGS_CACHE_KEY, JSON.stringify({ saved_at: new Date().toISOString(), settings: raw })); } catch {}
+      cachedSettings = settings;
+      cacheExpiresAt = Date.now() + CACHE_MS;
+      return settings;
+    } catch {
+      cachedSettings = null;
+      cacheExpiresAt = 0;
+      throw error;
+    }
   } finally {
     pendingRequest = null;
   }
