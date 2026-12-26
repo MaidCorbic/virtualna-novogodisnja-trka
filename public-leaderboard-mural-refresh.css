@@ -460,3 +460,31 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-ta
   display:table!important;width:860px!important;min-width:860px!important;max-width:none!important;table-layout:fixed!important
  }
 }
+
+
+/* Mobile card polish: give the participant row and its controls the full card width. */
+@media(max-width:760px){
+ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(1){
+  grid-column:1/-1!important;grid-row:1!important;flex-direction:row!important;
+  justify-content:flex-start!important;gap:8px!important;padding:7px 10px!important;
+ }
+ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(1):before{
+  width:auto!important;margin:0 4px 0 0!important;text-align:left!important
+ }
+ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(2){
+  grid-column:1/-1!important;grid-row:2!important;min-height:58px!important
+ }
+ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(3){grid-column:1!important;grid-row:3!important}
+ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(4){grid-column:2!important;grid-row:3!important}
+ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(5){grid-column:1!important;grid-row:4!important}
+ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(6){grid-column:2!important;grid-row:4!important}
+ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(7){grid-column:1/-1!important;grid-row:5!important}
+ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-name-and-bib{
+  display:inline-flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+  align-items:center!important;gap:5px 7px!important;width:100%!important;min-width:0!important
+ }
+ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-diploma-icon,
+ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-bib-download{
+  flex:0 0 36px!important;width:36px!important;height:36px!important;min-width:36px!important
+ }
+}
