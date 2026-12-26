@@ -7790,5 +7790,85 @@ html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa #participant-statu
 }
 </style>
 
+
+<style id="participant-profile-mural-expansion-20261226">
+#glavni-sadrzaj #provjera-statusa.participant-status-card{
+  position:relative; isolation:isolate; overflow:hidden;
+  background:
+    radial-gradient(ellipse at 8% 8%,rgba(255,105,145,.22),transparent 34%),
+    radial-gradient(ellipse at 92% 18%,rgba(64,224,208,.19),transparent 32%),
+    repeating-linear-gradient(132deg,rgba(255,255,255,.025) 0 2px,transparent 2px 13px),
+    linear-gradient(145deg,#132b43 0%,#203b53 52%,#15283d 100%) !important;
+  border:2px solid #4ce0d0 !important; border-radius:24px !important;
+  box-shadow:9px 10px 0 rgba(255,105,145,.25),0 22px 55px rgba(3,12,25,.28) !important;
+}
+#glavni-sadrzaj #provjera-statusa .registration-card-heading h2,
+#glavni-sadrzaj #provjera-statusa .registration-card-heading p,
+#glavni-sadrzaj #provjera-statusa .participant-search-hint,
+#glavni-sadrzaj #provjera-statusa [data-login-message]{color:#f4f8ff !important}
+#glavni-sadrzaj #provjera-statusa .participant-email-login,
+#glavni-sadrzaj #provjera-statusa .participant-status-result,
+#glavni-sadrzaj #provjera-statusa .participant-status-legend{
+  background:linear-gradient(145deg,rgba(10,25,42,.96),rgba(26,48,68,.96)) !important;
+  border:1px solid rgba(76,224,208,.72) !important;
+  border-radius:18px !important; box-shadow:5px 6px 0 rgba(255,105,145,.16) !important;
+}
+#glavni-sadrzaj #provjera-statusa .participant-email-login label span,
+#glavni-sadrzaj #provjera-statusa .participant-status-legend,
+#glavni-sadrzaj #provjera-statusa .participant-status-legend p,
+#glavni-sadrzaj #provjera-statusa .participant-status-legend h3{color:#f5f8ff !important}
+#glavni-sadrzaj #provjera-statusa .participant-email-login input{
+  background:#e4eff7 !important;color:#14283b !important;border:2px solid #55dccc !important;
+  border-radius:12px !important;min-height:48px;
+}
+#glavni-sadrzaj #provjera-statusa .participant-email-primary,
+#glavni-sadrzaj #provjera-statusa .participant-email-secondary{
+  border:2px solid #14283b !important;border-radius:12px !important;
+  background:linear-gradient(110deg,#d2f45b,#4ce0d0) !important;color:#14283b !important;
+  font-weight:900 !important;box-shadow:4px 4px 0 #ff719c !important;
+}
+#glavni-sadrzaj #provjera-statusa .participant-mural-insights{
+  margin:18px 0;padding:18px;border:1px solid #4ce0d0;border-radius:17px;
+  background:
+    radial-gradient(circle at 100% 0,rgba(255,105,145,.2),transparent 40%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 11px),
+    #172d43;box-shadow:5px 6px 0 rgba(255,105,145,.18);
+}
+#glavni-sadrzaj #provjera-statusa .participant-mural-insights h4{
+  margin:0 0 12px;color:#d5f65d;font-size:.78rem;letter-spacing:.16em;font-weight:950;
+}
+#glavni-sadrzaj #provjera-statusa .participant-mural-insights__grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+}
+#glavni-sadrzaj #provjera-statusa .participant-mural-insights__item{
+  min-width:0;padding:14px 12px;border-radius:12px;background:#e3edf5;
+  border-left:4px solid #4ce0d0;box-shadow:3px 3px 0 #ff719c;
+}
+#glavni-sadrzaj #provjera-statusa .participant-mural-insights__item strong{
+  display:block;color:#14283b;font-size:clamp(1.1rem,3vw,1.65rem);font-weight:950;
+  overflow-wrap:anywhere;line-height:1.2;
+}
+#glavni-sadrzaj #provjera-statusa .participant-mural-insights__item span{
+  display:block;margin-top:7px;color:#29435a;font-size:.68rem;line-height:1.35;
+  font-weight:850;letter-spacing:.04em;
+}
+#glavni-sadrzaj #provjera-statusa .participant-activity-tools input,
+#glavni-sadrzaj #provjera-statusa .participant-activity-tools select{
+  min-height:44px;border:2px solid #4ce0d0 !important;border-radius:10px;
+  background:#e4eff7 !important;color:#14283b !important;
+}
+#glavni-sadrzaj #provjera-statusa .participant-activity-item{
+  border-left:4px solid #d2f45b !important;border-radius:12px !important;
+  background:rgba(226,239,247,.97) !important;color:#172b40 !important;
+}
+#glavni-sadrzaj #provjera-statusa .participant-activity-item :is(h3,h4,p,strong,span){color:#172b40}
+@media(max-width:600px){
+ #glavni-sadrzaj #provjera-statusa.participant-status-card{padding:16px !important;border-radius:18px !important}
+ #glavni-sadrzaj #provjera-statusa .participant-mural-insights{padding:13px}
+ #glavni-sadrzaj #provjera-statusa .participant-mural-insights__grid{grid-template-columns:1fr;gap:8px}
+ #glavni-sadrzaj #provjera-statusa .participant-mural-insights__item{display:flex;align-items:center;justify-content:space-between;gap:12px}
+ #glavni-sadrzaj #provjera-statusa .participant-mural-insights__item span{text-align:right;max-width:55%}
+}
+</style>
 </body>
 </html>
