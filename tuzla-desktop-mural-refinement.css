@@ -1,0 +1,433 @@
+/* Tuzla mural refinement — desktop composition only.
+   Phone layout intentionally inherits the existing rules/leaderboard styles unchanged. */
+
+@media (min-width: 901px) {
+  /* Rules: one cohesive mural board, with a clear reading order and evenly placed cards. */
+  html body #glavni-sadrzaj #pravila.rules-section {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: visible !important;
+    width: min(100% - 48px, 1320px) !important;
+    margin: 42px auto 58px !important;
+    padding: 34px 36px 38px !important;
+    border: 3px solid #101323 !important;
+    border-radius: 5px 25px !important;
+    background:
+      radial-gradient(circle at 7% 12%, rgba(216,255,62,.18) 0 2px, transparent 3px) 0 0/22px 22px,
+      repeating-linear-gradient(132deg, rgba(255,255,255,.035) 0 2px, transparent 2px 16px),
+      radial-gradient(ellipse at 92% 8%, rgba(72,223,208,.16), transparent 34%),
+      linear-gradient(138deg,#11182e 0%,#18364b 56%,#28203d 100%) !important;
+    box-shadow: 10px 10px 0 #48dfd0, 16px 16px 0 #ff6685, 0 24px 54px rgba(0,0,0,.2) !important;
+  }
+  html body #glavni-sadrzaj #pravila.rules-section > .wrap {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  html body #glavni-sadrzaj #pravila .section-heading.centered {
+    position: relative !important;
+    margin: 0 auto 30px !important;
+    padding: 26px 30px 28px !important;
+    border: 2px solid #48dfd0 !important;
+    border-radius: 4px 17px !important;
+    background:
+      radial-gradient(circle at 9% 17%, rgba(216,255,62,.14) 0 2px, transparent 3px) 0 0/18px 18px,
+      linear-gradient(135deg,rgba(8,20,37,.96),rgba(28,29,53,.96)) !important;
+    box-shadow: 6px 6px 0 #ff6685 !important;
+  }
+  html body #glavni-sadrzaj #pravila .section-heading.centered .section-kicker {
+    padding: 7px 12px !important;
+    border: 2px solid #101323 !important;
+    border-radius: 3px 8px !important;
+    background: #d8ff3e !important;
+    color: #101323 !important;
+    -webkit-text-fill-color: #101323 !important;
+    box-shadow: 3px 3px 0 #48dfd0 !important;
+    letter-spacing: .14em !important;
+  }
+  html body #glavni-sadrzaj #pravila .section-heading.centered h2 {
+    margin: 0 auto 10px !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    font-size: clamp(36px,3.8vw,52px) !important;
+    line-height: 1 !important;
+    text-shadow: 4px 4px 0 #101323, 7px 7px 0 #ff6685 !important;
+  }
+  html body #glavni-sadrzaj #pravila .section-heading.centered > p {
+    max-width: 780px !important;
+    color: #e5edf6 !important;
+    -webkit-text-fill-color: #e5edf6 !important;
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+  }
+  html body #glavni-sadrzaj #pravila .rules-groups {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    align-items: start !important;
+    gap: 22px !important;
+  }
+  html body #glavni-sadrzaj #pravila .rules-group {
+    min-width: 0 !important;
+    height: 100% !important;
+    padding: 22px !important;
+    border-width: 2px !important;
+    border-radius: 4px 15px !important;
+    box-shadow: 7px 7px 0 rgba(0,0,0,.3) !important;
+  }
+  html body #glavni-sadrzaj #pravila .rules-group-heading {
+    min-height: 92px !important;
+    align-items: center !important;
+    gap: 16px !important;
+    margin-bottom: 18px !important;
+  }
+  html body #glavni-sadrzaj #pravila .rules-group-heading > span {
+    flex: 0 0 84px !important;
+    min-width: 84px !important;
+    min-height: 62px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 14px !important;
+  }
+  html body #glavni-sadrzaj #pravila .rules-group-heading > div {
+    min-width: 0 !important;
+  }
+  html body #glavni-sadrzaj #pravila .rules-group-heading h3 {
+    font-size: clamp(18px,1.6vw,22px) !important;
+    line-height: 1.18 !important;
+  }
+  html body #glavni-sadrzaj #pravila .rules-group-heading p {
+    max-width: 48ch !important;
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+  }
+  html body #glavni-sadrzaj #pravila .rules-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    align-content: start !important;
+    gap: 12px !important;
+  }
+  html body #glavni-sadrzaj #pravila .rule-card {
+    min-height: 158px !important;
+    grid-template-columns: 38px minmax(0,1fr) !important;
+    align-items: start !important;
+    gap: 12px !important;
+    padding: 15px !important;
+    border-radius: 3px 10px !important;
+  }
+  html body #glavni-sadrzaj #pravila .rule-card > span {
+    width: 34px !important;
+    height: 34px !important;
+    margin-top: 1px !important;
+  }
+  html body #glavni-sadrzaj #pravila .rule-card > div {
+    min-width: 0 !important;
+  }
+  html body #glavni-sadrzaj #pravila .rule-card h3 {
+    margin: 0 0 7px !important;
+    font-size: 14px !important;
+    line-height: 1.32 !important;
+  }
+  html body #glavni-sadrzaj #pravila .rule-card p {
+    font-size: 12px !important;
+    line-height: 1.62 !important;
+  }
+  html body #glavni-sadrzaj #pravila .fair-play {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    margin-top: 24px !important;
+    padding: 22px 25px !important;
+    border: 2px solid #d8ff3e !important;
+    border-left: 9px solid #ff6685 !important;
+    border-radius: 3px 13px !important;
+    background:
+      repeating-linear-gradient(135deg,rgba(216,255,62,.08) 0 2px,transparent 2px 13px),
+      rgba(5,15,29,.88) !important;
+    box-shadow: 6px 6px 0 #48dfd0 !important;
+  }
+  html body #glavni-sadrzaj #pravila .fair-play p {
+    margin: 0 !important;
+    color: #fff !important;
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+  }
+  html body #glavni-sadrzaj #pravila .fair-play strong {
+    color: #d8ff3e !important;
+    -webkit-text-fill-color: #d8ff3e !important;
+    font-weight: 950 !important;
+    letter-spacing: .03em !important;
+  }
+
+  /* Public ranking: align all blocks to one grid and make the search part of the main tool. */
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard {
+    width: min(100% - 48px, 1320px) !important;
+    max-width: 1320px !important;
+    margin: 42px auto 52px !important;
+    padding: 34px 36px !important;
+    border: 3px solid #101323 !important;
+    border-radius: 5px 24px !important;
+    background:
+      radial-gradient(circle at 7% 10%,rgba(216,255,62,.15) 0 2px,transparent 3px) 0 0/22px 22px,
+      repeating-linear-gradient(132deg,rgba(255,255,255,.035) 0 2px,transparent 2px 16px),
+      radial-gradient(ellipse at 92% 4%,rgba(72,223,208,.2),transparent 32%),
+      linear-gradient(138deg,#11182e 0%,#19364b 58%,#29203e 100%) !important;
+    box-shadow: 10px 10px 0 #48dfd0,16px 16px 0 #ff6685,0 24px 54px rgba(0,0,0,.22) !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard > .leaderboard-heading {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 26px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 4px 0 24px !important;
+    margin: 0 0 22px !important;
+    border-bottom: 2px dashed rgba(216,255,62,.42) !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > div:first-child {
+    min-width: 0 !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading .section-kicker {
+    display: inline-flex !important;
+    padding: 7px 11px !important;
+    border: 2px solid #101323 !important;
+    border-radius: 3px 8px !important;
+    background: #d8ff3e !important;
+    color: #101323 !important;
+    -webkit-text-fill-color: #101323 !important;
+    box-shadow: 3px 3px 0 #ff6685 !important;
+    font-size: 10px !important;
+    letter-spacing: .15em !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading .section-kicker::before {
+    display: none !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading h3 {
+    margin: 12px 0 0 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    font-size: clamp(32px,3.4vw,46px) !important;
+    line-height: 1.04 !important;
+    text-shadow: 4px 4px 0 #101323,7px 7px 0 #ff6685 !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading h3::after {
+    width: 74px !important;
+    height: 4px !important;
+    margin-top: 13px !important;
+    background: #48dfd0 !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-state {
+    flex: 0 0 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 38px !important;
+    padding: 8px 13px !important;
+    border: 2px solid #101323 !important;
+    border-radius: 3px 9px !important;
+    background: #48dfd0 !important;
+    color: #101323 !important;
+    -webkit-text-fill-color: #101323 !important;
+    box-shadow: 4px 4px 0 #d8ff3e !important;
+    font-size: 11px !important;
+    font-weight: 950 !important;
+    white-space: nowrap !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-filter-bar {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) auto !important;
+    align-items: center !important;
+    gap: 20px !important;
+    width: 100% !important;
+    margin: 0 0 18px !important;
+    padding: 17px 20px !important;
+    border: 1px solid rgba(72,223,208,.48) !important;
+    border-radius: 4px 13px !important;
+    background: rgba(5,17,32,.58) !important;
+    box-shadow: 5px 5px 0 rgba(255,102,133,.72) !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-filter-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-filter-eyebrow {
+    color: #d8ff3e !important;
+    font-size: 10px !important;
+    font-weight: 950 !important;
+    letter-spacing: .15em !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-filter-title {
+    color: #fff !important;
+    font-size: 15px !important;
+    font-weight: 850 !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-controls {
+    padding: 8px !important;
+    border: 1px solid rgba(255,255,255,.2) !important;
+    border-radius: 4px 10px !important;
+    background: rgba(16,30,49,.92) !important;
+    box-shadow: none !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-label {
+    display: block !important;
+    margin: 0 0 6px 4px !important;
+    color: #dce8f2 !important;
+    font-size: 9px !important;
+    letter-spacing: .12em !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-switch {
+    display: inline-flex !important;
+    gap: 5px !important;
+    padding: 4px !important;
+    border: 0 !important;
+    background: rgba(0,0,0,.2) !important;
+    box-shadow: none !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option {
+    min-height: 38px !important;
+    padding: 8px 13px !important;
+    border: 1px solid rgba(255,255,255,.17) !important;
+    border-radius: 3px 8px !important;
+    color: #f2f6fa !important;
+    font-size: 11px !important;
+    font-weight: 850 !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option.is-active {
+    border-color: #101323 !important;
+    background: #d8ff3e !important;
+    color: #101323 !important;
+    box-shadow: 3px 3px 0 #48dfd0 !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak > .leaderboard-status {
+    margin: 0 0 14px !important;
+    padding: 10px 14px !important;
+    border-left: 4px solid #d8ff3e !important;
+    background: rgba(5,17,32,.54) !important;
+    color: #e1eaf4 !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search {
+    margin: 0 0 20px !important;
+    padding: 18px 20px !important;
+    border: 1px solid rgba(255,102,133,.55) !important;
+    border-radius: 4px 13px !important;
+    background: rgba(5,17,32,.66) !important;
+    box-shadow: 5px 5px 0 rgba(72,223,208,.7) !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search > label {
+    display: block !important;
+    margin: 0 0 9px !important;
+    color: #d8ff3e !important;
+    font-size: 10px !important;
+    font-weight: 950 !important;
+    letter-spacing: .14em !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search input {
+    min-height: 46px !important;
+    border: 2px solid #48dfd0 !important;
+    border-radius: 3px 9px !important;
+    background: #f8fbff !important;
+    color: #13283c !important;
+    font-size: 14px !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search-results,
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search__results {
+    margin-top: 12px !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table-wrap {
+    width: 100% !important;
+    border: 2px solid rgba(72,223,208,.62) !important;
+    border-radius: 4px 15px !important;
+    background: rgba(4,15,28,.76) !important;
+    box-shadow: 7px 7px 0 rgba(255,102,133,.72) !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table thead th {
+    padding: 15px 11px !important;
+    border-bottom: 2px solid #d8ff3e !important;
+    background: #173b59 !important;
+    color: #d8ff3e !important;
+    font-size: 10px !important;
+    font-weight: 950 !important;
+    letter-spacing: .08em !important;
+    white-space: nowrap !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td {
+    padding: 13px 11px !important;
+    border-bottom: 1px solid rgba(255,255,255,.1) !important;
+    color: #eef4fa !important;
+    vertical-align: middle !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(even) {
+    background: rgba(72,223,208,.055) !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:hover {
+    background: rgba(216,255,62,.09) !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(2) {
+    white-space: nowrap !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(2) .leaderboard-name-and-bib {
+    gap: 9px !important;
+    min-width: 0 !important;
+    flex-wrap: nowrap !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(2) .leaderboard-participant-name {
+    max-width: 250px !important;
+    flex: 0 1 auto !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(2) :is(.leaderboard-bib-number,.leaderboard-finisher-badge,.leaderboard-bib-download,.leaderboard-diploma-icon) {
+    margin-inline-start: 3px !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .public-club-ranking {
+    margin-top: 26px !important;
+    padding: 22px 24px !important;
+    border: 1px solid rgba(216,255,62,.32) !important;
+    border-top: 4px solid #48dfd0 !important;
+    border-radius: 4px 13px !important;
+    background: rgba(5,17,32,.56) !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .public-club-ranking-heading {
+    margin-bottom: 14px !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .public-club-ranking-heading .section-kicker {
+    color: #d8ff3e !important;
+    font-size: 10px !important;
+    letter-spacing: .14em !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .public-club-ranking-heading h4 {
+    margin-top: 6px !important;
+    color: #fff !important;
+    font-size: 20px !important;
+  }
+}
+
+/* The two removed editorial text blocks: hide their whole optional sections,
+   not just the one-line copy, so there are no empty section shells. */
+html body .tuzla-postcards-footnote { display: none !important; }
+html body #tuzla-anthem .tuzla-anthem__heading > p { display: none !important; }
+html body #tuzla-video-section { display: none !important; }
+
+/* The phone/tablet presentation stays as authored in the existing mobile styles. */
+@media (max-width: 900px) {
+  html body #glavni-sadrzaj #pravila.rules-section,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard {
+    width: auto !important;
+    max-width: none !important;
+    margin-left: initial !important;
+    margin-right: initial !important;
+  }
+}
