@@ -29,6 +29,12 @@ try {
     const section = page.locator("#activity-gallery");
     await section.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelectorAll("#activity-gallery .activity-gallery-card").length === 3);
+    await page.waitForFunction(() => {
+      const image = document.querySelector("#activity-gallery .activity-gallery-card img");
+      if (!image || !image.complete) return false;
+      const rect = image.getBoundingClientRect();
+      return rect.height > 0 && Math.abs(rect.width / rect.height - 1) < 0.05;
+    });
     const grid = page.locator("[data-gallery-grid]");
     const metrics = await page.evaluate(() => {
       const section = document.querySelector("#activity-gallery");
