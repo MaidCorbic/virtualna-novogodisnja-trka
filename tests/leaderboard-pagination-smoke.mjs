@@ -291,7 +291,7 @@ try {
       assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row").first().locator(".leaderboard-bib-number").textContent(), "BR. 001", "leaderboard-390: participant start number remains visible");
       assert.ok(cardLayout.wrapRect.left >= -1 && cardLayout.wrapRect.right <= cardLayout.viewportWidth + 1, "leaderboard-390: the scroll viewport stays inside the phone screen");
       assert.ok(cardLayout.pageScrollWidth <= cardLayout.viewportWidth + 1, "leaderboard-390: horizontal table scrolling does not overflow the page");
-      assert.ok(cardLayout.cellRects.every(rect => rect.width > 0 && rect.height > 0 && rect.left >= cardLayout.wrapRect.left - 1 && rect.right <= cardLayout.wrapRect.right + 1), "leaderboard-390: all seven fields have visible dimensions and remain inside the card");
+      assert.ok(cardLayout.cellRects.every(rect => rect.width > 0 && rect.height > 0 && rect.left >= cardLayout.wrapRect.left - 1 && rect.right <= cardLayout.wrapRect.left + cardLayout.wrapScrollWidth + 1), "leaderboard-390: all seven fields remain inside the horizontally scrollable table content");
       assert.equal(cardLayout.participantNameAndBib, "inline-flex", "leaderboard-390: participant name and download controls remain aligned");
       await mkdir("artifacts", { recursive: true });
       await page.locator("#poredak").screenshot({ path: "artifacts/public-leaderboard-mobile-390.png" });
