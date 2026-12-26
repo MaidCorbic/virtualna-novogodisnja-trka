@@ -587,14 +587,18 @@ async function inspect(label, contextOptions) {
       }
       const groups = [...document.querySelectorAll("#glavna-navigacija > .nav-mobile-group:not(.nav-group-support)")];
       if (groups.length !== 3) return false;
-      const headerRect = header.getBoundingClientRect();
-      const rects = groups.map(group => group.getBoundingClientRect());
-      const visible = rects.every(rect => rect.width > 0 && rect.left >= headerRect.left - 1 && rect.right <= headerRect.right + 1);
-      const nonOverlapping = rects.every((rect, index) => rects.slice(index + 1).every(other =>
-        rect.right <= other.left + 1 || other.right <= rect.left + 1 || rect.bottom <= other.top + 1 || other.bottom <= rect.top + 1
-      ));
-      return getComputedStyle(nav).display === "flex" && groups.every(group => getComputedStyle(group).display === "flex") &&
-        nav.scrollWidth <= nav.clientWidth + 1 && header.scrollWidth <= header.clientWidth + 1 && visible && nonOverlapping;
+      const settings = groups.find(group => group.classList.contains("nav-group-settings"));
+      const primaryGroupsHidden = groups
+        .filter(group => !group.classList.contains("nav-group-settings"))
+        .every(group => getComputedStyle(group).display === "none");
+      const actions = document.querySelector(".desktop-header-actions");
+      const accessibility = document.querySelector("#nav-a11y-open-desktop");
+      return getComputedStyle(nav).display === "contents" &&
+        !!settings && getComputedStyle(settings).display === "flex" &&
+        primaryGroupsHidden &&
+        !!actions && getComputedStyle(actions).display !== "none" &&
+        !!accessibility && getComputedStyle(accessibility).display !== "none" &&
+        header.scrollWidth <= header.clientWidth + 1;
     })(),
     missingAnchors: [...document.querySelectorAll('a[href^="#"]')]
       .map(a => a.getAttribute("href").slice(1))
