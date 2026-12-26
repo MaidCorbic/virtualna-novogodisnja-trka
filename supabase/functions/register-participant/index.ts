@@ -1,8 +1,9 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const allowedOrigin = "https://maidcorbic.github.io";
+const allowedOrigins = new Set([allowedOrigin, "https://virtualna-novogodisnja-trka.vercel.app"]);
 const corsHeaders = {
-  "Access-Control-Allow-Origin": allowedOrigin,
+  "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Vary": "Origin"
@@ -59,10 +60,10 @@ async function readBoundedBody(req: Request, maxBytes: number): Promise<Uint8Arr
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") {
-    if (origin !== allowedOrigin) return new Response("Forbidden", { status: 403 });
+    if (!allowedOrigins.has(origin || "")) return new Response("Forbidden", { status: 403 });
     return new Response("ok", { headers: corsHeaders });
   }
-  if (origin !== allowedOrigin) return json(403, { error: "Nedozvoljen izvor zahtjeva." });
+  if (!allowedOrigins.has(origin || "")) return json(403, { error: "Nedozvoljen izvor zahtjeva." });
   if (req.method !== "POST") return json(405, { error: "Metoda nije dozvoljena." });
 
   const length = Number(req.headers.get("content-length") || 0);
