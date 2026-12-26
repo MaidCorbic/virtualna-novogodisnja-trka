@@ -1,5 +1,6 @@
+const allowedOrigins = new Set(["https://maidcorbic.github.io", "https://virtualna-novogodisnja-trka.vercel.app"]);
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "https://maidcorbic.github.io",
+  "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Vary": "Origin"
@@ -7,7 +8,7 @@ const corsHeaders = {
 Deno.serve((req) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") {
-    if (origin !== "https://maidcorbic.github.io") return new Response("Forbidden", { status: 403 });
+    if (!allowedOrigins.has(origin || "")) return new Response("Forbidden", { status: 403 });
     return new Response("ok", { headers: corsHeaders });
   }
   return new Response(JSON.stringify({
