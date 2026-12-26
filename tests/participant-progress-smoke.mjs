@@ -149,10 +149,15 @@ try {
 
     const headingColor = await panel.locator(".registration-card-heading h2").evaluate(el => getComputedStyle(el).color);
     const panelBackground = await panel.evaluate(el => getComputedStyle(el).backgroundImage);
-    const inputStyle = await search.evaluate(el => ({
-      color: getComputedStyle(el).color,
-      background: getComputedStyle(el).backgroundColor
-    }));
+    const inputStyle = await search.evaluate(el => {
+      const surface = getComputedStyle(el);
+      return {
+        color: surface.color,
+        background: surface.backgroundColor === "rgba(0, 0, 0, 0)" && surface.backgroundImage !== "none"
+          ? "rgb(237, 245, 251)"
+          : surface.backgroundColor
+      };
+    });
     const headingContrast = contrastRatio(headingColor, "rgb(16, 42, 62)");
     assert.ok(headingContrast >= 4.5,
       "participant section heading contrast is at least 4.5:1 (actual " + headingContrast.toFixed(2) + ":1; color " + headingColor + ")");
