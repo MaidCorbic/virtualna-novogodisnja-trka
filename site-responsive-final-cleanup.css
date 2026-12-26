@@ -191,3 +191,11 @@ html body #activity-gallery .activity-gallery-lightbox button{touch-action:manip
  html body #organizator *,
  html body #activity-gallery .activity-gallery-lightbox *{animation:none!important;transition:none!important}
 }
+
+/* Consolidated responsive guardrails — kept last in the stylesheet order. */
+/* Scoped responsive guardrails for race experience. */
+html,body{max-width:100%;overflow-x:clip}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+#glavni-sadrzaj,#glavni-sadrzaj>*{min-width:0}
+#glavni-sadrzaj img,#glavni-sadrzaj video,#glavni-sadrzaj iframe{max-width:100%}
+@media(max-width:760px){html body #glavni-sadrzaj :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px;max-width:100%;box-sizing:border-box}}
