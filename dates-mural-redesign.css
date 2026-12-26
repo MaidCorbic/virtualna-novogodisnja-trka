@@ -304,7 +304,7 @@
   border-left: 5px solid var(--date-accent) !important;
   border-radius: 4px !important;
   background:
-    linear-gradient(110deg, color-mix(in srgb, var(--date-accent) 10%, transparent), transparent 62%),
+    linear-gradient(110deg, rgba(72, 223, 208, .075), transparent 62%),
     linear-gradient(145deg, rgba(20, 55, 73, .98), rgba(8, 28, 43, .98)) !important;
   box-shadow: 5px 5px 0 rgba(2, 13, 23, .3), inset 0 1px 0 rgba(255,255,255,.07) !important;
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease !important;
@@ -471,13 +471,13 @@
   #glavni-sadrzaj #rokovi .date-row:hover {
     transform: translate(-2px, -2px) !important;
     box-shadow: 7px 7px 0 rgba(2, 13, 23, .34), inset 0 1px 0 rgba(255,255,255,.1) !important;
-    border-color: color-mix(in srgb, var(--date-accent) 76%, #fff) !important;
+    border-color: var(--date-accent) !important;
   }
 }
 
 @media (max-width: 900px) {
   #glavni-sadrzaj #rokovi.dates-section {
-    width: min(100% - 34px, 820px) !important;
+    width: min(calc(100% - 34px), 820px) !important;
     padding: 22px !important;
   }
 
