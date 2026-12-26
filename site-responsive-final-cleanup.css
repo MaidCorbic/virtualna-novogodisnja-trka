@@ -301,3 +301,11 @@ html body .countdown-section.extended-countdown-section .countdown-intro
 @media(min-width:761px){
   html body header.site-header #glavna-navigacija #theme-toggle{display:none!important}
 }
+
+
+@media(max-width:360px){
+  html body #activity-gallery .activity-gallery-card img{
+    aspect-ratio:1/1.04!important;
+    object-fit:cover!important;
+  }
+}
