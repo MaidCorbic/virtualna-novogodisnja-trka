@@ -259,3 +259,14 @@ html[data-theme="dark"] #registracijski-obrazac .registration-fields-simple .reg
 }
 @media(max-width:390px){#ucesce .steps-grid-six{grid-template-columns:minmax(0,1fr)!important}}
 @media(prefers-reduced-motion:reduce){#ucesce .steps-grid-six .step-card{transition:none!important}}
+
+
+/* Responsive conflict reconciliation: virtual race workflow. */
+html body #glavni-sadrzaj :is(#ucesce,#prijava,#zona-za-ucesnike,#dostava-aktivnosti,#provjera-statusa){box-sizing:border-box!important;min-width:0!important;max-width:100%!important}
+html body #glavni-sadrzaj #zona-za-ucesnike :is(.participant-panel,.activity-submit-form,.participant-status-form,.registration-field,.activity-submit-fields>*){min-width:0!important;max-width:100%!important}
+html body #glavni-sadrzaj #zona-za-ucesnike :is(input:not([type=checkbox]):not([type=radio]),select,textarea){width:100%;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;font-size:16px}
+@media(min-width:761px){html body #glavni-sadrzaj #ucesce .steps-grid-six{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(min-width:621px) and (max-width:1000px){html body #glavni-sadrzaj #ucesce .steps-grid-six{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body #glavni-sadrzaj #ucesce .race-workflow-quicklinks{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:760px){html body #glavni-sadrzaj #prijava.participant-zone{width:calc(100% - 28px)!important}html body #glavni-sadrzaj #ucesce .steps-grid-six{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card{min-width:0!important;min-height:0!important}html body #glavni-sadrzaj #ucesce .race-workflow-quicklinks{grid-template-columns:minmax(0,1fr)!important}html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti .activity-submit-fields{grid-template-columns:minmax(0,1fr)!important}html body #glavni-sadrzaj #zona-za-ucesnike :is(.activity-submit-form,.participant-status-form){width:100%!important}}
+@media(max-width:390px){html body #glavni-sadrzaj #ucesce .steps-grid-six{grid-template-columns:minmax(0,1fr)!important}html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti{padding:17px 12px!important}}
+@media(prefers-reduced-motion:reduce){html body #glavni-sadrzaj #ucesce .step-card,html body #glavni-sadrzaj #ucesce .race-workflow-quicklinks a{transition:none!important}}
