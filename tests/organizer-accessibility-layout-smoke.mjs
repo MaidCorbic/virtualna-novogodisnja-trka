@@ -32,6 +32,7 @@ try {
         applied("experience-refinement.css") &&
         applied("mobile-menu-street-art.css") &&
         applied("visual-refinement.css") &&
+        applied("desktop-header-mural-final.css") &&
         applied("site-responsive-final-cleanup.css");
     }, null, { timeout: 15000 });
     await page.locator("#organizator .organizer-layout").waitFor({ state: "visible" });
