@@ -23,7 +23,7 @@ try {
     page.on("pageerror", error => pageErrors.push(error.stack || error.message));
 
     const response = await page.goto(new URL("index.html", base).toString(), {
-      waitUntil: "domcontentloaded",
+      waitUntil: "load",
       timeout: 30000
     });
     assert.ok(response && response.ok(), `awards-${width}: homepage responds`);
