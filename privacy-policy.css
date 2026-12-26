@@ -344,3 +344,74 @@ html body #privatnost .ny-privacy-aside-card{
   html body #privatnost .ny-privacy-aside .ny-privacy-highlight-copy em{font-size:11px!important}
   html body #privatnost .ny-privacy-main{min-width:0!important}
 }
+
+
+/* HARD MOBILE OVERRIDE — neutralize any legacy light card/panel still
+   matching the privacy section after older cached stylesheets. */
+html body #glavni-sadrzaj #privatnost.privacy-section,
+html body #privatnost.privacy-section,
+html body #privatnost .ny-privacy-shell,
+html body #privatnost .ny-privacy-hero,
+html body #privatnost .ny-privacy-hero-copy,
+html body #privatnost .ny-privacy-layout,
+html body #privatnost .ny-privacy-aside,
+html body #privatnost .ny-privacy-main,
+html body #privatnost .ny-privacy-main-heading,
+html body #privatnost .ny-privacy-highlights{
+  background-color:transparent!important;
+}
+html body #privatnost .ny-privacy-hero-visual{
+  display:none!important;visibility:hidden!important;
+  width:0!important;height:0!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;
+  background:none!important;box-shadow:none!important;
+}
+html body #privatnost .ny-privacy-hero{
+  background:
+    radial-gradient(ellipse at 8% 8%,rgba(72,223,208,.13),transparent 42%),
+    linear-gradient(145deg,#101827 0%,#211936 100%)!important;
+  color:#f8f5ff!important;
+}
+html body #privatnost .ny-privacy-aside-card,
+html body #privatnost .ny-privacy-highlight,
+html body #privatnost .privacy-card,
+html body #privatnost .ny-privacy-contact,
+html body #privatnost .ny-privacy-principle{
+  background-color:#171a30!important;
+  color:#f8f5ff!important;
+}
+html body #privatnost .ny-privacy-aside-card{
+  background:linear-gradient(145deg,#1c2038,#131a2d)!important;
+}
+html body #privatnost .ny-privacy-highlight{
+  background:linear-gradient(145deg,#20213c,#171a30)!important;
+}
+html body #privatnost .privacy-card{
+  background:linear-gradient(140deg,#22243f,#171a30)!important;
+}
+html body #privatnost .ny-privacy-main-heading,
+html body #privatnost .ny-privacy-highlights{
+  border-color:rgba(217,185,255,.25)!important;
+}
+@media(max-width:760px){
+  html body #privatnost.privacy-section{
+    background:
+      radial-gradient(ellipse at 7% 9%,rgba(72,223,208,.13),transparent 30%),
+      radial-gradient(ellipse at 93% 18%,rgba(255,102,133,.13),transparent 31%),
+      linear-gradient(128deg,#101827 0%,#211936 54%,#102e37 100%)!important;
+  }
+  html body #privatnost .ny-privacy-shell,
+  html body #privatnost .ny-privacy-layout,
+  html body #privatnost .ny-privacy-aside,
+  html body #privatnost .ny-privacy-main{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    background:transparent!important;
+  }
+  html body #privatnost .ny-privacy-aside-card{
+    border:2px solid #48dfd0!important;
+    box-shadow:5px 5px 0 #d8ff3e!important;
+  }
+  html body #privatnost .ny-privacy-highlights{
+    background:transparent!important;box-shadow:none!important;
+  }
+}
