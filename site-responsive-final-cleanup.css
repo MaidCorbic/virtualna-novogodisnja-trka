@@ -324,3 +324,19 @@ html body .countdown-section.extended-countdown-section .countdown-intro
   html body #poredak .leaderboard-table th:nth-child(6),html body #poredak .leaderboard-table td:nth-child(6){width:9%!important}
   html body #poredak .leaderboard-table th:nth-child(7),html body #poredak .leaderboard-table td:nth-child(7){width:13%!important}
 }
+
+
+@media(min-width:761px){
+  html body header.site-header #glavna-navigacija .nav-group-settings .nav-tools #nav-a11y-open-desktop{
+    display:inline-flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    position:relative!important;
+    width:36px!important;
+    min-width:36px!important;
+    height:36px!important;
+    min-height:36px!important;
+    flex:0 0 36px!important;
+    pointer-events:auto!important;
+  }
+}
