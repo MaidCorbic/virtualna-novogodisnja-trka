@@ -7364,5 +7364,76 @@ html body #dostava-aktivnosti #activity-submit-primary[aria-busy="true"]{
 }
 </style>
 
+
+<style id="privacy-mobile-gap-hard-fix-20261226">
+/* Mobile: collapse legacy sidebar spacing so the policy details follow the visible content immediately. */
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj #privatnost.privacy-section {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 14px !important;
+    padding-bottom: 18px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-shell {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-hero {
+    margin: 0 0 8px !important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-aside,
+  html body #glavni-sadrzaj #privatnost .ny-privacy-aside-card,
+  html body #glavni-sadrzaj #privatnost .ny-privacy-highlights,
+  html body #glavni-sadrzaj #privatnost .ny-privacy-main {
+    position: static !important;
+    top: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-aside-card {
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-highlights {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 6px !important;
+    padding: 0 !important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-aside-note,
+  html body #glavni-sadrzaj #privatnost .ny-privacy-aside-mail,
+  html body #glavni-sadrzaj #privatnost .ny-privacy-aside-heading,
+  html body #glavni-sadrzaj #privatnost .ny-privacy-nav {
+    display: none !important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-main {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-main-heading {
+    margin: 0 0 8px !important;
+    padding: 0 0 8px !important;
+  }
+}
+</style>
+
 </body>
 </html>
