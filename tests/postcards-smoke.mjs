@@ -38,7 +38,7 @@ try {
 
     page.on("pageerror", error => failures.push(`postcards-${width}: ${error.message}`));
     const response = await page.goto(new URL("index.html", base).toString(), {
-      waitUntil: "domcontentloaded",
+      waitUntil: "load",
       timeout: 30000
     });
     assert.ok(response && response.ok(), `postcards-${width}: homepage responds`);
