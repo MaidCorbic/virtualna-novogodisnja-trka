@@ -2124,3 +2124,8 @@ html body #provjera-statusa.participant-status-card > #participant-status-messag
  #organizator .organizer-run-track{scroll-behavior:auto!important}
  #organizator .organizer-run-arrow{transition:none!important}
 }
+
+/* The organizer copy is a clean editorial text panel, not a photo overlay. */
+html body #glavni-sadrzaj #organizator .organizer-copy {
+  background-image:none!important;
+}
