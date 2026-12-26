@@ -237,3 +237,28 @@
     background:transparent!important;box-shadow:none!important;
   }
 }
+
+/* Keep opened navigation panels anchored in normal header flow (no overlap). */
+@media screen and (min-width:761px) {
+  html body header.site-header #glavna-navigacija>.nav-mobile-group:hover,
+  html body header.site-header #glavna-navigacija>.nav-mobile-group:focus-within {
+    position:relative!important;top:auto!important;right:auto!important;left:auto!important;
+    align-self:flex-start!important;flex-flow:column nowrap!important;align-items:stretch!important;
+    justify-content:flex-start!important;min-width:205px!important;max-width:280px!important;
+    padding:9px!important;border:1px solid rgba(198,228,235,.24)!important;
+    border-radius:9px!important;background:#102b40!important;
+    box-shadow:0 12px 25px rgba(0,0,0,.24)!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-mobile-group:hover>a,
+  html body header.site-header #glavna-navigacija>.nav-mobile-group:focus-within>a {
+    position:static!important;inset:auto!important;display:flex!important;
+    width:100%!important;min-width:0!important;max-width:none!important;
+    min-height:35px!important;margin:0!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-group-settings:hover,
+  html body header.site-header #glavna-navigacija>.nav-group-settings:focus-within {
+    position:relative!important;top:auto!important;right:auto!important;left:auto!important;
+    flex-flow:row nowrap!important;min-width:0!important;max-width:none!important;
+    padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;
+  }
+}
