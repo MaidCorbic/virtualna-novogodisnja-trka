@@ -23,7 +23,7 @@ try {
       await writeFile("artifacts/organizer-accessibility-" + viewport.name + ".json", JSON.stringify(diagnostics, null, 2));
     };
     page.on("pageerror", error => errors.push(error.stack || error.message));
-    await page.goto(base, { waitUntil: "domcontentloaded" });
+    await page.goto(base, { waitUntil: "load" });
     await page.waitForFunction(() => {
       const hrefs = [...document.styleSheets].map(sheet => sheet.href || "");
       return hrefs.some(href => href.includes("organizer-registration-redesign.css")) &&
