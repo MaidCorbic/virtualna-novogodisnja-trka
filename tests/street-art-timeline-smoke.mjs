@@ -14,71 +14,108 @@ const checks = [
 
 try {
   for (const check of checks) {
-    const page = await browser.newPage({ viewport: { width: check.width, height: check.height }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({
+      viewport: { width: check.width, height: check.height },
+      deviceScaleFactor: 1
+    });
     await page.goto(base, { waitUntil: "domcontentloaded" });
     await page.locator("#rokovi .date-row").first().waitFor({ state: "visible", timeout: 15000 });
-    await page.locator("#pocetak .hero-timeline-list li").first().waitFor({ state: "visible" });
-    await page.waitForFunction(() => [...document.styleSheets].some(sheet => sheet.href?.includes("dates-mural-redesign.css")), null, { timeout: 10000 });
+    await page.waitForFunction(
+      () => [...document.styleSheets].some(sheet => sheet.href?.includes("dates-mural-redesign.css")),
+      null,
+      { timeout: 10000 }
+    );
 
     const audit = await page.evaluate(() => {
-      const timeline = document.querySelector("#rokovi .date-timeline");
-      const cards = [...document.querySelectorAll("#rokovi .date-row")];
-      const hero = document.querySelector("#pocetak .hero-timeline");
-      const style = getComputedStyle(timeline);
-      const heroStyle = getComputedStyle(hero);
-      const heroRows = [...hero.querySelectorAll(".hero-timeline-list li")].map(row => {
-        const date = row.querySelector(".hero-timeline-date").getBoundingClientRect();
-        const copy = row.querySelector("p").getBoundingClientRect();
-        const box = row.getBoundingClientRect();
-        return { dateRight: date.right, dateBottom: date.bottom, copyLeft: copy.left, copyTop: copy.top, copyRight: copy.right, rowLeft: box.left, rowRight: box.right };
-      });
-      const bounds = [timeline, ...cards, hero].map(node => {
-        const rect = node.getBoundingClientRect();
-        return { left: rect.left, right: rect.right, width: rect.width, scrollWidth: node.scrollWidth, clientWidth: node.clientWidth };
-      });
+      const rect = element => {
+        const box = element.getBoundingClientRect();
+        return {
+          left: box.left,
+          right: box.right,
+          top: box.top,
+          bottom: box.bottom,
+          width: box.width,
+          height: box.height,
+          scrollWidth: element.scrollWidth,
+          clientWidth: element.clientWidth
+        };
+      };
+      const section = document.querySelector("#rokovi");
+      const timeline = section.querySelector(".date-timeline");
+      const cards = [...section.querySelectorAll(".date-row")];
+      const metrics = [...section.querySelectorAll(".dates-minimum")];
+      const heading = section.querySelector(".dates-intro h2");
+      const copy = section.querySelector(".date-row p");
+      const nodes = [section, timeline, ...cards, ...metrics];
       return {
-        columns: style.gridTemplateColumns.split(" ").length,
+        columns: getComputedStyle(timeline).gridTemplateColumns.split(" ").length,
         cardCount: cards.length,
-        heroMilestones: document.querySelectorAll("#pocetak .hero-timeline-list li").length,
-        heroRows,
-        heroHeading: (() => { const r = hero.querySelector(".hero-timeline-heading").getBoundingClientRect(); return { left: r.left, right: r.right, width: r.width }; })(),
-        heroBackground: heroStyle.backgroundImage,
-        datesTitleFont: getComputedStyle(document.querySelector("#rokovi .dates-intro h2")).fontFamily,
-        datesBodyFont: getComputedStyle(document.querySelector("#rokovi .date-row p")).fontFamily,
-        metricsCount: document.querySelectorAll("#rokovi .dates-minimum").length,
-        sectionBackground: getComputedStyle(document.querySelector("#rokovi")).backgroundImage,
-        stylesheetLoaded: [...document.styleSheets].some(sheet => sheet.href?.includes("dates-mural-redesign.css")),
-        bounds,
+        markerCount: section.querySelectorAll(".date-marker").length,
+        metricsCount: metrics.length,
+        explainerVisible: !!section.querySelector(".date-explainer"),
+        titleFont: getComputedStyle(heading).fontFamily,
+        bodyFont: getComputedStyle(copy).fontFamily,
+        bodyFontSize: parseFloat(getComputedStyle(copy).fontSize),
+        sectionBackground: getComputedStyle(section).backgroundImage,
+        sectionBounds: rect(section),
+        timelineBounds: rect(timeline),
+        cards: cards.map(card => ({
+          row: rect(card),
+          marker: rect(card.querySelector(".date-marker")),
+          content: rect(card.children[1]),
+          heading: rect(card.querySelector("h3")),
+          copy: rect(card.querySelector("p")),
+          overflow: getComputedStyle(card).overflow,
+          copyFontSize: parseFloat(getComputedStyle(card.querySelector("p")).fontSize)
+        })),
+        metricBounds: metrics.map(rect),
         viewport: document.documentElement.clientWidth
       };
     });
 
-    assert.equal(audit.stylesheetLoaded, true, check.name + ": dates mural stylesheet is loaded");
-    assert.equal(audit.columns, check.columns, check.name + ": schedule uses the intended responsive column count");
-    assert.equal(audit.cardCount, 4, check.name + ": all four schedule milestones remain present");
-    assert.equal(audit.heroMilestones, 3, check.name + ": all three hero milestones remain present");
-    assert.ok(audit.heroBackground.includes("15, 22, 43") || audit.heroBackground.includes("12, 48, 58"), check.name + ": hero timeline retains the current mural surface");
-    assert.ok(audit.heroHeading.left >= -1 && audit.heroHeading.right <= check.width + 1, check.name + ": timeline heading stays inside its panel");
-    for (const row of audit.heroRows) {
-      if (check.width <= 640) {
-        assert.ok(row.dateBottom + 6 <= row.copyTop + 1, check.name + ": date sits clearly above its milestone text: " + JSON.stringify(row));
-        assert.ok(row.copyLeft >= row.rowLeft + 10, check.name + ": milestone text has card-side breathing room: " + JSON.stringify(row));
-      } else {
-        assert.ok(row.dateRight + 4 <= row.copyLeft + 1, check.name + ": date and milestone text never overlap: " + JSON.stringify(row));
-      }
-      assert.ok(row.copyRight <= row.rowRight + 1, check.name + ": milestone text stays inside its card: " + JSON.stringify(row));
-    }
-    assert.ok(audit.sectionBackground.includes("7, 26, 41") || audit.sectionBackground.includes("16, 51, 72"), check.name + ": full schedule has the new mural surface");
-    assert.equal(audit.metricsCount, 3, check.name + ": all three key date metrics remain visible");
-    assert.match(audit.datesTitleFont, /Bangers/i, check.name + ": date headline uses the mural display font");
-    assert.match(audit.datesBodyFont, /Sora/i, check.name + ": date copy uses the site body font");
-    for (const rect of audit.bounds) {
-      assert.ok(rect.left >= -1 && rect.right <= audit.viewport + 1, check.name + ": timeline stays inside the viewport: " + JSON.stringify(rect));
-      assert.ok(rect.scrollWidth <= rect.clientWidth + 2, check.name + ": timeline content does not overflow its container: " + JSON.stringify(rect));
+    assert.equal(audit.columns, check.columns,
+      check.name + ": dates use the intended responsive column count");
+    assert.equal(audit.cardCount, 4, check.name + ": all four date milestones remain present");
+    assert.equal(audit.markerCount, 4, check.name + ": all numbered markers remain visible");
+    assert.equal(audit.metricsCount, 3, check.name + ": all three key metrics remain visible");
+    assert.equal(audit.explainerVisible, true, check.name + ": the deadline reminder remains present");
+    assert.match(audit.titleFont, /Bangers/i, check.name + ": headline uses the mural display font");
+    assert.match(audit.bodyFont, /Sora/i, check.name + ": date copy uses the site body font");
+    assert.ok(audit.bodyFontSize >= 12, check.name + ": date copy is readable");
+    assert.ok(
+      audit.sectionBackground.includes("7, 26, 41") || audit.sectionBackground.includes("16, 51, 72"),
+      check.name + ": dates use the new mural surface"
+    );
+
+    for (const node of [audit.sectionBounds, audit.timelineBounds, ...audit.metricBounds]) {
+      assert.ok(node.left >= -1 && node.right <= audit.viewport + 1,
+        check.name + ": section content stays inside the viewport: " + JSON.stringify(node));
+      assert.ok(node.scrollWidth <= node.clientWidth + 2,
+        check.name + ": section content has no horizontal overflow: " + JSON.stringify(node));
     }
 
-    await page.screenshot({ path: "artifacts/street-art-timeline-" + check.name + ".png", fullPage: false });
-    console.log("STREET_ART_TIMELINE " + check.name + " " + JSON.stringify(audit));
+    for (const card of audit.cards) {
+      assert.ok(card.row.left >= -1 && card.row.right <= audit.viewport + 1,
+        check.name + ": date card stays inside the viewport: " + JSON.stringify(card.row));
+      assert.ok(card.marker.right + 3 <= card.content.left + 1,
+        check.name + ": marker does not overlap the text column: " + JSON.stringify(card));
+      assert.ok(card.heading.left >= card.row.left + 8 && card.heading.right <= card.row.right - 8,
+        check.name + ": date heading stays inside its card: " + JSON.stringify(card));
+      assert.ok(card.copy.left >= card.row.left + 8 && card.copy.right <= card.row.right - 8,
+        check.name + ": date description stays inside its card: " + JSON.stringify(card));
+      assert.ok(card.copyFontSize >= 12,
+        check.name + ": date description font stays readable: " + JSON.stringify(card));
+      assert.equal(card.overflow, "visible",
+        check.name + ": date card does not clip text");
+      assert.ok(card.row.scrollWidth <= card.row.clientWidth + 2,
+        check.name + ": date card has no horizontal overflow: " + JSON.stringify(card.row));
+    }
+
+    await page.screenshot({
+      path: "artifacts/dates-mural-" + check.name + ".png",
+      fullPage: false
+    });
+    console.log("DATES_MURAL " + check.name + " " + JSON.stringify(audit));
     await page.close();
   }
 } finally {
