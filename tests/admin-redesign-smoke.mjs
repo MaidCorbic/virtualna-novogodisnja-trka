@@ -16,7 +16,7 @@ try {
   // The former standalone prototype page no longer exists; exercise the live admin page below.
   // Verify the real admin dashboard title is centered and scales on desktop/tablet/mobile.
   const liveAdmin = await browser.newPage({ viewport: { width: 1440, height: 960 } });
-  await liveAdmin.goto(new URL("admin.html", baseUrl).toString(), { waitUntil: "domcontentloaded" });
+  await liveAdmin.goto(new URL("admin.html", baseUrl).toString(), { waitUntil: "load" });
   await liveAdmin.locator("#admin-theme-toggle").waitFor({ state: "visible" });
   await liveAdmin.waitForSelector("#admin-sidebar", { state: "attached", timeout: 10000 });
   assert.equal(await liveAdmin.locator("#stat-average-pace").count(), 1,
