@@ -645,23 +645,18 @@ async function inspect(label, contextOptions) {
      issueReportCopyCentered: (() => { const el=document.querySelector("#prijavi-problem .issue-report-copy"),h=el?.querySelector("h2"),p=el?.querySelector(":scope > p"); return !!el&&getComputedStyle(el).textAlign==="center"&&!!h&&getComputedStyle(h).textAlign==="center"&&!!p&&getComputedStyle(p).textAlign==="center"; })(),
      issueReportFormHeadingCentered: (() => { const el=document.querySelector("#prijavi-problem .issue-report-card > .contact-form-top"); return !!el&&getComputedStyle(el).textAlign==="center"&&getComputedStyle(el).justifyContent==="center"; })(),
      quickGuideCentered: (() => { const el=document.querySelector("#provjera-statusa .status-legend-heading"),k=el?.querySelector(".section-kicker"),h=el?.querySelector("h3"),p=el?.querySelector("p"); return !!el&&!!k&&!!h&&!!p&&getComputedStyle(el).textAlign==="center"&&getComputedStyle(h).textAlign==="center"&&getComputedStyle(p).textAlign==="center"; })(),
-     extendedCountdownTopGap: (() => { const previous=document.querySelector("#novagodina"),countdown=document.querySelector(".extended-countdown-section"); if(!previous||!countdown)return 0; return Math.round(countdown.getBoundingClientRect().top-previous.getBoundingClientRect().bottom); })(),
+     extendedCountdownTopGap: (() => { const countdown=document.querySelector(".extended-countdown-section"),previous=countdown?.previousElementSibling; if(!previous||!countdown)return 0; return Math.round(countdown.getBoundingClientRect().top-previous.getBoundingClientRect().bottom); })(),
      extendedCountdownRemainingFontSize: (() => { const el=document.querySelector(".extended-countdown-remaining"); return el?parseFloat(getComputedStyle(el).fontSize):0; })(),
      tuzlaBookPresent: !!document.querySelector("#tuzla-history-book.tuzla-history-book-section"),
-     tuzlaBookBeforeVideo: (() => { const video=document.querySelector("#tuzla-video-frame-wrap"),book=document.querySelector("#tuzla-history-book"); return !!video&&!!book&&!!(book.compareDocumentPosition(video)&Node.DOCUMENT_POSITION_FOLLOWING); })(),
+     tuzlaBookStandalone: (() => { const book=document.querySelector("#tuzla-history-book"); return !!book&&!document.querySelector("#tuzla-video-frame-wrap")&&!document.querySelector("#tuzla-video-load")&&!document.querySelector("#tuzla-video-frame"); })(),
      tuzlaBookCssLinked: !!document.querySelector('link[href*="tuzla-reading-book.css"]'),
      tuzlaBookScriptLinked: !!document.querySelector('script[src*="tuzla-history-book.js"]'),
      tuzlaBookCoverPresent: !!document.querySelector("#tuzla-history-book-cover img"),
      tuzlaBookControlsPresent: ["#tuzla-history-book-open","#tuzla-history-book-previous","#tuzla-history-book-next","#tuzla-history-book-sound","#tuzla-history-book-close"].every(selector=>!!document.querySelector(selector)),
-     videoManualStartPresent: (() => { const wrap=document.querySelector("#tuzla-video-frame-wrap"),button=document.querySelector("#tuzla-video-load"); return !!wrap&&!!button&&!document.querySelector("#tuzla-video-frame"); })(),
-     videoStartButtonCentered: (() => { const wrap=document.querySelector("#tuzla-video-frame-wrap"),button=document.querySelector("#tuzla-video-load"); if(!wrap||!button)return false; const w=wrap.getBoundingClientRect(),b=button.getBoundingClientRect(),s=getComputedStyle(button); return Math.abs((w.left+w.right-b.left-b.right)/2)<=2&&Math.abs((w.top+w.bottom-b.top-b.bottom)/2)<=2&&s.alignItems==="center"&&s.justifyContent==="center"; })(),
+     tuzlaVideoRemoved: !document.querySelector("#tuzla-video-frame-wrap")&&!document.querySelector("#tuzla-video-load")&&!document.querySelector("#tuzla-video-frame")&&!document.querySelector('script[src*="tuzla-video.js"]')&&!document.querySelector('link[href*="tuzla-video.css"]'),
      postcardIntroRemoved: !document.querySelector("#tuzla-postcards .tuzla-postcards-intro p"),
       tuzlaStoryParagraphRemoved: !document.querySelector("#tuzla-history-book .tuzla-history-book-intro p"),
-      countdownCarouselSlides: document.querySelectorAll("#novagodina [data-countdown-slide].new-year-countdown__panel").length,
-      countdownCarouselControls: !!document.querySelector("#novagodina [data-countdown-prev]")&&!!document.querySelector("#novagodina [data-countdown-next]"),
-      countdownCarouselScriptLinked: !!document.querySelector('script[src*="new-year-countdown.js"]')&&!document.querySelector('script[src*="holiday-countdown.js"]'),
-      countdownPanelsShareBaseStyle: (() => { const panels=[...document.querySelectorAll("#novagodina [data-countdown-slide]")]; if(panels.length!==3)return false; const styles=panels.map(panel=>getComputedStyle(panel)); return styles.every(s=>s.borderRadius===styles[0].borderRadius&&s.minHeight===styles[0].minHeight&&s.padding===styles[0].padding); })(),
-      countdownPanelsHaveDifferentBackgrounds: (() => { const panels=[...document.querySelectorAll("#novagodina [data-countdown-slide]")]; return panels.length===3&&new Set(panels.map(panel=>getComputedStyle(panel).backgroundImage)).size===3; })(),
+     legacyCountdownRemoved: !document.querySelector("#novagodina")&&!document.querySelector("[data-countdown-viewport]")&&!document.querySelector('script[src*="new-year-countdown.js"]'),
      postcardDesktopHeightsEqual: (() => { if(window.innerWidth<=760)return true; const cards=[...document.querySelectorAll("#tuzla-postcards .tuzla-postcard-inner")].filter(card=>card.getBoundingClientRect().height>0); if(cards.length<2)return false; const heights=cards.map(card=>card.getBoundingClientRect().height); return Array.from({length:Math.floor(heights.length/2)},(_,row)=>Math.abs(heights[row*2]-heights[row*2+1])<=1).every(Boolean); })(),
      newYearTitleSpacing: (() => { const title=document.querySelector("#new-year-title"); return !!title&&title.textContent.replace(/\s+/g," ").trim()==="Odbrojavamo do ponoći."; })(),
      footerUpdatedPresent: !!document.querySelector(".footer-updated-meta #footer-updated-date")&&!document.querySelector("#footer-version-value"),
@@ -917,15 +912,11 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.quickGuideCentered, true, `${label}: participant status quick guide heading is centered`);
   if(windowWidthForLabel(label)>760) assert.ok(metrics.extendedCountdownTopGap >= 50, `${label}: extended countdown has enough separation from the preceding holiday countdown: ${metrics.extendedCountdownTopGap}px`);
   assert.ok(metrics.extendedCountdownRemainingFontSize >= (windowWidthForLabel(label)<=760?10:12), `${label}: extended countdown label is enlarged and readable`);
-  assert.ok(metrics.tuzlaBookPresent&&metrics.tuzlaBookBeforeVideo&&metrics.tuzlaBookCssLinked&&metrics.tuzlaBookScriptLinked&&metrics.tuzlaBookCoverPresent&&metrics.tuzlaBookControlsPresent, `${label}: interactive history book is placed above the lazy-loaded Tuzla video frame and all assets/controls are linked: ${JSON.stringify({present:metrics.tuzlaBookPresent,beforeVideo:metrics.tuzlaBookBeforeVideo,css:metrics.tuzlaBookCssLinked,script:metrics.tuzlaBookScriptLinked,cover:metrics.tuzlaBookCoverPresent,controls:metrics.tuzlaBookControlsPresent})}`);
-  assert.equal(metrics.videoManualStartPresent, true, `${label}: video player remains unloaded until the visitor presses Play`);
-  assert.equal(metrics.videoStartButtonCentered, true, `${label}: manual video start control is centred in the player frame`);
+   assert.ok(metrics.tuzlaBookPresent&&metrics.tuzlaBookStandalone&&metrics.tuzlaBookCssLinked&&metrics.tuzlaBookScriptLinked&&metrics.tuzlaBookCoverPresent&&metrics.tuzlaBookControlsPresent, `${label}: standalone interactive Tuzla history book and all assets/controls are present`);
+   assert.equal(metrics.tuzlaVideoRemoved, true, `${label}: removed video section leaves no orphan player assets or controls`);
   assert.equal(metrics.postcardIntroRemoved, true, `${label}: the extra postcards introduction paragraph is absent`);
   assert.equal(metrics.tuzlaStoryParagraphRemoved, true, `${label}: the paragraph under the Tuzla story heading is removed`);
-  assert.equal(metrics.countdownCarouselSlides, 3, `${label}: New Year, Catholic Christmas and Orthodox Christmas each have a full-size countdown panel`);
-  assert.equal(metrics.countdownCarouselControls&&metrics.countdownCarouselScriptLinked, true, `${label}: full-size countdown carousel controls and script are loaded`);
-  assert.equal(metrics.countdownPanelsShareBaseStyle, true, `${label}: all event panels share the same original countdown geometry and styling`);
-  assert.equal(metrics.countdownPanelsHaveDifferentBackgrounds, true, `${label}: each event panel has its own background colour`);
+   assert.equal(metrics.legacyCountdownRemoved, true, `${label}: retired holiday countdown carousel leaves no orphan markup or script`);
   assert.equal(metrics.postcardDesktopHeightsEqual, true, `${label}: visible postcards in each desktop row share equal heights`);
   assert.equal(metrics.newYearTitleSpacing, true, `${label}: countdown heading contains one natural word space`);
   assert.equal(metrics.footerUpdatedPresent, true, `${label}: footer shows only the latest update date and no version identifier`);
