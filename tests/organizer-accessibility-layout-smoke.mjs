@@ -69,6 +69,7 @@ try {
     }
 
     await page.waitForFunction(() => window.__a11yPanelReady === true);
+    if (viewport.mobile) await page.locator(".menu-toggle").click();
     const trigger = viewport.mobile ? "#nav-a11y-open" : "#nav-a11y-open-desktop";
     await page.locator(trigger).click();
     await page.waitForFunction(() => {
