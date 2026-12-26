@@ -18,9 +18,29 @@ try {
       timeout: 30000
     });
     assert.ok(response?.ok(), width + "px: homepage loads");
+    await page.waitForFunction(() => {
+      const stylesheet = [...document.querySelectorAll('link[rel="stylesheet"]')]
+        .find(link => link.href.includes("wishes.css"));
+      return stylesheet && stylesheet.media !== "print";
+    }, null, { timeout: 10000 });
+
+    // The launcher is intentionally hidden while the history-book section is in view.
+    // Move beyond that section before checking the floating shortcut.
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForFunction(() => {
+      const section = document.querySelector("#tuzla-history-book");
+      if (!section) return true;
+      const rect = section.getBoundingClientRect();
+      return rect.bottom <= 0 || rect.top >= window.innerHeight;
+    }, null, { timeout: 10000 });
 
     const launcher = page.locator("#wishes-launcher");
-    assert.ok(await launcher.isVisible(), width + "px: wishes launcher is visible on load");
+    await page.waitForFunction(() => {
+      const button = document.querySelector("#wishes-launcher");
+      return button && getComputedStyle(button).visibility !== "hidden"
+        && getComputedStyle(button).display !== "none";
+    }, null, { timeout: 10000 });
+    assert.ok(await launcher.isVisible(), width + "px: wishes launcher is available outside the history-book context");
     assert.equal(await page.locator("#snow-globe-overlay").count(), 0, width + "px: removed snow globe is not rendered");
     assert.notEqual(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY), "hidden", width + "px: page scrolling is not locked");
 
