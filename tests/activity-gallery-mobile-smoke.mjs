@@ -22,7 +22,7 @@ try {
       status: 200, contentType: "application/json", body: JSON.stringify({ items: galleryItems })
     }));
     const response = await page.goto(new URL("index.html", base).toString(), {
-      waitUntil: "domcontentloaded", timeout: 30000
+      waitUntil: "load", timeout: 30000
     });
     assert.ok(response?.ok(), width + "px: homepage loads");
     const section = page.locator("#activity-gallery");
