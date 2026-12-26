@@ -271,3 +271,7 @@
     display:none!important;
   }
 }
+
+
+/* Keep the live event status visually emphasized in the compact header. */
+html body #event-countdown #event-status{font-weight:700!important}
