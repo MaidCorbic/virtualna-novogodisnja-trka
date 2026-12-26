@@ -1,394 +1,273 @@
-```css
 /* =========================================================
-   MURAL STREET-ART — ZABILJEŽI DATUME
-   Premium editorial / urban visual system
-   Desktop + tablet + mobile
+   PRIVACY POLICY — TUZLA STREET-ART MURAL
+   Scoped to #privatnost. Visual-only; keeps all policy content
+   and native details/summary behavior intact.
    ========================================================= */
 
-#zabiljezi-datume {
-  --mural-bg: #101322;
-  --mural-panel: #191e32;
-  --mural-panel-light: #222940;
-  --mural-white: #f6f5f2;
-  --mural-muted: #a9b0c4;
-  --mural-blue: #55d5f2;
-  --mural-purple: #a88aff;
-  --mural-pink: #ff6e9e;
-  --mural-gold: #e8c77f;
-  --mural-line: rgba(255,255,255,.12);
-
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: clamp(65px,8vw,110px) 0;
-  color: var(--mural-white);
-
+html body #glavni-sadrzaj #privatnost,
+html body #privatnost.privacy-section {
+  --privacy-ink:#111321;
+  --privacy-night:#17172f;
+  --privacy-panel:#20213c;
+  --privacy-teal:#48dfd0;
+  --privacy-lime:#d8ff3e;
+  --privacy-pink:#ff6685;
+  --privacy-lilac:#d9b9ff;
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  padding:clamp(42px,6vw,82px) 0!important;
+  color:#f8f5ff!important;
   background:
-    radial-gradient(ellipse at 8% 12%,
-      rgba(85,213,242,.13),transparent 34%),
-    radial-gradient(ellipse at 90% 25%,
-      rgba(168,138,255,.15),transparent 34%),
-    radial-gradient(ellipse at 55% 100%,
-      rgba(255,110,158,.08),transparent 40%),
-    linear-gradient(135deg,#101322,#171a2c 55%,#111525);
+    radial-gradient(ellipse at 7% 9%,rgba(72,223,208,.16),transparent 30%),
+    radial-gradient(ellipse at 93% 18%,rgba(255,102,133,.16),transparent 31%),
+    radial-gradient(ellipse at 60% 100%,rgba(216,255,62,.08),transparent 34%),
+    repeating-linear-gradient(132deg,rgba(255,255,255,.025) 0 2px,transparent 2px 17px),
+    linear-gradient(128deg,#101827 0%,#211936 54%,#102e37 100%)!important;
 }
-
-#zabiljezi-datume,
-#zabiljezi-datume * {
-  box-sizing: border-box;
+html body #privatnost *,
+html body #privatnost *::before,
+html body #privatnost *::after{box-sizing:border-box!important}
+html body #privatnost .ny-privacy-shell{
+  position:relative!important;z-index:1!important;
+  width:min(1180px,calc(100% - 44px))!important;
+  max-width:1180px!important;margin-inline:auto!important;
 }
-
-/* Urban decorative background */
-
-#zabiljezi-datume::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: .13;
-
-  background-image:
-    linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);
-
-  background-size: 38px 38px;
-
-  mask-image: linear-gradient(
-    135deg,#000,transparent 75%
-  );
-}
-
-#zabiljezi-datume::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 340px;
-  height: 340px;
-  right: -170px;
-  bottom: 5%;
-  border: 1px solid rgba(85,213,242,.2);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 35px rgba(85,213,242,.025),
-    0 0 0 75px rgba(168,138,255,.025);
-  pointer-events: none;
-}
-
-/* Main containers */
-
-#zabiljezi-datume .container,
-#zabiljezi-datume .section-container {
-  position: relative;
-  z-index: 1;
-  width: min(1200px,calc(100% - 48px));
-  margin-inline: auto;
-}
-
-/* Section heading */
-
-#zabiljezi-datume h2 {
-  color: var(--mural-white);
-  font-family: "Sora","Inter",system-ui,sans-serif;
-  font-size: clamp(36px,5vw,64px);
-  font-weight: 900;
-  line-height: 1.04;
-  letter-spacing: -.065em;
-  text-wrap: balance;
-}
-
-#zabiljezi-datume h2 em,
-#zabiljezi-datume h2 strong {
-  color: var(--mural-blue);
-}
-
-#zabiljezi-datume p {
-  color: var(--mural-muted);
-  line-height: 1.8;
-}
-
-/* Eyebrow labels */
-
-#zabiljezi-datume .section-kicker,
-#zabiljezi-datume .section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  width: fit-content;
-  padding: 9px 15px;
-  border: 1px solid rgba(85,213,242,.3);
-  border-radius: 999px;
-  color: var(--mural-blue);
-  background: rgba(85,213,242,.08);
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-}
-
-/* Main cards */
-
-#zabiljezi-datume .card,
-#zabiljezi-datume .date-card,
-#zabiljezi-datume .event-card {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--mural-line);
-  border-radius: 21px;
-  color: var(--mural-white);
-
+html body #privatnost .ny-privacy-hero{
+  position:relative!important;display:grid!important;
+  grid-template-columns:minmax(0,1.25fr) minmax(230px,.75fr)!important;
+  align-items:center!important;gap:clamp(24px,4vw,54px)!important;
+  padding:clamp(24px,4vw,48px)!important;
+  border:2px solid rgba(72,223,208,.8)!important;
+  border-radius:5px 26px 5px 26px!important;
   background:
-    linear-gradient(
-      145deg,
-      rgba(35,43,66,.97),
-      rgba(22,28,46,.97)
-    );
-
-  box-shadow:
-    0 18px 45px rgba(0,0,0,.22),
-    inset 0 1px rgba(255,255,255,.07);
-
-  transition:
-    transform .25s ease,
-    border-color .25s ease,
-    box-shadow .25s ease;
+    radial-gradient(circle at 92% 12%,rgba(216,255,62,.12) 0 2px,transparent 3px) 0 0/18px 18px,
+    linear-gradient(125deg,rgba(20,30,51,.98),rgba(35,27,57,.97))!important;
+  box-shadow:9px 9px 0 var(--privacy-pink),15px 15px 0 rgba(72,223,208,.8)!important;
 }
-
-#zabiljezi-datume .card:hover,
-#zabiljezi-datume .date-card:hover,
-#zabiljezi-datume .event-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(85,213,242,.48);
-
-  box-shadow:
-    0 24px 55px rgba(0,0,0,.3),
-    0 0 25px rgba(85,213,242,.07);
+html body #privatnost .ny-privacy-hero-copy{min-width:0!important}
+html body #privatnost .ny-privacy-hero-copy:before{
+  content:"TUZLA · PRIVATNOST I POVJERENJE"!important;
+  display:inline-flex!important;align-items:center!important;
+  margin:0 0 16px!important;padding:8px 12px!important;
+  border:2px solid var(--privacy-ink)!important;border-radius:3px 9px!important;
+  background:var(--privacy-lime)!important;color:var(--privacy-ink)!important;
+  font:900 9px/1.25 Inter,system-ui,sans-serif!important;letter-spacing:.14em!important;
+  box-shadow:4px 4px 0 var(--privacy-teal)!important;
 }
-
-/* Colorful card accent */
-
-#zabiljezi-datume .card::before,
-#zabiljezi-datume .date-card::before,
-#zabiljezi-datume .event-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-
-  background: linear-gradient(
-    90deg,
-    var(--mural-blue),
-    var(--mural-purple),
-    var(--mural-pink),
-    var(--mural-gold)
-  );
+html body #privatnost #privacy-main-title{
+  max-width:14ch!important;margin:0 0 16px!important;padding:0!important;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:950 clamp(34px,5.4vw,62px)/1.02 Sora,Inter,system-ui,sans-serif!important;
+  letter-spacing:-.055em!important;text-align:left!important;text-wrap:balance!important;
+  text-shadow:4px 4px 0 rgba(72,223,208,.48)!important;
 }
-
-/* Card titles */
-
-#zabiljezi-datume h3 {
-  color: #fff;
-  font-family: "Sora","Inter",sans-serif;
-  font-weight: 850;
-  letter-spacing: -.035em;
-  line-height: 1.25;
+html body #privatnost .ny-privacy-hero-copy>p{
+  max-width:62ch!important;margin:0!important;
+  color:#e4e8f2!important;-webkit-text-fill-color:#e4e8f2!important;
+  font:500 clamp(14px,1.4vw,16px)/1.8 Inter,system-ui,sans-serif!important;
 }
-
-/* Date highlights */
-
-#zabiljezi-datume time,
-#zabiljezi-datume .date,
-#zabiljezi-datume .date-number {
-  color: var(--mural-blue);
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
+html body #privatnost .ny-privacy-hero-visual{
+  position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  min-width:0!important;min-height:250px!important;overflow:hidden!important;
+  border:1px solid rgba(217,185,255,.38)!important;border-radius:4px 20px!important;
+  background:
+    radial-gradient(circle at 50% 45%,rgba(72,223,208,.18),transparent 56%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 13px),
+    #151a31!important;
 }
-
-/* Buttons */
-
-#zabiljezi-datume button,
-#zabiljezi-datume .btn,
-#zabiljezi-datume a.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-
-  min-height: 46px;
-  padding: 12px 20px;
-
-  border: 1px solid rgba(85,213,242,.38);
-  border-radius: 12px;
-
-  color: #101827;
-  background: linear-gradient(
-    110deg,
-    #55d5f2,
-    #91c9ff
-  );
-
-  font-size: 12px;
-  font-weight: 900;
-  text-decoration: none;
-
-  box-shadow: 0 8px 24px rgba(85,213,242,.17);
-
-  cursor: pointer;
-  transition: .2s ease;
+html body #privatnost .ny-privacy-shield{
+  position:relative!important;z-index:1!important;display:grid!important;place-items:center!important;
+  width:132px!important;height:132px!important;border:2px solid var(--privacy-lime)!important;
+  border-radius:34% 66% 40% 60%!important;background:rgba(72,223,208,.1)!important;
+  color:var(--privacy-teal)!important;box-shadow:8px 8px 0 var(--privacy-pink),0 0 34px rgba(72,223,208,.18)!important;
+  transform:rotate(-7deg)!important;
 }
-
-#zabiljezi-datume button:hover,
-#zabiljezi-datume .btn:hover,
-#zabiljezi-datume a.button:hover {
-  transform: translateY(-2px);
-  background: linear-gradient(110deg,#a88aff,#55d5f2);
-  box-shadow: 0 12px 30px rgba(168,138,255,.25);
+html body #privatnost .ny-privacy-shield svg{width:82px!important;height:82px!important;max-width:100%!important}
+html body #privatnost .ny-privacy-visual-caption{
+  position:absolute!important;left:14px!important;right:14px!important;bottom:13px!important;
+  display:flex!important;align-items:center!important;gap:11px!important;padding:11px 13px!important;
+  border:1px solid rgba(217,185,255,.45)!important;border-left:4px solid var(--privacy-lime)!important;
+  background:rgba(12,20,35,.94)!important;color:#fff!important;
 }
-
-/* Form fields */
-
-#zabiljezi-datume input,
-#zabiljezi-datume select,
-#zabiljezi-datume textarea {
-  width: 100%;
-  min-height: 48px;
-  padding: 13px 15px;
-
-  border: 1px solid rgba(190,205,230,.2);
-  border-radius: 11px;
-
-  color: #f5f7ff;
-  background: #11182a;
-
-  font-family: "Inter",sans-serif;
-  font-size: 15px;
-
-  outline: none;
-  transition: border-color .2s,box-shadow .2s;
+html body #privatnost .ny-privacy-visual-caption-icon{display:grid!important;place-items:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;background:var(--privacy-teal)!important;color:#101827!important}
+html body #privatnost .ny-privacy-visual-caption-icon svg{width:22px!important;height:22px!important}
+html body #privatnost .ny-privacy-visual-caption span:last-child{display:grid!important;gap:3px!important;min-width:0!important}
+html body #privatnost .ny-privacy-visual-caption small{color:var(--privacy-lime)!important;font:900 8px/1.2 Inter,sans-serif!important;letter-spacing:.13em!important}
+html body #privatnost .ny-privacy-visual-caption strong{color:#fff!important;font:800 12px/1.25 Sora,Inter,sans-serif!important}
+html body #privatnost .ny-privacy-visual-caption em{color:#cbd5e1!important;font:500 10px/1.35 Inter,sans-serif!important}
+html body #privatnost .ny-privacy-orbit,
+html body #privatnost .ny-privacy-visual-star{pointer-events:none!important}
+html body #privatnost .ny-privacy-orbit{position:absolute!important;border:1px solid rgba(72,223,208,.28)!important;border-radius:50%!important}
+html body #privatnost .ny-privacy-orbit-one{width:190px!important;height:190px!important}
+html body #privatnost .ny-privacy-orbit-two{width:235px!important;height:235px!important;border-color:rgba(255,102,133,.25)!important}
+html body #privatnost .ny-privacy-highlights{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important;
+  margin:30px 0!important;
 }
-
-#zabiljezi-datume input:focus,
-#zabiljezi-datume select:focus,
-#zabiljezi-datume textarea:focus {
-  border-color: var(--mural-blue);
-  box-shadow: 0 0 0 4px rgba(85,213,242,.11);
+html body #privatnost .ny-privacy-highlight{
+  display:flex!important;align-items:flex-start!important;gap:12px!important;min-width:0!important;
+  padding:17px!important;border:1px solid rgba(217,185,255,.38)!important;border-top:4px solid var(--privacy-teal)!important;
+  border-radius:4px 15px!important;background:linear-gradient(145deg,#20213c,#171a30)!important;
+  box-shadow:5px 5px 0 rgba(255,102,133,.8)!important;
 }
-
-#zabiljezi-datume input::placeholder,
-#zabiljezi-datume textarea::placeholder {
-  color: #8490a8;
+html body #privatnost .ny-privacy-highlight:nth-child(2){border-top-color:var(--privacy-lime)!important;box-shadow:5px 5px 0 rgba(72,223,208,.8)!important}
+html body #privatnost .ny-privacy-highlight:nth-child(3){border-top-color:var(--privacy-pink)!important;box-shadow:5px 5px 0 rgba(216,185,255,.75)!important}
+html body #privatnost .ny-privacy-highlight-icon{display:grid!important;place-items:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;border:1px solid rgba(72,223,208,.6)!important;background:rgba(72,223,208,.1)!important;color:var(--privacy-teal)!important}
+html body #privatnost .ny-privacy-highlight-icon svg{width:22px!important;height:22px!important}
+html body #privatnost .ny-privacy-highlight-copy{display:grid!important;gap:5px!important;min-width:0!important}
+html body #privatnost .ny-privacy-highlight-copy small{color:var(--privacy-lime)!important;font:900 8px/1.3 Inter,sans-serif!important;letter-spacing:.12em!important}
+html body #privatnost .ny-privacy-highlight-copy strong{color:#fff!important;font:850 14px/1.3 Sora,Inter,sans-serif!important}
+html body #privatnost .ny-privacy-highlight-copy em{color:#cbd5e1!important;font:500 11px/1.6 Inter,sans-serif!important;font-style:normal!important}
+html body #privatnost .ny-privacy-layout{
+  display:grid!important;grid-template-columns:minmax(230px,.72fr) minmax(0,1.6fr)!important;
+  align-items:start!important;gap:24px!important;min-width:0!important;
 }
-
-/* Labels */
-
-#zabiljezi-datume label {
-  color: #dce5f2;
-  font-size: 12px;
-  font-weight: 750;
+html body #privatnost .ny-privacy-aside{min-width:0!important}
+html body #privatnost .ny-privacy-aside-card{
+  position:sticky!important;top:20px!important;padding:19px!important;min-width:0!important;
+  border:2px solid var(--privacy-teal)!important;border-radius:4px 17px!important;
+  background:linear-gradient(145deg,#1c2038,#131a2d)!important;box-shadow:6px 6px 0 var(--privacy-lime)!important;
 }
-
-/* Links */
-
-#zabiljezi-datume a:not(.button):not(.btn) {
-  color: var(--mural-blue);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+html body #privatnost .ny-privacy-aside-heading{display:grid!important;gap:6px!important;margin-bottom:14px!important}
+html body #privatnost .ny-privacy-aside-heading small,
+html body #privatnost .ny-privacy-main-heading small{color:var(--privacy-lime)!important;font:900 9px/1.3 Inter,sans-serif!important;letter-spacing:.15em!important}
+html body #privatnost .ny-privacy-aside-heading strong{color:#fff!important;font:850 20px/1.2 Sora,Inter,sans-serif!important}
+html body #privatnost .ny-privacy-aside-heading>span{color:#cbd5e1!important;font:500 11px/1.5 Inter,sans-serif!important}
+html body #privatnost .ny-privacy-nav{display:grid!important;gap:6px!important}
+html body #privatnost .ny-privacy-nav a{
+  display:flex!important;align-items:flex-start!important;gap:9px!important;min-width:0!important;
+  padding:9px 10px!important;border:1px solid rgba(217,185,255,.16)!important;border-radius:3px 9px!important;
+  background:rgba(255,255,255,.035)!important;color:#edf2fa!important;-webkit-text-fill-color:#edf2fa!important;
+  font:700 11px/1.4 Inter,sans-serif!important;text-decoration:none!important;overflow-wrap:anywhere!important;
 }
-
-#zabiljezi-datume a:not(.button):not(.btn):hover {
-  color: var(--mural-gold);
+html body #privatnost .ny-privacy-nav a span{flex:0 0 25px!important;color:var(--privacy-teal)!important;font-weight:950!important}
+html body #privatnost .ny-privacy-nav a:hover,
+html body #privatnost .ny-privacy-nav a:focus-visible{border-color:var(--privacy-lime)!important;background:rgba(72,223,208,.12)!important;outline:2px solid transparent!important}
+html body #privatnost .ny-privacy-aside-note{
+  display:flex!important;gap:10px!important;margin-top:15px!important;padding:12px!important;
+  border-left:4px solid var(--privacy-pink)!important;background:rgba(255,102,133,.1)!important;
 }
-
-/* Separators */
-
-#zabiljezi-datume hr {
-  border: 0;
-  border-top: 1px solid var(--mural-line);
-  margin-block: 24px;
+html body #privatnost .ny-privacy-aside-note-icon{display:grid!important;place-items:center!important;flex:0 0 24px!important;width:24px!important;height:24px!important;background:var(--privacy-pink)!important;color:#17172f!important;font-weight:950!important}
+html body #privatnost .ny-privacy-aside-note p{margin:0!important;color:#e6eaf3!important;font:500 11px/1.6 Inter,sans-serif!important}
+html body #privatnost .ny-privacy-aside-note strong{color:var(--privacy-lime)!important}
+html body #privatnost .ny-privacy-aside-mail{display:grid!important;gap:5px!important;margin-top:14px!important;padding:12px!important;border:1px solid rgba(72,223,208,.4)!important;background:rgba(72,223,208,.07)!important;text-decoration:none!important}
+html body #privatnost .ny-privacy-aside-mail span{color:#cbd5e1!important;font:700 10px/1.4 Inter,sans-serif!important}
+html body #privatnost .ny-privacy-aside-mail b{color:var(--privacy-teal)!important;font:850 12px/1.4 Inter,sans-serif!important;overflow-wrap:anywhere!important}
+html body #privatnost .ny-privacy-main{min-width:0!important}
+html body #privatnost .ny-privacy-main-heading{
+  display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:14px!important;
+  margin:0 0 15px!important;padding:0 0 13px!important;border-bottom:1px solid rgba(217,185,255,.35)!important;
 }
-
-/* Tablet */
-
-@media (max-width: 900px) {
-  #zabiljezi-datume {
-    padding: 65px 0;
+html body #privatnost .ny-privacy-main-heading h3{margin:5px 0 0!important;color:#fff!important;font:850 clamp(20px,2.4vw,27px)/1.2 Sora,Inter,sans-serif!important}
+html body #privatnost .ny-privacy-main-heading>span{flex:0 0 auto!important;padding:7px 9px!important;border:1px solid var(--privacy-lime)!important;background:rgba(216,255,62,.09)!important;color:var(--privacy-lime)!important;font:900 9px/1.2 Inter,sans-serif!important;letter-spacing:.1em!important}
+html body #privatnost .privacy-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;min-width:0!important}
+html body #privatnost .privacy-card{
+  display:block!important;min-width:0!important;overflow:hidden!important;
+  border:1px solid rgba(217,185,255,.35)!important;border-left:5px solid var(--privacy-teal)!important;
+  border-radius:3px 13px!important;background:linear-gradient(140deg,#22243f,#171a30)!important;
+  box-shadow:4px 4px 0 rgba(72,223,208,.5)!important;
+  scroll-margin-top:24px!important;
+}
+html body #privatnost .privacy-card:nth-child(3n+2){border-left-color:var(--privacy-lime)!important;box-shadow:4px 4px 0 rgba(255,102,133,.58)!important}
+html body #privatnost .privacy-card:nth-child(3n){border-left-color:var(--privacy-pink)!important;box-shadow:4px 4px 0 rgba(216,185,255,.55)!important}
+html body #privatnost .privacy-card summary{
+  display:grid!important;grid-template-columns:38px minmax(0,1fr) 28px!important;align-items:center!important;
+  gap:11px!important;min-width:0!important;min-height:64px!important;padding:13px 15px!important;
+  list-style:none!important;cursor:pointer!important;
+}
+html body #privatnost .privacy-card summary::-webkit-details-marker{display:none!important}
+html body #privatnost .privacy-card summary>span:first-child{
+  display:grid!important;place-items:center!important;width:34px!important;height:34px!important;
+  border:2px solid var(--privacy-ink)!important;background:var(--privacy-lime)!important;color:var(--privacy-ink)!important;
+  font:950 11px/1 Inter,sans-serif!important;box-shadow:3px 3px 0 var(--privacy-teal)!important;
+}
+html body #privatnost .privacy-card summary h3{
+  min-width:0!important;margin:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:800 clamp(13px,1.35vw,16px)/1.4 Sora,Inter,sans-serif!important;overflow-wrap:anywhere!important;
+}
+html body #privatnost .privacy-card .privacy-toggle-icon{
+  display:grid!important;place-items:center!important;width:27px!important;height:27px!important;
+  border:1px solid rgba(72,223,208,.65)!important;color:var(--privacy-teal)!important;
+  font:700 19px/1 Inter,sans-serif!important;
+}
+html body #privatnost .privacy-card[open] .privacy-toggle-icon{background:var(--privacy-teal)!important;color:#111827!important;transform:rotate(45deg)!important}
+html body #privatnost .privacy-card-content{
+  min-width:0!important;padding:0 17px 17px 64px!important;border-top:1px solid rgba(217,185,255,.18)!important;
+}
+html body #privatnost .privacy-card-content p{
+  margin:13px 0 0!important;color:#e1e7f0!important;-webkit-text-fill-color:#e1e7f0!important;
+  font:500 13px/1.85 Inter,system-ui,sans-serif!important;overflow-wrap:anywhere!important;
+}
+html body #privatnost .privacy-card-content a{color:var(--privacy-teal)!important;-webkit-text-fill-color:var(--privacy-teal)!important;text-decoration-thickness:1px!important;text-underline-offset:3px!important;overflow-wrap:anywhere!important}
+html body #privatnost .privacy-card.is-nav-highlight{outline:2px solid var(--privacy-lime)!important;outline-offset:3px!important}
+html body #privatnost .ny-privacy-contact{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  margin-top:22px!important;padding:16px!important;border:2px solid var(--privacy-teal)!important;
+  border-radius:4px 17px!important;background:linear-gradient(130deg,#252044,#10333e)!important;
+  box-shadow:6px 6px 0 var(--privacy-pink)!important;
+}
+html body #privatnost .ny-privacy-contact .privacy-contact-line{padding:7px!important;text-align:center!important}
+html body #privatnost .ny-privacy-contact p{margin:0 0 13px!important;color:#f5f4fb!important;font:700 13px/1.7 Inter,sans-serif!important}
+html body #privatnost .ny-privacy-contact p strong{color:var(--privacy-lime)!important}
+html body #privatnost .ny-privacy-contact a{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:min(100%,420px)!important;min-height:48px!important;margin-inline:auto!important;padding:11px 14px!important;
+  border:2px solid var(--privacy-ink)!important;border-radius:3px 10px!important;
+  background:var(--privacy-teal)!important;color:#111827!important;-webkit-text-fill-color:#111827!important;
+  font:900 13px/1.3 Inter,sans-serif!important;text-decoration:none!important;overflow-wrap:anywhere!important;
+  box-shadow:4px 4px 0 var(--privacy-lime)!important;
+}
+html body #privatnost a:focus-visible,
+html body #privatnost summary:focus-visible{outline:3px solid var(--privacy-lime)!important;outline-offset:4px!important}
+@media(max-width:900px){
+  html body #privatnost .ny-privacy-layout{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+  html body #privatnost .ny-privacy-aside-card{position:relative!important;top:auto!important}
+  html body #privatnost .ny-privacy-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body #privatnost .ny-privacy-highlights{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body #privatnost .ny-privacy-highlight:last-child{grid-column:1/-1!important}
+}
+@media(max-width:620px){
+  html body #privatnost.privacy-section{padding:38px 0 48px!important}
+  html body #privatnost .ny-privacy-shell{width:calc(100% - 26px)!important}
+  html body #privatnost .ny-privacy-hero{
+    grid-template-columns:minmax(0,1fr)!important;gap:18px!important;
+    padding:20px 15px!important;border-radius:4px 17px!important;
+    box-shadow:6px 6px 0 var(--privacy-pink),10px 10px 0 rgba(72,223,208,.8)!important;
   }
-
-  #zabiljezi-datume .container,
-  #zabiljezi-datume .section-container {
-    width: calc(100% - 36px);
+  html body #privatnost #privacy-main-title{font-size:clamp(31px,9vw,43px)!important;line-height:1.06!important}
+  html body #privatnost .ny-privacy-hero-copy>p{font-size:13px!important;line-height:1.7!important}
+  html body #privatnost .ny-privacy-hero-visual{min-height:210px!important}
+  html body #privatnost .ny-privacy-shield{width:104px!important;height:104px!important}
+  html body #privatnost .ny-privacy-shield svg{width:68px!important;height:68px!important}
+  html body #privatnost .ny-privacy-visual-caption{left:9px!important;right:9px!important;bottom:9px!important;padding:9px!important}
+  html body #privatnost .ny-privacy-highlights{grid-template-columns:minmax(0,1fr)!important;gap:11px!important;margin:22px 0!important}
+  html body #privatnost .ny-privacy-highlight,
+  html body #privatnost .ny-privacy-highlight:last-child{grid-column:auto!important;padding:14px!important}
+  html body #privatnost .ny-privacy-layout{gap:17px!important}
+  html body #privatnost .ny-privacy-aside-card{padding:14px!important}
+  html body #privatnost .ny-privacy-nav{grid-template-columns:minmax(0,1fr)!important;gap:7px!important}
+  html body #privatnost .ny-privacy-nav a{min-height:42px!important;align-items:center!important;padding:10px!important;font-size:12px!important}
+  html body #privatnost .ny-privacy-main-heading{align-items:flex-start!important;flex-direction:column!important;gap:8px!important}
+  html body #privatnost .ny-privacy-main-heading h3{font-size:21px!important}
+  html body #privatnost .privacy-grid{gap:9px!important}
+  html body #privatnost .privacy-card summary{
+    grid-template-columns:32px minmax(0,1fr) 25px!important;gap:8px!important;
+    min-height:60px!important;padding:11px 9px!important;
   }
-
-  #zabiljezi-datume .card,
-  #zabiljezi-datume .date-card,
-  #zabiljezi-datume .event-card {
-    border-radius: 17px;
-  }
+  html body #privatnost .privacy-card summary>span:first-child{width:30px!important;height:30px!important;font-size:10px!important}
+  html body #privatnost .privacy-card summary h3{font-size:13px!important;line-height:1.35!important}
+  html body #privatnost .privacy-card .privacy-toggle-icon{width:25px!important;height:25px!important}
+  html body #privatnost .privacy-card-content{padding:0 12px 14px!important}
+  html body #privatnost .privacy-card-content p{font-size:13px!important;line-height:1.75!important}
+  html body #privatnost .ny-privacy-contact{padding:12px!important}
+  html body #privatnost .ny-privacy-contact p{font-size:12px!important;line-height:1.65!important}
+  html body #privatnost .ny-privacy-contact a{font-size:12px!important}
 }
-
-/* Mobile */
-
-@media (max-width: 600px) {
-  #zabiljezi-datume {
-    padding: 48px 0 60px;
-  }
-
-  #zabiljezi-datume .container,
-  #zabiljezi-datume .section-container {
-    width: calc(100% - 28px);
-  }
-
-  #zabiljezi-datume h2 {
-    font-size: clamp(32px,9vw,43px);
-    line-height: 1.08;
-  }
-
-  #zabiljezi-datume h3 {
-    font-size: 17px;
-  }
-
-  #zabiljezi-datume p {
-    font-size: 13px;
-    line-height: 1.75;
-  }
-
-  #zabiljezi-datume .card,
-  #zabiljezi-datume .date-card,
-  #zabiljezi-datume .event-card {
-    border-radius: 15px;
-    padding: 17px;
-  }
-
-  #zabiljezi-datume button,
-  #zabiljezi-datume .btn,
-  #zabiljezi-datume a.button {
-    width: 100%;
-    min-height: 48px;
-  }
-
-  #zabiljezi-datume input,
-  #zabiljezi-datume select,
-  #zabiljezi-datume textarea {
-    font-size: 16px;
-  }
+@media(prefers-reduced-motion:reduce){
+  html body #privatnost *,
+  html body #privatnost *::before,
+  html body #privatnost *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
-
-/* Reduced motion */
-
-@media (prefers-reduced-motion: reduce) {
-  #zabiljezi-datume *,
-  #zabiljezi-datume *::before,
-  #zabiljezi-datume *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  #zabiljezi-datume .card:hover,
-  #zabiljezi-datume .date-card:hover,
-  #zabiljezi-datume .event-card:hover {
-    transform: none;
-  }
-}
-```
