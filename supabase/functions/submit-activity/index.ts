@@ -1,7 +1,8 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
+const allowedOrigins = new Set(["https://maidcorbic.github.io", "https://virtualna-novogodisnja-trka.vercel.app"]);
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "https://maidcorbic.github.io",
+  "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Vary": "Origin"
@@ -87,10 +88,10 @@ function validFileSignature(bytes: Uint8Array, mime: string): boolean {
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") {
-    if (origin !== "https://maidcorbic.github.io") return new Response("Forbidden", { status: 403 });
+    if (!allowedOrigins.has(origin || "")) return new Response("Forbidden", { status: 403 });
     return new Response("ok", { headers: corsHeaders });
   }
-  if (origin !== "https://maidcorbic.github.io") return json(403, { error: "Nedozvoljen izvor zahtjeva." });
+  if (!allowedOrigins.has(origin || "")) return json(403, { error: "Nedozvoljen izvor zahtjeva." });
   if (req.method !== "POST") return json(405, { error: "Metoda nije dozvoljena." });
   const declaredLength = Number(req.headers.get("content-length") || 0);
   if (declaredLength > 16 * 1024 * 1024) return json(413, { error: "Zahtjev je prevelik." });
