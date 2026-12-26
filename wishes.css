@@ -926,3 +926,7 @@ body:has(.site-header #glavna-navigacija.is-open) .wishes-launcher {
   }
   .wishes-launcher>span:nth-child(2){font-size:11px!important}
 }
+
+
+/* Keep the floating wishes shortcut above animated reveal sections. */
+#wishes-launcher{z-index:2147483000!important}
