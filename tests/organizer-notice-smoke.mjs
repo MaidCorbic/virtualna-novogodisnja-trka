@@ -21,9 +21,9 @@ try {
   await journal.goto(new URL("./changelog.html", base).href, { waitUntil: "load" });
   await journal.locator("main h1").waitFor({ state: "visible" });
   assert.match(await journal.locator("main h1").innerText(), /dnevnik razvoja/i);
-  assert.equal(await journal.locator("main > article[id^='dan']").count(), 9,
+  assert.equal(await journal.locator("main > article[id^='dan']").count(), 11,
     "all nine daily entries remain in the journal");
-  assert.equal(await journal.locator("main nav a[href^='#dan']").count(), 9,
+  assert.equal(await journal.locator("main nav a[href^='#dan']").count(), 11,
     "date navigation links to every timeline entry");
   const timeline = await journal.locator("main > article#dan20").evaluate(el => {
     const style = getComputedStyle(el);
@@ -56,8 +56,8 @@ try {
     }));
     assert.ok(bounds.scrollWidth <= bounds.clientWidth + 1,
       "journal has no horizontal overflow at " + width + ": " + JSON.stringify(bounds));
-    assert.equal(await mobile.locator("main > article[id^='dan']").count(), 9,
-      "all nine timeline entries remain available at " + width);
+    assert.equal(await mobile.locator("main > article[id^='dan']").count(), 11,
+      "all eleven timeline entries remain available at " + width);
     await mobile.close();
   }
   assert.deepEqual(errors, [], "no uncaught page errors");
