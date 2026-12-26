@@ -25,6 +25,7 @@ try {
       waitUntil: "domcontentloaded", timeout: 30000
     });
     assert.ok(response?.ok(), width + "px: homepage loads");
+    await page.waitForFunction(() => [...document.querySelectorAll('link[rel="stylesheet"]')].some(link => link.href.includes("activity-gallery.css") && link.media !== "print"));
     const section = page.locator("#activity-gallery");
     await section.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelectorAll("#activity-gallery .activity-gallery-card").length === 3);
