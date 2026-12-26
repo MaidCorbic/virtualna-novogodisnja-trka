@@ -406,8 +406,8 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   let totalWishes = 0;
   let loading = false;
   let autoRefreshTimer = null;
-  const pageSize = 60;
-  const autoRefreshInterval = 60000;
+  const pageSize = 24;
+  const autoRefreshInterval = 5 * 60 * 1000;
   const loadMore = el("button", "wishes-load-more", "Učitaj još želja");
   loadMore.type = "button";
   loadMore.hidden = true;
@@ -909,7 +909,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   }
 
   loadMore.addEventListener("click", () => load(false));
-  refresh.title = "Automatsko osvježavanje svakih 60 sekundi dok je zid otvoren.";
+  refresh.title = "Automatsko osvježavanje svakih 5 minuta dok je zid otvoren."
   refresh.addEventListener("click", async () => {
     const refreshed = await load(true);
     if (refreshed) say("Zid želja je osvježen.");
