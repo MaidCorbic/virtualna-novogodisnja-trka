@@ -969,7 +969,7 @@ html body #activity-gallery .activity-gallery-card button{
   border:0!important;border-radius:0!important;background:#f0eee8!important;cursor:zoom-in!important;
 }
 html body #activity-gallery .activity-gallery-card img{
-  display:block!important;width:100%!important;aspect-ratio:1/1.04!important;object-fit:cover!important;
+  display:block!important;width:100%!important;aspect-ratio:1/1!important;object-fit:cover!important;
   border-radius:0!important;transform:none!important;transition:none!important;
 }
 html body #activity-gallery .activity-gallery-caption{
