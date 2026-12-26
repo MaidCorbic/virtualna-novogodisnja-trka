@@ -178,3 +178,24 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-ta
 html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-name-and-bib{
   text-decoration:none!important;
 }
+
+
+/* Final mobile-safe override: remove inherited strike-through from participant rows. */
+html body #poredak.public-leaderboard .leaderboard-table tbody tr,
+html body #poredak.public-leaderboard .leaderboard-table tbody tr td,
+html body #poredak.public-leaderboard .leaderboard-table tbody tr td:nth-child(2),
+html body #poredak.public-leaderboard .leaderboard-table tbody tr td:nth-child(2) *,
+html body #poredak.public-leaderboard .leaderboard-table tbody tr td:nth-child(2) del,
+html body #poredak.public-leaderboard .leaderboard-table tbody tr td:nth-child(2) s,
+html body #poredak.public-leaderboard .leaderboard-table tbody tr td:nth-child(2) strike{
+  text-decoration:none!important;
+  text-decoration-line:none!important;
+  text-decoration-color:transparent!important;
+}
+html body #poredak.public-leaderboard .leaderboard-table tbody tr td:nth-child(2) .leaderboard-participant-name,
+html body #poredak.public-leaderboard .leaderboard-table tbody tr td:nth-child(2) a,
+html body #poredak.public-leaderboard .leaderboard-table tbody tr td:nth-child(2) span{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  opacity:1!important;
+}
