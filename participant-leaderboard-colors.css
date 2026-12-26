@@ -263,3 +263,34 @@ html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leader
     font-size: 13px !important;
   }
 }
+
+
+/* Desktop: constrain all seven fields to the available table width. */
+@media (min-width: 901px) {
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table {
+    width:100%!important;
+    max-width:100%!important;
+    table-layout:fixed!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th,
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td {
+    box-sizing:border-box!important;
+    min-width:0!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(1),
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(1) { width:7%!important; }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(2),
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(2) { width:25%!important; }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(3),
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(3) { width:10%!important; }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(4),
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(4) { width:12%!important; }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(5),
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(5) { width:14%!important; }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(6),
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(6) { width:10%!important; }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(7),
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(7) { width:22%!important; }
+}
