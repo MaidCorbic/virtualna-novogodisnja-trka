@@ -3332,7 +3332,7 @@ html body #prijavi-problem.issue-report-section{
               <label class="registration-field" id="activity-participant-photo-field"><span>TVOJA FOTOGRAFIJA (OPCIONALNO · JPG, PNG ILI WEBP · MAX 5 MB)</span><input name="participant_photo" type="file" accept="image/jpeg,image/png,image/webp"><small class="activity-distance-help">Ako želiš, uz rezultat možeš poslati i svoju fotografiju. Ovo polje nije obavezno i fotografija nije uslov za učešće niti dokaz aktivnosti.</small></label>
               <label class="registration-field"><span id="activity-note-label">NAPOMENA (OPCIONALNO)</span><textarea name="participant_note" rows="3" maxlength="500" placeholder="Kratka napomena za organizatora"></textarea></label>
               <label class="registration-check"><input name="activity_declaration" type="checkbox" required><span>Potvrđujem da su uneseni podaci tačni i da imam pravo prijaviti ovu aktivnost. *</span></label>
-              <button class="registration-submit" type="submit">POŠALJI AKTIVNOST</button>
+              <button id="activity-submit-primary" class="registration-submit" type="submit">POŠALJI AKTIVNOST</button>
             </fieldset>
             <p class="registration-form-status" id="activity-submit-message" aria-live="polite"></p>
           </form>
@@ -4193,7 +4193,7 @@ html body #prijavi-problem.issue-report-section{
           <label class="contact-field problem-description-field"><span>OPIS PROBLEMA</span><textarea name="message" rows="5" minlength="10" maxlength="4000" placeholder="Šta se dogodilo? Napiši korake i eventualnu poruku greške. Ne šalji lozinke ni pristupni token." required></textarea></label>
           <label class="contact-field problem-attachment-field"><span>FOTOGRAFIJA ILI SCREENSHOT (OPCIONALNO)</span><input type="file" name="attachment" accept="image/jpeg,image/png,image/webp"><small id="problem-attachment-info" class="attachment-help">Dodaj sliku ekrana ili fotografiju koja pomaže da razumijemo problem. JPG, PNG ili WEBP · najviše 6 MB.</small></label>
           <label class="contact-consent"><input type="checkbox" name="privacy_consent" value="Da" required><span>Pročitao/la sam <a href="#privatnost">politiku privatnosti</a> i saglasan/na sam da se podaci koriste radi obrade prijave i odgovora. *</span></label>
-          <button class="contact-submit" type="submit" aria-label="Pošalji prijavu problema">POŠALJI PRIJAVU PROBLEMA <b>↗</b></button>
+          <button id="issue-report-submit-button" class="contact-submit" type="submit" aria-label="Pošalji prijavu problema">POŠALJI PRIJAVU PROBLEMA <b>↗</b></button>
           <p class="contact-form-status" id="issue-report-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -4631,12 +4631,12 @@ html body #prijavi-problem.issue-report-section{
       <div class="race-welcome-stamp" aria-label="Sezona 2026/2027"><strong>27</strong>SEZONA<br>2026 / 27</div>
     </header>
     <div class="race-welcome-track" id="race-welcome-track">
-      <div class="race-welcome-slide"><img src="./assets/file_000000000218920a81209b4ba3e420bd.jpg" alt="Dobrodošlica na Virtualnu novogodišnju trku Tuzla"></div>
-      <div class="race-welcome-slide"><img src="./assets/file_000000002810921086f98b40c7da0a9c.png" alt="Čestitka za Badnje veče – Virtualna novogodišnja trka Tuzla"></div>
-      <div class="race-welcome-slide"><img src="./assets/file_0000000074a892108bd54786f29fab86.png" alt="Dobrodošlica i aktivnosti Virtualne novogodišnje trke"></div>
-      <div class="race-welcome-slide"><img src="./assets/1798119421920.jpg" alt="Učesnici i zajednica Virtualne novogodišnje trke"></div>
-      <div class="race-welcome-slide"><img src="./assets/1797942669165.jpg" alt="Informacije o Virtualnoj novogodišnjoj trci"></div>
-      <div class="race-welcome-slide"><img src="./assets/cijeli_plakat_izolovan.png" alt="Plakat Virtualne novogodišnje trke Tuzla"></div>
+      <div class="race-welcome-slide"><img src="./assets/file_000000000218920a81209b4ba3e420bd.jpg" alt="Dobrodošlica na Virtualnu novogodišnju trku Tuzla" loading="lazy" decoding="async" fetchpriority="low"></div>
+      <div class="race-welcome-slide"><img src="./assets/file_000000002810921086f98b40c7da0a9c.png" alt="Čestitka za Badnje veče – Virtualna novogodišnja trka Tuzla" loading="lazy" decoding="async" fetchpriority="low"></div>
+      <div class="race-welcome-slide"><img src="./assets/file_0000000074a892108bd54786f29fab86.png" alt="Dobrodošlica i aktivnosti Virtualne novogodišnje trke" loading="lazy" decoding="async" fetchpriority="low"></div>
+      <div class="race-welcome-slide"><img src="./assets/1798119421920.jpg" alt="Učesnici i zajednica Virtualne novogodišnje trke" loading="lazy" decoding="async" fetchpriority="low"></div>
+      <div class="race-welcome-slide"><img src="./assets/1797942669165.jpg" alt="Informacije o Virtualnoj novogodišnjoj trci" loading="lazy" decoding="async" fetchpriority="low"></div>
+      <div class="race-welcome-slide"><img src="./assets/cijeli_plakat_izolovan.png" alt="Plakat Virtualne novogodišnje trke Tuzla" loading="lazy" decoding="async" fetchpriority="low"></div>
     </div>
     <nav class="race-welcome-controls" aria-label="Navigacija uvodnih fotografija">
       <button type="button" data-race-welcome-prev>← Prethodna</button>
@@ -7159,5 +7159,57 @@ html body #dostava-aktivnosti > .street-art-toggle{
   }
 }
 </style>
+
+<style id="mobile-submit-buttons-final-20261226">
+/* Final, uniquely targeted button styles. These IDs outrank older overlapping rules. */
+html body #prijavi-problem #issue-report-submit-button{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;
+ width:100%!important;min-height:60px!important;margin:12px 0 4px!important;padding:15px 16px!important;
+ box-sizing:border-box!important;border:2px solid #171321!important;border-radius:3px 14px 3px 14px!important;
+ background:
+   repeating-linear-gradient(135deg,rgba(23,19,33,.08) 0 2px,transparent 2px 11px),
+   linear-gradient(110deg,#ffcf5a 0%,#ff9b45 48%,#ff647c 100%)!important;
+ background-color:#ff9b45!important;color:#171321!important;-webkit-text-fill-color:#171321!important;
+ font:950 13px/1.3 Sora,Inter,system-ui,sans-serif!important;letter-spacing:.055em!important;
+ text-shadow:none!important;box-shadow:5px 5px 0 #48dfd0!important;cursor:pointer!important;
+ opacity:1!important;visibility:visible!important;
+}
+html body #prijavi-problem #issue-report-submit-button b{font-size:21px!important;line-height:1!important}
+html body #prijavi-problem #issue-report-submit-button:disabled{opacity:.7!important;cursor:wait!important}
+html body #prijavi-problem #issue-report-submit-button:focus-visible,
+html body #dostava-aktivnosti #activity-submit-primary:focus-visible{
+ outline:3px solid #fff!important;outline-offset:4px!important;
+}
+html body #dostava-aktivnosti #activity-submit-primary{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-height:62px!important;margin:18px 0 8px!important;padding:15px 18px!important;
+ box-sizing:border-box!important;border:2px solid #10131c!important;border-radius:4px 15px 4px 15px!important;
+ background:
+   repeating-linear-gradient(135deg,rgba(16,19,28,.08) 0 2px,transparent 2px 11px),
+   linear-gradient(110deg,#ffbd59 0%,#ff875e 52%,#ff6685 100%)!important;
+ background-color:#ff9a5d!important;color:#171321!important;-webkit-text-fill-color:#171321!important;
+ font:950 14px/1.25 Sora,Inter,system-ui,sans-serif!important;letter-spacing:.09em!important;
+ text-shadow:none!important;box-shadow:5px 5px 0 #b49aff!important;cursor:pointer!important;
+ opacity:1!important;visibility:visible!important;
+}
+html body #dostava-aktivnosti #activity-submit-primary:disabled{
+ opacity:.72!important;cursor:wait!important;filter:saturate(.82)!important;
+}
+html body #dostava-aktivnosti #activity-submit-primary[aria-busy="true"]{
+ background:linear-gradient(110deg,#ffd98c,#ffad82)!important;
+}
+@media(max-width:760px){
+ html body #prijavi-problem #issue-report-submit-button,
+ html body #dostava-aktivnosti #activity-submit-primary{
+   width:100%!important;min-height:60px!important;font-size:13px!important;
+   touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html body #prijavi-problem #issue-report-submit-button,
+ html body #dostava-aktivnosti #activity-submit-primary{transition:none!important;transform:none!important}
+}
+</style>
+
 </body>
 </html>
