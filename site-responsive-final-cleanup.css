@@ -305,7 +305,9 @@ html body .countdown-section.extended-countdown-section .countdown-intro
 
 @media(max-width:360px){
   html body #activity-gallery .activity-gallery-card img{
-    aspect-ratio:1/1.04!important;
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:1/1!important;
     object-fit:cover!important;
   }
 }
