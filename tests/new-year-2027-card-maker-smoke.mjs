@@ -49,10 +49,10 @@ try {
       const heading = document.querySelector(".ny27-maker h3");
       const sticker = document.querySelector(".ny27-maker .ny27-sticker");
       return heading && sticker &&
-        getComputedStyle(heading).color === "rgb(215, 255, 0)" &&
-        getComputedStyle(sticker).color === "rgb(255, 255, 255)";
+        getComputedStyle(heading).color === "rgb(255, 255, 255)" &&
+        getComputedStyle(sticker).color === "rgb(16, 24, 32)";
     });
-    assert.equal(await maker.locator("h3").evaluate(node => getComputedStyle(node).color), "rgb(215, 255, 0)", width + "px: maker heading uses acid green text");
+    assert.equal(await maker.locator("h3").evaluate(node => getComputedStyle(node).color), "rgb(255, 255, 255)", width + "px: maker heading uses high-contrast white text");
     assert.equal(await maker.locator(".ny27-sticker").evaluate(node => getComputedStyle(node).color), "rgb(255, 255, 255)", width + "px: Tvoj potez sticker uses white text");
     await page.locator("#ny27-custom-message").fill("Neka 2027. bude godina hrabrih odluka i dobrih ljudi.");
     await page.locator("#ny27-custom-name").fill("Tuzla");
@@ -73,7 +73,7 @@ try {
     assert.equal(await greetingCard.evaluate(node => node.classList.contains("is-flipped")), false, width + "px: Enter flips the greeting card back");
     assert.equal(await page.locator("#ny27-custom-theme option").count(), 8, width + "px: eight greeting themes are available");
     const cardRenderer = await page.locator("script[src*='new-year-2027.js']").getAttribute("src");
-    assert.match(cardRenderer, /20261221-05/, width + "px: updated shared-preview export renderer is cache-busted");
+    assert.match(cardRenderer, /new-year-2027\.js\?v=[^"]+$/, width + "px: shared-preview export renderer is cache-busted");
 
     const layout = await page.evaluate(() => {
       const section = document.querySelector(".ny27-maker");

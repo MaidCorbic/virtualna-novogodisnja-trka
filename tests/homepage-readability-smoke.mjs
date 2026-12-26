@@ -17,7 +17,7 @@ try {
     await page.goto(base, { waitUntil: "domcontentloaded" });
     await page.locator("#rokovi .date-row").first().waitFor({ state: "visible" });
     await page.locator("#pocetak .hero-timeline-list li").first().waitFor({ state: "visible" });
-    await page.waitForFunction(() => [...document.styleSheets].some(s => s.href?.includes("requested-homepage-readability.css")), null, { timeout: 10000 });
+    await page.waitForFunction(() => [...document.styleSheets].some(s => s.href?.includes("dates-mural-redesign.css")) && [...document.styleSheets].some(s => s.href?.includes("street-art-homepage-refresh.css")), null, { timeout: 10000 });
 
     const audit = await page.evaluate(() => {
       const rect = el => { const r = el.getBoundingClientRect(); return { left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height }; };
@@ -34,12 +34,13 @@ try {
       }));
       const leaderboard = document.querySelector("#poredak");
       const kicker = leaderboard.querySelector(".leaderboard-heading .section-kicker");
-      const photoBackground = getComputedStyle(document.querySelector("#ny27-experience")).backgroundImage;
+      const experience = document.querySelector("#ny27-experience");
+      const experienceBackground = getComputedStyle(experience).backgroundImage;
       return {
         heroRows, dateRows,
         introPresent: !!document.querySelector("#dostava-aktivnosti .activity-submit-intro-line"),
-        photoBackground,
-        photoCredit: document.querySelector("#ny27-experience .ny27-photo-credit")?.textContent || "",
+        experienceBackground,
+        
         rankingWordBreak: getComputedStyle(kicker).wordBreak,
         rankingOverflowWrap: getComputedStyle(kicker).overflowWrap,
         rankingKickerWhiteSpace: getComputedStyle(kicker).whiteSpace,
@@ -48,8 +49,7 @@ try {
     });
 
     assert.equal(audit.introPresent, false, viewport.name + ": redundant post-registration paragraph is removed");
-    assert.ok(audit.photoBackground.includes("3840px-TZEKLR_2018.jpg"), viewport.name + ": greeting section uses the 3840px Tuzla panorama");
-    assert.match(audit.photoCredit, /Irfan Huseinovic/);
+    assert.match(audit.experienceBackground, /linear-gradient/, viewport.name + ": 2027 greeting experience uses its layered mural background");
     assert.equal(audit.heroRows.length, 3, viewport.name + ": all three calendar cards remain visible");
     assert.equal(audit.dateRows.length, 4, viewport.name + ": all four date cards remain visible");
 

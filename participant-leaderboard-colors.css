@@ -79,7 +79,7 @@ html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leader
    The earlier mobile layout used table-layout:fixed, squeezing the club column
    down to a few characters. Override it at the actual #poredak table. */
 @media (max-width: 900px) {
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table-wrap {
+  html body #poredak .leaderboard-table-wrap {
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -88,13 +88,13 @@ html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leader
     -webkit-overflow-scrolling: touch !important;
     overscroll-behavior-x: contain !important;
   }
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table {
+  html body #poredak .leaderboard-table {
     width: max-content !important;
     min-width: 0 !important;
     table-layout: auto !important;
   }
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th,
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td {
+  html body #poredak .leaderboard-table th,
+  html body #poredak .leaderboard-table td {
     box-sizing: border-box !important;
     padding: 12px 14px !important;
     font-size: 13px !important;
@@ -102,28 +102,28 @@ html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leader
     overflow-wrap: normal !important;
     word-break: normal !important;
   }
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(1),
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(1) {
+  html body #poredak .leaderboard-table th:nth-child(1),
+  html body #poredak .leaderboard-table td:nth-child(1) {
     min-width: 52px !important;
     width: 52px !important;
     white-space: nowrap !important;
   }
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(2),
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(2) {
+  html body #poredak .leaderboard-table th:nth-child(2),
+  html body #poredak .leaderboard-table td:nth-child(2) {
     min-width: 180px !important;
   }
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(3),
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(3) {
+  html body #poredak .leaderboard-table th:nth-child(3),
+  html body #poredak .leaderboard-table td:nth-child(3) {
     min-width: 175px !important;
     white-space: normal !important;
   }
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(4),
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(4) {
+  html body #poredak .leaderboard-table th:nth-child(4),
+  html body #poredak .leaderboard-table td:nth-child(4) {
     min-width: 125px !important;
     white-space: nowrap !important;
   }
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(5),
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(5) {
+  html body #poredak .leaderboard-table th:nth-child(5),
+  html body #poredak .leaderboard-table td:nth-child(5) {
     min-width: 190px !important;
     width: 190px !important;
     max-width: 230px !important;
@@ -132,7 +132,7 @@ html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leader
     word-break: normal !important;
     text-align: left !important;
   }
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td.leaderboard-club-cell {
+  html body #poredak .leaderboard-table td.leaderboard-club-cell {
     font-size: 13px !important;
     font-weight: 800 !important;
   }
@@ -159,22 +159,22 @@ html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leader
 #poredak .leaderboard-sort-option.is-active span,
 #poredak .leaderboard-sort-option[aria-pressed="true"] span { color:#102a42!important; }
 @media(max-width:760px){
-  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-filter-bar{
+  html body #poredak.public-leaderboard .leaderboard-filter-bar{
     display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;
     padding:12px!important;margin:12px 0!important;border-radius:14px!important;
   }
-  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-filter-copy{
+  html body #poredak.public-leaderboard .leaderboard-filter-copy{
     display:flex!important;flex-direction:row!important;justify-content:space-between!important;
     align-items:center!important;gap:8px!important;text-align:left!important;
   }
-  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-filter-eyebrow{font-size:9px!important;letter-spacing:.1em!important}
-  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-filter-title{font-size:12px!important;font-weight:800!important;text-align:right!important}
-  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-controls{width:100%!important;max-width:100%!important;display:block!important}
-  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-label{display:none!important}
-  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-switch{
+  html body #poredak.public-leaderboard .leaderboard-filter-eyebrow{font-size:9px!important;letter-spacing:.1em!important}
+  html body #poredak.public-leaderboard .leaderboard-filter-title{font-size:12px!important;font-weight:800!important;text-align:right!important}
+  html body #poredak.public-leaderboard .leaderboard-controls{width:100%!important;max-width:100%!important;display:block!important}
+  html body #poredak.public-leaderboard .leaderboard-sort-label{display:none!important}
+  html body #poredak.public-leaderboard .leaderboard-sort-switch{
     display:grid!important;grid-template-columns:1fr 1fr!important;width:100%!important;gap:5px!important;padding:4px!important;border-radius:12px!important;
   }
-  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-option{
+  html body #poredak.public-leaderboard .leaderboard-sort-option{
     min-width:0!important;min-height:42px!important;padding:8px 9px!important;display:flex!important;
     align-items:center!important;justify-content:center!important;gap:6px!important;border-radius:9px!important;
     font-size:11px!important;line-height:1.2!important;
@@ -262,4 +262,35 @@ html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leader
   html body #glavni-sadrzaj #pocetak .hero-timeline-list > li .hero-timeline-date {
     font-size: 13px !important;
   }
+}
+
+
+/* Desktop: constrain all seven fields to the available table width. */
+@media (min-width: 901px) {
+  html body #poredak .leaderboard-table {
+    width:100%!important;
+    max-width:100%!important;
+    table-layout:fixed!important;
+  }
+  html body #poredak .leaderboard-table th,
+  html body #poredak .leaderboard-table td {
+    box-sizing:border-box!important;
+    min-width:0!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+  html body #poredak .leaderboard-table th:nth-child(1),
+  html body #poredak .leaderboard-table td:nth-child(1) { width:7%!important; }
+  html body #poredak .leaderboard-table th:nth-child(2),
+  html body #poredak .leaderboard-table td:nth-child(2) { width:25%!important; }
+  html body #poredak .leaderboard-table th:nth-child(3),
+  html body #poredak .leaderboard-table td:nth-child(3) { width:10%!important; }
+  html body #poredak .leaderboard-table th:nth-child(4),
+  html body #poredak .leaderboard-table td:nth-child(4) { width:12%!important; }
+  html body #poredak .leaderboard-table th:nth-child(5),
+  html body #poredak .leaderboard-table td:nth-child(5) { width:14%!important; }
+  html body #poredak .leaderboard-table th:nth-child(6),
+  html body #poredak .leaderboard-table td:nth-child(6) { width:10%!important; }
+  html body #poredak .leaderboard-table th:nth-child(7),
+  html body #poredak .leaderboard-table td:nth-child(7) { width:22%!important; }
 }

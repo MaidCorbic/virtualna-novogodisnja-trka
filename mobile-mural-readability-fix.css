@@ -184,7 +184,7 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ra
  html body #activity-gallery .activity-gallery-card button{cursor:default!important;touch-action:pan-y!important;-webkit-touch-callout:none!important}
  html body #activity-gallery .activity-gallery-card img{
   width:100%!important;height:auto!important;max-width:100%!important;max-height:42svh!important;
-  aspect-ratio:4/3!important;object-fit:cover!important;object-position:center!important;
+  aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;
   pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;
   -webkit-touch-callout:none!important;-webkit-user-drag:none!important;
  }

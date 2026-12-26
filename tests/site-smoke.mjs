@@ -504,6 +504,10 @@ async function inspect(label, contextOptions) {
       await page.locator(selector).evaluate(input => input.click());
     }
     await page.waitForFunction(() => document.querySelector("#activity-evidence-review")?.dataset.checksComplete === "true");
+    await page.waitForFunction(() => {
+      const node = document.querySelector("#activity-evidence-review");
+      return node && getComputedStyle(node).overflow === "hidden";
+    });
     const evidenceReviewLayout = await page.locator("#activity-evidence-review").evaluate((node) => {
       const rect = (element) => { const r=element.getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width}; };
       return {
@@ -583,14 +587,18 @@ async function inspect(label, contextOptions) {
       }
       const groups = [...document.querySelectorAll("#glavna-navigacija > .nav-mobile-group:not(.nav-group-support)")];
       if (groups.length !== 3) return false;
-      const headerRect = header.getBoundingClientRect();
-      const rects = groups.map(group => group.getBoundingClientRect());
-      const visible = rects.every(rect => rect.width > 0 && rect.left >= headerRect.left - 1 && rect.right <= headerRect.right + 1);
-      const nonOverlapping = rects.every((rect, index) => rects.slice(index + 1).every(other =>
-        rect.right <= other.left + 1 || other.right <= rect.left + 1 || rect.bottom <= other.top + 1 || other.bottom <= rect.top + 1
-      ));
-      return getComputedStyle(nav).display === "flex" && groups.every(group => getComputedStyle(group).display === "flex") &&
-        nav.scrollWidth <= nav.clientWidth + 1 && header.scrollWidth <= header.clientWidth + 1 && visible && nonOverlapping;
+      const settings = groups.find(group => group.classList.contains("nav-group-settings"));
+      const primaryGroupsHidden = groups
+        .filter(group => !group.classList.contains("nav-group-settings"))
+        .every(group => getComputedStyle(group).display === "none");
+      const actions = document.querySelector(".desktop-header-actions");
+      const accessibility = document.querySelector("#nav-a11y-open-desktop");
+      return getComputedStyle(nav).display === "contents" &&
+        !!settings && getComputedStyle(settings).display === "flex" &&
+        primaryGroupsHidden &&
+        !!actions && getComputedStyle(actions).display !== "none" &&
+        !!accessibility && getComputedStyle(accessibility).display !== "none" &&
+        header.scrollWidth <= header.clientWidth + 1;
     })(),
     missingAnchors: [...document.querySelectorAll('a[href^="#"]')]
       .map(a => a.getAttribute("href").slice(1))
@@ -1277,8 +1285,21 @@ async function inspectAuxiliary(route, selector) {
       failures.push(`${route}: HTTP ${response.status()} ${response.url()}`);
     }
   });
+  if (route.startsWith("verify.html")) {
+    await page.route("**/rest/v1/rpc/get_public_finisher_card", async request => {
+      await request.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ valid: false })
+      });
+    });
+  }
   const response = await page.goto(new URL(route, base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
   assert.ok(response && response.ok(), `${route}: page response`);
+  if (await page.locator(selector).count() === 0) {
+    console.log("AUX_SELECTOR_MISSING", route, page.url(), await page.title(),
+      (await page.locator("body").innerText()).slice(0, 240));
+  }
   await page.locator(selector).waitFor({ state: "attached", timeout: 10000 });
   await page.waitForTimeout(500);
   assert.equal(await page.locator(selector).count(), 1, `${route}: expected primary form`);

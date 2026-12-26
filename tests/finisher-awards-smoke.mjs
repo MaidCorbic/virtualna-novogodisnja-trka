@@ -30,7 +30,9 @@ try {
 
     await page.waitForFunction(() => {
       const link = document.querySelector('link[href*="finisher-awards-layout.css"]');
-      return !!link && !!link.sheet;
+      const finalOverrides = document.querySelector('link[href*="desktop-stability-overrides.css"]');
+      return !!link && !!link.sheet && link.media !== "print" &&
+        !!finalOverrides && !!finalOverrides.sheet && finalOverrides.media !== "print";
     }, undefined, { timeout: 15000 });
 
     const section = page.locator("#nagrade");

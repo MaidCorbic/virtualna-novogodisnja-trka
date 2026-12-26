@@ -104,6 +104,7 @@ try {
     const calls = [];
     await page.addInitScript(value => {
       localStorage.setItem("vnt27-whats-new-seen-v1", "1");
+      sessionStorage.setItem("vnt27-participant-session", JSON.stringify(value));
       window.raceParticipantChatSession = value;
     }, participant);
     await page.route("**/rest/v1/rpc/**", async route => {
