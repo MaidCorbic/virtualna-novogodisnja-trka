@@ -47,7 +47,8 @@ import { raceSupabase } from "./supabase-client.js";
       const { data, error } = await raceSupabase.rpc("get_public_rankings", {
         p_sort_by: sortBy,
         p_limit: PAGE_SIZE,
-        p_offset: offset
+        p_offset: offset,
+        p_period: "all"
       });
 
       if (error) throw error;
