@@ -59,7 +59,10 @@ export async function getPendingActivityCount() {
   return transact("readonly", store => store.count());
 }
 export async function syncPendingActivities(supabase, credentials = {}) {
-  if (!navigator.onLine || !supabase) return { sent: 0, remaining: await getPendingActivityCount(), needsAuth: 0 };
+  if (!navigator.onLine || !supabase) return {
+    sent: 0, remaining: await getPendingActivityCount(), needsAuth: 0,
+    failure: !navigator.onLine ? "Uređaj još nema aktivnu internet vezu." : "Veza sa servisom za prijave nije spremna."
+  };
   const db = await openDb();
   let records;
   try {
@@ -69,7 +72,7 @@ export async function syncPendingActivities(supabase, credentials = {}) {
       request.onerror = () => reject(request.error);
     });
   } finally { db.close(); }
-  let sent = 0, needsAuth = 0;
+  let sent = 0, needsAuth = 0, failure = "";
   for (const record of records.sort((a,b) => a.saved_at.localeCompare(b.saved_at))) {
     const method = String(record.entries?.find(entry => entry[0] === "submission_method")?.[1] || "evidence");
     const requiresAuth = record.requires_auth ?? !["quick", "manual"].includes(method);
@@ -79,11 +82,24 @@ export async function syncPendingActivities(supabase, credentials = {}) {
       const { data, error } = await supabase.functions.invoke("submit-activity", {
         body: restore(record.entries, credentials)
       });
-      if (error) break;
-      if (!data?.success) break;
+      if (error) {
+        let detail = error?.message || "Server nije prihvatio prijavu.";
+        try {
+          const response = error?.context;
+          const payload = response?.clone ? await response.clone().json() : response?.json ? await response.json() : null;
+          if (payload?.error) detail = payload.error;
+        } catch {}
+        const status = Number(error?.context?.status || error?.status || 0);
+        failure = status ? detail + " (HTTP " + status + ")." : detail;
+        break;
+      }
+      if (!data?.success) {
+        failure = data?.error || "Server nije potvrdio prijem prijave.";
+        break;
+      }
       await transact("readwrite", store => store.delete(record.id));
       sent++;
     } catch { break; }
   }
-  return { sent, remaining: await getPendingActivityCount(), needsAuth };
+  return { sent, remaining: await getPendingActivityCount(), needsAuth, failure };
 }
