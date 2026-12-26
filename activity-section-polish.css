@@ -2225,3 +2225,18 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check input {
   position: relative !important;
   z-index: 5 !important;
 }
+
+
+@media (max-width:360px) {
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__heading,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__heading h3,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__heading p,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__status {
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+  }
+}
