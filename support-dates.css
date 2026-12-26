@@ -890,3 +890,42 @@ html.race-temporary-lock-active body {
   border-color: #d7ff73 !important;
   color: #d7ff73 !important;
 }
+
+
+/* Final containment for the public issue-report card at narrow and wide viewports. */
+html body #prijavi-problem {
+  box-sizing:border-box!important;
+  width:min(1180px,calc(100% - 40px))!important;
+  max-width:calc(100% - 40px)!important;
+  margin-inline:auto!important;
+}
+html body #prijavi-problem .issue-report-layout {
+  min-width:0!important;
+  width:100%!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+}
+html body #prijavi-problem .issue-report-card,
+html body #prijavi-problem .issue-report-form {
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin-inline:0!important;
+}
+html body #prijavi-problem .issue-report-form input,
+html body #prijavi-problem .issue-report-form select,
+html body #prijavi-problem .issue-report-form textarea {
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+@media (max-width:760px) {
+  html body #prijavi-problem {
+    width:calc(100% - 28px)!important;
+    max-width:calc(100% - 28px)!important;
+  }
+  html body #prijavi-problem .issue-report-layout {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
