@@ -260,3 +260,14 @@ html body #glavni-sadrzaj #event-calendar-grid .event-calendar-day:hover {
   border-color:#48bfb7!important;
   transform:translateY(-2px)!important;
 }
+
+
+/* The requested white text applies to the calendar label, not the calendar tiles. */
+html body #glavni-sadrzaj #dnevni-izazovi .calendar-kicker {
+  background:transparent!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:0!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
