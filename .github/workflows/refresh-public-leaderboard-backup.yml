@@ -1,0 +1,140 @@
+name: Refresh public leaderboard backup
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-leaderboard-backup
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Fetch public approved leaderboard data and update snapshot
+        env:
+          SUPABASE_URL: https://cuuroeapokapqdxclxku.supabase.co
+          SUPABASE_PUBLISHABLE_KEY: sb_publishable_5n8by1Vhfq3kPkHxKbTDng_A4uxHQ6O
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFile, writeFile } from "node:fs/promises";
+
+          const url = process.env.SUPABASE_URL;
+          const key = process.env.SUPABASE_PUBLISHABLE_KEY;
+          const headers = {
+            apikey: key,
+            Authorization: `Bearer ${key}`,
+            "Content-Type": "application/json"
+          };
+
+          async function rpc(name, args) {
+            const response = await fetch(`${url}/rest/v1/rpc/${name}`, {
+              method: "POST",
+              headers,
+              body: JSON.stringify(args),
+              signal: AbortSignal.timeout(20000)
+            });
+            if (!response.ok) {
+              const detail = (await response.text()).slice(0, 500);
+              throw new Error(`${name} failed with HTTP ${response.status}: ${detail}`);
+            }
+            return response.json();
+          }
+
+          const rankings = [];
+          let offset = 0;
+          let expectedTotal = null;
+          while (expectedTotal === null || offset < expectedTotal) {
+            const page = await rpc("get_public_rankings", {
+              p_sort_by: "km",
+              p_limit: 50,
+              p_offset: offset,
+              p_period: "all"
+            });
+            if (!Array.isArray(page)) throw new Error("Leaderboard RPC returned a non-array.");
+            if (expectedTotal === null) {
+              expectedTotal = Number(page[0]?.total_count ?? page.length);
+              if (!Number.isInteger(expectedTotal) || expectedTotal < 0 || expectedTotal > 10000) {
+                throw new Error("Leaderboard returned an invalid participant count.");
+              }
+            }
+            if (page.length === 0 && offset < expectedTotal) {
+              throw new Error("Leaderboard pagination ended before all participants were fetched.");
+            }
+            rankings.push(...page.map(row => ({
+              rank_no: row.rank_no,
+              display_name: row.display_name,
+              bib_number: row.bib_number,
+              total_km: row.total_km,
+              age: row.age,
+              activity_count: row.activity_count,
+              average_pace_seconds_per_km: row.average_pace_seconds_per_km,
+              club_name: row.club_name
+            })));
+            offset += page.length;
+            if (page.length < 50) break;
+          }
+          if (rankings.length !== expectedTotal) {
+            throw new Error(`Incomplete snapshot: received ${rankings.length} of ${expectedTotal} participants.`);
+          }
+
+          const clubs = await rpc("get_public_club_leaderboard", {});
+          if (!Array.isArray(clubs)) throw new Error("Club leaderboard RPC returned a non-array.");
+          const safeClubs = clubs.map(row => ({
+            rank_no: row.rank_no,
+            club_name: row.club_name,
+            participant_count: row.participant_count,
+            approved_km: row.approved_km
+          }));
+
+          const file = "rezervni-poredak.json";
+          let previous = null;
+          try { previous = JSON.parse(await readFile(file, "utf8")); } catch {}
+          const nextData = {
+            schema_version: 1,
+            source: "Supabase javne RPC funkcije",
+            rankings,
+            clubs: safeClubs
+          };
+          const previousData = previous && {
+            schema_version: previous.schema_version,
+            source: previous.source,
+            rankings: previous.rankings,
+            clubs: previous.clubs
+          };
+          if (JSON.stringify(previousData) === JSON.stringify(nextData)) {
+            console.log(`No public ranking changes; keeping existing snapshot (${rankings.length} participants).`);
+            process.exit(0);
+          }
+
+          const snapshot = {
+            ...nextData,
+            generated_at: new Date().toISOString()
+          };
+          await writeFile(file, JSON.stringify(snapshot, null, 2) + "\n");
+          console.log(`Updated public backup: ${rankings.length} participants, ${safeClubs.length} clubs.`);
+          NODE
+
+      - name: Commit changed snapshot
+        run: |
+          if git diff --quiet -- rezervni-poredak.json; then
+            echo "Snapshot unchanged; no commit needed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rezervni-poredak.json
+          git commit -m "Refresh public leaderboard backup"
+          git push origin HEAD:main
