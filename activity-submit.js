@@ -934,4 +934,5 @@ if (form) {
       button.removeAttribute("aria-busy");
     }
   });
+  form.dataset.activitySubmitReady = "true";
 }
