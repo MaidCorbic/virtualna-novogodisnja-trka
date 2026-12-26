@@ -67,7 +67,7 @@ try {
       assert.equal(organizer.columns.trim().split(/\s+/).length, 2, "desktop: organizer retains the photo-and-copy split");
     }
 
-    const trigger = viewport.mobile ? "#nav-a11y-open" : "#nav-a11y-open-desktop";
+    const trigger = viewport.width <= 1279 ? "#nav-a11y-open" : "#nav-a11y-open-desktop";
     await page.locator(trigger).click();
     await page.waitForFunction(() => {
       const panel = document.querySelector("#a11y-panel");
