@@ -28,7 +28,7 @@ try {
     }
     await route.continue();
   });
-  const response = await page.goto(new URL("index.html", base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
+  const response = await page.goto(new URL("index.html", base).toString(), { waitUntil: "load", timeout: 30000 });
   assert.ok(response?.ok(), "homepage loads");
   const launcher = page.locator("#wishes-launcher");
   await launcher.waitFor({ state: "visible" });
