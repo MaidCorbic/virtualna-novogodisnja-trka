@@ -1,24 +1,24 @@
 /* Responsive visual polish: aurora, section reveals, footer mark and lightweight rendering. */
 
 /* Footer identity mark: retain its proportions without dominating the footer. */
-.site-footer .footer-brand .brand-logo{
+.site-footer .footer-brand .brand-logo {
   width: clamp(88px, 7.2vw, 108px) !important;
   max-width: 108px !important;
   max-height: 108px !important;
   height: auto !important;
 }
-.site-footer .footer-brand{ gap: 12px !important; }
+.site-footer .footer-brand { gap: 12px !important; }
 @media (max-width: 760px) {
-  .site-footer .footer-brand .brand-logo{
+  .site-footer .footer-brand .brand-logo {
     width: 82px !important;
     max-width: 82px !important;
     max-height: 82px !important;
   }
-  .site-footer .footer-brand{ gap: 10px !important; }
+  .site-footer .footer-brand { gap: 10px !important; }
 }
 
 /* Aurora layer stays visible on phones, but never intercepts taps or scrolling. */
-.aurora-sky-layer{
+.aurora-sky-layer {
   display: block !important;
   z-index: 1110 !important;
   pointer-events: none !important;
@@ -27,7 +27,7 @@
   -webkit-transform: translateZ(0);
 }
 .aurora-sky-layer::before,
-.aurora-sky-layer::after{
+.aurora-sky-layer::after {
   content: "";
   position: absolute;
   inset: -18% -12% auto;
@@ -44,7 +44,7 @@
   mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 68%, transparent 100%);
   animation: aurora-curtain-flow 18s ease-in-out infinite alternate;
 }
-.aurora-sky-layer::after{
+.aurora-sky-layer::after {
   inset: -24% -20% auto;
   height: 66%;
   opacity: .34;
@@ -57,7 +57,7 @@
     radial-gradient(ellipse at 58% 58%, rgba(61, 174, 224, .22), transparent 38%),
     linear-gradient(105deg, transparent 10%, rgba(52, 203, 158, .1) 34%, rgba(73, 167, 219, .2) 52%, rgba(135, 111, 220, .12) 70%, transparent 90%);
 }
-.aurora-ribbon{
+.aurora-ribbon {
   top: -23% !important;
   left: -20% !important;
   width: 145% !important;
@@ -69,22 +69,22 @@
     linear-gradient(180deg, transparent 2%, rgba(20, 134, 108, .03) 18%, rgba(40, 210, 153, .23) 34%, rgba(91, 221, 188, .3) 43%, rgba(66, 155, 216, .2) 56%, rgba(110, 87, 187, .12) 69%, transparent 92%) !important;
   mask-image: linear-gradient(180deg, transparent 0%, #000 25%, #000 66%, transparent 100%) !important;
 }
-.aurora-ribbon-two{
+.aurora-ribbon-two {
   top: -29% !important;
   opacity: .24 !important;
   transform: rotate(9deg) skewY(13deg) scaleX(.9) !important;
   filter: blur(31px) saturate(1.55) !important;
 }
-.aurora-ribbon-three{
+.aurora-ribbon-three {
   top: -17% !important;
   opacity: .2 !important;
   transform: rotate(-13deg) skewY(-16deg) scaleX(1.12) !important;
 }
-.starfield-layer{ z-index: 2; pointer-events: none !important; }
-.aurora-star{
+.starfield-layer { z-index: 2; pointer-events: none !important; }
+.aurora-star {
   box-shadow: 0 0 6px 1px rgba(218, 246, 255, .68), 0 0 15px rgba(105, 205, 231, .28) !important;
 }
-.aurora-star.star-large{
+.aurora-star.star-large {
   width: 3px !important;
   height: 3px !important;
   box-shadow: 0 0 9px 2px rgba(227, 249, 255, .85), 0 0 20px rgba(118, 214, 239, .35) !important;
@@ -95,60 +95,60 @@
   100% { transform: translate3d(3%, -1%, 0) rotate(-1deg) scaleX(.98); }
 }
 @media (max-width: 760px) {
-  .aurora-sky-layer{ opacity: 0; visibility: hidden; }
-  html.sky-effects-enabled .aurora-sky-layer{ opacity: 1; visibility: visible; }
+  .aurora-sky-layer { opacity: 0; visibility: hidden; }
+  html.sky-effects-enabled .aurora-sky-layer { opacity: 1; visibility: visible; }
   .aurora-sky-layer::before,
-  .aurora-sky-layer::after{
+  .aurora-sky-layer::after {
     inset: -10% -28% auto;
     height: 58%;
     opacity: .48;
     filter: blur(18px) saturate(1.3);
   }
-  .aurora-ribbon{ top: -8% !important; height: 48% !important; filter: blur(20px) saturate(1.35) !important; opacity: .26 !important; }
-  .aurora-ribbon-two{ top: -12% !important; opacity: .2 !important; }
-  .aurora-ribbon-three{ top: -5% !important; opacity: .16 !important; }
-  .aurora-star{ width: 2px !important; height: 2px !important; }
+  .aurora-ribbon { top: -8% !important; height: 48% !important; filter: blur(20px) saturate(1.35) !important; opacity: .26 !important; }
+  .aurora-ribbon-two { top: -12% !important; opacity: .2 !important; }
+  .aurora-ribbon-three { top: -5% !important; opacity: .16 !important; }
+  .aurora-star { width: 2px !important; height: 2px !important; }
 }
 @media (max-width: 420px) {
   .aurora-sky-layer::before,
-  .aurora-sky-layer::after{ filter: blur(15px) saturate(1.22); opacity: .42; }
+  .aurora-sky-layer::after { filter: blur(15px) saturate(1.22); opacity: .42; }
 }
 @media (prefers-reduced-motion: reduce) {
   .aurora-sky-layer::before,
   .aurora-sky-layer::after,
   .aurora-ribbon,
   .aurora-ribbon-two,
-  .aurora-ribbon-three{ animation-duration: 28s !important; }
-  .aurora-star{ animation-duration: 6s !important; }
+  .aurora-ribbon-three { animation-duration: 28s !important; }
+  .aurora-star { animation-duration: 6s !important; }
 }
 
 /* Each content section gets its own restrained entrance treatment. */
-#glavni-sadrzaj.section-reveal-ready > section:not(.hero){
+#glavni-sadrzaj.section-reveal-ready > section:not(.hero) {
   opacity: 0;
   transform: translate3d(0, 22px, 0);
   transition: opacity .65s ease, transform .72s cubic-bezier(.2,.72,.2,1);
   will-change: opacity, transform;
 }
-#glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n + 1):not(.hero){ transform: translate3d(-20px, 12px, 0); }
-#glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n + 2):not(.hero){ transform: translate3d(20px, 12px, 0); }
-#glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n + 3):not(.hero){ transform: translate3d(0, 26px, 0) scale(.985); }
-#glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n):not(.hero){ transform: translate3d(0, 16px, 0); }
-#glavni-sadrzaj.section-reveal-ready > section.is-section-visible:not(.hero){
+#glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n + 1):not(.hero) { transform: translate3d(-20px, 12px, 0); }
+#glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n + 2):not(.hero) { transform: translate3d(20px, 12px, 0); }
+#glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n + 3):not(.hero) { transform: translate3d(0, 26px, 0) scale(.985); }
+#glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n):not(.hero) { transform: translate3d(0, 16px, 0); }
+#glavni-sadrzaj.section-reveal-ready > section.is-section-visible:not(.hero) {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
   will-change: auto;
 }
 @media (max-width: 760px) {
-  #glavni-sadrzaj.section-reveal-ready > section:not(.hero){
+  #glavni-sadrzaj.section-reveal-ready > section:not(.hero) {
     transition-duration: .52s;
     transform: translate3d(0, 15px, 0);
   }
-  #glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n + 1):not(.hero){ transform: translate3d(-12px, 8px, 0); }
-  #glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n + 2):not(.hero){ transform: translate3d(12px, 8px, 0); }
-  #glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n + 3):not(.hero){ transform: translate3d(0, 18px, 0) scale(.99); }
+  #glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n + 1):not(.hero) { transform: translate3d(-12px, 8px, 0); }
+  #glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n + 2):not(.hero) { transform: translate3d(12px, 8px, 0); }
+  #glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n + 3):not(.hero) { transform: translate3d(0, 18px, 0) scale(.99); }
 }
 @media (prefers-reduced-motion: reduce) {
-  #glavni-sadrzaj.section-reveal-ready > section:not(.hero){
+  #glavni-sadrzaj.section-reveal-ready > section:not(.hero) {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -157,30 +157,30 @@
 }
 
 /* Visible aurora: keep the effect above the page, but never block interaction. */
-.aurora-sky-layer{
+.aurora-sky-layer {
   display: block !important;
   z-index: 1110 !important;
   pointer-events: none !important;
   contain: none !important;
   overflow: hidden !important;
 }
-html.sky-effects-enabled .aurora-sky-layer{
+html.sky-effects-enabled .aurora-sky-layer {
   opacity: 1 !important;
   visibility: visible !important;
 }
 .aurora-sky-layer::before,
-.aurora-sky-layer::after{
+.aurora-sky-layer::after {
   opacity: .78 !important;
   filter: blur(18px) saturate(1.75) !important;
   will-change: transform, opacity;
 }
-.aurora-sky-layer::before{
+.aurora-sky-layer::before {
   animation: aurora-visible-curtain 12s ease-in-out infinite alternate !important;
 }
-.aurora-sky-layer::after{
+.aurora-sky-layer::after {
   animation: aurora-visible-curtain-reverse 17s ease-in-out infinite alternate !important;
 }
-.aurora-ribbon{
+.aurora-ribbon {
   opacity: .68 !important;
   filter: blur(22px) saturate(1.85) !important;
   background:
@@ -188,17 +188,17 @@ html.sky-effects-enabled .aurora-sky-layer{
   will-change: translate, opacity;
   animation: aurora-visible-ribbon 12s ease-in-out infinite alternate !important;
 }
-.aurora-ribbon-two{
+.aurora-ribbon-two {
   opacity: .48 !important;
   filter: blur(28px) saturate(1.8) !important;
   animation: aurora-visible-ribbon-reverse 17s ease-in-out infinite alternate !important;
 }
-.aurora-ribbon-three{
+.aurora-ribbon-three {
   opacity: .34 !important;
   filter: blur(34px) saturate(1.7) !important;
   animation: aurora-visible-ribbon 22s ease-in-out infinite alternate-reverse !important;
 }
-.aurora-star{
+.aurora-star {
   animation: aurora-visible-star var(--twinkle-duration, 4s) ease-in-out var(--twinkle-delay, 0s) infinite alternate !important;
 }
 @keyframes aurora-visible-curtain {
@@ -249,18 +249,18 @@ html.sky-effects-enabled .aurora-sky-layer{
 
 /* Station selector and previous/next controls inside the existing radio panel. */
 .race-radio__station-picker,
-.race-radio__station-nav{
+.race-radio__station-nav {
   display: grid !important;
   grid-column: 1 / -1 !important;
   min-width: 0 !important;
 }
-.race-radio__station-picker{ gap: 5px !important; }
-.race-radio__station-picker label{
+.race-radio__station-picker { gap: 5px !important; }
+.race-radio__station-picker label {
   color: #d6e2eb !important;
   font-size: 10px !important;
   font-weight: 800 !important;
 }
-.race-radio__station-picker select{
+.race-radio__station-picker select {
   display: block !important;
   width: 100% !important;
   min-width: 0 !important;
@@ -274,13 +274,13 @@ html.sky-effects-enabled .aurora-sky-layer{
   font: 700 11px/1.3 Inter,system-ui,sans-serif !important;
   color-scheme: dark;
 }
-.race-radio__station-nav{
+.race-radio__station-nav {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
   gap: 8px !important;
 }
-.race-radio__station-nav button{
+.race-radio__station-nav button {
   min-height: 34px !important;
   padding: 6px 10px !important;
   border: 1px solid rgba(210,225,237,.24) !important;
@@ -291,7 +291,7 @@ html.sky-effects-enabled .aurora-sky-layer{
   cursor: pointer !important;
 }
 .race-radio__station-picker select:focus-visible,
-.race-radio__station-nav button:focus-visible{
+.race-radio__station-nav button:focus-visible {
   outline: 3px solid #f0d49e !important;
   outline-offset: 2px !important;
 }
@@ -299,7 +299,7 @@ html.sky-effects-enabled .aurora-sky-layer{
   .aurora-sky-layer::before,
   .aurora-sky-layer::after,
   .aurora-ribbon,
-  .aurora-star{ animation: none !important; }
+  .aurora-star { animation: none !important; }
 }
 
 @media (max-width: 760px) {
@@ -307,21 +307,21 @@ html.sky-effects-enabled .aurora-sky-layer{
   #glavni-sadrzaj > section :is(h1,  h2,  h3,  h4,  p,  label,  legend,  figcaption,  li,  small,  .section-kicker,  .section-eyebrow){
     text-align: center !important;
   }
-  #pravila .rules-group-heading{
+  #pravila .rules-group-heading {
     align-items: center !important;
     justify-content: center !important;
     text-align: center !important;
   }
   #pravila .rules-group-heading > div,
   #pravila .rules-group-heading h3,
-  #pravila .rules-group-heading p{
+  #pravila .rules-group-heading p {
     text-align: center !important;
   }
 }
 
 
 /* Public leaderboard: clearer visual hierarchy on desktop and touch-friendly mobile. */
-.public-leaderboard{
+.public-leaderboard {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -332,7 +332,7 @@ html.sky-effects-enabled .aurora-sky-layer{
     linear-gradient(145deg, rgba(13, 31, 53, .98), rgba(8, 23, 42, .97)) !important;
   box-shadow: 0 18px 48px rgba(4, 16, 32, .2), inset 0 1px 0 rgba(255,255,255,.06) !important;
 }
-.public-leaderboard::before{
+.public-leaderboard::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -341,35 +341,35 @@ html.sky-effects-enabled .aurora-sky-layer{
   background: linear-gradient(90deg, transparent, #d6b36e 18%, #f5dfaa 50%, #d6b36e 82%, transparent);
   opacity: .9;
 }
-.public-leaderboard .leaderboard-heading{
+.public-leaderboard .leaderboard-heading {
   align-items: center;
   gap: 22px;
   padding-bottom: 18px;
   border-bottom: 1px solid rgba(218, 194, 147, .16);
 }
-.public-leaderboard .leaderboard-heading h3{
+.public-leaderboard .leaderboard-heading h3 {
   color: #fff !important;
   letter-spacing: -.035em;
 }
-.public-leaderboard .leaderboard-heading .section-kicker{
+.public-leaderboard .leaderboard-heading .section-kicker {
   color: #e8c982 !important;
   letter-spacing: .19em;
   font-weight: 900;
 }
-.public-leaderboard .leaderboard-heading p{
+.public-leaderboard .leaderboard-heading p {
   color: #bdcbd9 !important;
 }
-.public-leaderboard .leaderboard-controls{
+.public-leaderboard .leaderboard-controls {
   align-items: center;
   justify-content: flex-end;
   gap: 9px;
 }
-.public-leaderboard .leaderboard-sort-label{
+.public-leaderboard .leaderboard-sort-label {
   color: #c5d1df;
   font-size: 11px;
   font-weight: 700;
 }
-.public-leaderboard .leaderboard-sort-switch{
+.public-leaderboard .leaderboard-sort-switch {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 5px;
@@ -378,7 +378,7 @@ html.sky-effects-enabled .aurora-sky-layer{
   border-radius: 999px;
   background: rgba(2, 12, 25, .38);
 }
-.public-leaderboard .leaderboard-sort-option{
+.public-leaderboard .leaderboard-sort-option {
   min-height: 36px;
   padding: 8px 13px;
   border: 1px solid transparent;
@@ -390,13 +390,13 @@ html.sky-effects-enabled .aurora-sky-layer{
   transition: background .2s ease, color .2s ease, border-color .2s ease;
 }
 .public-leaderboard .leaderboard-sort-option.is-active,
-.public-leaderboard .leaderboard-sort-option[aria-pressed="true"]{
+.public-leaderboard .leaderboard-sort-option[aria-pressed="true"] {
   color: #17243a;
   border-color: rgba(255, 232, 185, .75);
   background: linear-gradient(135deg, #f4dfad, #d9b56e);
   box-shadow: 0 4px 14px rgba(218, 177, 99, .18);
 }
-.public-leaderboard .leaderboard-state{
+.public-leaderboard .leaderboard-state {
   display: inline-flex;
   align-items: center;
   min-height: 26px;
@@ -408,25 +408,25 @@ html.sky-effects-enabled .aurora-sky-layer{
   font-size: 10px;
   font-weight: 800;
 }
-.public-leaderboard .leaderboard-status{
+.public-leaderboard .leaderboard-status {
   color: #c5d2df !important;
   font-size: 12px;
 }
-.public-leaderboard .leaderboard-table-wrap{
+.public-leaderboard .leaderboard-table-wrap {
   overflow-x: auto;
   border: 1px solid rgba(198, 215, 231, .13);
   border-radius: 14px;
   background: rgba(3, 15, 29, .36);
   scrollbar-width: thin;
 }
-.public-leaderboard .leaderboard-table{
+.public-leaderboard .leaderboard-table {
   width: 100%;
   min-width: 560px;
   border-collapse: separate;
   border-spacing: 0;
   color: #edf3f9;
 }
-.public-leaderboard .leaderboard-table thead th{
+.public-leaderboard .leaderboard-table thead th {
   padding: 14px 16px;
   color: #e9cb8d;
   background: rgba(226, 194, 131, .09);
@@ -437,74 +437,74 @@ html.sky-effects-enabled .aurora-sky-layer{
   text-transform: uppercase;
   white-space: nowrap;
 }
-.public-leaderboard .leaderboard-table tbody td{
+.public-leaderboard .leaderboard-table tbody td {
   padding: 13px 16px;
   border-bottom: 1px solid rgba(190, 208, 226, .09);
   color: #e1eaf3;
   font-size: 13px;
 }
-.public-leaderboard .leaderboard-table tbody tr:nth-child(even) td{
+.public-leaderboard .leaderboard-table tbody tr:nth-child(even) td {
   background: rgba(255,255,255,.025);
 }
-.public-leaderboard .leaderboard-table tbody tr:first-child td:first-child{
+.public-leaderboard .leaderboard-table tbody tr:first-child td:first-child {
   color: #f5d78e;
   font-weight: 950;
 }
-.public-leaderboard .leaderboard-table tbody tr:nth-child(2) td:first-child{
+.public-leaderboard .leaderboard-table tbody tr:nth-child(2) td:first-child {
   color: #dce7f1;
   font-weight: 900;
 }
-.public-leaderboard .leaderboard-table tbody tr:nth-child(3) td:first-child{
+.public-leaderboard .leaderboard-table tbody tr:nth-child(3) td:first-child {
   color: #d9a77b;
   font-weight: 900;
 }
-.public-leaderboard .leaderboard-table tbody tr:last-child td{ border-bottom: 0; }
+.public-leaderboard .leaderboard-table tbody tr:last-child td { border-bottom: 0; }
 .public-leaderboard :is(button,  a,  [tabindex="0"]):focus-visible{
   outline: 3px solid #f1d28d;
   outline-offset: 3px;
 }
 @media (max-width: 760px) {
-  .public-leaderboard{
+  .public-leaderboard {
     border-radius: 18px !important;
   }
-  .public-leaderboard .leaderboard-heading{
+  .public-leaderboard .leaderboard-heading {
     align-items: stretch;
     gap: 14px;
   }
-  .public-leaderboard .leaderboard-controls{
+  .public-leaderboard .leaderboard-controls {
     justify-content: center;
     flex-direction: column;
     align-items: stretch;
     gap: 9px;
   }
-  .public-leaderboard .leaderboard-sort-label{ text-align: center; }
-  .public-leaderboard .leaderboard-sort-switch{
+  .public-leaderboard .leaderboard-sort-label { text-align: center; }
+  .public-leaderboard .leaderboard-sort-switch {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border-radius: 13px;
   }
-  .public-leaderboard .leaderboard-sort-option{
+  .public-leaderboard .leaderboard-sort-option {
     min-height: 42px;
     padding: 9px 8px;
     font-size: 11px;
   }
-  .public-leaderboard .leaderboard-state{
+  .public-leaderboard .leaderboard-state {
     align-self: center;
   }
-  .public-leaderboard .leaderboard-table-wrap{
+  .public-leaderboard .leaderboard-table-wrap {
     border-radius: 12px;
     -webkit-overflow-scrolling: touch;
   }
-  .public-leaderboard .leaderboard-table{
+  .public-leaderboard .leaderboard-table {
     min-width: 520px;
   }
   .public-leaderboard .leaderboard-table thead th,
-  .public-leaderboard .leaderboard-table tbody td{
+  .public-leaderboard .leaderboard-table tbody td {
     padding: 12px 11px;
     font-size: 11px;
   }
   .public-leaderboard .leaderboard-table thead th:first-child,
-  .public-leaderboard .leaderboard-table tbody td:first-child{
+  .public-leaderboard .leaderboard-table tbody td:first-child {
     position: sticky;
     left: 0;
     z-index: 1;
@@ -513,7 +513,7 @@ html.sky-effects-enabled .aurora-sky-layer{
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .public-leaderboard .leaderboard-sort-option{ transition: none; }
+  .public-leaderboard .leaderboard-sort-option { transition: none; }
 }
 
 
@@ -522,12 +522,12 @@ img,
 picture img,
 .hero,
 .hero img,
-.hero picture{
+.hero picture {
   -webkit-user-drag: none;
   -webkit-touch-callout: none;
 }
 .hero img,
-.hero picture{
+.hero picture {
   -webkit-user-select: none;
   user-select: none;
 }
@@ -542,11 +542,11 @@ picture img,
     box-sizing: border-box !important;
   }
 
-  #ucesce .steps-grid.steps-grid-six{
+  #ucesce .steps-grid.steps-grid-six {
     width: 100% !important;
     justify-items: center !important;
   }
-  #ucesce .steps-grid-six .step-card{
+  #ucesce .steps-grid-six .step-card {
     width: 100% !important;
     max-width: 560px !important;
     min-width: 0 !important;
@@ -558,31 +558,31 @@ picture img,
     padding: 48px 18px 20px !important;
     text-align: center !important;
   }
-  #ucesce .steps-grid-six .step-copy{
+  #ucesce .steps-grid-six .step-copy {
     width: 100% !important;
     max-width: 460px !important;
     margin-inline: auto !important;
     text-align: center !important;
   }
   #ucesce .steps-grid-six .step-copy h3,
-  #ucesce .steps-grid-six .step-copy p{
+  #ucesce .steps-grid-six .step-copy p {
     max-width: 100% !important;
     margin-inline: auto !important;
     text-align: center !important;
     text-wrap: balance;
   }
-  #ucesce .steps-grid-six .step-number{
+  #ucesce .steps-grid-six .step-number {
     top: 11px !important;
     right: 12px !important;
   }
 
-  #ucesce .race-workflow-quicklinks{
+  #ucesce .race-workflow-quicklinks {
     width: 100% !important;
     max-width: 560px !important;
     margin-inline: auto !important;
     justify-items: center !important;
   }
-  #ucesce .race-workflow-quicklinks a{
+  #ucesce .race-workflow-quicklinks a {
     width: 100% !important;
     min-width: 0 !important;
     box-sizing: border-box !important;
@@ -592,12 +592,12 @@ picture img,
     grid-template-rows: auto auto auto !important;
     gap: 5px !important;
   }
-  #ucesce .race-workflow-quicklinks a > span{
+  #ucesce .race-workflow-quicklinks a > span {
     grid-row: auto !important;
     margin-inline: auto !important;
   }
   #ucesce .race-workflow-quicklinks strong,
-  #ucesce .race-workflow-quicklinks small{
+  #ucesce .race-workflow-quicklinks small {
     text-align: center !important;
   }
 
@@ -612,10 +612,10 @@ picture img,
   
   
 
-  #aktivnosti .activity-grid-premium{
+  #aktivnosti .activity-grid-premium {
     justify-items: center !important;
   }
-  #aktivnosti .activity-tile-premium{
+  #aktivnosti .activity-tile-premium {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -624,30 +624,30 @@ picture img,
     box-sizing: border-box !important;
     text-align: center !important;
   }
-  #aktivnosti .activity-tile-premium strong{
+  #aktivnosti .activity-tile-premium strong {
     width: 100% !important;
     margin: 0 auto !important;
     text-align: center !important;
     text-wrap: balance;
   }
-  #aktivnosti .activity-tile-premium small{ display: none !important; }
+  #aktivnosti .activity-tile-premium small { display: none !important; }
 }
 
 @media (max-width: 390px) {
   #ucesce > .wrap{
     width: calc(100% - 24px) !important;
   }
-  #ucesce .steps-grid-six .step-card{
+  #ucesce .steps-grid-six .step-card {
     min-height: 0 !important;
     padding: 48px 14px 18px !important;
   }
-  #ucesce .steps-grid-six .step-copy h3{ font-size: 15px !important; }
-  #ucesce .steps-grid-six .step-copy p{ font-size: 12px !important; }
-  #ucesce .race-workflow-quicklinks{
+  #ucesce .steps-grid-six .step-copy h3 { font-size: 15px !important; }
+  #ucesce .steps-grid-six .step-copy p { font-size: 12px !important; }
+  #ucesce .race-workflow-quicklinks {
     grid-template-columns: minmax(0,1fr) !important;
     max-width: 340px !important;
   }
-  #ucesce .race-workflow-quicklinks a{
+  #ucesce .race-workflow-quicklinks a {
     min-height: 0 !important;
     padding: 12px !important;
   }
@@ -657,7 +657,7 @@ picture img,
 
 
 /* Community cards and participant forms — cross-device centring and width safety. */
-.public-community-insights{
+.public-community-insights {
   width: min(1120px, calc(100% - 48px)) !important;
   max-width: 1120px !important;
   margin-inline: auto !important;
@@ -665,31 +665,31 @@ picture img,
   align-items: stretch !important;
   box-sizing: border-box !important;
 }
-.public-community-card{
+.public-community-card {
   width: 100% !important;
   min-width: 0 !important;
   max-width: 100% !important;
   margin-inline: auto !important;
   box-sizing: border-box !important;
 }
-#activity-feed.activity-feed-section{
+#activity-feed.activity-feed-section {
   width: 100% !important;
   max-width: 1120px !important;
   margin-inline: auto !important;
   box-sizing: border-box !important;
 }
-#zid-finishera .finisher-wall-grid{
+#zid-finishera .finisher-wall-grid {
   width: 100% !important;
   min-width: 0 !important;
   justify-items: center !important;
 }
-#zid-finishera .finisher-wall-card{
+#zid-finishera .finisher-wall-card {
   width: 100% !important;
   min-width: 0 !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
-#prijava .registration-cta-layout{
+#prijava .registration-cta-layout {
   width: min(1080px, calc(100% - 48px)) !important;
   max-width: 1080px !important;
   margin-inline: auto !important;
@@ -699,13 +699,13 @@ picture img,
 #prijava .registration-card form,
 #prijava .registration-card fieldset,
 #dostava-aktivnosti .activity-submit-form,
-#dostava-aktivnosti .activity-submit-form fieldset{
+#dostava-aktivnosti .activity-submit-form fieldset {
   min-width: 0 !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
 #prijava .registration-card .registration-field,
-#dostava-aktivnosti .registration-field{
+#dostava-aktivnosti .registration-field {
   min-width: 0 !important;
   max-width: 100% !important;
 }
@@ -714,42 +714,42 @@ picture img,
 #prijava .registration-card .registration-field textarea,
 #dostava-aktivnosti .registration-field input,
 #dostava-aktivnosti .registration-field select,
-#dostava-aktivnosti .registration-field textarea{
+#dostava-aktivnosti .registration-field textarea {
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
   box-sizing: border-box !important;
 }
 #prijava .registration-card .registration-check,
-#dostava-aktivnosti .registration-check{
+#dostava-aktivnosti .registration-check {
   min-width: 0 !important;
   align-items: flex-start !important;
 }
 #prijava .registration-card .registration-check > span,
-#dostava-aktivnosti .registration-check > span{
+#dostava-aktivnosti .registration-check > span {
   min-width: 0 !important;
   overflow-wrap: anywhere !important;
 }
 
 @media (min-width: 1100px) {
-  #dostava-aktivnosti .activity-submit-fields{
+  #dostava-aktivnosti .activity-submit-fields {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     align-items: start !important;
   }
 }
 @media (min-width: 761px) and (max-width: 1099px) {
-  .public-community-insights{
+  .public-community-insights {
     width: min(100% - 40px, 900px) !important;
   }
-  #activity-feed.activity-feed-section{
+  #activity-feed.activity-feed-section {
     width: 100% !important;
   }
-  #prijava .registration-cta-layout{
+  #prijava .registration-cta-layout {
     width: min(820px, calc(100% - 40px)) !important;
   }
 }
 @media (max-width: 760px) {
-  .public-community-insights{
+  .public-community-insights {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     width: min(620px, calc(100% - 32px)) !important;
@@ -758,7 +758,7 @@ picture img,
     justify-items: center !important;
     gap: 16px !important;
   }
-  .public-community-card{
+  .public-community-card {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -767,102 +767,102 @@ picture img,
   }
   .public-community-card > .section-kicker,
   .public-community-card > h3,
-  .public-community-card > p{
+  .public-community-card > p {
     width: 100% !important;
     max-width: 54ch !important;
     margin-inline: auto !important;
     text-align: center !important;
     text-wrap: balance;
   }
-  #zid-finishera .finisher-wall-grid{
+  #zid-finishera .finisher-wall-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     max-width: 560px !important;
     margin-inline: auto !important;
     justify-content: center !important;
   }
-  #zid-finishera .finisher-wall-card{
+  #zid-finishera .finisher-wall-card {
     justify-items: center !important;
     text-align: center !important;
     padding: 14px 11px !important;
   }
-  #zid-finishera .finisher-wall-card > *{
+  #zid-finishera .finisher-wall-card > * {
     max-width: 100% !important;
     overflow-wrap: anywhere !important;
   }
-  #activity-feed.activity-feed-section{
+  #activity-feed.activity-feed-section {
     width: min(100%, 620px) !important;
     max-width: 620px !important;
     margin: 24px auto 0 !important;
     text-align: center !important;
   }
-  #activity-feed .activity-feed-heading{
+  #activity-feed .activity-feed-heading {
     text-align: center !important;
   }
-  #activity-feed .activity-feed-heading > div{
+  #activity-feed .activity-feed-heading > div {
     text-align: center !important;
   }
   #activity-feed .activity-feed-heading h3,
-  #activity-feed .activity-feed-heading p{
+  #activity-feed .activity-feed-heading p {
     margin-inline: auto !important;
     text-align: center !important;
   }
-  #activity-feed .activity-feed-toolbar{
+  #activity-feed .activity-feed-toolbar {
     text-align: center !important;
   }
-  #activity-feed .activity-feed-filters{
+  #activity-feed .activity-feed-filters {
     justify-content: flex-start !important;
   }
-  #activity-feed .activity-feed-status{
+  #activity-feed .activity-feed-status {
     text-align: center !important;
   }
-  #activity-feed .activity-feed-foot{
+  #activity-feed .activity-feed-foot {
     text-align: center !important;
   }
-  #prijava .registration-cta-layout{
+  #prijava .registration-cta-layout {
     width: min(560px, calc(100% - 32px)) !important;
     max-width: 560px !important;
     margin-inline: auto !important;
     grid-template-columns: minmax(0, 1fr) !important;
   }
-  #prijava .registration-card{
+  #prijava .registration-card {
     width: 100% !important;
     margin-inline: auto !important;
   }
-  #zona-za-ucesnike{
+  #zona-za-ucesnike {
     width: min(620px, calc(100% - 32px)) !important;
     max-width: 620px !important;
     margin-inline: auto !important;
     box-sizing: border-box !important;
   }
-  #dostava-aktivnosti{
+  #dostava-aktivnosti {
     width: 100% !important;
     max-width: 100% !important;
     margin-inline: auto !important;
   }
 }
 @media (max-width: 390px) {
-  .public-community-insights{
+  .public-community-insights {
     width: calc(100% - 24px) !important;
     gap: 13px !important;
   }
-  .public-community-card{
+  .public-community-card {
     padding: 17px 12px !important;
     border-radius: 17px !important;
   }
-  #zid-finishera .finisher-wall-grid{
+  #zid-finishera .finisher-wall-grid {
     grid-template-columns: minmax(0, 1fr) !important;
     max-width: 320px !important;
   }
-  #zid-finishera .finisher-wall-card{
+  #zid-finishera .finisher-wall-card {
     width: 100% !important;
     max-width: 320px !important;
   }
-  #activity-feed.activity-feed-section{
+  #activity-feed.activity-feed-section {
     width: calc(100% - 24px) !important;
     padding-inline: 12px !important;
   }
   #prijava .registration-cta-layout,
-  #zona-za-ucesnike{
+  #zona-za-ucesnike {
     width: calc(100% - 24px) !important;
   }
 }
@@ -872,7 +872,7 @@ picture img,
    centre the actual section containers and card surfaces, not only their text. */
 @media (max-width: 760px), (hover: none) and (pointer: coarse) {
   #glavni-sadrzaj > section:not(.hero) > .wrap,
-  #glavni-sadrzaj > section:not(.hero).wrap{
+  #glavni-sadrzaj > section:not(.hero).wrap {
     display: flow-root;
     width: calc(100% - 32px) !important;
     max-width: 1160px !important;
@@ -925,7 +925,7 @@ picture img,
 
 @media (max-width: 390px) {
   #glavni-sadrzaj > section:not(.hero) > .wrap,
-  #glavni-sadrzaj > section:not(.hero).wrap{
+  #glavni-sadrzaj > section:not(.hero).wrap {
     width: calc(100% - 24px) !important;
   }
 }
@@ -934,7 +934,7 @@ picture img,
    Every public section now shares the same centred page gutter and content width.
    Card grids keep their existing columns; only their outer alignment is normalized. */
 @media (max-width: 760px), (hover: none) and (pointer: coarse) {
-  #glavni-sadrzaj{
+  #glavni-sadrzaj {
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -944,7 +944,7 @@ picture img,
     box-sizing: border-box !important;
   }
 
-  #glavni-sadrzaj > section:not(.hero){
+  #glavni-sadrzaj > section:not(.hero) {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
@@ -962,7 +962,7 @@ picture img,
   #glavni-sadrzaj > section:not(.hero) > .registration-cta-layout,
   #glavni-sadrzaj > section:not(.hero) > .public-leaderboard,
   #glavni-sadrzaj > section:not(.hero) > .activity-feed-section,
-  #glavni-sadrzaj > section:not(.hero) > .public-community-insights{
+  #glavni-sadrzaj > section:not(.hero) > .public-community-insights {
     width: calc(100% - 32px) !important;
     max-width: 680px !important;
     min-width: 0 !important;
@@ -1035,7 +1035,7 @@ picture img,
   #glavni-sadrzaj > section:not(.hero) > .registration-cta-layout,
   #glavni-sadrzaj > section:not(.hero) > .public-leaderboard,
   #glavni-sadrzaj > section:not(.hero) > .activity-feed-section,
-  #glavni-sadrzaj > section:not(.hero) > .public-community-insights{
+  #glavni-sadrzaj > section:not(.hero) > .public-community-insights {
     width: calc(100% - 24px) !important;
   }
 }
@@ -1044,7 +1044,7 @@ picture img,
 /* Phone layout correction: preserve each section's native grid/flex display.
    The previous global wrapper rule forced display:block and collapsed layouts. */
 @media (max-width: 760px), (hover: none) and (pointer: coarse) {
-  #glavni-sadrzaj.section-reveal-ready > section:not(.hero){
+  #glavni-sadrzaj.section-reveal-ready > section:not(.hero) {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -1147,27 +1147,19 @@ picture img,
 }
 #pocetak .hero-actions .button{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
 #pocetak .hero-actions .button:hover{transform:translateY(-3px);filter:brightness(1.04)}
-#glavni-sadrzaj .step-card,
-#glavni-sadrzaj .activity-tile-premium,
-#glavni-sadrzaj .faq-item{
+#glavni-sadrzaj .step-card,#glavni-sadrzaj .activity-tile-premium,#glavni-sadrzaj .faq-item{
   transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease
 }
-#glavni-sadrzaj .step-card:hover,
-#glavni-sadrzaj .activity-tile-premium:hover,
-#glavni-sadrzaj .faq-item:hover{
+#glavni-sadrzaj .step-card:hover,#glavni-sadrzaj .activity-tile-premium:hover,#glavni-sadrzaj .faq-item:hover{
   transform:translateY(-3px);box-shadow:0 14px 32px rgba(13,35,57,.1)
 }
 }
 @keyframes vnt-hero-copy-enter{from{opacity:0;transform:translate3d(-18px,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @keyframes vnt-hero-card-enter{from{opacity:0;transform:translate3d(20px,16px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 @media(prefers-reduced-motion:reduce){
-#pocetak .hero-copy,
-#pocetak .hero-challenge-carousel{animation:none!important}
-#pocetak .hero-event-card.challenge-glow-card,
-#pocetak .hero-actions .button,
-#glavni-sadrzaj .step-card,
-#glavni-sadrzaj .activity-tile-premium,
-#glavni-sadrzaj .faq-item{transition:none!important}
+#pocetak .hero-copy,#pocetak .hero-challenge-carousel{animation:none!important}
+#pocetak .hero-event-card.challenge-glow-card,#pocetak .hero-actions .button,
+#glavni-sadrzaj .step-card,#glavni-sadrzaj .activity-tile-premium,#glavni-sadrzaj .faq-item{transition:none!important}
 }
 
 
@@ -1177,7 +1169,7 @@ picture img,
   #ucesce .section-heading,
   #pravila .section-heading,
   #ucesce .section-heading.centered,
-  #pravila .section-heading.centered{
+  #pravila .section-heading.centered {
     display: flex !important;
     flex-direction: column !important;
     align-items: flex-start !important;
@@ -1201,19 +1193,19 @@ picture img,
   #pravila .rule-card,
   #pravila .rule-card *,
   #pravila .fair-play,
-  #pravila .fair-play *{
+  #pravila .fair-play * {
     text-align: left !important;
   }
 
   #ucesce .section-heading .section-kicker,
-  #pravila .section-heading .section-kicker{
+  #pravila .section-heading .section-kicker {
     align-self: flex-start !important;
     justify-content: flex-start !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
   }
 
-  #pravila .rules-group-heading{
+  #pravila .rules-group-heading {
     align-items: flex-start !important;
     justify-content: flex-start !important;
   }
@@ -1237,19 +1229,19 @@ picture img,
   }
 
   #glavni-sadrzaj > section#ucesce .section-heading,
-  #glavni-sadrzaj > section#pravila .section-heading{
+  #glavni-sadrzaj > section#pravila .section-heading {
     align-items: flex-start !important;
     justify-content: flex-start !important;
     justify-items: start !important;
   }
 
   #glavni-sadrzaj > section#ucesce .section-heading .section-kicker,
-  #glavni-sadrzaj > section#pravila .section-heading .section-kicker{
+  #glavni-sadrzaj > section#pravila .section-heading .section-kicker {
     align-self: flex-start !important;
     justify-content: flex-start !important;
   }
 
-  #glavni-sadrzaj > section#pravila .rules-group-heading{
+  #glavni-sadrzaj > section#pravila .rules-group-heading {
     align-items: flex-start !important;
     justify-content: flex-start !important;
   }
@@ -1260,11 +1252,11 @@ picture img,
 @media screen and (max-width: 1024px) {
   #pitanja .faq-heading,
   #pitanja .faq-heading h2,
-  #pitanja .faq-topic-heading h3{
+  #pitanja .faq-topic-heading h3 {
     text-align: left !important;
   }
 
-  #pitanja .faq-heading{
+  #pitanja .faq-heading {
     align-items: flex-start !important;
     justify-items: start !important;
     margin-left: 0 !important;
@@ -1272,7 +1264,7 @@ picture img,
   }
 
   #pitanja .faq-heading h2,
-  #pitanja .faq-topic-heading h3{
+  #pitanja .faq-topic-heading h3 {
     width: 100% !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
@@ -1283,13 +1275,13 @@ picture img,
 /* FAQ topic titles: make the heading column fill the available card width,
    then left-align only the title text on phones and tablets. */
 @media screen and (max-width: 1024px) {
-  #pitanja .faq-topic-header{
+  #pitanja .faq-topic-header {
     display: flex !important;
     align-items: flex-start !important;
     justify-content: space-between !important;
   }
 
-  #pitanja .faq-topic-header .faq-topic-heading{
+  #pitanja .faq-topic-header .faq-topic-heading {
     display: flex !important;
     flex: 1 1 0% !important;
     flex-direction: column !important;
@@ -1300,7 +1292,7 @@ picture img,
     text-align: left !important;
   }
 
-  #pitanja .faq-topic-header .faq-topic-heading h3{
+  #pitanja .faq-topic-header .faq-topic-heading h3 {
     display: block !important;
     align-self: stretch !important;
     width: 100% !important;
@@ -1318,11 +1310,11 @@ picture img,
   #ucesce .steps-grid-six .step-card:last-child .step-copy h3,
   #ucesce .race-workflow-quicklinks > a:last-child,
   #ucesce .race-workflow-quicklinks > a:last-child strong,
-  #ucesce .race-workflow-quicklinks > a:last-child small{
+  #ucesce .race-workflow-quicklinks > a:last-child small {
     text-align: center !important;
   }
 
-  #ucesce .steps-grid-six .step-card:last-child .step-copy{
+  #ucesce .steps-grid-six .step-card:last-child .step-copy {
     margin-left: auto !important;
     margin-right: auto !important;
   }
@@ -1331,18 +1323,18 @@ picture img,
   #activity-feed .activity-feed-heading > div:first-child,
   #activity-feed .activity-feed-heading .activity-feed-eyebrow,
   #activity-feed .activity-feed-heading h3,
-  #activity-feed .activity-feed-heading p{
+  #activity-feed .activity-feed-heading p {
     text-align: center !important;
   }
 
-  #activity-feed .activity-feed-heading > div:first-child{
+  #activity-feed .activity-feed-heading > div:first-child {
     width: 100% !important;
     margin-left: auto !important;
     margin-right: auto !important;
   }
 
   #activity-feed .activity-feed-heading h3,
-  #activity-feed .activity-feed-heading p{
+  #activity-feed .activity-feed-heading p {
     margin-left: auto !important;
     margin-right: auto !important;
   }
@@ -1356,11 +1348,11 @@ picture img,
   html body #glavni-sadrzaj section#ucesce .steps-grid.steps-grid-six > article.step-card:last-child .step-copy h3,
   html body #glavni-sadrzaj section#ucesce nav.race-workflow-quicklinks > a:last-child,
   html body #glavni-sadrzaj section#ucesce nav.race-workflow-quicklinks > a:last-child strong,
-  html body #glavni-sadrzaj section#ucesce nav.race-workflow-quicklinks > a:last-child small{
+  html body #glavni-sadrzaj section#ucesce nav.race-workflow-quicklinks > a:last-child small {
     text-align: center !important;
   }
 
-  html body #glavni-sadrzaj section#ucesce .steps-grid.steps-grid-six > article.step-card:last-child .step-copy{
+  html body #glavni-sadrzaj section#ucesce .steps-grid.steps-grid-six > article.step-card:last-child .step-copy {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -1369,7 +1361,7 @@ picture img,
     max-width: 100% !important;
   }
 
-  html body #glavni-sadrzaj section#ucesce nav.race-workflow-quicklinks > a:last-child{
+  html body #glavni-sadrzaj section#ucesce nav.race-workflow-quicklinks > a:last-child {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -1385,11 +1377,11 @@ picture img,
   html body #glavni-sadrzaj #activity-feed .activity-feed-heading > div:first-child,
   html body #glavni-sadrzaj #activity-feed .activity-feed-heading .activity-feed-eyebrow,
   html body #glavni-sadrzaj #activity-feed .activity-feed-heading h3,
-  html body #glavni-sadrzaj #activity-feed .activity-feed-heading p{
+  html body #glavni-sadrzaj #activity-feed .activity-feed-heading p {
     text-align: center !important;
   }
 
-  html body #glavni-sadrzaj #activity-feed .activity-feed-heading > div:first-child{
+  html body #glavni-sadrzaj #activity-feed .activity-feed-heading > div:first-child {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -1399,7 +1391,7 @@ picture img,
   }
 
   html body #glavni-sadrzaj #activity-feed .activity-feed-heading h3,
-  html body #glavni-sadrzaj #activity-feed .activity-feed-heading p{
+  html body #glavni-sadrzaj #activity-feed .activity-feed-heading p {
     width: 100% !important;
     margin-left: auto !important;
     margin-right: auto !important;
@@ -1411,15 +1403,15 @@ picture img,
    whose title is "Preuzmi digitalno priznanje". */
 @media only screen and (max-width: 1024px) {
   html body #glavni-sadrzaj > section#ucesce .steps-grid.steps-grid-six > article.step-card:last-child .step-copy,
-  html body #glavni-sadrzaj > section#ucesce .steps-grid.steps-grid-six > article.step-card:last-child .step-copy h3{
+  html body #glavni-sadrzaj > section#ucesce .steps-grid.steps-grid-six > article.step-card:last-child .step-copy h3 {
     text-align: center !important;
   }
 
-  html body #glavni-sadrzaj > section#ucesce .steps-grid.steps-grid-six > article.step-card:last-child{
+  html body #glavni-sadrzaj > section#ucesce .steps-grid.steps-grid-six > article.step-card:last-child {
     justify-content: center !important;
   }
 
-  html body #glavni-sadrzaj > section#ucesce .steps-grid.steps-grid-six > article.step-card:last-child .step-copy{
+  html body #glavni-sadrzaj > section#ucesce .steps-grid.steps-grid-six > article.step-card:last-child .step-copy {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -1429,7 +1421,7 @@ picture img,
     margin-right: auto !important;
   }
 
-  html body #glavni-sadrzaj > section#ucesce .steps-grid.steps-grid-six > article.step-card:last-child .step-copy h3{
+  html body #glavni-sadrzaj > section#ucesce .steps-grid.steps-grid-six > article.step-card:last-child .step-copy h3 {
     width: 100% !important;
     margin-left: auto !important;
     margin-right: auto !important;
@@ -1439,7 +1431,7 @@ picture img,
 
 /* Centre the DIGITALNO PRIZNANJE label above both award cards on phones/tablets. */
 @media only screen and (max-width: 1024px) {
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-copy .finisher-award-label{
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-copy .finisher-award-label {
     display: block !important;
     width: 100% !important;
     text-align: center !important;
@@ -1453,7 +1445,7 @@ picture img,
    Keep the 01–04 / 01–03 number badges in their existing left-hand position. */
 @media only screen and (max-width: 1024px) {
   html body #glavni-sadrzaj .activity-review-guide .activity-review-steps > article,
-  html body #glavni-sadrzaj .activity-submit-card .activity-proof-guide .activity-proof-points > article{
+  html body #glavni-sadrzaj .activity-submit-card .activity-proof-guide .activity-proof-points > article {
     display: flex !important;
     align-items: flex-start !important;
     justify-content: flex-start !important;
@@ -1461,7 +1453,7 @@ picture img,
   }
 
   html body #glavni-sadrzaj .activity-review-guide .activity-review-steps > article > div,
-  html body #glavni-sadrzaj .activity-submit-card .activity-proof-guide .activity-proof-points > article > div{
+  html body #glavni-sadrzaj .activity-submit-card .activity-proof-guide .activity-proof-points > article > div {
     flex: 1 1 auto !important;
     min-width: 0 !important;
     text-align: left !important;
@@ -1481,21 +1473,21 @@ picture img,
 /* Issue report mobile/tablet: left-align intro paragraph and keep numbered
    point labels (01, 02, 03) inline to the left of their copy. */
 @media only screen and (max-width: 1024px) {
-  html body #glavni-sadrzaj section#prijavi-problem .issue-report-copy > p{
+  html body #glavni-sadrzaj section#prijavi-problem .issue-report-copy > p {
     width: 100% !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
     text-align: left !important;
   }
 
-  html body #glavni-sadrzaj section#prijavi-problem .issue-report-points{
+  html body #glavni-sadrzaj section#prijavi-problem .issue-report-points {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
     text-align: left !important;
   }
 
-  html body #glavni-sadrzaj section#prijavi-problem .issue-report-points > span{
+  html body #glavni-sadrzaj section#prijavi-problem .issue-report-points > span {
     display: flex !important;
     flex-direction: row !important;
     align-items: center !important;
@@ -1505,7 +1497,7 @@ picture img,
     text-align: left !important;
   }
 
-  html body #glavni-sadrzaj section#prijavi-problem .issue-report-points > span::before{
+  html body #glavni-sadrzaj section#prijavi-problem .issue-report-points > span::before {
     flex: 0 0 39px !important;
     margin: 0 !important;
   }
@@ -1528,7 +1520,7 @@ picture img,
   }
 
   html body #glavni-sadrzaj section#volonteri .volunteer-contributions > li,
-  html body #glavni-sadrzaj section#volonteri .volunteer-process-list > li{
+  html body #glavni-sadrzaj section#volonteri .volunteer-process-list > li {
     display: flex !important;
     flex-direction: row !important;
     align-items: flex-start !important;
@@ -1549,13 +1541,13 @@ picture img,
 
 
 /* Site-wide request: hide the complete Official Results section on every device. */
-html body #glavni-sadrzaj section#rezultati{
+html body #glavni-sadrzaj section#rezultati {
   display: none !important;
 }
 
 /* Definitive site-wide override: do not depend on the main-content wrapper. */
 html body #rezultati,
-html body section#rezultati{
+html body section#rezultati {
   display: none !important;
   visibility: hidden !important;
 }
@@ -1563,23 +1555,23 @@ html body section#rezultati{
 /* Restore the public leaderboard on every device.
    It lives inside #rezultati in the current HTML, so hide only the surrounding
    official-results content instead of hiding its parent section. */
-html body #glavni-sadrzaj section#rezultati{
+html body #glavni-sadrzaj section#rezultati {
   display: block !important;
   visibility: visible !important;
 }
 
-html body #glavni-sadrzaj section#rezultati > .wrap{
+html body #glavni-sadrzaj section#rezultati > .wrap {
   width: 100% !important;
   max-width: none !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-html body #glavni-sadrzaj section#rezultati > .wrap > :not(#poredak):not(.medal-action-card){
+html body #glavni-sadrzaj section#rezultati > .wrap > :not(#poredak):not(.medal-action-card) {
   display: none !important;
 }
 
-html body #glavni-sadrzaj section#rezultati > .wrap > #poredak{
+html body #glavni-sadrzaj section#rezultati > .wrap > #poredak {
   display: block !important;
   visibility: visible !important;
 }
@@ -1588,7 +1580,7 @@ html body #glavni-sadrzaj section#rezultati > .wrap > #poredak{
 /* 2026-12-07 mobile finish: improve readability across existing sections
    without changing section content, application logic, or desktop layout. */
 @media (max-width: 760px) {
-  #glavni-sadrzaj > section.section:not(.hero){
+  #glavni-sadrzaj > section.section:not(.hero) {
     scroll-margin-top: 82px !important;
   }
 
@@ -1656,14 +1648,14 @@ html body #glavni-sadrzaj section#rezultati > .wrap > #poredak{
   }
 
   /* Keep the public activity filters usable without forcing tiny buttons. */
-  #activity-feed .activity-feed-filters{
+  #activity-feed .activity-feed-filters {
     display: flex !important;
     flex-wrap: wrap !important;
     gap: 7px !important;
     min-width: 0 !important;
   }
   #activity-feed .activity-feed-filters > button,
-  #activity-feed .activity-feed-actions > button{
+  #activity-feed .activity-feed-actions > button {
     min-height: 40px !important;
     max-width: 100% !important;
     white-space: normal !important;
@@ -1671,13 +1663,13 @@ html body #glavni-sadrzaj section#rezultati > .wrap > #poredak{
 
   /* Comfortable form controls and reliable iOS text sizing. */
   #glavni-sadrzaj input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-  #glavni-sadrzaj select{
+  #glavni-sadrzaj select {
     box-sizing: border-box !important;
     min-height: 46px !important;
     max-width: 100% !important;
     font-size: 16px !important;
   }
-  #glavni-sadrzaj textarea{
+  #glavni-sadrzaj textarea {
     box-sizing: border-box !important;
     min-height: 112px !important;
     max-width: 100% !important;
@@ -1687,32 +1679,32 @@ html body #glavni-sadrzaj section#rezultati > .wrap > #poredak{
 
   /* Tables scroll inside their own region; text stays readable on narrow phones. */
   #poredak .leaderboard-table-wrap,
-  #odobreni-ucesnici .public-participants-table-wrap{
+  #odobreni-ucesnici .public-participants-table-wrap {
     max-width: 100% !important;
     overflow-x: auto !important;
     overscroll-behavior-inline: contain !important;
     -webkit-overflow-scrolling: touch !important;
   }
-  #poredak .leaderboard-table{
+  #poredak .leaderboard-table {
     width: 100% !important;
     min-width: 510px !important;
     table-layout: auto !important;
   }
   #poredak .leaderboard-table th,
-  #poredak .leaderboard-table td{
+  #poredak .leaderboard-table td {
     padding: 10px 9px !important;
     font-size: 11px !important;
     line-height: 1.4 !important;
     overflow-wrap: normal !important;
     word-break: normal !important;
   }
-  #odobreni-ucesnici .public-participants-table{
+  #odobreni-ucesnici .public-participants-table {
     width: 100% !important;
     min-width: 560px !important;
     table-layout: auto !important;
   }
   #odobreni-ucesnici .public-participants-table th,
-  #odobreni-ucesnici .public-participants-table td{
+  #odobreni-ucesnici .public-participants-table td {
     padding: 10px 9px !important;
     font-size: 11px !important;
     line-height: 1.4 !important;
@@ -1738,7 +1730,7 @@ html body #glavni-sadrzaj section#rezultati > .wrap > #poredak{
   #poredak .leaderboard-table th,
   #poredak .leaderboard-table td,
   #odobreni-ucesnici .public-participants-table th,
-  #odobreni-ucesnici .public-participants-table td{
+  #odobreni-ucesnici .public-participants-table td {
     font-size: 10px !important;
     padding: 9px 8px !important;
   }
@@ -1747,7 +1739,7 @@ html body #glavni-sadrzaj section#rezultati > .wrap > #poredak{
 @media (prefers-reduced-motion: reduce) {
   #glavni-sadrzaj > section.section *,
   #activity-feed .activity-feed-filters > button,
-  #activity-feed .activity-feed-actions > button{
+  #activity-feed .activity-feed-actions > button {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
@@ -1795,7 +1787,7 @@ html body #glavni-sadrzaj section#rezultati > .wrap > #poredak{
 
 /* Keep the administrator entry as a distinct, accessible full-width action in the mobile menu. */
 @media (max-width: 760px) {
-  #glavna-navigacija .nav-group-settings > .nav-admin{
+  #glavna-navigacija .nav-group-settings > .nav-admin {
     display: flex !important;
     grid-column: 1 / -1 !important;
     align-items: center !important;
@@ -1821,17 +1813,17 @@ html body #glavni-sadrzaj section#rezultati > .wrap > #poredak{
 
 /* Hide the numbered 01/02/03 callout block in the issue-report section
    on every screen size; the form then follows directly after the intro. */
-html body #glavni-sadrzaj #prijavi-problem .issue-report-copy .issue-report-points{
+html body #glavni-sadrzaj #prijavi-problem .issue-report-copy .issue-report-points {
   display: none !important;
   visibility: hidden !important;
   height: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
 }
-html body #glavni-sadrzaj #prijavi-problem.issue-report-section{
+html body #glavni-sadrzaj #prijavi-problem.issue-report-section {
   row-gap: 20px !important;
 }
-html body #glavni-sadrzaj #prijavi-problem .issue-report-copy{
+html body #glavni-sadrzaj #prijavi-problem .issue-report-copy {
   margin-bottom: 0 !important;
 }
 
@@ -1840,14 +1832,14 @@ html body #glavni-sadrzaj #prijavi-problem .issue-report-copy{
    application steps on all devices; let the application form move up
    directly after the introductory copy. */
 html body #glavni-sadrzaj #volonteri .community-volunteer-copy > .volunteer-contributions,
-html body #glavni-sadrzaj #volonteri .community-volunteer-copy > .volunteer-process{
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy > .volunteer-process {
   display: none !important;
 }
-html body #glavni-sadrzaj #volonteri .community-volunteer-form{
+html body #glavni-sadrzaj #volonteri .community-volunteer-form {
   margin-top: 0 !important;
   align-self: start !important;
 }
-html body #glavni-sadrzaj #volonteri .community-volunteer-copy{
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy {
   gap: 0 !important;
 }
 
@@ -1855,23 +1847,23 @@ html body #glavni-sadrzaj #volonteri .community-volunteer-copy{
 /* Final responsive alignment and typography refinements. */
 html body #glavni-sadrzaj #volonteri .community-volunteer-copy,
 html body #glavni-sadrzaj #volonteri .community-volunteer-copy > *,
-html body #glavni-sadrzaj #volonteri .community-volunteer-copy .volunteer-intro{
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy .volunteer-intro {
   text-align: center !important;
   align-items: center !important;
   justify-content: center !important;
 }
-html body #glavni-sadrzaj #volonteri .community-volunteer-copy > .section-kicker{
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy > .section-kicker {
   margin-inline: auto !important;
 }
 html body #glavni-sadrzaj #volonteri .community-volunteer-copy > h2,
-html body #glavni-sadrzaj #volonteri .community-volunteer-copy > p{
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy > p {
   width: 100% !important;
   max-width: none !important;
   margin-inline: auto !important;
 }
 
 
-html body #glavni-sadrzaj #zid-finishera .finisher-award-copy > p{
+html body #glavni-sadrzaj #zid-finishera .finisher-award-copy > p {
   font-size: clamp(14px, 1.05vw, 16px) !important;
   line-height: 1.7 !important;
 }
@@ -1883,43 +1875,43 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading :is(.section-
   justify-content: center !important;
   margin-inline: auto !important;
 }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading{
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
 }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-controls{
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-controls {
   margin-inline: auto !important;
   justify-self: center !important;
   justify-items: center !important;
 }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-switch{
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-switch {
   display: flex !important;
   justify-content: center !important;
   margin-inline: auto !important;
 }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option{
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option {
   border-color: #b18a54 !important;
   background: #f2e5cf !important;
   color: #684b2c !important;
 }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option.is-active{
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option.is-active {
   border-color: #285b68 !important;
   background: #285b68 !important;
   color: #fff !important;
 }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option:hover{
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option:hover {
   filter: brightness(.96) !important;
 }
 
 
 /* Hide the temporary leaderboard status chip while preserving its live data hook. */
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-state{
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-state {
   display: none !important;
 }
 
 /* Refine the issue-report introduction on desktop and mobile. */
-html body #glavni-sadrzaj #prijavi-problem .issue-report-copy > p{
+html body #glavni-sadrzaj #prijavi-problem .issue-report-copy > p {
   max-width: 52ch !important;
   margin: 0 !important;
   color: #4f687d !important;
@@ -1930,14 +1922,14 @@ html body #glavni-sadrzaj #prijavi-problem .issue-report-copy > p{
   text-wrap: pretty !important;
 }
 @media (max-width: 980px) {
-  html body #glavni-sadrzaj #prijavi-problem .issue-report-copy > p{
+  html body #glavni-sadrzaj #prijavi-problem .issue-report-copy > p {
     max-width: 62ch !important;
     font-size: 15px !important;
     line-height: 1.8 !important;
   }
 }
 @media (max-width: 600px) {
-  html body #glavni-sadrzaj #prijavi-problem .issue-report-copy > p{
+  html body #glavni-sadrzaj #prijavi-problem .issue-report-copy > p {
     max-width: none !important;
     font-size: 14px !important;
     line-height: 1.8 !important;
@@ -1946,13 +1938,13 @@ html body #glavni-sadrzaj #prijavi-problem .issue-report-copy > p{
 }
 
 /* Give the volunteer form heading a distinct accent color. */
-html body #glavni-sadrzaj #volonteri .volunteer-form-heading h3{
+html body #glavni-sadrzaj #volonteri .volunteer-form-heading h3 {
   color: #9b526e !important;
   -webkit-text-fill-color: #9b526e !important;
 }
 
 /* Improve readability of the two award descriptions on every viewport. */
-html body #glavni-sadrzaj #zid-finishera .finisher-award-copy > p{
+html body #glavni-sadrzaj #zid-finishera .finisher-award-copy > p {
   font-size: clamp(14px, 1.05vw, 16px) !important;
   line-height: 1.75 !important;
   text-wrap: pretty !important;
@@ -1960,14 +1952,14 @@ html body #glavni-sadrzaj #zid-finishera .finisher-award-copy > p{
 
 
 /* Registration CTA: compact intro after removal of duplicate price/benefit cards. */
-html body #glavni-sadrzaj #prijava .registration-cta-copy{
+html body #glavni-sadrzaj #prijava .registration-cta-copy {
   justify-content: flex-start !important;
   gap: clamp(12px, 1.6vw, 20px) !important;
 }
-html body #glavni-sadrzaj #prijava .registration-cta-copy > h2{
+html body #glavni-sadrzaj #prijava .registration-cta-copy > h2 {
   margin-top: 0 !important;
 }
-html body #glavni-sadrzaj #prijava .registration-cta-recognition{
+html body #glavni-sadrzaj #prijava .registration-cta-recognition {
   margin-top: 0 !important;
 }html body #glavni-sadrzaj #prijava .registration-cta-link{
   display: flex !important;
@@ -1991,7 +1983,7 @@ html body #glavni-sadrzaj #prijava .registration-cta-recognition{
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
-html body #glavni-sadrzaj #prijava .registration-cta-link > span{
+html body #glavni-sadrzaj #prijava .registration-cta-link > span {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }html body #glavni-sadrzaj #prijava .registration-cta-link:focus-visible{
@@ -2006,22 +1998,22 @@ html body #glavni-sadrzaj #prijava .registration-cta-link > span{
 
 
 /* Registration CTA: tighten the layout after removing price and benefit chips. */
-html body #glavni-sadrzaj #prijava .registration-cta-copy{
+html body #glavni-sadrzaj #prijava .registration-cta-copy {
   justify-content: flex-start !important;
   gap: 0 !important;
 }
-html body #glavni-sadrzaj #prijava .registration-cta-topline{
+html body #glavni-sadrzaj #prijava .registration-cta-topline {
   margin-bottom: clamp(14px, 2.2vw, 22px) !important;
 }
-html body #glavni-sadrzaj #prijava .registration-cta-copy h2{
+html body #glavni-sadrzaj #prijava .registration-cta-copy h2 {
   margin-top: 0 !important;
 }
-html body #glavni-sadrzaj #prijava .registration-cta-copy > p:not(.registration-cta-recognition){
+html body #glavni-sadrzaj #prijava .registration-cta-copy > p:not(.registration-cta-recognition) {
   margin-bottom: 16px !important;
 }
 
 /* High-contrast teal CTA buttons, readable on desktop and touch screens. */
-html body #glavni-sadrzaj #prijava .registration-cta-link{
+html body #glavni-sadrzaj #prijava .registration-cta-link {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -2039,17 +2031,17 @@ html body #glavni-sadrzaj #prijava .registration-cta-link{
   text-decoration: none !important;
   touch-action: manipulation;
 }
-html body #glavni-sadrzaj #prijava .registration-cta-link:hover{
+html body #glavni-sadrzaj #prijava .registration-cta-link:hover {
   background: #c0eee3 !important;
 }
-html body #glavni-sadrzaj #prijava .registration-cta-link > span{
+html body #glavni-sadrzaj #prijava .registration-cta-link > span {
   color: #123d42 !important;
   -webkit-text-fill-color: #123d42 !important;
 }
-html body #glavni-sadrzaj #kontakt{
+html body #glavni-sadrzaj #kontakt {
   scroll-margin-top: 95px !important;
 }
-html{
+html {
   scroll-behavior: smooth;
 }
 @media (max-width: 760px) {html body #glavni-sadrzaj #prijava .registration-cta-link{
@@ -2066,19 +2058,19 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table :is(th,  td){
   color: #111 !important;
   -webkit-text-fill-color: #111 !important;
 }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option{
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option {
   border: 1px solid #c49b60 !important;
   background: #f3dfbd !important;
   color: #382918 !important;
   -webkit-text-fill-color: #382918 !important;
 }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option.is-active{
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option.is-active {
   border-color: #8d4d60 !important;
   background: #8d4d60 !important;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option:hover{
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option:hover {
   filter: brightness(.96) !important;
 }
 
@@ -2093,14 +2085,14 @@ html body #glavni-sadrzaj #ucesce .race-workflow-quicklinks a{
 
 
 /* Give the activity-count sort option a distinct color on desktop and mobile. */
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option[data-leaderboard-sort="activities"]{
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option[data-leaderboard-sort="activities"] {
   border-color: #2d7780 !important;
   background: #d9f0ed !important;
   color: #174c52 !important;
   -webkit-text-fill-color: #174c52 !important;
 }
 html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option[data-leaderboard-sort="activities"].is-active,
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option[data-leaderboard-sort="activities"][aria-pressed="true"]{
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option[data-leaderboard-sort="activities"][aria-pressed="true"] {
   border-color: #246b73 !important;
   background: #246b73 !important;
   color: #fff !important;
@@ -2115,31 +2107,31 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option[data-lead
 
 
 /* Color accents for contact, volunteer form and activity-proof headings. */
-html body #glavni-sadrzaj #kontakt .contact-copy h2{
+html body #glavni-sadrzaj #kontakt .contact-copy h2 {
   color: #2c7187 !important;
   -webkit-text-fill-color: #2c7187 !important;
 }
-html body #glavni-sadrzaj #volonteri .volunteer-form-heading h3{
+html body #glavni-sadrzaj #volonteri .volunteer-form-heading h3 {
   color: #a24f72 !important;
   -webkit-text-fill-color: #a24f72 !important;
 }
-html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide-heading h3{
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide-heading h3 {
   color: #9a6a2f !important;
   -webkit-text-fill-color: #9a6a2f !important;
 }
 /* Use a distinct editorial typeface for the personalized diploma title. */
-html body #glavni-sadrzaj #zid-finishera .finisher-award-copy h3{
+html body #glavni-sadrzaj #zid-finishera .finisher-award-copy h3 {
   font-family: Georgia, "Times New Roman", serif !important;
 }
-html body #glavni-sadrzaj #zid-finishera .finisher-award-copy h3:is(:not(:first-child)){
+html body #glavni-sadrzaj #zid-finishera .finisher-award-copy h3:is(:not(:first-child)) {
   letter-spacing: -.025em !important;
 }
-html body #glavni-sadrzaj #zid-finishera .finisher-award-card:nth-child(2) .finisher-award-copy h3{
+html body #glavni-sadrzaj #zid-finishera .finisher-award-card:nth-child(2) .finisher-award-copy h3 {
   font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif !important;
   font-style: italic !important;
 }
 /* Radio station picker works and remains legible on mobile and desktop. */
-html body #race-radio .race-radio__details select{
+html body #race-radio .race-radio__details select {
   display: block !important;
   width: 100% !important;
   min-height: 42px !important;
@@ -2152,7 +2144,7 @@ html body #race-radio .race-radio__details select{
   -webkit-text-fill-color: #fff !important;
   font: inherit !important;
 }
-html body #race-radio .race-radio__details select option{
+html body #race-radio .race-radio__details select option {
   background: #17384d !important;
   color: #fff !important;
 }
@@ -2160,21 +2152,21 @@ html body #race-radio .race-radio__details select option{
 
 /* Mobile hero copy: give the activity invitation a cleaner, more deliberate rhythm. */
 @media (max-width: 760px) {
-  html body #glavni-sadrzaj .hero .hero-lead{
+  html body #glavni-sadrzaj .hero .hero-lead {
     max-width: 34ch !important;
     margin-inline: auto !important;
     text-wrap: balance !important;
     line-height: 1.55 !important;
     letter-spacing: .005em !important;
   }
-  html body #glavni-sadrzaj .hero .hero-typewriter-text{
+  html body #glavni-sadrzaj .hero .hero-typewriter-text {
     display: inline !important;
   }
 }
 
 
 /* Leaderboard ranks: keep two-digit places on one line and color every place distinctly. */
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:first-child{
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:first-child {
   box-sizing: border-box !important;
   width: 48px !important;
   min-width: 48px !important;
@@ -2188,18 +2180,18 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:first-
   font-weight: 900 !important;
   -webkit-text-fill-color: currentColor !important;
 }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(1) td:first-child{ background: #f8e7ad !important; color: #80550b !important; -webkit-text-fill-color: #80550b !important; }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(2) td:first-child{ background: #e3eaf4 !important; color: #405878 !important; -webkit-text-fill-color: #405878 !important; }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(3) td:first-child{ background: #f3ddcf !important; color: #8a4e2d !important; -webkit-text-fill-color: #8a4e2d !important; }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(4) td:first-child{ background: #dcefe8 !important; color: #24634d !important; -webkit-text-fill-color: #24634d !important; }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(5) td:first-child{ background: #e9e0f5 !important; color: #60458a !important; -webkit-text-fill-color: #60458a !important; }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(6) td:first-child{ background: #f8dfe5 !important; color: #91445a !important; -webkit-text-fill-color: #91445a !important; }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(7) td:first-child{ background: #dcecf5 !important; color: #28617b !important; -webkit-text-fill-color: #28617b !important; }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(8) td:first-child{ background: #f2e8d5 !important; color: #795b27 !important; -webkit-text-fill-color: #795b27 !important; }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(9) td:first-child{ background: #e0e9e2 !important; color: #42634a !important; -webkit-text-fill-color: #42634a !important; }
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(10) td:first-child{ background: #e5e5f5 !important; color: #4f5086 !important; -webkit-text-fill-color: #4f5086 !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(1) td:first-child { background: #f8e7ad !important; color: #80550b !important; -webkit-text-fill-color: #80550b !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(2) td:first-child { background: #e3eaf4 !important; color: #405878 !important; -webkit-text-fill-color: #405878 !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(3) td:first-child { background: #f3ddcf !important; color: #8a4e2d !important; -webkit-text-fill-color: #8a4e2d !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(4) td:first-child { background: #dcefe8 !important; color: #24634d !important; -webkit-text-fill-color: #24634d !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(5) td:first-child { background: #e9e0f5 !important; color: #60458a !important; -webkit-text-fill-color: #60458a !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(6) td:first-child { background: #f8dfe5 !important; color: #91445a !important; -webkit-text-fill-color: #91445a !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(7) td:first-child { background: #dcecf5 !important; color: #28617b !important; -webkit-text-fill-color: #28617b !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(8) td:first-child { background: #f2e8d5 !important; color: #795b27 !important; -webkit-text-fill-color: #795b27 !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(9) td:first-child { background: #e0e9e2 !important; color: #42634a !important; -webkit-text-fill-color: #42634a !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(10) td:first-child { background: #e5e5f5 !important; color: #4f5086 !important; -webkit-text-fill-color: #4f5086 !important; }
 @media (max-width: 760px) {
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:first-child{
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:first-child {
     width: 48px !important;
     min-width: 48px !important;
     max-width: 48px !important;
@@ -2213,14 +2205,14 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-ch
 html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table thead th:nth-child(3),
 html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table thead th:nth-child(4),
 html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-child(3),
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-child(4){
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-child(4) {
   text-align: center !important;
   vertical-align: middle !important;
 }
 
 /* Temporary section collapse controls; refresh restores all sections expanded. */
-#glavni-sadrzaj > section.section-collapse-enabled{ position:relative !important; }
-#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle{
+#glavni-sadrzaj > section.section-collapse-enabled { position:relative !important; }
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle {
  position:absolute !important; z-index:30 !important; top:12px !important; right:12px !important;
  display:inline-flex !important; align-items:center !important; justify-content:center !important; gap:6px !important;
  min-width:36px !important; min-height:36px !important; padding:7px 10px !important;
@@ -2229,28 +2221,28 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
  box-shadow:0 3px 12px rgba(20,48,68,.10) !important; font:800 10px/1.1 Inter,sans-serif !important;
  cursor:pointer !important; -webkit-tap-highlight-color:transparent;
 }
-#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle:focus-visible{ outline:3px solid #2b829b !important; outline-offset:3px !important; }
-.section-collapse-arrow{ display:inline-block; font-size:18px; line-height:.8; }
-.section-collapse-label{ display:none; max-width:min(48vw,260px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed{
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle:focus-visible { outline:3px solid #2b829b !important; outline-offset:3px !important; }
+.section-collapse-arrow { display:inline-block; font-size:18px; line-height:.8; }
+.section-collapse-label { display:none; max-width:min(48vw,260px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed {
  box-sizing:border-box !important; min-height:58px !important; max-height:76px !important; height:auto !important;
  margin-block:10px !important; padding:10px 58px 10px 14px !important; overflow:hidden !important; border-radius:14px !important;
 }
-#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > :not(.section-collapse-toggle){ display:none !important; }
-#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle{
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > :not(.section-collapse-toggle) { display:none !important; }
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle {
  position:relative !important; inset:auto !important; display:inline-flex !important; max-width:100% !important;
  min-height:38px !important; justify-content:flex-start !important; padding:8px 12px !important;
 }
-#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed .section-collapse-label{ display:inline-block !important; }
-#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed .section-collapse-arrow{ transform:rotate(180deg); }
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed .section-collapse-label { display:inline-block !important; }
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed .section-collapse-arrow { transform:rotate(180deg); }
 @media (max-width:760px) {
- #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle{ top:8px !important; right:8px !important; min-width:34px !important; min-height:34px !important; padding:6px 9px !important; }
- #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed{ min-height:56px !important; max-height:70px !important; padding:8px 48px 8px 10px !important; }
- #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle{ width:100% !important; }
+ #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle { top:8px !important; right:8px !important; min-width:34px !important; min-height:34px !important; padding:6px 9px !important; }
+ #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed { min-height:56px !important; max-height:70px !important; padding:8px 48px 8px 10px !important; }
+ #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle { width:100% !important; }
 }
 
 /* Premium section toggles: subtle glass pill, clear icon and refined collapsed strip. */
-#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle{
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle {
   top: 16px !important;
   right: 16px !important;
   min-width: 42px !important;
@@ -2267,13 +2259,13 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
   -webkit-backdrop-filter: blur(12px) saturate(1.25) !important;
   transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
 }
-#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle:hover{
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle:hover {
   background: #eaf5fa !important;
   border-color: rgba(54, 126, 155, .52) !important;
   box-shadow: 0 7px 20px rgba(24, 75, 98, .15) !important;
   transform: translateY(-1px) !important;
 }
-#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-arrow{
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-arrow {
   display: inline-grid !important;
   place-items: center !important;
   width: 29px !important;
@@ -2287,7 +2279,7 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
   line-height: 1 !important;
   transition: transform .22s ease, background .22s ease !important;
 }
-#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-label{
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-label {
   display: inline-block !important;
   max-width: none !important;
   color: inherit !important;
@@ -2296,7 +2288,7 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
   letter-spacing: .09em !important;
   text-transform: uppercase !important;
 }
-#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed{
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed {
   min-height: 68px !important;
   max-height: 78px !important;
   margin-block: 12px !important;
@@ -2306,7 +2298,7 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
   background: linear-gradient(110deg, rgba(229, 242, 248, .96), rgba(246, 250, 252, .98)) !important;
   box-shadow: 0 7px 22px rgba(28, 62, 80, .07), inset 0 1px 0 rgba(255,255,255,.95) !important;
 }
-#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle{
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle {
   width: 100% !important;
   min-height: 46px !important;
   padding: 5px 12px 5px 6px !important;
@@ -2316,18 +2308,18 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
   transform: none !important;
   justify-content: flex-start !important;
 }
-#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle .section-collapse-label{
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle .section-collapse-label {
   flex: 1 1 auto !important;
   text-align: left !important;
   font-size: 10px !important;
   letter-spacing: .065em !important;
 }
-#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle .section-collapse-arrow{
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle .section-collapse-arrow {
   transform: rotate(180deg) !important;
   background: linear-gradient(145deg, #bcdce9, #d7edf5) !important;
 }
 @media (max-width: 760px) {
-  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle{
+  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle {
     top: 10px !important;
     right: 10px !important;
     min-width: 38px !important;
@@ -2335,36 +2327,36 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
     padding: 4px 10px 4px 5px !important;
     gap: 7px !important;
   }
-  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-arrow{
+  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-arrow {
     width: 28px !important;
     height: 28px !important;
     flex-basis: 28px !important;
   }
-  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-label{
+  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-label {
     font-size: 8px !important;
   }
-  #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed{
+  #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed {
     min-height: 62px !important;
     max-height: 72px !important;
     margin-block: 9px !important;
     padding: 7px 10px !important;
     border-radius: 15px !important;
   }
-  #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle{
+  #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle {
     min-height: 46px !important;
     width: 100% !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle,
-  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-arrow{
+  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-arrow {
     transition: none !important;
   }
 }
 
 
 /* Text-only section controls: keep the action clear without a decorative arrow. */
-#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle{
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle {
   min-width: 88px !important;
   min-height: 36px !important;
   justify-content: center !important;
@@ -2382,7 +2374,7 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
   backdrop-filter: blur(10px) !important;
   -webkit-backdrop-filter: blur(10px) !important;
 }
-#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-label{
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-label {
   display: inline-block !important;
   max-width: none !important;
   color: inherit !important;
@@ -2392,7 +2384,7 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
   text-align: center !important;
   text-transform: uppercase !important;
 }
-#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle{
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle {
   width: auto !important;
   min-width: 96px !important;
   min-height: 38px !important;
@@ -2405,21 +2397,21 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
   -webkit-text-fill-color: #28566d !important;
   box-shadow: 0 3px 12px rgba(28, 66, 87, .07) !important;
 }
-#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle .section-collapse-label{
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle .section-collapse-label {
   flex: 0 0 auto !important;
   text-align: center !important;
 }
 @media (max-width: 760px) {
-  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle{
+  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle {
     min-width: 78px !important;
     min-height: 33px !important;
     padding: 7px 12px !important;
     font-size: 9px !important;
   }
-  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-label{
+  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-label {
     font-size: 9px !important;
   }
-  #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle{
+  #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle {
     min-width: 86px !important;
     min-height: 36px !important;
   }
@@ -2427,7 +2419,7 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
 
 
 /* Mobile-safe collapse labels: render the action as direct button text. */
-#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle{
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -2448,7 +2440,7 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
   opacity: 1 !important;
   visibility: visible !important;
 }
-#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle{
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle {
   position: relative !important;
   display: inline-flex !important;
   width: auto !important;
@@ -2460,13 +2452,13 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
   visibility: visible !important;
 }
 @media (max-width: 760px) {
-  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle{
+  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle {
     min-width: 78px !important;
     min-height: 34px !important;
     padding: 8px 12px !important;
     font-size: 9px !important;
   }
-  #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle{
+  #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle {
     min-width: 86px !important;
     min-height: 36px !important;
   }
@@ -2494,14 +2486,14 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
 
 
 /* Requested FAQ topic colours and registration timeline alignment. */
-#pitanja .faq-topic[aria-labelledby="faq-topic-registration"] .faq-topic-heading h3{ color:#24739a !important; }
-#pitanja .faq-topic[aria-labelledby="faq-topic-registration"] .faq-topic-kicker{ color:#24739a !important; background:rgba(36,115,154,.10) !important; border-color:rgba(36,115,154,.22) !important; }
-#pitanja .faq-topic[aria-labelledby="faq-topic-activity"] .faq-topic-heading h3{ color:#26765f !important; }
-#pitanja .faq-topic[aria-labelledby="faq-topic-activity"] .faq-topic-kicker{ color:#26765f !important; background:rgba(38,118,95,.10) !important; border-color:rgba(38,118,95,.22) !important; }
-#pitanja .faq-topic[aria-labelledby="faq-topic-proof"] .faq-topic-heading h3{ color:#a36d27 !important; }
-#pitanja .faq-topic[aria-labelledby="faq-topic-proof"] .faq-topic-kicker{ color:#96621e !important; background:rgba(163,109,39,.11) !important; border-color:rgba(163,109,39,.24) !important; }
-#pitanja .faq-topic[aria-labelledby="faq-topic-finish"] .faq-topic-heading h3{ color:#75539a !important; }
-#pitanja .faq-topic[aria-labelledby="faq-topic-finish"] .faq-topic-kicker{ color:#75539a !important; background:rgba(117,83,154,.10) !important; border-color:rgba(117,83,154,.22) !important; }
+#pitanja .faq-topic[aria-labelledby="faq-topic-registration"] .faq-topic-heading h3 { color:#24739a !important; }
+#pitanja .faq-topic[aria-labelledby="faq-topic-registration"] .faq-topic-kicker { color:#24739a !important; background:rgba(36,115,154,.10) !important; border-color:rgba(36,115,154,.22) !important; }
+#pitanja .faq-topic[aria-labelledby="faq-topic-activity"] .faq-topic-heading h3 { color:#26765f !important; }
+#pitanja .faq-topic[aria-labelledby="faq-topic-activity"] .faq-topic-kicker { color:#26765f !important; background:rgba(38,118,95,.10) !important; border-color:rgba(38,118,95,.22) !important; }
+#pitanja .faq-topic[aria-labelledby="faq-topic-proof"] .faq-topic-heading h3 { color:#a36d27 !important; }
+#pitanja .faq-topic[aria-labelledby="faq-topic-proof"] .faq-topic-kicker { color:#96621e !important; background:rgba(163,109,39,.11) !important; border-color:rgba(163,109,39,.24) !important; }
+#pitanja .faq-topic[aria-labelledby="faq-topic-finish"] .faq-topic-heading h3 { color:#75539a !important; }
+#pitanja .faq-topic[aria-labelledby="faq-topic-finish"] .faq-topic-kicker { color:#75539a !important; background:rgba(117,83,154,.10) !important; border-color:rgba(117,83,154,.22) !important; }
 
 /* Registration window card: centre its label, date and explanatory copy on every screen. */
 
@@ -2509,16 +2501,16 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
 
 
 /* Desktop refinements requested: Tuzla video heading, deadline cards, FAQ and awards. */
-html body #glavni-sadrzaj #tuzla-video .tuzla-video-heading h2{
+html body #glavni-sadrzaj #tuzla-video .tuzla-video-heading h2 {
   color:#ffffff !important;
   -webkit-text-fill-color:#ffffff !important;
   text-shadow:0 3px 18px rgba(0,0,0,.18) !important;
 }
-html body #glavni-sadrzaj #tuzla-video .tuzla-video-heading p{
+html body #glavni-sadrzaj #tuzla-video .tuzla-video-heading p {
   max-width:100ch !important;
 }
 @media (min-width:761px) {
-  html body #glavni-sadrzaj #tuzla-video .tuzla-video-heading p{
+  html body #glavni-sadrzaj #tuzla-video .tuzla-video-heading p {
     white-space:nowrap !important;
   }
 
@@ -2531,7 +2523,7 @@ html body #glavni-sadrzaj #tuzla-video .tuzla-video-heading p{
 }
 
 /* The decorative snowflake above the FAQ heading is removed on every viewport. */
-html body #glavni-sadrzaj #pitanja .section-heading.centered::before{
+html body #glavni-sadrzaj #pitanja .section-heading.centered::before {
   content:none !important;
   display:none !important;
   width:0 !important;
@@ -2540,64 +2532,64 @@ html body #glavni-sadrzaj #pitanja .section-heading.centered::before{
 }
 
 /* Distinct but restrained colour identities for the two digital awards. */
-html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1){
+html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) {
   border-color:#a9d4ca !important;
   background:linear-gradient(145deg,#f5fbf9 0%,#e8f4f1 100%) !important;
   box-shadow:0 14px 34px rgba(29,105,91,.09),inset 0 1px rgba(255,255,255,.95) !important;
 }
-html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-media{
+html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-media {
   background:linear-gradient(145deg,#e1f0eb,#d0e7e0) !important;
 }
 html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-label,
-html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-copy h3{
+html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-copy h3 {
   color:#26766b !important;
   -webkit-text-fill-color:#26766b !important;
 }
 
-html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2){
+html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) {
   border-color:#c7b8e1 !important;
   background:linear-gradient(145deg,#fbf9fe 0%,#f0ebf8 100%) !important;
   box-shadow:0 14px 34px rgba(91,68,137,.09),inset 0 1px rgba(255,255,255,.95) !important;
 }
-html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-media{
+html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-media {
   background:linear-gradient(145deg,#eee8f7,#e2d9f0) !important;
 }
 html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-label,
-html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-copy h3{
+html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-copy h3 {
   color:#7256a2 !important;
   -webkit-text-fill-color:#7256a2 !important;
 }
 
 html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1),
-html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1){
+html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) {
   border-color:#477d78 !important;
   background:linear-gradient(145deg,#173d42 0%,#15333c 100%) !important;
 }
 html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-media,
-html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-media{
+html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-media {
   background:linear-gradient(145deg,#20504d,#1a4144) !important;
 }
 html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-label,
 html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-copy h3,
 html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-label,
-html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-copy h3{
+html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-copy h3 {
   color:#a9e1d7 !important;
   -webkit-text-fill-color:#a9e1d7 !important;
 }
 
 html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2),
-html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2){
+html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) {
   border-color:#786b9d !important;
   background:linear-gradient(145deg,#332d4a 0%,#28263e 100%) !important;
 }
 html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-media,
-html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-media{
+html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-media {
   background:linear-gradient(145deg,#44395d,#39304f) !important;
 }
 html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-label,
 html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-copy h3,
 html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-label,
-html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-copy h3{
+html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-copy h3 {
   color:#d7c9f5 !important;
   -webkit-text-fill-color:#d7c9f5 !important;
 }
@@ -2611,7 +2603,7 @@ html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth
 /* Requested refinements — club ranking, participant support and privacy cards. */
 
 /* Club ranking: centre the component as a whole and show names only. */
-html body #glavni-sadrzaj .public-club-ranking{
+html body #glavni-sadrzaj .public-club-ranking {
   display:grid !important;
   grid-template-columns:minmax(0,1fr) !important;
   justify-items:center !important;
@@ -2621,7 +2613,7 @@ html body #glavni-sadrzaj .public-club-ranking{
   padding:clamp(18px,2.6vw,26px) !important;
   box-sizing:border-box !important;
 }
-html body #glavni-sadrzaj .public-club-ranking-heading{
+html body #glavni-sadrzaj .public-club-ranking-heading {
   display:flex !important;
   flex-direction:column !important;
   align-items:center !important;
@@ -2632,16 +2624,16 @@ html body #glavni-sadrzaj .public-club-ranking-heading{
   text-align:center !important;
 }
 html body #glavni-sadrzaj .public-club-ranking-heading .section-kicker,
-html body #glavni-sadrzaj .public-club-ranking-heading h4{
+html body #glavni-sadrzaj .public-club-ranking-heading h4 {
   text-align:center !important;
   margin-left:auto !important;
   margin-right:auto !important;
 }
 html body #glavni-sadrzaj .public-club-ranking-heading p,
-html body #glavni-sadrzaj .public-club-ranking-stats{
+html body #glavni-sadrzaj .public-club-ranking-stats {
   display:none !important;
 }
-html body #glavni-sadrzaj .public-club-ranking-list{
+html body #glavni-sadrzaj .public-club-ranking-list {
   display:grid !important;
   grid-template-columns:minmax(0,1fr) !important;
   gap:9px !important;
@@ -2649,7 +2641,7 @@ html body #glavni-sadrzaj .public-club-ranking-list{
   max-width:720px !important;
   margin:0 auto !important;
 }
-html body #glavni-sadrzaj .public-club-ranking-row{
+html body #glavni-sadrzaj .public-club-ranking-row {
   display:grid !important;
   grid-template-columns:38px minmax(0,1fr) !important;
   grid-template-rows:minmax(38px,auto) !important;
@@ -2663,7 +2655,7 @@ html body #glavni-sadrzaj .public-club-ranking-row{
   box-shadow:0 5px 15px rgba(17,48,72,.055),inset 0 1px rgba(255,255,255,.9) !important;
   text-align:center !important;
 }
-html body #glavni-sadrzaj .public-club-ranking-rank{
+html body #glavni-sadrzaj .public-club-ranking-rank {
   grid-row:1 !important;
   align-self:center !important;
   width:32px !important;
@@ -2672,7 +2664,7 @@ html body #glavni-sadrzaj .public-club-ranking-rank{
   border-radius:11px !important;
   box-shadow:0 3px 8px rgba(18,48,72,.08) !important;
 }
-html body #glavni-sadrzaj .public-club-ranking-name{
+html body #glavni-sadrzaj .public-club-ranking-name {
   grid-row:1 !important;
   grid-column:2 !important;
   display:flex !important;
@@ -2686,35 +2678,35 @@ html body #glavni-sadrzaj .public-club-ranking-name{
   font-weight:900 !important;
 }
 @media (max-width:760px) {
-  html body #glavni-sadrzaj .public-club-ranking{
+  html body #glavni-sadrzaj .public-club-ranking {
     width:100% !important;
     max-width:100% !important;
     margin:18px auto 5px !important;
     padding:16px 14px !important;
   }
-  html body #glavni-sadrzaj .public-club-ranking-heading{
+  html body #glavni-sadrzaj .public-club-ranking-heading {
     margin-bottom:11px !important;
   }
-  html body #glavni-sadrzaj .public-club-ranking-heading h4{
+  html body #glavni-sadrzaj .public-club-ranking-heading h4 {
     font-size:17px !important;
     line-height:1.3 !important;
   }
-  html body #glavni-sadrzaj .public-club-ranking-list{
+  html body #glavni-sadrzaj .public-club-ranking-list {
     max-width:100% !important;
     gap:8px !important;
   }
-  html body #glavni-sadrzaj .public-club-ranking-row{
+  html body #glavni-sadrzaj .public-club-ranking-row {
     grid-template-columns:34px minmax(0,1fr) !important;
     min-height:54px !important;
     padding:8px 10px !important;
   }
-  html body #glavni-sadrzaj .public-club-ranking-name{
+  html body #glavni-sadrzaj .public-club-ranking-name {
     font-size:13px !important;
   }
 }
 
 /* Participant support: stack kicker, title and explanation with a clear left edge. */
-html body #glavni-sadrzaj #provjera-statusa .registration-card-heading{
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading {
   display:flex !important;
   flex-direction:column !important;
   align-items:flex-start !important;
@@ -2724,21 +2716,21 @@ html body #glavni-sadrzaj #provjera-statusa .registration-card-heading{
   margin:0 auto 25px !important;
   text-align:left !important;
 }
-html body #glavni-sadrzaj #provjera-statusa .registration-card-heading .section-kicker{
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading .section-kicker {
   display:inline-flex !important;
   align-self:flex-start !important;
   width:fit-content !important;
   margin:0 0 11px !important;
   text-align:left !important;
 }
-html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2{
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
   display:block !important;
   width:100% !important;
   margin:0 0 9px !important;
   text-align:left !important;
   line-height:1.18 !important;
 }
-html body #glavni-sadrzaj #provjera-statusa .registration-card-heading > p{
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading > p {
   display:block !important;
   width:100% !important;
   max-width:72ch !important;
@@ -2747,14 +2739,14 @@ html body #glavni-sadrzaj #provjera-statusa .registration-card-heading > p{
   font-size:14px !important;
   line-height:1.7 !important;
 }
-html body #glavni-sadrzaj #provjera-statusa #participant-status-message{
+html body #glavni-sadrzaj #provjera-statusa #participant-status-message {
   width:100% !important;
   max-width:820px !important;
   margin:18px 0 0 !important;
   text-align:left !important;
   line-height:1.65 !important;
 }
-html body #glavni-sadrzaj #provjera-statusa .status-legend-heading{
+html body #glavni-sadrzaj #provjera-statusa .status-legend-heading {
   display:flex !important;
   flex-direction:column !important;
   align-items:flex-start !important;
@@ -2762,37 +2754,37 @@ html body #glavni-sadrzaj #provjera-statusa .status-legend-heading{
   width:100% !important;
   text-align:left !important;
 }
-html body #glavni-sadrzaj #provjera-statusa .status-legend-heading .section-kicker{
+html body #glavni-sadrzaj #provjera-statusa .status-legend-heading .section-kicker {
   align-self:flex-start !important;
   margin:0 0 9px !important;
 }
 html body #glavni-sadrzaj #provjera-statusa .status-legend-heading h3,
-html body #glavni-sadrzaj #provjera-statusa .status-legend-heading p{
+html body #glavni-sadrzaj #provjera-statusa .status-legend-heading p {
   width:100% !important;
   text-align:left !important;
 }
 @media (max-width:760px) {
-  html body #glavni-sadrzaj #provjera-statusa .registration-card-heading{
+  html body #glavni-sadrzaj #provjera-statusa .registration-card-heading {
     align-items:flex-start !important;
     margin-bottom:20px !important;
   }
-  html body #glavni-sadrzaj #provjera-statusa .registration-card-heading > p{
+  html body #glavni-sadrzaj #provjera-statusa .registration-card-heading > p {
     font-size:13px !important;
     line-height:1.68 !important;
   }
 }
 
 /* Final club-list polish: names only, with theme-aware box surfaces. */
-html body #glavni-sadrzaj .public-club-ranking-row{
+html body #glavni-sadrzaj .public-club-ranking-row {
   display:flex !important;
   align-items:center !important;
   justify-content:center !important;
   text-align:center !important;
 }
-html body #glavni-sadrzaj .public-club-ranking-rank{
+html body #glavni-sadrzaj .public-club-ranking-rank {
   display:none !important;
 }
-html body #glavni-sadrzaj .public-club-ranking-name{
+html body #glavni-sadrzaj .public-club-ranking-name {
   display:flex !important;
   justify-content:center !important;
   align-items:center !important;
@@ -2801,30 +2793,30 @@ html body #glavni-sadrzaj .public-club-ranking-name{
   text-align:center !important;
 }
 html[data-theme="dark"] body #glavni-sadrzaj .public-club-ranking,
-html[data-palette="dark"] body #glavni-sadrzaj .public-club-ranking{
+html[data-palette="dark"] body #glavni-sadrzaj .public-club-ranking {
   border-color:rgba(194,165,105,.36) !important;
   background:linear-gradient(145deg,#172f44,#12283a) !important;
   box-shadow:0 12px 30px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.035) !important;
 }
 html[data-theme="dark"] body #glavni-sadrzaj .public-club-ranking-row,
-html[data-palette="dark"] body #glavni-sadrzaj .public-club-ranking-row{
+html[data-palette="dark"] body #glavni-sadrzaj .public-club-ranking-row {
   border-color:rgba(214,226,236,.16) !important;
   background:linear-gradient(125deg,rgba(255,255,255,.065),rgba(255,255,255,.025)) !important;
   box-shadow:0 5px 15px rgba(0,0,0,.14),inset 0 1px rgba(255,255,255,.035) !important;
 }
 html[data-theme="dark"] body #glavni-sadrzaj .public-club-ranking-name,
-html[data-palette="dark"] body #glavni-sadrzaj .public-club-ranking-name{
+html[data-palette="dark"] body #glavni-sadrzaj .public-club-ranking-name {
   color:#edf4f8 !important;
 }
 
 
 /* Header-only brand balance: move the emblem slightly left without shifting the wordmark or footer. */
-.site-header .brand-logo{
+.site-header .brand-logo {
   transform:translateX(-4px)!important;
 }
 
 /* Unified responsive layout for all three finisher award cards. */
-html body #glavni-sadrzaj #nagrade .finisher-awards-grid{
+html body #glavni-sadrzaj #nagrade .finisher-awards-grid {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   align-items: stretch !important;
@@ -2833,7 +2825,7 @@ html body #glavni-sadrzaj #nagrade .finisher-awards-grid{
   max-width: 1180px !important;
   margin-inline: auto !important;
 }
-html body #glavni-sadrzaj #nagrade .finisher-awards-grid > .finisher-award-card{
+html body #glavni-sadrzaj #nagrade .finisher-awards-grid > .finisher-award-card {
   display: flex !important;
   flex-direction: column !important;
   align-self: stretch !important;
@@ -2843,7 +2835,7 @@ html body #glavni-sadrzaj #nagrade .finisher-awards-grid > .finisher-award-card{
   box-sizing: border-box !important;
   overflow: hidden !important;
 }
-html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-start-number-media{
+html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-start-number-media {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -2854,7 +2846,7 @@ html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-start-number-m
   box-sizing: border-box !important;
   overflow: hidden !important;
 }
-html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-start-number-media img{
+html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-start-number-media img {
   display: block !important;
   width: 100% !important;
   height: 100% !important;
@@ -2863,7 +2855,7 @@ html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-start-number-m
   object-fit: contain !important;
   object-position: center !important;
 }
-html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-copy{
+html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-copy {
   display: flex !important;
   flex: 1 1 auto !important;
   flex-direction: column !important;
@@ -2871,28 +2863,28 @@ html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-copy{
   text-align: center !important;
 }
 @media (max-width: 1024px) {
-  html body #glavni-sadrzaj #nagrade .finisher-awards-grid{
+  html body #glavni-sadrzaj #nagrade .finisher-awards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     max-width: 820px !important;
   }
 }
 @media (max-width: 640px) {
-  html body #glavni-sadrzaj #nagrade .finisher-awards-grid{
+  html body #glavni-sadrzaj #nagrade .finisher-awards-grid {
     grid-template-columns: minmax(0, 1fr) !important;
     max-width: 480px !important;
     gap: 16px !important;
   }
-  html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-start-number-media{
+  html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-start-number-media {
     aspect-ratio: 3 / 2 !important;
     padding: 12px !important;
   }
-  html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-copy{
+  html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-copy {
     padding-inline: 18px !important;
   }
 }
 
 /* Ostanimo povezani — a distinct midnight contact panel, without changing form content. */
-html body #glavni-sadrzaj #kontakt.contact-section{
+html body #glavni-sadrzaj #kontakt.contact-section {
   position:relative !important;
   isolation:isolate !important;
   overflow:hidden !important;
@@ -2909,7 +2901,7 @@ html body #glavni-sadrzaj #kontakt.contact-section{
     linear-gradient(132deg,#0a1b2c 0%,#102c43 54%,#101f38 100%) !important;
   box-shadow:0 28px 76px rgba(6,20,35,.22),inset 0 1px rgba(255,255,255,.10) !important;
 }
-html body #glavni-sadrzaj #kontakt.contact-section::before{
+html body #glavni-sadrzaj #kontakt.contact-section::before {
   background:
     linear-gradient(rgba(145,206,224,.055) 1px,transparent 1px),
     linear-gradient(90deg,rgba(145,206,224,.055) 1px,transparent 1px),
@@ -2918,12 +2910,12 @@ html body #glavni-sadrzaj #kontakt.contact-section::before{
   opacity:.72 !important;
   pointer-events:none !important;
 }
-html body #glavni-sadrzaj #kontakt.contact-section::after{
+html body #glavni-sadrzaj #kontakt.contact-section::after {
   color:#a5e9df !important;
   background:linear-gradient(90deg,transparent,rgba(109,222,215,.42) 18%,rgba(109,222,215,.42) 82%,transparent) center / 100% 1px no-repeat !important;
   text-shadow:0 0 16px rgba(93,225,214,.22) !important;
 }
-html body #glavni-sadrzaj #kontakt .contact-copy{
+html body #glavni-sadrzaj #kontakt .contact-copy {
   position:relative !important;
   z-index:1 !important;
   display:flex !important;
@@ -2933,7 +2925,7 @@ html body #glavni-sadrzaj #kontakt .contact-copy{
   gap:0 !important;
   padding:clamp(4px,1vw,14px) 0 !important;
 }
-html body #glavni-sadrzaj #kontakt .contact-copy > .section-kicker{
+html body #glavni-sadrzaj #kontakt .contact-copy > .section-kicker {
   display:inline-flex !important;
   align-items:center !important;
   gap:9px !important;
@@ -2949,7 +2941,7 @@ html body #glavni-sadrzaj #kontakt .contact-copy > .section-kicker{
   letter-spacing:.17em !important;
   line-height:1.2 !important;
 }
-html body #glavni-sadrzaj #kontakt .contact-copy > .section-kicker::before{
+html body #glavni-sadrzaj #kontakt .contact-copy > .section-kicker::before {
   content:"" !important;
   display:block !important;
   width:7px !important;
@@ -2960,7 +2952,7 @@ html body #glavni-sadrzaj #kontakt .contact-copy > .section-kicker::before{
   background:#75e8ca !important;
   box-shadow:0 0 0 4px rgba(117,232,202,.12),0 0 14px rgba(117,232,202,.56) !important;
 }
-html body #glavni-sadrzaj #kontakt .contact-copy h2{
+html body #glavni-sadrzaj #kontakt .contact-copy h2 {
   max-width:590px !important;
   margin:0 0 18px !important;
   color:#f4fbff !important;
@@ -2970,13 +2962,13 @@ html body #glavni-sadrzaj #kontakt .contact-copy h2{
   text-wrap:balance !important;
   text-shadow:0 8px 34px rgba(0,0,0,.2) !important;
 }
-html body #glavni-sadrzaj #kontakt .contact-copy h2 em{
+html body #glavni-sadrzaj #kontakt .contact-copy h2 em {
   color:#8cebdc !important;
   -webkit-text-fill-color:#8cebdc !important;
   font-style:normal !important;
   text-shadow:0 0 25px rgba(90,224,210,.13) !important;
 }
-html body #glavni-sadrzaj #kontakt .contact-copy > p{
+html body #glavni-sadrzaj #kontakt .contact-copy > p {
   max-width:430px !important;
   margin:0 !important;
   padding:0 0 0 16px !important;
@@ -2988,11 +2980,11 @@ html body #glavni-sadrzaj #kontakt .contact-copy > p{
   font-weight:500 !important;
   line-height:1.85 !important;
 }
-html body #glavni-sadrzaj #kontakt .contact-copy > p strong{
+html body #glavni-sadrzaj #kontakt .contact-copy > p strong {
   color:inherit !important;
   font-weight:550 !important;
 }
-html body #glavni-sadrzaj #kontakt .contact-form-card{
+html body #glavni-sadrzaj #kontakt .contact-form-card {
   position:relative !important;
   z-index:1 !important;
   width:100% !important;
@@ -3005,7 +2997,7 @@ html body #glavni-sadrzaj #kontakt .contact-form-card{
   -webkit-backdrop-filter:blur(16px) !important;
   backdrop-filter:blur(16px) !important;
 }
-html body #glavni-sadrzaj #kontakt .contact-form-top{
+html body #glavni-sadrzaj #kontakt .contact-form-top {
   display:flex !important;
   align-items:center !important;
   justify-content:flex-start !important;
@@ -3019,24 +3011,24 @@ html body #glavni-sadrzaj #kontakt .contact-form-top{
   text-align:left !important;
 }
 html body #glavni-sadrzaj #kontakt #contact-form,
-html body #glavni-sadrzaj #kontakt #contact-form .contact-field{
+html body #glavni-sadrzaj #kontakt #contact-form .contact-field {
   text-align:left !important;
 }
-html body #glavni-sadrzaj #kontakt #contact-form .contact-field{
+html body #glavni-sadrzaj #kontakt #contact-form .contact-field {
   display:flex !important;
   flex-direction:column !important;
   align-items:stretch !important;
   gap:8px !important;
   margin-bottom:15px !important;
 }
-html body #glavni-sadrzaj #kontakt #contact-form .contact-field > span{
+html body #glavni-sadrzaj #kontakt #contact-form .contact-field > span {
   color:#b9ccda !important;
   font-size:9px !important;
   font-weight:850 !important;
   letter-spacing:.12em !important;
 }
 html body #glavni-sadrzaj #kontakt #contact-form input:not([type="checkbox"]):not([type="radio"]),
-html body #glavni-sadrzaj #kontakt #contact-form textarea{
+html body #glavni-sadrzaj #kontakt #contact-form textarea {
   width:100% !important;
   min-width:0 !important;
   min-height:48px !important;
@@ -3051,23 +3043,23 @@ html body #glavni-sadrzaj #kontakt #contact-form textarea{
   text-align:left !important;
   transition:border-color .18s ease,box-shadow .18s ease,background .18s ease !important;
 }
-html body #glavni-sadrzaj #kontakt #contact-form textarea{
+html body #glavni-sadrzaj #kontakt #contact-form textarea {
   min-height:124px !important;
   resize:vertical !important;
 }
 html body #glavni-sadrzaj #kontakt #contact-form input::placeholder,
-html body #glavni-sadrzaj #kontakt #contact-form textarea::placeholder{
+html body #glavni-sadrzaj #kontakt #contact-form textarea::placeholder {
   color:#829bad !important;
   opacity:1 !important;
 }
 html body #glavni-sadrzaj #kontakt #contact-form input:focus,
-html body #glavni-sadrzaj #kontakt #contact-form textarea:focus{
+html body #glavni-sadrzaj #kontakt #contact-form textarea:focus {
   border-color:#72e3d1 !important;
   outline:0 !important;
   background:rgba(7,25,41,.88) !important;
   box-shadow:0 0 0 4px rgba(92,220,203,.13),0 0 20px rgba(92,220,203,.08) !important;
 }
-html body #glavni-sadrzaj #kontakt #contact-form .contact-consent{
+html body #glavni-sadrzaj #kontakt #contact-form .contact-consent {
   display:flex !important;
   align-items:flex-start !important;
   gap:10px !important;
@@ -3077,19 +3069,19 @@ html body #glavni-sadrzaj #kontakt #contact-form .contact-consent{
   line-height:1.65 !important;
   text-align:left !important;
 }
-html body #glavni-sadrzaj #kontakt #contact-form .contact-consent input{
+html body #glavni-sadrzaj #kontakt #contact-form .contact-consent input {
   flex:0 0 17px !important;
   width:17px !important;
   height:17px !important;
   margin:2px 0 0 !important;
   accent-color:#78e7d0 !important;
 }
-html body #glavni-sadrzaj #kontakt #contact-form .contact-consent a{
+html body #glavni-sadrzaj #kontakt #contact-form .contact-consent a {
   color:#9cebdd !important;
   text-decoration-color:rgba(156,235,221,.45) !important;
   text-underline-offset:3px !important;
 }
-html body #glavni-sadrzaj #kontakt #contact-form .contact-submit{
+html body #glavni-sadrzaj #kontakt #contact-form .contact-submit {
   display:flex !important;
   align-items:center !important;
   justify-content:center !important;
@@ -3107,27 +3099,27 @@ html body #glavni-sadrzaj #kontakt #contact-form .contact-submit{
   letter-spacing:.15em !important;
   transition:transform .18s ease,box-shadow .18s ease,filter .18s ease !important;
 }
-html body #glavni-sadrzaj #kontakt #contact-form .contact-submit > b{
+html body #glavni-sadrzaj #kontakt #contact-form .contact-submit > b {
   position:static !important;
   color:#17475b !important;
   font-size:15px !important;
 }
-html body #glavni-sadrzaj #kontakt #contact-form .contact-submit:not(:disabled):hover{
+html body #glavni-sadrzaj #kontakt #contact-form .contact-submit:not(:disabled):hover {
   transform:translateY(-2px) !important;
   filter:brightness(1.04) !important;
   box-shadow:0 14px 30px rgba(63,201,190,.25),inset 0 1px rgba(255,255,255,.8) !important;
 }
-html body #glavni-sadrzaj #kontakt .contact-form-status{
+html body #glavni-sadrzaj #kontakt .contact-form-status {
   min-height:18px !important;
   margin:12px 0 0 !important;
   color:#adc3d2 !important;
   font-size:11px !important;
 }
-html body #glavni-sadrzaj #kontakt .contact-form-status.is-success{ color:#8de3b5 !important; }
-html body #glavni-sadrzaj #kontakt .contact-form-status.is-error{ color:#ffaaa7 !important; }
+html body #glavni-sadrzaj #kontakt .contact-form-status.is-success { color:#8de3b5 !important; }
+html body #glavni-sadrzaj #kontakt .contact-form-status.is-error { color:#ffaaa7 !important; }
 
 @media (max-width:760px) {
-  html body #glavni-sadrzaj #kontakt.contact-section{
+  html body #glavni-sadrzaj #kontakt.contact-section {
     grid-template-columns:minmax(0,1fr) !important;
     gap:24px !important;
     width:calc(100% - 30px) !important;
@@ -3135,43 +3127,43 @@ html body #glavni-sadrzaj #kontakt .contact-form-status.is-error{ color:#ffaaa7 
     padding:24px 18px !important;
     border-radius:22px !important;
   }
-  html body #glavni-sadrzaj #kontakt .contact-copy{
+  html body #glavni-sadrzaj #kontakt .contact-copy {
     padding:0 !important;
   }
-  html body #glavni-sadrzaj #kontakt .contact-copy h2{
+  html body #glavni-sadrzaj #kontakt .contact-copy h2 {
     max-width:620px !important;
     font-size:clamp(32px,8vw,43px) !important;
   }
-  html body #glavni-sadrzaj #kontakt .contact-copy > p{
+  html body #glavni-sadrzaj #kontakt .contact-copy > p {
     max-width:none !important;
     font-size:13px !important;
   }
-  html body #glavni-sadrzaj #kontakt .contact-form-card{
+  html body #glavni-sadrzaj #kontakt .contact-form-card {
     padding:20px 17px !important;
     border-radius:18px !important;
   }
-  html body #glavni-sadrzaj #kontakt #contact-form .contact-fields-row{
+  html body #glavni-sadrzaj #kontakt #contact-form .contact-fields-row {
     grid-template-columns:minmax(0,1fr) !important;
     gap:0 !important;
   }
   html body #glavni-sadrzaj #kontakt #contact-form input:not([type="checkbox"]):not([type="radio"]),
-  html body #glavni-sadrzaj #kontakt #contact-form textarea{
+  html body #glavni-sadrzaj #kontakt #contact-form textarea {
     font-size:16px !important;
   }
 }
 @media (max-width:390px) {
-  html body #glavni-sadrzaj #kontakt.contact-section{
+  html body #glavni-sadrzaj #kontakt.contact-section {
     width:calc(100% - 24px) !important;
     padding:20px 14px !important;
   }
-  html body #glavni-sadrzaj #kontakt .contact-form-card{
+  html body #glavni-sadrzaj #kontakt .contact-form-card {
     padding:18px 13px !important;
   }
 }
 @media (prefers-reduced-motion:reduce) {
   html body #glavni-sadrzaj #kontakt #contact-form input,
   html body #glavni-sadrzaj #kontakt #contact-form textarea,
-  html body #glavni-sadrzaj #kontakt #contact-form .contact-submit{
+  html body #glavni-sadrzaj #kontakt #contact-form .contact-submit {
     transition:none !important;
   }
 }
@@ -3179,86 +3171,86 @@ html body #glavni-sadrzaj #kontakt .contact-form-status.is-error{ color:#ffaaa7 
 
 
 /* Public leaderboard filter row: visually prominent, separate ranking buttons. */
-#poredak .leaderboard-filter-bar{
+#poredak .leaderboard-filter-bar {
   position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between;
   gap:18px; margin:0 0 19px; padding:16px 18px;
   border:1px solid rgba(177,211,231,.22); border-radius:18px;
   background:linear-gradient(115deg,rgba(115,190,222,.11),rgba(255,255,255,.035) 58%,rgba(219,190,137,.075));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 24px rgba(3,14,27,.09);
 }
-#poredak .leaderboard-filter-copy{ display:flex; min-width:0; flex-direction:column; gap:5px; }
-#poredak .leaderboard-filter-eyebrow{ color:#9dcfe3; font-size:9px; font-weight:900; letter-spacing:.17em; }
-#poredak .leaderboard-filter-title{ color:#edf5fa; font-size:14px; font-weight:800; letter-spacing:-.015em; }
-#poredak .leaderboard-filter-bar .leaderboard-controls{
+#poredak .leaderboard-filter-copy { display:flex; min-width:0; flex-direction:column; gap:5px; }
+#poredak .leaderboard-filter-eyebrow { color:#9dcfe3; font-size:9px; font-weight:900; letter-spacing:.17em; }
+#poredak .leaderboard-filter-title { color:#edf5fa; font-size:14px; font-weight:800; letter-spacing:-.015em; }
+#poredak .leaderboard-filter-bar .leaderboard-controls {
   display:flex!important; flex:0 1 auto; flex-direction:column; align-items:flex-end; justify-content:center; gap:6px; min-width:0;
 }
-#poredak .leaderboard-filter-bar .leaderboard-sort-label{ display:none; }
-#poredak .leaderboard-filter-bar .leaderboard-sort-switch{
+#poredak .leaderboard-filter-bar .leaderboard-sort-label { display:none; }
+#poredak .leaderboard-filter-bar .leaderboard-sort-switch {
   display:flex!important; flex-wrap:nowrap; gap:8px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none;
 }
-#poredak .leaderboard-filter-bar .leaderboard-sort-option{
+#poredak .leaderboard-filter-bar .leaderboard-sort-option {
   display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:44px; padding:10px 16px;
   border:1px solid rgba(160,193,214,.28)!important; border-radius:12px; background:rgba(13,39,61,.78)!important;
   color:#dcebf4!important; font:800 12px/1.2 Inter,system-ui,sans-serif; white-space:nowrap;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.055);
   transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease;
 }
-#poredak .leaderboard-filter-bar .leaderboard-sort-option--km .leaderboard-sort-icon{ color:#9cdbf0; }
-#poredak .leaderboard-filter-bar .leaderboard-sort-option--activities .leaderboard-sort-icon{ color:#d8c18f; }
+#poredak .leaderboard-filter-bar .leaderboard-sort-option--km .leaderboard-sort-icon { color:#9cdbf0; }
+#poredak .leaderboard-filter-bar .leaderboard-sort-option--activities .leaderboard-sort-icon { color:#d8c18f; }
 #poredak .leaderboard-filter-bar .leaderboard-sort-option.is-active,
-#poredak .leaderboard-filter-bar .leaderboard-sort-option[aria-pressed="true"]{
+#poredak .leaderboard-filter-bar .leaderboard-sort-option[aria-pressed="true"] {
   border-color:#86c7df!important; background:linear-gradient(135deg,#23617c,#17445f)!important; color:#fff!important;
   box-shadow:0 7px 18px rgba(15,74,101,.24),inset 0 1px 0 rgba(255,255,255,.16);
 }
 #poredak .leaderboard-filter-bar .leaderboard-sort-option--activities.is-active,
-#poredak .leaderboard-filter-bar .leaderboard-sort-option--activities[aria-pressed="true"]{
+#poredak .leaderboard-filter-bar .leaderboard-sort-option--activities[aria-pressed="true"] {
   border-color:#d5ba83!important; background:linear-gradient(135deg,#80643a,#5d492d)!important; color:#fff9ec!important;
   box-shadow:0 7px 18px rgba(93,73,45,.24),inset 0 1px 0 rgba(255,255,255,.15);
 }
-#poredak .leaderboard-filter-bar .leaderboard-sort-icon{
+#poredak .leaderboard-filter-bar .leaderboard-sort-icon {
   display:inline-flex; align-items:center; justify-content:center; width:21px; height:21px;
   border-radius:7px; background:rgba(255,255,255,.10); font-size:16px; line-height:1;
 }
-#poredak .leaderboard-filter-bar .leaderboard-sort-option:focus-visible{ outline:3px solid #e3c995!important; outline-offset:3px!important; }
+#poredak .leaderboard-filter-bar .leaderboard-sort-option:focus-visible { outline:3px solid #e3c995!important; outline-offset:3px!important; }
 @media (hover:hover) {
-  #poredak .leaderboard-filter-bar .leaderboard-sort-option:not(.is-active):hover{
+  #poredak .leaderboard-filter-bar .leaderboard-sort-option:not(.is-active):hover {
     transform:translateY(-1px); border-color:rgba(155,204,226,.62)!important; background:rgba(34,75,102,.92)!important; color:#fff!important;
   }
 }
 html[data-palette="light"] #poredak .leaderboard-filter-bar,
-html[data-theme="light"] #poredak .leaderboard-filter-bar{
+html[data-theme="light"] #poredak .leaderboard-filter-bar {
   border-color:rgba(130,160,185,.34);
   background:linear-gradient(115deg,rgba(218,239,248,.72),rgba(255,255,255,.9) 58%,rgba(248,238,216,.66));
   box-shadow:0 9px 24px rgba(34,65,91,.08),inset 0 1px 0 #fff;
 }
 html[data-palette="light"] #poredak .leaderboard-filter-eyebrow,
-html[data-theme="light"] #poredak .leaderboard-filter-eyebrow{ color:#527c92; }
+html[data-theme="light"] #poredak .leaderboard-filter-eyebrow { color:#527c92; }
 html[data-palette="light"] #poredak .leaderboard-filter-title,
-html[data-theme="light"] #poredak .leaderboard-filter-title{ color:#17364f; }
+html[data-theme="light"] #poredak .leaderboard-filter-title { color:#17364f; }
 html[data-palette="light"] #poredak .leaderboard-filter-bar .leaderboard-sort-option,
-html[data-theme="light"] #poredak .leaderboard-filter-bar .leaderboard-sort-option{
+html[data-theme="light"] #poredak .leaderboard-filter-bar .leaderboard-sort-option {
   border-color:rgba(119,151,176,.42)!important; background:linear-gradient(145deg,#fff,#edf4f8)!important;
   color:#294b64!important; box-shadow:0 3px 9px rgba(24,54,79,.08),inset 0 1px 0 #fff;
 }
 html[data-palette="light"] #poredak .leaderboard-filter-bar .leaderboard-sort-option.is-active,
 html[data-theme="light"] #poredak .leaderboard-filter-bar .leaderboard-sort-option.is-active,
 html[data-palette="light"] #poredak .leaderboard-filter-bar .leaderboard-sort-option[aria-pressed="true"],
-html[data-theme="light"] #poredak .leaderboard-filter-bar .leaderboard-sort-option[aria-pressed="true"]{
+html[data-theme="light"] #poredak .leaderboard-filter-bar .leaderboard-sort-option[aria-pressed="true"] {
   border-color:#3884a3!important; background:linear-gradient(135deg,#287a9b,#18536f)!important; color:#fff!important;
 }
 html[data-palette="light"] #poredak .leaderboard-filter-bar .leaderboard-sort-option--activities.is-active,
 html[data-theme="light"] #poredak .leaderboard-filter-bar .leaderboard-sort-option--activities.is-active,
 html[data-palette="light"] #poredak .leaderboard-filter-bar .leaderboard-sort-option--activities[aria-pressed="true"],
-html[data-theme="light"] #poredak .leaderboard-filter-bar .leaderboard-sort-option--activities[aria-pressed="true"]{
+html[data-theme="light"] #poredak .leaderboard-filter-bar .leaderboard-sort-option--activities[aria-pressed="true"] {
   border-color:#9d7a43!important; background:linear-gradient(135deg,#94703c,#6d522e)!important;
 }
 @media (max-width:760px) {
-  #poredak .leaderboard-filter-bar{ align-items:stretch; flex-direction:column; gap:12px; margin-bottom:15px; padding:14px; }
-  #poredak .leaderboard-filter-copy{ text-align:left; }
-  #poredak .leaderboard-filter-title{ font-size:13px; }
-  #poredak .leaderboard-filter-bar .leaderboard-controls{ width:100%; align-items:stretch; }
-  #poredak .leaderboard-filter-bar .leaderboard-sort-switch{ display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:8px; }
-  #poredak .leaderboard-filter-bar .leaderboard-sort-option{ min-width:0; min-height:46px; padding:9px 8px; gap:6px; font-size:11px; white-space:normal; }
+  #poredak .leaderboard-filter-bar { align-items:stretch; flex-direction:column; gap:12px; margin-bottom:15px; padding:14px; }
+  #poredak .leaderboard-filter-copy { text-align:left; }
+  #poredak .leaderboard-filter-title { font-size:13px; }
+  #poredak .leaderboard-filter-bar .leaderboard-controls { width:100%; align-items:stretch; }
+  #poredak .leaderboard-filter-bar .leaderboard-sort-switch { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:8px; }
+  #poredak .leaderboard-filter-bar .leaderboard-sort-option { min-width:0; min-height:46px; padding:9px 8px; gap:6px; font-size:11px; white-space:normal; }
 }
-@media (max-width:380px) { #poredak .leaderboard-filter-bar .leaderboard-sort-option{ font-size:10px; } }
-@media (prefers-reduced-motion:reduce) { #poredak .leaderboard-filter-bar .leaderboard-sort-option{ transition:none!important; } }
+@media (max-width:380px) { #poredak .leaderboard-filter-bar .leaderboard-sort-option { font-size:10px; } }
+@media (prefers-reduced-motion:reduce) { #poredak .leaderboard-filter-bar .leaderboard-sort-option { transition:none!important; } }
