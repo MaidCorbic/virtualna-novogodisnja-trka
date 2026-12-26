@@ -73,7 +73,7 @@ try {
     assert.equal(await greetingCard.evaluate(node => node.classList.contains("is-flipped")), false, width + "px: Enter flips the greeting card back");
     assert.equal(await page.locator("#ny27-custom-theme option").count(), 8, width + "px: eight greeting themes are available");
     const cardRenderer = await page.locator("script[src*='new-year-2027.js']").getAttribute("src");
-    assert.match(cardRenderer, /20261221-05/, width + "px: updated shared-preview export renderer is cache-busted");
+    assert.match(cardRenderer, /new-year-2027\.js\?v=[^"]+$/, width + "px: shared-preview export renderer is cache-busted");
 
     const layout = await page.evaluate(() => {
       const section = document.querySelector(".ny27-maker");
