@@ -180,14 +180,18 @@ if (root) {
       });
       button.append(image);
       button.addEventListener("click", () => {
-        // On phones, keep the image in its gallery card; never load the original in a full-screen viewer.
-        if (window.matchMedia("(max-width: 760px)").matches) return;
-        card.classList.remove("is-popping");
-        void card.offsetWidth;
-        card.classList.add("is-popping");
+        // Open the original in an accessible viewer on every device. The viewer
+        // constrains the image to the viewport, including narrow touch screens.
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        window.setTimeout(() => openLightbox(item.signed_url, image.alt), reduced ? 0 : 190);
-        window.setTimeout(() => card.classList.remove("is-popping"), 620);
+        if (!reduced && !window.matchMedia("(max-width: 760px)").matches) {
+          card.classList.remove("is-popping");
+          void card.offsetWidth;
+          card.classList.add("is-popping");
+          window.setTimeout(() => card.classList.remove("is-popping"), 620);
+          window.setTimeout(() => openLightbox(item.signed_url, image.alt), 190);
+          return;
+        }
+        openLightbox(item.signed_url, image.alt);
       });
       const caption = document.createElement("div");
       caption.className = "activity-gallery-caption";
