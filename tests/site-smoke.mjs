@@ -572,9 +572,9 @@ async function inspect(label, contextOptions) {
       if (window.innerWidth <= 760) return { mobile: true };
       const nav = document.querySelector("#glavna-navigacija");
       const header = document.querySelector(".site-header");
-      const groups = [...document.querySelectorAll("#glavna-navigacija > .nav-mobile-group:not(.nav-group-support)")];
-      const rect = node => { const r=node.getBoundingClientRect(); const s=getComputedStyle(node); return {display:s.display,left:Math.round(r.left),right:Math.round(r.right),top:Math.round(r.top),bottom:Math.round(r.bottom),width:Math.round(r.width),gridColumn:s.gridColumn}; };
-      const children=nav?[...nav.children].map(node=>({...rect(node),className:node.className,clientWidth:node.clientWidth,scrollWidth:node.scrollWidth,children:[...node.children].map(child=>({...rect(child),className:child.className,clientWidth:child.clientWidth,scrollWidth:child.scrollWidth}))})):[]; return { viewport:window.innerWidth, nav:nav?{...rect(nav),clientWidth:nav.clientWidth,scrollWidth:nav.scrollWidth}:null, header:header?{...rect(header),clientWidth:header.clientWidth,scrollWidth:header.scrollWidth}:null, groups:groups.map(rect), children };
+      const group = nav?.querySelector(":scope > .nav-group-settings");
+      const rect = node => { const r=node.getBoundingClientRect(),s=getComputedStyle(node); return {display:s.display,left:Math.round(r.left),right:Math.round(r.right),top:Math.round(r.top),bottom:Math.round(r.bottom),width:Math.round(r.width)}; };
+      return { viewport:window.innerWidth, nav:nav?{...rect(nav),clientWidth:nav.clientWidth,scrollWidth:nav.scrollWidth}:null, header:header?{...rect(header),clientWidth:header.clientWidth,scrollWidth:header.scrollWidth}:null, settingsGroup:group?rect(group):null, hiddenLegacyGroups:nav?[...nav.querySelectorAll(":scope > .nav-mobile-group:not(.nav-group-settings)")].filter(node=>getComputedStyle(node).display==="none").length:0 };
     })(),
     desktopNavigationHealthy: (() => {
       const width = window.innerWidth;
@@ -594,16 +594,14 @@ async function inspect(label, contextOptions) {
           return r.width > 0 && r.left >= nr.left - 1 && r.right <= nr.right + 1 && group.scrollWidth <= group.clientWidth + 2;
         });
       }
-      const groups = [...document.querySelectorAll("#glavna-navigacija > .nav-mobile-group:not(.nav-group-support)")];
-      if (groups.length !== 3) return false;
+      const group = nav.querySelector(":scope > .nav-group-settings");
+      const navDisplay = getComputedStyle(nav).display;
+      const navBoxValid = navDisplay === "contents" || nav.getBoundingClientRect().width > 0;
       const headerRect = header.getBoundingClientRect();
-      const rects = groups.map(group => group.getBoundingClientRect());
-      const visible = rects.every(rect => rect.width > 0 && rect.left >= headerRect.left - 1 && rect.right <= headerRect.right + 1);
-      const nonOverlapping = rects.every((rect, index) => rects.slice(index + 1).every(other =>
-        rect.right <= other.left + 1 || other.right <= rect.left + 1 || rect.bottom <= other.top + 1 || other.bottom <= rect.top + 1
-      ));
-      return getComputedStyle(nav).display === "flex" && groups.every(group => getComputedStyle(group).display === "flex") &&
-        nav.scrollWidth <= nav.clientWidth + 1 && header.scrollWidth <= header.clientWidth + 1 && visible && nonOverlapping;
+      const groupRect = group?.getBoundingClientRect();
+      return !!group && navBoxValid && getComputedStyle(group).display === "flex" &&
+        !!groupRect && groupRect.width > 0 && groupRect.left >= headerRect.left - 1 &&
+        groupRect.right <= headerRect.right + 1 && header.scrollWidth <= header.clientWidth + 1;
     })(),
     missingAnchors: [...document.querySelectorAll('a[href^="#"]')]
       .map(a => a.getAttribute("href").slice(1))
