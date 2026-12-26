@@ -1,0 +1,10 @@
+{
+  "event_name": "Prva Virtualna novogodišnja trka u Tuzli",
+  "event_start_date": "2026-12-15",
+  "event_end_date": "2027-01-15",
+  "registration_start_date": "2026-12-01",
+  "registration_end_date": "2027-01-15",
+  "min_distance_km": 4,
+  "maintenance_mode": false,
+  "maintenance_message": "Prijave i slanje aktivnosti su privremeno pauzirani zbog održavanja."
+}
