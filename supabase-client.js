@@ -46,6 +46,7 @@ async function loadCreateClient() {
 // This shares identical public GET responses across page modules, reloads and tabs,
 // while never caching authenticated requests, writes, RPC POSTs, or Auth endpoints.
 const PUBLIC_READ_CACHE_TTL_MS = 60 * 1000;
+const PUBLIC_READ_CACHE_STALE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const PUBLIC_READ_CACHE_MAX_BYTES = 96 * 1024;
 const PUBLIC_READ_CACHE_PREFIX = "vnt-public-read-v1:";
 
@@ -67,24 +68,54 @@ async function cachedPublicFetch(input, init = {}) {
     headers.get("authorization") === "Bearer " + SUPABASE_PUBLISHABLE_KEY &&
     !/\/(auth|storage|realtime)\/v1\//i.test(new URL(requestUrl).pathname) &&
     !/no-store/i.test(headers.get("cache-control") || "") &&
-    !headers.has("range");
+    !headers.has("range") &&
+    !new URL(requestUrl).pathname.endsWith("/event_control_settings");
 
   if (!isAnonymousRead) return fetch(input, init);
 
   const cacheKey = PUBLIC_READ_CACHE_PREFIX + encodeURIComponent(requestUrl);
+  let cached = null;
+  const now = Date.now();
   try {
-    const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
-    if (cached && cached.expiresAt > Date.now() && typeof cached.body === "string") {
+    cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+    if (cached && cached.expiresAt > now && typeof cached.body === "string") {
       return new Response(cached.body, {
         status: cached.status || 200,
         headers: cached.headers || { "Content-Type": "application/json" }
       });
     }
-    if (cached) localStorage.removeItem(cacheKey);
-  } catch {}
+    if (!cached || typeof cached.body !== "string" ||
+        cached.expiresAt + PUBLIC_READ_CACHE_STALE_MAX_AGE_MS <= now) {
+      if (cached) localStorage.removeItem(cacheKey);
+      cached = null;
+    }
+  } catch { cached = null; }
 
-  const response = await fetch(input, init);
-  if (!response.ok) return response;
+  const staleResponse = () => new Response(cached.body, {
+    status: cached.status || 200,
+    headers: {
+      ...(cached.headers || { "Content-Type": "application/json" }),
+      "X-VNT-Data-Stale": "true"
+    }
+  });
+
+  let response;
+  try {
+    response = await fetch(input, init);
+  } catch (error) {
+    if (cached) {
+      console.warn("Supabase public read failed; using previously cached data.", error);
+      return staleResponse();
+    }
+    throw error;
+  }
+  if (!response.ok) {
+    if (cached && (response.status === 402 || response.status >= 500)) {
+      console.warn("Supabase public read unavailable; using previously cached data.", response.status);
+      return staleResponse();
+    }
+    return response;
+  }
 
   try {
     const body = await response.clone().text();
