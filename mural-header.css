@@ -926,3 +926,52 @@
     letter-spacing:.04em !important;
   }
 }
+
+
+/* Dropdown links are individually anchored below their category trigger.
+   Explicit row offsets prevent the submenu from stretching the header layout. */
+@media screen and (min-width:761px) {
+  html body header.site-header #glavna-navigacija .nav-group-explore:hover > a,
+  html body header.site-header #glavna-navigacija .nav-group-explore:focus-within > a,
+  html body header.site-header #glavna-navigacija .nav-group-participant:hover > a,
+  html body header.site-header #glavna-navigacija .nav-group-participant:focus-within > a,
+  html body header.site-header #glavna-navigacija .nav-group-support:hover > a,
+  html body header.site-header #glavna-navigacija .nav-group-support:focus-within > a {
+    position:absolute !important;
+    left:0 !important;
+    top:calc(100% + 7px) !important;
+    width:230px !important;
+    min-height:38px !important;
+    box-sizing:border-box !important;
+    margin:0 !important;
+    padding:9px 13px !important;
+    border:0 !important;
+    border-bottom:1px solid rgba(72,223,208,.25) !important;
+    background:#102b3d !important;
+    box-shadow:0 12px 22px rgba(0,0,0,.16) !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-mobile-group:hover > a:nth-of-type(2),
+  html body header.site-header #glavna-navigacija .nav-mobile-group:focus-within > a:nth-of-type(2) { top:calc(100% + 45px) !important; }
+  html body header.site-header #glavna-navigacija .nav-mobile-group:hover > a:nth-of-type(3),
+  html body header.site-header #glavna-navigacija .nav-mobile-group:focus-within > a:nth-of-type(3) { top:calc(100% + 83px) !important; }
+  html body header.site-header #glavna-navigacija .nav-mobile-group:hover > a:nth-of-type(4),
+  html body header.site-header #glavna-navigacija .nav-mobile-group:focus-within > a:nth-of-type(4) { top:calc(100% + 121px) !important; }
+  html body header.site-header #glavna-navigacija .nav-mobile-group:hover > a:nth-of-type(5),
+  html body header.site-header #glavna-navigacija .nav-mobile-group:focus-within > a:nth-of-type(5) { top:calc(100% + 159px) !important; }
+  html body header.site-header #glavna-navigacija .nav-mobile-group:hover > a:nth-of-type(6),
+  html body header.site-header #glavna-navigacija .nav-mobile-group:focus-within > a:nth-of-type(6) { top:calc(100% + 197px) !important; }
+  html body header.site-header #glavna-navigacija .nav-mobile-group:hover > a:nth-of-type(7),
+  html body header.site-header #glavna-navigacija .nav-mobile-group:focus-within > a:nth-of-type(7) { top:calc(100% + 235px) !important; }
+  html body header.site-header #glavna-navigacija .nav-mobile-group:hover > a:nth-of-type(8),
+  html body header.site-header #glavna-navigacija .nav-mobile-group:focus-within > a:nth-of-type(8) { top:calc(100% + 273px) !important; }
+  html body header.site-header #glavna-navigacija .nav-mobile-group:hover > a:nth-of-type(9),
+  html body header.site-header #glavna-navigacija .nav-mobile-group:focus-within > a:nth-of-type(9) { top:calc(100% + 311px) !important; }
+  html body header.site-header #glavna-navigacija .nav-group-explore:hover > a:last-of-type,
+  html body header.site-header #glavna-navigacija .nav-group-explore:focus-within > a:last-of-type,
+  html body header.site-header #glavna-navigacija .nav-group-participant:hover > a:last-of-type,
+  html body header.site-header #glavna-navigacija .nav-group-participant:focus-within > a:last-of-type,
+  html body header.site-header #glavna-navigacija .nav-group-support:hover > a:last-of-type,
+  html body header.site-header #glavna-navigacija .nav-group-support:focus-within > a:last-of-type {
+    border-bottom:3px solid #48dfd0 !important;
+  }
+}
