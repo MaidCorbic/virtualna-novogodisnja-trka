@@ -29,7 +29,7 @@ self.addEventListener("fetch", event => {
     }).catch(async () => (await caches.match("./index.html")) || (await caches.match("./"))));
     return;
   }
-  event.respondWith(caches.match(request).then(cached => {
+  event.respondWith(caches.match(request, { ignoreSearch: true }).then(cached => {
     const network = fetch(request).then(response => {
       if (response.ok && (url.pathname.endsWith(".js") || url.pathname.endsWith(".css") || url.pathname.endsWith(".json") || url.pathname.endsWith(".svg"))) {
         const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
