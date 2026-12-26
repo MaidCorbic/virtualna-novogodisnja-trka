@@ -326,7 +326,7 @@ html body .countdown-section.extended-countdown-section .countdown-intro
 }
 
 
-@media(min-width:761px){
+@media(min-width:1280px){
   html body header.site-header #glavna-navigacija .nav-group-settings .nav-tools #nav-a11y-open-desktop{
     display:inline-flex!important;
     visibility:visible!important;
