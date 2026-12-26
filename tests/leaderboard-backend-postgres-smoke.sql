@@ -16,6 +16,7 @@ create table public.participants (
   bib_number integer not null unique,
   public_name_consent boolean not null default false,
   full_name text not null,
+  age integer,
   club_name text,
   registration_status text not null,
   achievement_approved boolean not null default false
@@ -41,18 +42,19 @@ as $function$
 $function$;
 
 \i supabase/migrations/20261223100000_leaderboard_periods_and_rare_badges.sql
+\i supabase/migrations/20261226130000_public_leaderboard_participant_age.sql
 
 insert into public.event_control_settings (id, event_start_date, event_end_date)
 values (true, date '2026-11-01', date '2027-01-15');
 
 insert into public.participants (
   id, created_at, participant_code, bib_number, public_name_consent,
-  full_name, club_name, registration_status, achievement_approved
+  full_name, age, club_name, registration_status, achievement_approved
 ) values
   ('00000000-0000-0000-0000-000000000001', timestamptz '2026-12-01 10:00:00+00',
-   'VNT27-000001', 1, true, 'Runner A', 'Tuzla Run Club', 'approved', false),
+   'VNT27-000001', 1, true, 'Runner A', 34, 'Tuzla Run Club', 'approved', false),
   ('00000000-0000-0000-0000-000000000002', timestamptz '2026-12-02 10:00:00+00',
-   'VNT27-000002', 2, false, 'Private Runner', 'Private Club', 'approved', false);
+   'VNT27-000002', 2, false, 'Private Runner', 42, 'Private Club', 'approved', false);
 
 insert into public.activity_submissions (
   id, participant_id, distance_km, review_status, activity_type, duration_seconds, activity_date
@@ -75,6 +77,7 @@ insert into public.activity_submissions values
 do $test$
 declare
   v_km numeric;
+  v_age integer;
   v_name text;
   v_club text;
   v_earned boolean;
@@ -100,6 +103,16 @@ begin
   from public.get_public_rankings('km', 50, 0, 'all')
   where bib_number = 2;
   if v_km <> 7 then raise exception 'Approved all-event total expected 7 km, got %', v_km; end if;
+
+  select age into v_age
+  from public.get_public_rankings('km', 50, 0, 'all')
+  where bib_number = 1;
+  if v_age <> 34 then raise exception 'Publicly consented age expected 34, got %', v_age; end if;
+
+  select age into v_age
+  from public.get_public_rankings('km', 50, 0, 'all')
+  where bib_number = 2;
+  if v_age is not null then raise exception 'Age must remain hidden when public-name consent is false, got %', v_age; end if;
 
   select total_km into v_km
   from public.get_public_rankings('km', 50, 0, '7d')
