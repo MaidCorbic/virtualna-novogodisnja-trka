@@ -6,6 +6,7 @@ on:
     paths:
       - "supabase/migrations/*leaderboard_periods_and_rare_badges.sql"
       - "supabase/migrations/*public_leaderboard_participant_age.sql"
+      - "supabase/migrations/*public_leaderboard_fast_query.sql"
       - "tests/leaderboard-backend-postgres-smoke.sql"
       - ".github/workflows/leaderboard-backend-postgres.yml"
   pull_request:
