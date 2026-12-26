@@ -7230,108 +7230,10 @@ html body #dostava-aktivnosti #activity-submit-primary[aria-busy="true"]{
 
 </style>
 
-<style id="compact-privacy-mobile-after-nav-hide-20261226">
-/* On phones, keep only the useful privacy highlights and pull the policy content up. */
-@media (max-width:760px){
-  html body #privatnost .ny-privacy-aside-note,
-  html body #privatnost .ny-privacy-aside-mail{
-    display:none!important;
-    margin:0!important;
-    padding:0!important;
-    max-height:0!important;
-  }
-  html body #privatnost .ny-privacy-aside-card{
-    padding:10px 12px 8px!important;
-    margin:0!important;
-    min-height:0!important;
-  }
-  html body #privatnost .ny-privacy-aside .ny-privacy-highlights{
-    margin:0!important;
-    gap:9px!important;
-  }
-  html body #privatnost .ny-privacy-layout{
-    gap:12px!important;
-    margin-top:14px!important;
-  }
-  html body #privatnost .ny-privacy-main{
-    margin-top:0!important;
-    padding-top:0!important;
-  }
-}
-@media(max-width:620px){
-  html body #privatnost .ny-privacy-aside-card{padding:8px 10px 6px!important}
-  html body #privatnost .ny-privacy-layout{gap:10px!important;margin-top:12px!important}
-}
-</style>
 
 
-<style id="privacy-mobile-spacing-final-20261226">
-/* Tight mobile privacy layout: remove the now-empty sidebar shell and close the gap before policy topics. */
-@media(max-width:760px){
-  html body #privatnost.privacy-section{
-    padding-top:24px!important;
-    padding-bottom:34px!important;
-  }
-  html body #privatnost .ny-privacy-shell{
-    display:block!important;
-  }
-  html body #privatnost .ny-privacy-hero{
-    margin:0 0 12px!important;
-  }
-  html body #privatnost .ny-privacy-layout{
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr)!important;
-    gap:8px!important;
-    margin:0!important;
-    padding:0!important;
-    align-content:start!important;
-  }
-  html body #privatnost .ny-privacy-aside{
-    display:block!important;
-    width:100%!important;
-    min-height:0!important;
-    height:auto!important;
-    margin:0!important;
-    padding:0!important;
-  }
-  html body #privatnost .ny-privacy-aside-card{
-    position:static!important;
-    display:block!important;
-    width:100%!important;
-    min-height:0!important;
-    height:auto!important;
-    margin:0!important;
-    padding:0!important;
-    border:0!important;
-    border-radius:0!important;
-    background:transparent!important;
-    box-shadow:none!important;
-  }
-  html body #privatnost .ny-privacy-aside .ny-privacy-highlights{
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr)!important;
-    gap:8px!important;
-    margin:0!important;
-    padding:0!important;
-  }
-  html body #privatnost .ny-privacy-aside .ny-privacy-highlight{
-    min-height:0!important;
-    margin:0!important;
-    padding:10px 12px!important;
-  }
-  html body #privatnost .ny-privacy-main{
-    width:100%!important;
-    min-height:0!important;
-    height:auto!important;
-    margin:0!important;
-    padding:0!important;
-  }
-  html body #privatnost .ny-privacy-main-heading{
-    margin:0 0 10px!important;
-    padding:0 0 10px!important;
-  }
-}
-</style>
+
+
 
 <style id="mobile-leaderboard-pace-center-20261226">
 /* Keep the pace column visually centered and give it a deliberate gap from the club column on phones. */
@@ -7365,19 +7267,27 @@ html body #dostava-aktivnosti #activity-submit-primary[aria-busy="true"]{
 </style>
 
 
-<style id="privacy-mobile-gap-hard-fix-20261226">
-/* Mobile: collapse legacy sidebar spacing so the policy details follow the visible content immediately. */
+
+
+
+
+
+
+
+
+
+<style id="privacy-mobile-layout-unified-20261226">
+/* Single mobile source of truth for the privacy section; consolidates earlier overrides. */
 @media (max-width: 760px) {
   html body #glavni-sadrzaj #privatnost.privacy-section {
     display: block !important;
     height: auto !important;
     min-height: 0 !important;
-    padding-top: 14px !important;
-    padding-bottom: 18px !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
+    padding: 14px 0 18px !important;
+    margin: 0 !important;
   }
   html body #glavni-sadrzaj #privatnost .ny-privacy-shell {
+    display: block !important;
     height: auto !important;
     min-height: 0 !important;
   }
@@ -7406,17 +7316,31 @@ html body #dostava-aktivnosti #activity-submit-primary[aria-busy="true"]{
     margin-top: 0 !important;
     margin-bottom: 0 !important;
   }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-aside {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
   html body #glavni-sadrzaj #privatnost .ny-privacy-aside-card {
+    display: block !important;
+    width: 100% !important;
     padding: 0 !important;
     border: 0 !important;
-    box-shadow: none !important;
+    border-radius: 0 !important;
     background: transparent !important;
+    box-shadow: none !important;
   }
   html body #glavni-sadrzaj #privatnost .ny-privacy-highlights {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 6px !important;
+    margin: 0 !important;
     padding: 0 !important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-highlight {
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 10px 12px !important;
   }
   html body #glavni-sadrzaj #privatnost .ny-privacy-aside-note,
   html body #glavni-sadrzaj #privatnost .ny-privacy-aside-mail,
@@ -7429,28 +7353,17 @@ html body #dostava-aktivnosti #activity-submit-primary[aria-busy="true"]{
     padding: 0 !important;
   }
   html body #glavni-sadrzaj #privatnost .ny-privacy-main-heading {
-    margin: 0 0 8px !important;
-    padding: 0 0 8px !important;
-  }
-}
-</style>
-
-
-<style id="privacy-detail-heading-mobile-center-20261226">
-@media (max-width: 760px) {
-  html body #glavni-sadrzaj #privatnost .ny-privacy-main-heading {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
     gap: 7px !important;
     width: 100% !important;
+    margin: 12px 0 8px !important;
+    padding: 0 0 8px !important;
     text-align: center !important;
   }
-  html body #glavni-sadrzaj #privatnost .ny-privacy-main-heading > div {
-    width: 100% !important;
-    text-align: center !important;
-  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-main-heading > div,
   html body #glavni-sadrzaj #privatnost .ny-privacy-main-heading small,
   html body #glavni-sadrzaj #privatnost .ny-privacy-main-heading h3,
   html body #glavni-sadrzaj #privatnost .ny-privacy-main-heading > span {
@@ -7461,15 +7374,6 @@ html body #dostava-aktivnosti #activity-submit-primary[aria-busy="true"]{
   html body #glavni-sadrzaj #privatnost .ny-privacy-main-heading h3 {
     margin-left: auto !important;
     margin-right: auto !important;
-  }
-}
-</style>
-
-
-<style id="privacy-detail-heading-mobile-top-gap-20261226">
-@media (max-width: 760px) {
-  html body #glavni-sadrzaj #privatnost .ny-privacy-main-heading {
-    margin-top: 12px !important;
   }
 }
 </style>
