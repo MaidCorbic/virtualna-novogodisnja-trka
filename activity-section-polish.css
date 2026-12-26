@@ -2258,3 +2258,17 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check input {
     height:110px!important;
   }
 }
+
+
+/* Keep the evidence review's decorative pseudo-elements inside the narrow card. */
+@media(max-width:360px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review{
+    overflow-x:clip!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review::before{
+    max-width:100%!important;
+    right:0!important;
+    left:auto!important;
+    transform:translateX(0)!important;
+  }
+}
