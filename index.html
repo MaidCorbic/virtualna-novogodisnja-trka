@@ -4462,7 +4462,7 @@ html body #prijavi-problem.issue-report-section{
     // The activity form is a core action. Initialize it reliably after the DOM is parsed,
     // rather than relying on the section's IntersectionObserver to trigger a lazy import.
     await import("./activity-form-enhancements.js?v=20261220-01");
-    await import("./activity-submit.js?v=20261226-submit-feedback-01");
+    await import("./activity-submit.js?v=20261226-mobile-cta-refresh-02");
   </script>
   <script type="module">
     // Keep the participant dashboard and public leaderboard independent: a failure in one
@@ -7458,6 +7458,126 @@ html body #glavni-sadrzaj #issue-report-form .contact-form-status {
   }
 }
 </style>
+
+
+<style id="activity-submit-final-mobile-cta-20261226">
+/* High-visibility final mobile CTA: clearly distinct from the older green and violet controls. */
+html body #glavni-sadrzaj #dostava-aktivnosti #activity-submit-primary {
+  position:relative!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-height:66px!important;margin:20px 0 10px!important;padding:16px 18px 16px 58px!important;
+  box-sizing:border-box!important;overflow:visible!important;
+  border:3px solid #101820!important;border-radius:4px 16px 4px 16px!important;
+  background:linear-gradient(110deg,#d8ff3e 0%,#a8ef55 46%,#48dfd0 100%)!important;
+  color:#101820!important;-webkit-text-fill-color:#101820!important;
+  font:1000 15px/1.2 Sora,Inter,system-ui,sans-serif!important;letter-spacing:.075em!important;
+  text-shadow:none!important;box-shadow:6px 6px 0 #ff6685!important;
+  opacity:1!important;visibility:visible!important;cursor:pointer!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti #activity-submit-primary:before {
+  content:"↗"!important;position:absolute!important;left:17px!important;top:50%!important;
+  display:grid!important;place-items:center!important;width:28px!important;height:28px!important;
+  transform:translateY(-50%)!important;border:2px solid #101820!important;border-radius:50%!important;
+  background:#fff!important;color:#101820!important;font:1000 19px/1 Inter,sans-serif!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti #activity-submit-primary:after {
+  content:"POŠALJI REZULTAT"!important;position:absolute!important;right:10px!important;top:-11px!important;
+  padding:3px 7px!important;border:1px solid #101820!important;border-radius:2px 7px 2px 7px!important;
+  background:#ff6685!important;color:#101820!important;-webkit-text-fill-color:#101820!important;
+  font:950 8px/1.2 Inter,sans-serif!important;letter-spacing:.12em!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti #activity-submit-primary:hover:not(:disabled) {
+  transform:translate(-2px,-2px)!important;box-shadow:8px 8px 0 #ff6685!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti #activity-submit-primary:disabled {
+  opacity:.72!important;cursor:wait!important;filter:saturate(.78)!important;
+}
+@media(max-width:760px) {
+  html body #glavni-sadrzaj #dostava-aktivnosti #activity-submit-primary {
+    min-height:64px!important;padding-left:54px!important;font-size:13px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html body #glavni-sadrzaj #dostava-aktivnosti #activity-submit-primary {transition:none!important;transform:none!important}
+}
+</style>
+
+<style id="section-position-bubble-style-20261226">
+#section-position-bubble {
+  position:fixed!important;z-index:900!important;right:14px!important;bottom:18px!important;
+  display:flex!important;align-items:center!important;gap:8px!important;
+  max-width:min(220px,calc(100vw - 28px))!important;min-height:40px!important;
+  padding:8px 12px!important;box-sizing:border-box!important;
+  border:2px solid #101820!important;border-radius:4px 13px 4px 13px!important;
+  background:rgba(12,28,43,.94)!important;color:#fff!important;
+  box-shadow:4px 4px 0 #48dfd0!important;text-decoration:none!important;
+  font:850 10px/1.25 Inter,system-ui,sans-serif!important;letter-spacing:.055em!important;
+  -webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important;
+}
+#section-position-bubble:before {
+  content:"";flex:0 0 8px!important;width:8px!important;height:8px!important;
+  border-radius:50%!important;background:#d8ff3e!important;box-shadow:0 0 0 3px rgba(216,255,62,.16)!important;
+}
+#section-position-bubble span {display:block!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+#section-position-bubble[hidden] {display:none!important}
+@media(max-width:760px) {
+  #section-position-bubble {right:9px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;min-height:38px!important;padding:7px 10px!important;max-width:174px!important;font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce) {#section-position-bubble{transition:none!important}}
+</style>
+<a id="section-position-bubble" href="#pocetak" aria-label="Trenutna sekcija: Početna" hidden><span>01 · POČETNA</span></a>
+<script id="mobile-home-refresh-and-section-marker-20261226">
+(() => {
+  const navigation = performance.getEntriesByType?.("navigation")?.[0];
+  if (navigation?.type === "reload") {
+    try { history.scrollRestoration = "manual"; } catch (_) {}
+    if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+    const returnHome = () => window.scrollTo({top:0,left:0,behavior:"instant"});
+    requestAnimationFrame(() => { returnHome(); requestAnimationFrame(returnHome); });
+    window.addEventListener("load", () => { returnHome(); setTimeout(returnHome, 120); setTimeout(returnHome, 420); }, {once:true});
+  }
+
+  const bubble = document.getElementById("section-position-bubble");
+  if (!bubble) return;
+  const label = bubble.querySelector("span");
+  const sectionDefs = [
+    ["pocetak","POČETNA"],["ucesce","UČEŠĆE"],["aktivnosti","AKTIVNOSTI"],
+    ["zona-za-ucesnike","ZONA ZA UČESNIKE"],["dostava-aktivnosti","SLANJE AKTIVNOSTI"],
+    ["provjera-statusa","NAPREDAK"],["pravila","PRAVILA"],["poredak","JAVNI POREDAK"],
+    ["nagrade","NAGRADE"],["organizator","ORGANIZATOR"],["volonteri","VOLONTERI"],
+    ["prijavi-problem","PODRŠKA"],["kontakt","KONTAKT"],["privatnost","PRIVATNOST"],["zid-zelja","ZID ŽELJA"]
+  ];
+  const sections = sectionDefs.map(([id,name],index) => {
+    const el=document.getElementById(id);
+    return el ? {id,name,index,el} : null;
+  }).filter(Boolean);
+  if (!sections.length) return;
+  let active = sections[0];
+  const paint = item => {
+    if (!item || item.id===active.id && !bubble.hidden) return;
+    active=item;
+    bubble.href="#"+item.id;
+    bubble.setAttribute("aria-label","Trenutna sekcija: "+item.name+". Dodirni za povratak na početak sekcije.");
+    label.textContent=String(item.index+1).padStart(2,"0")+" · "+item.name;
+    bubble.hidden=false;
+  };
+  const update = () => {
+    const marker=window.innerHeight*0.38;
+    let current=sections[0];
+    for (const item of sections) {
+      if (item.el.getBoundingClientRect().top <= marker) current=item;
+      else break;
+    }
+    paint(current);
+  };
+  let ticking=false;
+  const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{update();ticking=false;});};
+  window.addEventListener("scroll",onScroll,{passive:true});
+  window.addEventListener("resize",onScroll,{passive:true});
+  window.addEventListener("hashchange",onScroll);
+  update();
+})();
+</script>
 
 </body>
 </html>
