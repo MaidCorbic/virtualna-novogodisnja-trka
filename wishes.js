@@ -18,10 +18,9 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
       const intersectsViewport = rect.bottom > 0 && rect.top < window.innerHeight;
       wishesLauncher.classList.toggle("is-context-hidden", intersectsViewport);
     };
-    if ("IntersectionObserver" in window) {
-      const historyBookObserver = new IntersectionObserver(syncHistoryBookContext, { threshold: 0 });
-      historyBookObserver.observe(historyBookSection);
-    }
+    // Use one synchronous geometry check on scroll/resize. Avoid a delayed
+    // IntersectionObserver callback restoring a stale hidden state after a fast
+    // programmatic scroll (notably on narrow mobile viewports).
     window.addEventListener("scroll", syncHistoryBookContext, { passive: true });
     window.addEventListener("resize", syncHistoryBookContext, { passive: true });
     syncHistoryBookContext();
