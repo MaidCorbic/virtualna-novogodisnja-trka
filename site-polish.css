@@ -327,7 +327,7 @@
   border:0!important;border-top:1px solid rgba(141,190,219,.18)!important;
   border-radius:0!important;background:transparent!important;box-shadow:none!important;
 }
-#provjera-statusa .participant-status-legend :where(h3,strong) {color:#f3f8fc!important}
+#provjera-statusa .participant-status-legend :where(h3, strong){color:#f3f8fc!important}
 #provjera-statusa .participant-status-legend :where(p) {color:#afc3d3!important}
 #provjera-statusa .participant-status-result {color:#f3f8fc!important}
 @media(max-width:640px) {
@@ -621,7 +621,7 @@ html[data-theme="light"] #provjera-statusa .participant-status-result {
 html[data-theme="light"] #provjera-statusa .participant-status-result :where(*) {
   color: #fff !important;
 }
-html[data-theme="light"] #provjera-statusa .participant-status-result :where(.participant-progress-track,.participant-progress-bar) {
+html[data-theme="light"] #provjera-statusa .participant-status-result :where(.participant-progress-track, .participant-progress-bar){
   color: #fff !important;
 }
 .site-footer .footer-brand .brand-logo {
@@ -1227,7 +1227,8 @@ main .form-card { min-width: 0; }
 #registracijski-obrazac .registration-card-heading{margin-bottom:22px!important;padding:5px 0 19px!important;border-bottom:1px solid rgba(84,133,166,.2)!important;text-align:left!important}
 #registracijski-obrazac .registration-card-heading .section-kicker{display:inline-flex!important;width:fit-content!important;margin:0!important;padding:7px 11px!important;border:1px solid rgba(48,123,168,.28)!important;border-radius:7px!important;background:rgba(55,139,188,.1)!important;color:#23658c!important;font-size:10px!important;font-weight:900!important;letter-spacing:.13em!important}
 #registracijski-obrazac .registration-card-heading h2{margin:13px 0 0!important;color:#173b58!important;font-size:clamp(27px,3.3vw,36px)!important;font-weight:900!important;line-height:1.15!important;letter-spacing:-.035em!important}
-#registracijski-obrazac #registration-form,#registracijski-obrazac #registration-form :where(label,span,small,p,legend,.registration-form-status){text-align:left!important}
+#registracijski-obrazac #registration-form,
+#registracijski-obrazac #registration-form :where(label, span, small, p, legend, .registration-form-status){text-align:left!important}
 #registracijski-obrazac #registration-form input:not([type=checkbox]):not([type=radio]),#registracijski-obrazac #registration-form select,#registracijski-obrazac #registration-form textarea{text-align:left!important}
 @media(max-width:760px){
   #registracijski-obrazac.registration-card{margin-top:20px!important;padding:23px 16px 19px!important;border-radius:19px!important;box-shadow:0 17px 38px rgba(13,48,75,.14),inset 0 1px 0 rgba(255,255,255,.95)!important}
@@ -1248,8 +1249,10 @@ main .form-card { min-width: 0; }
 }
 
 /* Keep all explanatory and status text beneath forms left-aligned. */
-main form :where(p,small,.contact-form-status,.registration-form-status,.community-form-status,.form-status){text-align:left!important}
-#kontakt #contact-form-status,#registracijski-obrazac .registration-form-status,#registracijski-obrazac #registration-form :where(p,small){text-align:left!important}
+main form :where(p, small, .contact-form-status, .registration-form-status, .community-form-status, .form-status){text-align:left!important}
+#kontakt #contact-form-status,
+#registracijski-obrazac .registration-form-status,
+#registracijski-obrazac #registration-form :where(p, small){text-align:left!important}
 
 
 /* Contact and support section presentation is maintained in support-redesign.css. */
@@ -1768,12 +1771,12 @@ html[data-theme="dark"] .public-leaderboard .leaderboard-footnote {
 /* Extra accessibility preferences. */
 html.a11y-large-cursor,
 html.a11y-large-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 2 L5 25 L11 19 L16 29 L20 27 L15 17 L24 17 Z' fill='black' stroke='white' stroke-width='2'/%3E%3C/svg%3E") 5 2, auto!important; }
-html.a11y-highlight-controls :where(a,button,input,select,textarea,[tabindex]):not([tabindex="-1"]) {
+html.a11y-highlight-controls :where(a, button, input, select, textarea, [tabindex]):not([tabindex="-1"]){
   outline:2px solid #b87916!important;
   outline-offset:3px!important;
   box-shadow:0 0 0 3px rgba(184,121,22,.16)!important;
 }
-html.a11y-flat-display :where(*, *::before, *::after) {
+html.a11y-flat-display :where(*,  *::before,  *::after){
   box-shadow:none!important;
   text-shadow:none!important;
   background-image:none!important;
@@ -2867,7 +2870,8 @@ html[data-palette="dark"] #poredak .leaderboard-table tbody tr:nth-child(even) t
   color: #2376a8 !important;
   -webkit-text-fill-color: #2376a8 !important;
 }
-#pravila > h2, #rokovi > h2, #pitanja h2#faq-title {
+#pravila > h2,
+#pitanja h2#faq-title{
   color: #218477 !important;
   -webkit-text-fill-color: #218477 !important;
 }
@@ -2897,51 +2901,47 @@ html[data-palette="dark"] #poredak .leaderboard-table tbody tr:nth-child(even) t
 
 /* Light-theme heading palette: color every content heading by section.
    Headings inside blue/dark framed panels retain their original foreground. */
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section :is(h1,h2,h3,h4),
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section .section-heading :is(h1,h2,h3,h4) {
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section :is(h1, h2, h3, h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section .section-heading :is(h1, h2, h3, h4){
   color: #286b91;
   -webkit-text-fill-color: #286b91;
 }
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#pocetak :is(h1,h2,h3,h4),
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#novagodina :is(h1,h2,h3,h4),
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#ucesce :is(h1,h2,h3,h4),
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#aktivnosti :is(h1,h2,h3,h4) {
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#pocetak :is(h1, h2, h3, h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#novagodina :is(h1, h2, h3, h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#ucesce :is(h1, h2, h3, h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#aktivnosti :is(h1, h2, h3, h4){
   color: #286b91; -webkit-text-fill-color: #286b91;
 }
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#organizator :is(h1,h2,h3,h4),
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#pravila :is(h1,h2,h3,h4),
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#rokovi :is(h1,h2,h3,h4),
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#pitanja :is(h1,h2,h3,h4) {
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#organizator :is(h1, h2, h3, h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#pravila :is(h1, h2, h3, h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#pitanja :is(h1, h2, h3, h4){
   color: #24796e; -webkit-text-fill-color: #24796e;
 }
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#nagrade :is(h1,h2,h3,h4),
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#rezultati :is(h1,h2,h3,h4),
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#poredak :is(h1,h2,h3,h4),
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#activity-feed :is(h1,h2,h3,h4) {
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#nagrade :is(h1, h2, h3, h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#rezultati :is(h1, h2, h3, h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#poredak :is(h1, h2, h3, h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#activity-feed :is(h1, h2, h3, h4){
   color: #7656a2; -webkit-text-fill-color: #7656a2;
 }
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#odobreni-ucesnici :is(h1,h2,h3,h4),
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#zona-za-ucesnike :is(h1,h2,h3,h4),
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#prijavi-problem :is(h1,h2,h3,h4) {
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#odobreni-ucesnici :is(h1, h2, h3, h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#zona-za-ucesnike :is(h1, h2, h3, h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#prijavi-problem :is(h1, h2, h3, h4){
   color: #a7662d; -webkit-text-fill-color: #a7662d;
 }
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#dnevni-izazovi :is(h1,h2,h3,h4),
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#volonteri :is(h1,h2,h3,h4),
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#kontakt :is(h1,h2,h3,h4) {
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#dnevni-izazovi :is(h1, h2, h3, h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#volonteri :is(h1, h2, h3, h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#kontakt :is(h1, h2, h3, h4){
   color: #a34e61; -webkit-text-fill-color: #a34e61;
 }
 /* Preserve default white/light text in blue-framed and dark feature panels. */
 html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj :is(
-  .challenge-glow-card,
-  .challenge-late-period,
-  .challenge-distance-panel,
-  .date-row.featured,
-  .date-row.date-late,
-  .date-row.date-finish-path,
-  .rule-card.is-highlighted,
-  .blue-frame,
+  .challenge-glow-card, 
+  .challenge-late-period, 
+  .challenge-distance-panel, 
+  .rule-card.is-highlighted, 
+  .blue-frame, 
   .blue-panel
-) :is(h1,h2,h3,h4) {
+) :is(h1, h2, h3, h4){
   color: revert !important;
   -webkit-text-fill-color: revert !important;
 }
@@ -3093,7 +3093,7 @@ html body #glavni-sadrzaj #pocetak .hero-copy h1 em {
 /* Requested contrast, spacing and hero indicator refinements — 08 Dec 2026. */
 /* All rules-section text stays white across desktop, tablet and mobile. */
 html body #glavni-sadrzaj #pravila,
-html body #glavni-sadrzaj #pravila :is(h1,h2,h3,h4,p,span,strong,em,li,a,small,b,label) {
+html body #glavni-sadrzaj #pravila :is(h1, h2, h3, h4, p, span, strong, em, li, a, small, b, label){
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
@@ -3154,9 +3154,9 @@ html body #glavni-sadrzaj #pocetak .location-tag .location-dot::after {
 html body #glavni-sadrzaj #volonteri .community-volunteer-copy {
   text-align: center !important;
 }
-html body #glavni-sadrzaj #volonteri .community-volunteer-copy > :is(.section-kicker, h2, p),
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy > :is(.section-kicker,  h2,  p),
 html body #glavni-sadrzaj #volonteri .community-volunteer-copy .volunteer-process-kicker,
-html body #glavni-sadrzaj #volonteri .community-volunteer-copy .volunteer-process > p {
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy .volunteer-process > p{
   text-align: center !important;
 }
 html body #glavni-sadrzaj #volonteri .volunteer-contributions {

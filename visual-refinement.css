@@ -230,19 +230,19 @@ html.sky-effects-enabled .aurora-sky-layer {
 /* Phone alignment pass: center content inside the existing boxes.
    Do not change card widths, grid columns, margins, padding, or box geometry. */
 @media (max-width: 760px) {
-  main > section :is(h1, h2, h3, h4, p, label, legend, figcaption, .section-kicker, .section-eyebrow, .card-title, .card-description) {
+  main > section :is(h1,  h2,  h3,  h4,  p,  label,  legend,  figcaption,  .section-kicker,  .section-eyebrow,  .card-title,  .card-description){
     text-align: center !important;
   }
-  main > section :is(.section-heading, .steps-heading, .activities-heading, .faq-heading, .awards-heading, .contact-copy, .hero-copy) {
+  main > section :is(.section-heading,  .steps-heading,  .activities-heading,  .faq-heading,  .awards-heading,  .contact-copy,  .hero-copy){
     text-align: center !important;
   }
-  main > section :is(.hero-actions, .hero-cta-group, .section-actions, .card-actions, .button-group, .form-actions, .contact-mobile-social, .registration-actions, .activity-submit-actions) {
+  main > section :is(.hero-actions,  .hero-cta-group,  .section-actions,  .card-actions,  .button-group,  .form-actions,  .contact-mobile-social,  .registration-actions,  .activity-submit-actions){
     justify-content: center !important;
   }
-  main > section :is(button, a.button, .btn, [role="button"]) {
+  main > section :is(button,  a.button,  .btn,  [role="button"]){
     text-align: center !important;
   }
-  main > section :is(.section-heading, .steps-heading, .activities-heading, .faq-heading, .awards-heading) > :is(h1, h2, h3, h4, p, .section-kicker) {
+  main > section :is(.section-heading,  .steps-heading,  .activities-heading,  .faq-heading,  .awards-heading) > :is(h1,  h2,  h3,  h4,  p,  .section-kicker){
     text-align: center !important;
   }
 }
@@ -304,7 +304,7 @@ html.sky-effects-enabled .aurora-sky-layer {
 
 @media (max-width: 760px) {
   /* Higher-specificity text alignment for legacy section rules; box layout stays intact. */
-  #glavni-sadrzaj > section :is(h1, h2, h3, h4, p, label, legend, figcaption, li, small, .section-kicker, .section-eyebrow) {
+  #glavni-sadrzaj > section :is(h1,  h2,  h3,  h4,  p,  label,  legend,  figcaption,  li,  small,  .section-kicker,  .section-eyebrow){
     text-align: center !important;
   }
   #pravila .rules-group-heading {
@@ -459,7 +459,7 @@ html.sky-effects-enabled .aurora-sky-layer {
   font-weight: 900;
 }
 .public-leaderboard .leaderboard-table tbody tr:last-child td { border-bottom: 0; }
-.public-leaderboard :is(button, a, [tabindex="0"]):focus-visible {
+.public-leaderboard :is(button,  a,  [tabindex="0"]):focus-visible{
   outline: 3px solid #f1d28d;
   outline-offset: 3px;
 }
@@ -535,8 +535,7 @@ picture img,
 
 /* Mobile alignment pass: centre the journey, date timeline and activity names. */
 @media (max-width: 760px) {
-  #ucesce > .wrap,
-  #rokovi.dates-section {
+  #ucesce > .wrap{
     width: min(calc(100% - 28px), 620px) !important;
     max-width: 620px !important;
     margin-inline: auto !important;
@@ -602,74 +601,16 @@ picture img,
     text-align: center !important;
   }
 
-  #rokovi .dates-intro,
-  #rokovi .date-timeline {
-    width: 100% !important;
-    max-width: 560px !important;
-    margin-inline: auto !important;
-    box-sizing: border-box !important;
-    text-align: center !important;
-  }
-  #rokovi .dates-intro > * {
-    margin-inline: auto !important;
-    text-align: center !important;
-  }
-  #rokovi .dates-stats {
-    justify-items: center !important;
-    width: 100% !important;
-    margin-inline: auto !important;
-  }
-  #rokovi .dates-minimum {
-    width: 100% !important;
-    max-width: 320px !important;
-    margin-inline: auto !important;
-    text-align: center !important;
-    justify-items: center !important;
-  }
-  #rokovi .date-timeline {
-    display: grid !important;
-    justify-items: center !important;
-    gap: 12px !important;
-  }
-  #rokovi .date-row {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 100% !important;
-    max-width: 560px !important;
-    min-width: 0 !important;
-    margin-inline: auto !important;
-    padding: 18px 16px !important;
-    box-sizing: border-box !important;
-    text-align: center !important;
-  }
-  #rokovi .date-row > div:last-child {
-    width: 100% !important;
-    min-width: 0 !important;
-    text-align: center !important;
-  }
-  #rokovi .date-marker {
-    margin: 0 auto 10px !important;
-  }
-  #rokovi .date-row .date-type,
-  #rokovi .date-row .date-path-chip,
-  #rokovi .date-row h3,
-  #rokovi .date-row p {
-    display: block !important;
-    width: 100% !important;
-    max-width: 48ch !important;
-    margin-inline: auto !important;
-    text-align: center !important;
-    overflow-wrap: anywhere !important;
-  }
-  #rokovi .date-explainer {
-    width: 100% !important;
-    max-width: 560px !important;
-    margin-inline: auto !important;
-    text-align: center !important;
-    box-sizing: border-box !important;
-  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   #aktivnosti .activity-grid-premium {
     justify-items: center !important;
@@ -693,8 +634,7 @@ picture img,
 }
 
 @media (max-width: 390px) {
-  #ucesce > .wrap,
-  #rokovi.dates-section {
+  #ucesce > .wrap{
     width: calc(100% - 24px) !important;
   }
   #ucesce .steps-grid-six .step-card {
@@ -711,8 +651,8 @@ picture img,
     min-height: 0 !important;
     padding: 12px !important;
   }
-  #rokovi .date-row { padding: 16px 12px !important; }
-  #rokovi .date-row h3 { font-size: clamp(17px, 5vw, 21px) !important; }
+  
+  
 }
 
 
@@ -944,11 +884,11 @@ picture img,
   }
 
   #glavni-sadrzaj > section:not(.hero) :is(
-    .section-heading, .leaderboard-heading, .community-intro,
-    .steps-grid-six, .activity-grid-premium, .rules-groups,
-    .awards-grid, .event-results-grid, .community-challenge-grid,
-    .event-calendar-grid, .participant-quick-nav
-  ) {
+    .section-heading,  .leaderboard-heading,  .community-intro, 
+    .steps-grid-six,  .activity-grid-premium,  .rules-groups, 
+    .awards-grid,  .event-results-grid,  .community-challenge-grid, 
+    .event-calendar-grid,  .participant-quick-nav
+  ){
     min-width: 0 !important;
     margin-left: auto !important;
     margin-right: auto !important;
@@ -957,12 +897,12 @@ picture img,
   }
 
   #glavni-sadrzaj > section:not(.hero) :is(
-    .step-card, .activity-tile-premium, .date-row,
-    .public-community-card, .finisher-wall-card, .event-result-card,
-    .faq-item, .rules-group, .award-card, .registration-card,
-    .participant-panel, .activity-submit-form, .contact-form-card,
-    .medal-action-card, .community-challenge-card
-  ) {
+    .step-card,  .activity-tile-premium, 
+    .public-community-card,  .finisher-wall-card,  .event-result-card, 
+    .faq-item,  .rules-group,  .award-card,  .registration-card, 
+    .participant-panel,  .activity-submit-form,  .contact-form-card, 
+    .medal-action-card,  .community-challenge-card
+  ){
     min-width: 0 !important;
     max-width: 100% !important;
     margin-left: auto !important;
@@ -972,11 +912,11 @@ picture img,
   }
 
   #glavni-sadrzaj > section:not(.hero) :is(
-    .section-heading, .leaderboard-heading, .steps-grid-six,
-    .activity-grid-premium, .rules-groups, .awards-grid,
-    .event-results-grid, .community-challenge-grid,
-    .event-calendar-grid, .participant-quick-nav
-  ) > * {
+    .section-heading,  .leaderboard-heading,  .steps-grid-six, 
+    .activity-grid-premium,  .rules-groups,  .awards-grid, 
+    .event-results-grid,  .community-challenge-grid, 
+    .event-calendar-grid,  .participant-quick-nav
+  ) > *{
     min-width: 0 !important;
     justify-self: center !important;
     box-sizing: border-box !important;
@@ -1033,11 +973,11 @@ picture img,
 
   /* Center common standalone panels/cards that are not inside a .wrap. */
   #glavni-sadrzaj > section:not(.hero) > :is(
-    .countdown-shell, .new-year-countdown__panel, .public-leaderboard,
-    .activity-feed-section, .registration-cta-layout, .participant-panel,
-    .activity-submit-form, .contact-form-card, .medal-action-card,
-    .section-heading, .community-goal, .issue-report-copy
-  ) {
+    .countdown-shell,  .new-year-countdown__panel,  .public-leaderboard, 
+    .activity-feed-section,  .registration-cta-layout,  .participant-panel, 
+    .activity-submit-form,  .contact-form-card,  .medal-action-card, 
+    .section-heading,  .community-goal,  .issue-report-copy
+  ){
     min-width: 0 !important;
     margin-left: auto !important;
     margin-right: auto !important;
@@ -1047,12 +987,12 @@ picture img,
 
   /* Grid/flex cards use the available cell width, with no inherited offset. */
   #glavni-sadrzaj :is(
-    .step-card, .activity-tile-premium, .date-row, .rules-group,
-    .faq-topic, .faq-item, .award-card, .event-result-card,
-    .public-community-card, .finisher-wall-card, .registration-card,
-    .participant-panel, .activity-submit-form, .contact-form-card,
-    .medal-action-card, .community-challenge-card
-  ) {
+    .step-card,  .activity-tile-premium,  .rules-group, 
+    .faq-topic,  .faq-item,  .award-card,  .event-result-card, 
+    .public-community-card,  .finisher-wall-card,  .registration-card, 
+    .participant-panel,  .activity-submit-form,  .contact-form-card, 
+    .medal-action-card,  .community-challenge-card
+  ){
     min-width: 0 !important;
     max-width: 100% !important;
     margin-left: auto !important;
@@ -1062,10 +1002,10 @@ picture img,
 
   /* Shared inner grids align to the same centred content column. */
   #glavni-sadrzaj :is(
-    .steps-grid-six, .activity-grid-premium, .rules-groups, .awards-grid,
-    .event-results-grid, .community-challenge-grid, .event-calendar-grid,
-    .participant-quick-nav, .finisher-wall-grid, .public-community-insights
-  ) {
+    .steps-grid-six,  .activity-grid-premium,  .rules-groups,  .awards-grid, 
+    .event-results-grid,  .community-challenge-grid,  .event-calendar-grid, 
+    .participant-quick-nav,  .finisher-wall-grid,  .public-community-insights
+  ){
     min-width: 0 !important;
     max-width: 100% !important;
     margin-left: auto !important;
@@ -1074,9 +1014,9 @@ picture img,
   }
 
   #glavni-sadrzaj :is(
-    .section-heading, .steps-heading, .activities-heading, .faq-heading,
-    .awards-heading, .leaderboard-heading, .contact-copy
-  ) {
+    .section-heading,  .steps-heading,  .activities-heading,  .faq-heading, 
+    .awards-heading,  .leaderboard-heading,  .contact-copy
+  ){
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
@@ -1113,12 +1053,12 @@ picture img,
 
   /* Cards fill their grid cell instead of shrinking around auto side-margins. */
   #glavni-sadrzaj :is(
-    .step-card, .activity-tile-premium, .date-row, .rules-group,
-    .faq-topic, .faq-item, .award-card, .public-community-card,
-    .finisher-wall-card, .registration-card, .participant-panel,
-    .activity-submit-form, .contact-form-card, .medal-action-card,
+    .step-card,  .activity-tile-premium,  .rules-group, 
+    .faq-topic,  .faq-item,  .award-card,  .public-community-card, 
+    .finisher-wall-card,  .registration-card,  .participant-panel, 
+    .activity-submit-form,  .contact-form-card,  .medal-action-card, 
     .community-challenge-card
-  ) {
+  ){
     width: 100% !important;
     min-width: 0 !important;
     max-width: 100% !important;
@@ -1139,11 +1079,11 @@ picture img,
   }
 
   #glavni-sadrzaj > section:not(.hero) > :is(
-    .section-heading, .dates-intro, .date-timeline, .activity-grid-premium,
-    .activity-proof-panel, .steps-grid-six, .rules-groups, .faq-list,
-    .awards-grid, .event-results-grid, .participant-shortcuts,
-    .participant-quick-nav, .event-calendar-grid, .community-challenge-grid
-  ) {
+    .section-heading,  .activity-grid-premium, 
+    .activity-proof-panel,  .steps-grid-six,  .rules-groups,  .faq-list, 
+    .awards-grid,  .event-results-grid,  .participant-shortcuts, 
+    .participant-quick-nav,  .event-calendar-grid,  .community-challenge-grid
+  ){
     min-width: 0 !important;
     max-width: 100% !important;
     margin-left: auto !important;
@@ -1278,13 +1218,13 @@ picture img,
 @media screen and (max-width: 1024px) {
   #glavni-sadrzaj > section#ucesce .section-heading,
   #glavni-sadrzaj > section#pravila .section-heading,
-  #glavni-sadrzaj > section#ucesce .section-heading :is(h1,h2,h3,h4,p,.section-kicker),
-  #glavni-sadrzaj > section#pravila .section-heading :is(h1,h2,h3,h4,p,.section-kicker),
-  #glavni-sadrzaj > section#ucesce .steps-grid-six .step-card :is(h3,p),
+  #glavni-sadrzaj > section#ucesce .section-heading :is(h1, h2, h3, h4, p, .section-kicker),
+  #glavni-sadrzaj > section#pravila .section-heading :is(h1, h2, h3, h4, p, .section-kicker),
+  #glavni-sadrzaj > section#ucesce .steps-grid-six .step-card :is(h3, p),
   #glavni-sadrzaj > section#ucesce .race-workflow-quicklinks a,
-  #glavni-sadrzaj > section#pravila .rules-group-heading :is(h3,p),
-  #glavni-sadrzaj > section#pravila .rule-card :is(h3,p),
-  #glavni-sadrzaj > section#pravila .fair-play p {
+  #glavni-sadrzaj > section#pravila .rules-group-heading :is(h3, p),
+  #glavni-sadrzaj > section#pravila .rule-card :is(h3, p),
+  #glavni-sadrzaj > section#pravila .fair-play p{
     text-align: left !important;
   }
 
@@ -1519,8 +1459,8 @@ picture img,
     text-align: left !important;
   }
 
-  html body #glavni-sadrzaj .activity-review-guide .activity-review-steps > article > div :is(strong, p),
-  html body #glavni-sadrzaj .activity-submit-card .activity-proof-guide .activity-proof-points > article > div :is(strong, p) {
+  html body #glavni-sadrzaj .activity-review-guide .activity-review-steps > article > div :is(strong,  p),
+  html body #glavni-sadrzaj .activity-submit-card .activity-proof-guide .activity-proof-points > article > div :is(strong,  p){
     display: block !important;
     width: 100% !important;
     margin-left: 0 !important;
@@ -1568,14 +1508,14 @@ picture img,
 @media only screen and (max-width: 1024px) {
   html body #glavni-sadrzaj section#volonteri .volunteer-contribution-title,
   html body #glavni-sadrzaj section#volonteri .volunteer-contributions > li,
-  html body #glavni-sadrzaj section#volonteri .volunteer-contributions > li :is(strong, span),
+  html body #glavni-sadrzaj section#volonteri .volunteer-contributions > li :is(strong,  span),
   html body #glavni-sadrzaj section#volonteri .volunteer-process,
   html body #glavni-sadrzaj section#volonteri .volunteer-process-kicker,
   html body #glavni-sadrzaj section#volonteri .volunteer-process-list,
   html body #glavni-sadrzaj section#volonteri .volunteer-process-list > li,
   html body #glavni-sadrzaj section#volonteri .volunteer-process-list > li > div,
-  html body #glavni-sadrzaj section#volonteri .volunteer-process-list > li :is(strong, small),
-  html body #glavni-sadrzaj section#volonteri .volunteer-process > p {
+  html body #glavni-sadrzaj section#volonteri .volunteer-process-list > li :is(strong,  small),
+  html body #glavni-sadrzaj section#volonteri .volunteer-process > p{
     text-align: left !important;
   }
 
@@ -1587,8 +1527,8 @@ picture img,
     justify-content: flex-start !important;
   }
 
-  html body #glavni-sadrzaj section#volonteri .volunteer-contributions > li > :is(strong, span),
-  html body #glavni-sadrzaj section#volonteri .volunteer-process-list > li > div {
+  html body #glavni-sadrzaj section#volonteri .volunteer-contributions > li > :is(strong,  span),
+  html body #glavni-sadrzaj section#volonteri .volunteer-process-list > li > div{
     flex: 1 1 auto !important;
     min-width: 0 !important;
     width: auto !important;
@@ -1645,30 +1585,30 @@ html body #glavni-sadrzaj section#rezultati > .wrap > #poredak {
   }
 
   #glavni-sadrzaj > section.section :is(
-    .section-heading,
-    .steps-heading,
-    .activity-heading-premium,
-    .faq-heading,
-    .awards-heading,
-    .contact-copy,
-    .activity-feed-heading,
-    .leaderboard-heading,
+    .section-heading, 
+    .steps-heading, 
+    .activity-heading-premium, 
+    .faq-heading, 
+    .awards-heading, 
+    .contact-copy, 
+    .activity-feed-heading, 
+    .leaderboard-heading, 
     .registration-card-heading
-  ) {
+  ){
     min-width: 0 !important;
     max-width: 100% !important;
   }
 
   #glavni-sadrzaj > section.section :is(
-    .section-heading,
-    .steps-heading,
-    .activity-heading-premium,
-    .faq-heading,
-    .awards-heading,
-    .contact-copy,
-    .activity-feed-heading,
+    .section-heading, 
+    .steps-heading, 
+    .activity-heading-premium, 
+    .faq-heading, 
+    .awards-heading, 
+    .contact-copy, 
+    .activity-feed-heading, 
     .leaderboard-heading
-  ) :is(h2, h3) {
+  ) :is(h2,  h3){
     max-width: 22ch !important;
     margin-inline: auto !important;
     font-size: clamp(23px, 6.4vw, 31px) !important;
@@ -1679,29 +1619,29 @@ html body #glavni-sadrzaj section#rezultati > .wrap > #poredak {
   }
 
   #glavni-sadrzaj > section.section :is(
-    .section-heading,
-    .steps-heading,
-    .activity-heading-premium,
-    .faq-heading,
-    .awards-heading,
-    .contact-copy,
-    .activity-feed-heading,
+    .section-heading, 
+    .steps-heading, 
+    .activity-heading-premium, 
+    .faq-heading, 
+    .awards-heading, 
+    .contact-copy, 
+    .activity-feed-heading, 
     .leaderboard-heading
-  ) p {
+  ) p{
     max-width: 62ch !important;
     line-height: 1.68 !important;
     text-wrap: pretty !important;
   }
 
   #glavni-sadrzaj > section.section :is(
-    .step-card,
-    .activity-tile-premium,
-    .faq-topic,
-    .finisher-award-card,
-    .public-community-card,
-    .participant-action,
+    .step-card, 
+    .activity-tile-premium, 
+    .faq-topic, 
+    .finisher-award-card, 
+    .public-community-card, 
+    .participant-action, 
     .public-participant-card
-  ) {
+  ){
     box-sizing: border-box !important;
     min-width: 0 !important;
     max-width: 100% !important;
@@ -1775,15 +1715,15 @@ html body #glavni-sadrzaj section#rezultati > .wrap > #poredak {
 
 @media (max-width: 390px) {
   #glavni-sadrzaj > section.section :is(
-    .section-heading,
-    .steps-heading,
-    .activity-heading-premium,
-    .faq-heading,
-    .awards-heading,
-    .contact-copy,
-    .activity-feed-heading,
+    .section-heading, 
+    .steps-heading, 
+    .activity-heading-premium, 
+    .faq-heading, 
+    .awards-heading, 
+    .contact-copy, 
+    .activity-feed-heading, 
     .leaderboard-heading
-  ) :is(h2, h3) {
+  ) :is(h2,  h3){
     font-size: clamp(22px, 6.2vw, 27px) !important;
   }
 
@@ -1813,7 +1753,6 @@ html body #glavni-sadrzaj section#rezultati > .wrap > #poredak {
 #glavni-sadrzaj section#zona-za-ucesnike .participant-zone-heading h2,
 #glavni-sadrzaj section#prijavi-problem .issue-report-copy h2,
 #glavni-sadrzaj section#kontakt .contact-copy h2,
-#glavni-sadrzaj section#rokovi .section-heading h2,
 #glavni-sadrzaj section#privatnost .section-heading h2{
     max-width: 22ch !important;
     margin-inline: auto !important;
@@ -1840,7 +1779,6 @@ html body #glavni-sadrzaj section#rezultati > .wrap > #poredak {
 #glavni-sadrzaj section#zona-za-ucesnike .participant-zone-heading h2,
 #glavni-sadrzaj section#prijavi-problem .issue-report-copy h2,
 #glavni-sadrzaj section#kontakt .contact-copy h2,
-#glavni-sadrzaj section#rokovi .section-heading h2,
 #glavni-sadrzaj section#privatnost .section-heading h2{
     font-size: clamp(22px, 6.2vw, 27px) !important;
   }
@@ -1923,20 +1861,15 @@ html body #glavni-sadrzaj #volonteri .community-volunteer-copy > p {
   max-width: none !important;
   margin-inline: auto !important;
 }
-html body #glavni-sadrzaj #rokovi .date-explainer,
-html body #glavni-sadrzaj #rokovi .date-explainer strong {
-  font-weight: 850 !important;
-}
-html body #glavni-sadrzaj #rokovi .date-explainer {
-  text-align: center !important;
-}
+
+
 html body #glavni-sadrzaj #zid-finishera .finisher-award-copy > p {
   font-size: clamp(14px, 1.05vw, 16px) !important;
   line-height: 1.7 !important;
 }
 html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading,
 html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > div:first-child,
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading :is(.section-kicker, h3, p) {
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading :is(.section-kicker,  h3,  p){
   text-align: center !important;
   justify-items: center !important;
   justify-content: center !important;
@@ -2119,9 +2052,9 @@ html {
 
 /* Public leaderboard: black typography and a distinct warm button palette. */
 html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading,
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading :is(.section-kicker, h3, p),
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading :is(.section-kicker,  h3,  p),
 html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-label,
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table :is(th, td) {
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table :is(th,  td){
   color: #111 !important;
   -webkit-text-fill-color: #111 !important;
 }
@@ -2144,8 +2077,8 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option:hover {
 /* "Od prijave do priznanja": make supporting copy black, preserve the title. */
 html body #glavni-sadrzaj #ucesce .steps-grid .step-copy h3,
 html body #glavni-sadrzaj #ucesce .steps-grid .step-copy p,
-html body #glavni-sadrzaj #ucesce .race-workflow-quicklinks :is(strong, small),
-html body #glavni-sadrzaj #ucesce .race-workflow-quicklinks a {
+html body #glavni-sadrzaj #ucesce .race-workflow-quicklinks :is(strong,  small),
+html body #glavni-sadrzaj #ucesce .race-workflow-quicklinks a{
   color: #111 !important;
   -webkit-text-fill-color: #111 !important;
 }
@@ -2167,30 +2100,10 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option[data-lead
 }
 
 /* Distinct colors for each numbered milestone on the left side of the timeline. */
-html body #glavni-sadrzaj #rokovi .date-registration .date-marker {
-  background: #dcecf5 !important;
-  border-color: #9fc5da !important;
-  color: #24536d !important;
-  -webkit-text-fill-color: #24536d !important;
-}
-html body #glavni-sadrzaj #rokovi .date-main-path .date-marker {
-  background: #f4e2c2 !important;
-  border-color: #d7b16d !important;
-  color: #79511f !important;
-  -webkit-text-fill-color: #79511f !important;
-}
-html body #glavni-sadrzaj #rokovi .date-extended-path .date-marker {
-  background: #eadff2 !important;
-  border-color: #b99acb !important;
-  color: #67447e !important;
-  -webkit-text-fill-color: #67447e !important;
-}
-html body #glavni-sadrzaj #rokovi .date-finish-path .date-marker {
-  background: #dceee3 !important;
-  border-color: #9fc9ae !important;
-  color: #285d3b !important;
-  -webkit-text-fill-color: #285d3b !important;
-}
+
+
+
+
 
 
 /* Color accents for contact, volunteer form and activity-proof headings. */
@@ -2553,79 +2466,22 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
 
 
 /* First registration milestone: centre the explanatory paragraph and use black date text. */
-html body #glavni-sadrzaj #rokovi .date-row.date-registration > div {
-  text-align: center !important;
-}
-html body #glavni-sadrzaj #rokovi .date-row.date-registration p {
-  width: 100% !important;
-  max-width: 52ch !important;
-  margin: 10px auto 0 !important;
-  text-align: center !important;
-}
-html body #glavni-sadrzaj #rokovi .date-row.date-registration h3 {
-  color: #000000 !important;
-  -webkit-text-fill-color: #000000 !important;
-}
+
+
+
 
 
 /* Align the first timeline card's text column exactly like the other date cards. */
-html body #glavni-sadrzaj #rokovi .date-row.date-registration {
-  align-items: center !important;
-}
-html body #glavni-sadrzaj #rokovi .date-row.date-registration > div:last-child {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin-inline: auto !important;
-  text-align: center !important;
-}
-html body #glavni-sadrzaj #rokovi .date-row.date-registration p {
-  width: 100% !important;
-  max-width: 48ch !important;
-  margin: 10px auto 0 !important;
-  text-align: center !important;
-}
+
+
+
 
 
 /* Mobile correction: lock the first registration card content to the same centred column as every other timeline card. */
 @media (max-width: 760px) {
-  html body #glavni-sadrzaj #rokovi .date-row.date-registration {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    text-align: center !important;
-  }
-  html body #glavni-sadrzaj #rokovi .date-row.date-registration > div:last-child {
-    display: flex !important;
-    flex: 0 0 100% !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    align-self: stretch !important;
-    width: 100% !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    margin: 0 auto !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-    text-align: center !important;
-  }
-  html body #glavni-sadrzaj #rokovi .date-row.date-registration .date-type,
-  html body #glavni-sadrzaj #rokovi .date-row.date-registration h3,
-  html body #glavni-sadrzaj #rokovi .date-row.date-registration p {
-    display: block !important;
-    align-self: center !important;
-    width: 100% !important;
-    max-width: 48ch !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    text-align: center !important;
-    box-sizing: border-box !important;
-  }
+  
+  
+  
 }
 
 
@@ -2640,23 +2496,8 @@ html body #glavni-sadrzaj #rokovi .date-row.date-registration p {
 #pitanja .faq-topic[aria-labelledby="faq-topic-finish"] .faq-topic-kicker { color:#75539a !important; background:rgba(117,83,154,.10) !important; border-color:rgba(117,83,154,.22) !important; }
 
 /* Registration window card: centre its label, date and explanatory copy on every screen. */
-html body #glavni-sadrzaj #rokovi .date-row.date-registration > div:last-child {
-  display:flex !important;
-  flex-direction:column !important;
-  align-items:center !important;
-  justify-content:center !important;
-  min-width:0 !important;
-  text-align:center !important;
-}
-html body #glavni-sadrzaj #rokovi .date-row.date-registration .date-type,
-html body #glavni-sadrzaj #rokovi .date-row.date-registration h3,
-html body #glavni-sadrzaj #rokovi .date-row.date-registration p {
-  width:100% !important;
-  max-width:48ch !important;
-  margin-left:auto !important;
-  margin-right:auto !important;
-  text-align:center !important;
-}
+
+
 
 
 /* Desktop refinements requested: Tuzla video heading, deadline cards, FAQ and awards. */
@@ -2674,45 +2515,11 @@ html body #glavni-sadrzaj #tuzla-video .tuzla-video-heading p {
   }
 
   /* Centre the full content area while keeping each numbered marker in the corner. */
-  html body #glavni-sadrzaj #rokovi .date-row.date-main-path,
-  html body #glavni-sadrzaj #rokovi .date-row.date-extended-path,
-  html body #glavni-sadrzaj #rokovi .date-row.date-finish-path {
-    grid-template-columns:minmax(0,1fr) !important;
-  }
-  html body #glavni-sadrzaj #rokovi .date-row.date-main-path > .date-marker,
-  html body #glavni-sadrzaj #rokovi .date-row.date-extended-path > .date-marker,
-  html body #glavni-sadrzaj #rokovi .date-row.date-finish-path > .date-marker {
-    position:absolute !important;
-    top:17px !important;
-    left:18px !important;
-    grid-column:1 !important;
-    grid-row:1 !important;
-  }
-  html body #glavni-sadrzaj #rokovi .date-row.date-main-path > div:not(.date-marker),
-  html body #glavni-sadrzaj #rokovi .date-row.date-extended-path > div:not(.date-marker),
-  html body #glavni-sadrzaj #rokovi .date-row.date-finish-path > div:not(.date-marker) {
-    grid-column:1 !important;
-    width:100% !important;
-    text-align:center !important;
-  }
-  html body #glavni-sadrzaj #rokovi .date-row.date-main-path .date-path-chip,
-  html body #glavni-sadrzaj #rokovi .date-row.date-extended-path .date-path-chip {
-    margin-left:auto !important;
-    margin-right:auto !important;
-  }
-  html body #glavni-sadrzaj #rokovi .date-row.date-main-path .date-type,
-  html body #glavni-sadrzaj #rokovi .date-row.date-extended-path .date-type,
-  html body #glavni-sadrzaj #rokovi .date-row.date-finish-path .date-type,
-  html body #glavni-sadrzaj #rokovi .date-row.date-main-path h3,
-  html body #glavni-sadrzaj #rokovi .date-row.date-extended-path h3,
-  html body #glavni-sadrzaj #rokovi .date-row.date-finish-path h3,
-  html body #glavni-sadrzaj #rokovi .date-row.date-main-path p,
-  html body #glavni-sadrzaj #rokovi .date-row.date-extended-path p,
-  html body #glavni-sadrzaj #rokovi .date-row.date-finish-path p {
-    text-align:center !important;
-    margin-left:auto !important;
-    margin-right:auto !important;
-  }
+  
+  
+  
+  
+  
 }
 
 /* The decorative snowflake above the FAQ heading is removed on every viewport. */
@@ -2789,14 +2596,7 @@ html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth
 
 
 @media (min-width:761px) {
-  html body #glavni-sadrzaj #rokovi .date-row.date-main-path .date-path-chip,
-  html body #glavni-sadrzaj #rokovi .date-row.date-extended-path .date-path-chip {
-    display:flex !important;
-    width:max-content !important;
-    max-width:100% !important;
-    margin-left:auto !important;
-    margin-right:auto !important;
-  }
+  
 }
 
 

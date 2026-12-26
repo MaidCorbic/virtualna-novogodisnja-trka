@@ -1,5 +1,4 @@
-/* Support request + key dates. This file replaces the previous scattered styles
-   for #prijavi-problem and #rokovi. Shared visual language, responsive structure. */
+/* Support request section styles. Key dates are owned by dates-mural-redesign.css. */
 
 /* --------------------------------------------------------------------------
    ISSUE REPORT — matching desktop and mobile card system
@@ -264,7 +263,7 @@
   opacity: 1 !important;
   text-align: left !important;
 }
-#prijavi-problem #issue-report-form .contact-field :is(input, select, textarea):focus {
+#prijavi-problem #issue-report-form .contact-field :is(input,  select,  textarea):focus{
   border-color: #5b9bbd !important;
   box-shadow: 0 0 0 3px rgba(68, 143, 181, .14) !important;
 }
@@ -453,463 +452,72 @@ html[data-palette="dark"] #prijavi-problem #issue-report-status.is-success {
    KEY DATES — fixed two-column layout with markers in normal flow.
    Every number uses the same grid cell; no alternating absolute offsets.
    -------------------------------------------------------------------------- */
-#rokovi.dates-section {
-  display: grid !important;
-  grid-template-columns: minmax(290px, .78fr) minmax(0, 1.22fr) !important;
-  align-items: start !important;
-  gap: clamp(24px, 3.6vw, 48px) !important;
-  width: min(1180px, calc(100% - 44px)) !important;
-  max-width: 1180px !important;
-  min-width: 0 !important;
-  margin: clamp(44px, 6vw, 78px) auto !important;
-  padding: clamp(26px, 3.5vw, 42px) !important;
-  border: 1px solid rgba(145, 172, 194, .38) !important;
-  border-radius: 25px !important;
-  background:
-    radial-gradient(ellipse at 0% 0%, rgba(91, 155, 195, .12), transparent 42%),
-    linear-gradient(145deg, #f8fbfe 0%, #fff 62%, #f7f3e9 100%) !important;
-  box-shadow: 0 18px 46px rgba(14, 43, 67, .075), inset 0 1px rgba(255,255,255,.94) !important;
-  box-sizing: border-box !important;
-  overflow: visible;
-  scroll-margin-top: 96px;
-}
-#rokovi .dates-intro {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  width: 100% !important;
-  max-width: none !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  padding: clamp(17px, 2vw, 23px) !important;
-  border: 1px solid rgba(167, 190, 207, .4) !important;
-  border-radius: 17px !important;
-  background: rgba(255,255,255,.72) !important;
-  box-shadow: 0 8px 22px rgba(20, 49, 72, .045) !important;
-  text-align: left !important;
-  box-sizing: border-box !important;
-}
-#rokovi .dates-intro > .section-kicker {
-  display: inline-flex !important;
-  align-items: center !important;
-  width: fit-content !important;
-  max-width: 100% !important;
-  margin: 0 0 13px !important;
-  padding: 7px 10px !important;
-  border: 1px solid rgba(179,143,78,.34) !important;
-  border-radius: 8px !important;
-  background: rgba(205,171,105,.13) !important;
-  color: #98743a !important;
-  font-size: 9px !important;
-  font-weight: 900 !important;
-  letter-spacing: .14em !important;
-  line-height: 1.4 !important;
-}
-#rokovi .dates-intro > h2 {
-  width: 100% !important;
-  max-width: 16ch !important;
-  margin: 0 0 12px !important;
-  color: #193b57 !important;
-  font-size: clamp(27px, 3vw, 37px) !important;
-  font-weight: 900 !important;
-  letter-spacing: -.045em !important;
-  line-height: 1.08 !important;
-  text-align: left !important;
-  text-wrap: balance;
-}
-#rokovi .dates-intro > h2 em {
-  color: #4f86a8 !important;
-  font-style: normal !important;
-}
-#rokovi .dates-intro > p {
-  width: 100% !important;
-  max-width: 45ch !important;
-  margin: 0 !important;
-  color: #5e7386 !important;
-  font-size: 13px !important;
-  font-weight: 500;
-  line-height: 1.78 !important;
-  text-align: left !important;
-  text-wrap: pretty;
-}
-#rokovi .dates-intro > p strong { font-weight: 650 !important; }
-#rokovi .dates-stats.dates-stats-stack {
-  display: grid !important;
-  grid-template-columns: minmax(0,1fr) !important;
-  gap: 8px !important;
-  width: 100% !important;
-  max-width: none !important;
-  margin: 20px 0 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-}
-#rokovi .dates-stats-stack .dates-minimum {
-  display: grid !important;
-  grid-template-columns: 65px minmax(0,1fr) !important;
-  align-items: center !important;
-  justify-content: start !important;
-  gap: 2px 12px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  min-height: 62px !important;
-  margin: 0 !important;
-  padding: 9px 11px !important;
-  border: 1px solid rgba(166,190,207,.4) !important;
-  border-radius: 12px !important;
-  background: #f6f9fb !important;
-  box-shadow: none !important;
-  text-align: left !important;
-  box-sizing: border-box !important;
-}
-#rokovi .dates-minimum > strong {
-  display: flex !important;
-  grid-column: 1 !important;
-  grid-row: 1 / span 2 !important;
-  align-items: baseline !important;
-  justify-content: flex-start !important;
-  gap: 3px !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  color: #326f94 !important;
-  font-family: "Sora", "Inter", sans-serif !important;
-  font-size: 26px !important;
-  font-weight: 900 !important;
-  letter-spacing: -.045em !important;
-  line-height: 1 !important;
-  font-variant-numeric: tabular-nums !important;
-}
-#rokovi .dates-minimum > strong small {
-  color: #6c91a8 !important;
-  font-size: .48em !important;
-  font-weight: 850 !important;
-}
-#rokovi .dates-minimum > strong.dates-infinity { display: block !important; font-size: 32px !important; }
-#rokovi .dates-minimum > span {
-  display: block !important;
-  grid-column: 2 !important;
-  grid-row: 1 / span 2 !important;
-  align-self: center !important;
-  min-width: 0 !important;
-  color: #5c7182 !important;
-  font-size: 10px !important;
-  font-weight: 800 !important;
-  letter-spacing: .055em !important;
-  line-height: 1.45 !important;
-  text-align: left !important;
-  text-transform: uppercase;
-}
-#rokovi .date-timeline {
-  position: relative !important;
-  display: grid !important;
-  grid-template-columns: minmax(0,1fr) !important;
-  align-content: start !important;
-  gap: 13px !important;
-  width: 100% !important;
-  max-width: none !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  box-sizing: border-box !important;
-}
-#rokovi .date-row,
-#rokovi .date-row.featured,
-#rokovi .date-row.date-main-path,
-#rokovi .date-row.date-extended-path,
-#rokovi .date-row.date-finish-path {
-  position: relative !important;
-  display: grid !important;
-  grid-template-columns: 44px minmax(0,1fr) !important;
-  align-items: start !important;
-  gap: 0 13px !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 17px 18px !important;
-  border: 1px solid rgba(166,190,207,.48) !important;
-  border-radius: 15px !important;
-  background: linear-gradient(145deg, #fff, #f7fafc) !important;
-  box-shadow: 0 7px 19px rgba(20,49,72,.045), inset 0 1px rgba(255,255,255,.95) !important;
-  box-sizing: border-box !important;
-  overflow: visible !important;
-}
-#rokovi .date-row > .date-marker,
-#rokovi .date-row.featured > .date-marker,
-#rokovi .date-row.date-main-path > .date-marker,
-#rokovi .date-row.date-extended-path > .date-marker,
-#rokovi .date-row.date-finish-path > .date-marker {
-  position: static !important;
-  inset: auto !important;
-  transform: none !important;
-  display: grid !important;
-  grid-column: 1 !important;
-  grid-row: 1 / span 20 !important;
-  place-items: center !important;
-  align-self: start !important;
-  width: 38px !important;
-  min-width: 38px !important;
-  height: 38px !important;
-  min-height: 38px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 2px solid #fff !important;
-  border-radius: 50% !important;
-  outline: 1px solid rgba(177,143,79,.46) !important;
-  background: linear-gradient(145deg,#f7edd7,#e6d0a5) !important;
-  color: #765a2e !important;
-  box-shadow: 0 4px 12px rgba(53,64,72,.12) !important;
-  font-family: "Sora", "Inter", sans-serif !important;
-  font-size: 10px !important;
-  font-weight: 900 !important;
-  line-height: 1 !important;
-  text-align: center !important;
-  box-sizing: border-box !important;
-  z-index: 1;
-}
-#rokovi .date-row > div:not(.date-marker) {
-  display: block !important;
-  grid-column: 2 !important;
-  grid-row: 1 !important;
-  width: 100% !important;
-  max-width: none !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  text-align: left !important;
-  box-sizing: border-box !important;
-}
-#rokovi .date-row .date-path-chip {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  max-width: 100% !important;
-  margin: 0 0 7px !important;
-  padding: 5px 8px !important;
-  border: 1px solid rgba(190,151,79,.32) !important;
-  border-radius: 999px !important;
-  background: #f7eedb !important;
-  color: #8e682e !important;
-  font-size: 8px !important;
-  font-weight: 900 !important;
-  letter-spacing: .085em !important;
-  line-height: 1.35 !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-#rokovi .date-row .date-type {
-  display: block !important;
-  width: 100% !important;
-  margin: 0 0 6px !important;
-  color: #8e6b36 !important;
-  font-size: 8.5px !important;
-  font-weight: 900 !important;
-  letter-spacing: .105em !important;
-  line-height: 1.5 !important;
-  text-align: left !important;
-  overflow-wrap: anywhere;
-}
-#rokovi .date-row h3 {
-  display: block !important;
-  width: 100% !important;
-  max-width: none !important;
-  margin: 2px 0 8px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  color: #193b57 !important;
-  font-family: "Sora", "Inter", sans-serif !important;
-  font-size: clamp(16px, 1.45vw, 21px) !important;
-  font-weight: 850 !important;
-  letter-spacing: -.025em !important;
-  line-height: 1.4 !important;
-  text-align: left !important;
-  text-wrap: pretty;
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: break-word !important;
-  word-break: normal !important;
-}
-#rokovi .date-row p {
-  width: 100% !important;
-  max-width: 68ch !important;
-  margin: 0 !important;
-  color: #617689 !important;
-  font-size: 12px !important;
-  font-weight: 450;
-  line-height: 1.72 !important;
-  text-align: left !important;
-  overflow-wrap: anywhere;
-  word-break: normal !important;
-  text-wrap: pretty;
-}
-#rokovi .date-row p strong {
-  color: #294d69 !important;
-  font-weight: 850 !important;
-}
-#rokovi .date-row.date-main-path {
-  border-color: rgba(191,153,86,.5) !important;
-  background: linear-gradient(145deg,#fffdf8,#f8f2e6) !important;
-}
-#rokovi .date-row.date-main-path > .date-marker {
-  outline-color: rgba(177,143,79,.6) !important;
-  background: linear-gradient(145deg,#d8b66f,#a47b3d) !important;
-  color: #fff !important;
-}
-#rokovi .date-row.date-extended-path {
-  border-color: rgba(91,151,190,.45) !important;
-  background: linear-gradient(145deg,#fafdff,#edf5fa) !important;
-}
-#rokovi .date-row.date-extended-path > .date-marker {
-  outline-color: rgba(87,143,179,.52) !important;
-  background: linear-gradient(145deg,#73b5d9,#397da3) !important;
-  color: #fff !important;
-}
-#rokovi .date-row.date-finish-path {
-  border-color: rgba(104,159,128,.4) !important;
-  background: linear-gradient(145deg,#fbfefc,#eef7f1) !important;
-}
-#rokovi .date-row.date-finish-path > .date-marker {
-  outline-color: rgba(91,149,116,.55) !important;
-  background: linear-gradient(145deg,#70ad88,#417d5a) !important;
-  color: #fff !important;
-}
-#rokovi .date-registration > .date-marker {
-  outline-color: rgba(87,143,179,.5) !important;
-  background: linear-gradient(145deg,#68a8ca,#397d9e) !important;
-  color: #fff !important;
-}
-#rokovi .date-explainer {
-  display: block !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  padding: 15px 17px !important;
-  border: 1px solid rgba(184,145,79,.34) !important;
-  border-left: 4px solid #c29a52 !important;
-  border-radius: 12px !important;
-  background: linear-gradient(120deg,#fbf6ea,#f5f8fa) !important;
-  color: #516679 !important;
-  font-size: 11px !important;
-  line-height: 1.7 !important;
-  box-sizing: border-box !important;
-}
-#rokovi .date-explainer strong { color: #805e2f !important; font-weight: 850 !important; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Dark mode */
-html[data-theme="dark"] #rokovi.dates-section,
-html[data-palette="dark"] #rokovi.dates-section {
-  border-color: rgba(112,158,190,.28) !important;
-  background:
-    radial-gradient(ellipse at 0% 0%, rgba(83,153,194,.12), transparent 42%),
-    linear-gradient(145deg,#142b40,#10253a 66%,#1b2c3a) !important;
-  box-shadow: 0 18px 46px rgba(0,0,0,.18) !important;
-}
-html[data-theme="dark"] #rokovi .dates-intro,
-html[data-palette="dark"] #rokovi .dates-intro {
-  border-color: rgba(128,164,194,.23) !important;
-  background: rgba(18,43,64,.78) !important;
-}
-html[data-theme="dark"] #rokovi .dates-intro > .section-kicker,
-html[data-palette="dark"] #rokovi .dates-intro > .section-kicker {
-  border-color: rgba(207,177,119,.26) !important;
-  background: rgba(207,177,119,.1) !important;
-  color: #e6c98d !important;
-}
-html[data-theme="dark"] #rokovi .dates-intro > h2,
-html[data-palette="dark"] #rokovi .dates-intro > h2 { color: #edf6fd !important; }
-html[data-theme="dark"] #rokovi .dates-intro > h2 em,
-html[data-palette="dark"] #rokovi .dates-intro > h2 em { color: #e5c27f !important; }
-html[data-theme="dark"] #rokovi .dates-intro > p,
-html[data-palette="dark"] #rokovi .dates-intro > p { color: #c1d3e1 !important; }
-html[data-theme="dark"] #rokovi .dates-stats-stack .dates-minimum,
-html[data-palette="dark"] #rokovi .dates-stats-stack .dates-minimum {
-  border-color: rgba(122,163,191,.24) !important;
-  background: linear-gradient(145deg,#1d3b54,#172f45) !important;
-}
-html[data-theme="dark"] #rokovi .dates-minimum > strong,
-html[data-palette="dark"] #rokovi .dates-minimum > strong { color: #a7d8f0 !important; }
-html[data-theme="dark"] #rokovi .dates-minimum > strong small,
-html[data-palette="dark"] #rokovi .dates-minimum > strong small { color: #c3ddeb !important; }
-html[data-theme="dark"] #rokovi .dates-minimum > span,
-html[data-palette="dark"] #rokovi .dates-minimum > span { color: #bfd0dd !important; }
-html[data-theme="dark"] #rokovi .date-row,
-html[data-palette="dark"] #rokovi .date-row {
-  border-color: rgba(119,165,195,.28) !important;
-  background: linear-gradient(145deg,#1a354d,#142b40) !important;
-}
-html[data-theme="dark"] #rokovi .date-row > .date-marker,
-html[data-palette="dark"] #rokovi .date-row > .date-marker { border-color: #17354b !important; }
-html[data-theme="dark"] #rokovi .date-row .date-type,
-html[data-palette="dark"] #rokovi .date-row .date-type { color: #b7d1e2 !important; }
-html[data-theme="dark"] #rokovi .date-row h3,
-html[data-palette="dark"] #rokovi .date-row h3 { color: #edf5fa !important; }
-html[data-theme="dark"] #rokovi .date-row p,
-html[data-palette="dark"] #rokovi .date-row p { color: #c1d3e0 !important; }
-html[data-theme="dark"] #rokovi .date-row p strong,
-html[data-palette="dark"] #rokovi .date-row p strong { color: #e8d29e !important; }
-html[data-theme="dark"] #rokovi .date-row.date-main-path,
-html[data-palette="dark"] #rokovi .date-row.date-main-path {
-  border-color: rgba(204,169,105,.38) !important;
-  background: linear-gradient(145deg,#3b3429,#2a2d31) !important;
-}
-html[data-theme="dark"] #rokovi .date-row.date-extended-path,
-html[data-palette="dark"] #rokovi .date-row.date-extended-path {
-  border-color: rgba(104,167,204,.34) !important;
-  background: linear-gradient(145deg,#193b53,#162f46) !important;
-}
-html[data-theme="dark"] #rokovi .date-row.date-finish-path,
-html[data-palette="dark"] #rokovi .date-row.date-finish-path {
-  border-color: rgba(104,167,127,.32) !important;
-  background: linear-gradient(145deg,#193d36,#172f34) !important;
-}
-html[data-theme="dark"] #rokovi .date-explainer,
-html[data-palette="dark"] #rokovi .date-explainer {
-  border-color: rgba(191,153,91,.32) !important;
-  border-left-color: #d1b478 !important;
-  background: linear-gradient(120deg,#3b3427,#2e2c2b) !important;
-  color: #e3d4b8 !important;
-}
-html[data-theme="dark"] #rokovi .date-explainer strong,
-html[data-palette="dark"] #rokovi .date-explainer strong { color: #f0d49a !important; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Responsive rules preserve the same card and marker alignment. */
 @media (max-width: 980px) {
-  #rokovi.dates-section {
-    grid-template-columns: minmax(0,1fr) !important;
-    gap: 19px !important;
-    width: min(880px, calc(100% - 36px)) !important;
-  }
-  #rokovi .dates-intro {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-  }
-  #rokovi .dates-intro > h2 { max-width: 20ch !important; }
-  #rokovi .dates-intro > p { max-width: 72ch !important; }
-  #rokovi .dates-stats.dates-stats-stack {
-    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
-    gap: 9px !important;
-  }
-  #rokovi .dates-stats-stack .dates-minimum {
-    grid-template-columns: 1fr !important;
-    grid-template-rows: auto auto !important;
-    justify-items: center !important;
-    gap: 6px !important;
-    min-height: 82px !important;
-    padding: 12px 8px !important;
-    text-align: center !important;
-  }
-  #rokovi .dates-minimum > strong,
-  #rokovi .dates-minimum > span {
-    grid-column: 1 !important;
-    grid-row: auto !important;
-    justify-content: center !important;
-    text-align: center !important;
-  }
-  #rokovi .dates-minimum > strong { font-size: 27px !important; }
-  #rokovi .dates-minimum > span { font-size: 9px !important; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
 }
 @media (max-width: 760px) {
   #prijavi-problem.issue-report-section {
@@ -964,100 +572,35 @@ html[data-palette="dark"] #rokovi .date-explainer strong { color: #f0d49a !impor
   }
   #prijavi-problem #issue-report-form .contact-field textarea { min-height: 116px !important; }
 
-  #rokovi.dates-section {
-    grid-template-columns: minmax(0,1fr) !important;
-    width: calc(100% - 28px) !important;
-    margin: 34px auto !important;
-    padding: 18px 14px !important;
-    gap: 16px !important;
-    border-radius: 20px !important;
-  }
-  #rokovi .dates-intro { padding: 17px 14px !important; border-radius: 15px !important; }
-  #rokovi .dates-intro > h2 { font-size: clamp(27px, 7.4vw, 34px) !important; }
-  #rokovi .dates-intro > p { font-size: 13px !important; line-height: 1.7 !important; }
-  #rokovi .dates-stats.dates-stats-stack {
-    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
-    gap: 7px !important;
-    margin-top: 16px !important;
-  }
-  #rokovi .dates-stats-stack .dates-minimum {
-    min-height: 78px !important;
-    padding: 10px 6px !important;
-    border-radius: 11px !important;
-  }
-  #rokovi .dates-minimum > strong { font-size: 23px !important; }
-  #rokovi .dates-minimum > span { font-size: 8px !important; line-height: 1.4 !important; }
-  #rokovi .date-timeline { gap: 10px !important; }
-  #rokovi .date-row,
-  #rokovi .date-row.featured,
-  #rokovi .date-row.date-main-path,
-  #rokovi .date-row.date-extended-path,
-  #rokovi .date-row.date-finish-path {
-    grid-template-columns: 36px minmax(0,1fr) !important;
-    gap: 0 10px !important;
-    padding: 15px 12px !important;
-    border-radius: 13px !important;
-  }
-  #rokovi .date-row > .date-marker,
-  #rokovi .date-row.featured > .date-marker,
-  #rokovi .date-row.date-main-path > .date-marker,
-  #rokovi .date-row.date-extended-path > .date-marker,
-  #rokovi .date-row.date-finish-path > .date-marker {
-    position: static !important;
-    width: 34px !important;
-    min-width: 34px !important;
-    height: 34px !important;
-    min-height: 34px !important;
-    margin: 0 !important;
-    font-size: 9px !important;
-  }
-  #rokovi .date-row .date-type { font-size: 8px !important; letter-spacing: .08em !important; }
-  #rokovi .date-row .date-path-chip { font-size: 7.5px !important; }
-  #rokovi .date-row h3 { font-size: clamp(15px, 4.2vw, 18px) !important; line-height: 1.38 !important; }
-  #rokovi .date-row p { font-size: 11px !important; line-height: 1.64 !important; }
-  #rokovi .date-explainer { padding: 13px !important; font-size: 10.5px !important; line-height: 1.65 !important; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 }
 @media (max-width: 420px) {
-  #rokovi.dates-section { width: calc(100% - 22px) !important; padding: 14px 11px !important; }
-  #rokovi .dates-stats.dates-stats-stack { grid-template-columns: minmax(0,1fr) !important; }
-  #rokovi .dates-stats-stack .dates-minimum {
-    display: grid !important;
-    grid-template-columns: 58px minmax(0,1fr) !important;
-    grid-template-rows: 1fr !important;
-    min-height: 56px !important;
-    justify-items: start !important;
-    padding: 9px 11px !important;
-  }
-  #rokovi .dates-minimum > strong,
-  #rokovi .dates-minimum > span {
-    grid-row: 1 !important;
-    text-align: left !important;
-  }
-  #rokovi .dates-minimum > strong { grid-column: 1 !important; justify-content: flex-start !important; font-size: 24px !important; }
-  #rokovi .dates-minimum > span { grid-column: 2 !important; font-size: 9px !important; }
-  #rokovi .date-row,
-  #rokovi .date-row.featured,
-  #rokovi .date-row.date-main-path,
-  #rokovi .date-row.date-extended-path,
-  #rokovi .date-row.date-finish-path {
-    grid-template-columns: 32px minmax(0,1fr) !important;
-    gap: 0 8px !important;
-    padding: 13px 10px !important;
-  }
-  #rokovi .date-row > .date-marker,
-  #rokovi .date-row.featured > .date-marker,
-  #rokovi .date-row.date-main-path > .date-marker,
-  #rokovi .date-row.date-extended-path > .date-marker,
-  #rokovi .date-row.date-finish-path > .date-marker {
-    width: 30px !important;
-    min-width: 30px !important;
-    height: 30px !important;
-    min-height: 30px !important;
-  }
+  
+  
+  
+  
+  
+  
+  
+  
 }
 @media (prefers-reduced-motion: reduce) {
-  #prijavi-problem #issue-report-form > .contact-submit,
-  #rokovi .date-row { transition: none !important; }
+  #prijavi-problem #issue-report-form > .contact-submit{ transition: none !important; }
   #prijavi-problem #issue-report-form > .contact-submit:hover { transform: none !important; }
 }
 
@@ -1208,93 +751,28 @@ html[data-palette="dark"] #rokovi .date-explainer strong { color: #f0d49a !impor
 #prijavi-problem .issue-report-card > .contact-form-top > span { position:absolute !important; right:0 !important; top:0 !important; }
 
 /* Registration opening — high-contrast white date card on desktop and mobile. */
-#rokovi .date-row.date-registration {
-  border-color: rgba(119, 169, 198, .62) !important;
-  background: linear-gradient(135deg, #173f5d 0%, #102f49 100%) !important;
-  box-shadow: 0 10px 24px rgba(15, 43, 65, .16), inset 0 1px rgba(255,255,255,.12) !important;
-}
-#rokovi .date-registration .date-type {
-  color: #ffffff !important;
-  font-weight: 950 !important;
-}
-#rokovi .date-registration h3 {
-  color: #ffffff !important;
-  font-weight: 900 !important;
-}
-#rokovi .date-registration p {
-  color: #eaf3f9 !important;
-  font-weight: 650 !important;
-}
-#rokovi .date-registration p strong {
-  color: #ffffff !important;
-  font-weight: 900 !important;
-}
+
+
+
+
+
 @media (max-width: 760px) {
-  #rokovi .date-row.date-registration {
-    padding: 15px 13px !important;
-    gap: 0 10px !important;
-  }
-  #rokovi .date-registration .date-type,
-  #rokovi .date-registration h3,
-  #rokovi .date-registration p {
-    font-weight: 800 !important;
-  }
+  
+  
 }
 
 
 /* Keep the three key event metrics evenly aligned and centered on every viewport. */
-#rokovi .dates-stats.dates-stats-stack {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  align-items: stretch !important;
-  justify-items: stretch !important;
-  gap: clamp(6px, 1.2vw, 12px) !important;
-}
-#rokovi .dates-stats-stack .dates-minimum {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  min-width: 0 !important;
-  min-height: 96px !important;
-  padding: 12px 8px !important;
-  text-align: center !important;
-}
-#rokovi .dates-stats-stack .dates-minimum > strong,
-#rokovi .dates-stats-stack .dates-minimum > strong.dates-infinity {
-  display: flex !important;
-  align-items: baseline !important;
-  justify-content: center !important;
-  grid-column: auto !important;
-  grid-row: auto !important;
-  width: 100% !important;
-  margin: 0 !important;
-  text-align: center !important;
-}
-#rokovi .dates-stats-stack .dates-minimum > span {
-  display: block !important;
-  grid-column: auto !important;
-  grid-row: auto !important;
-  align-self: center !important;
-  width: 100% !important;
-  margin: 0 !important;
-  text-align: center !important;
-  overflow-wrap: anywhere !important;
-}
+
+
+
+
 @media (max-width: 420px) {
-  #rokovi .dates-stats.dates-stats-stack {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 6px !important;
-  }
-  #rokovi .dates-stats-stack .dates-minimum {
-    min-height: 88px !important;
-    padding: 10px 4px !important;
-    gap: 7px !important;
-  }
-  #rokovi .dates-stats-stack .dates-minimum > strong { font-size: clamp(19px, 6vw, 24px) !important; }
-  #rokovi .dates-stats-stack .dates-minimum > strong.dates-infinity { font-size: clamp(25px, 7vw, 30px) !important; }
-  #rokovi .dates-stats-stack .dates-minimum > span { font-size: 7px !important; line-height: 1.35 !important; letter-spacing: .025em !important; }
+  
+  
+  
+  
+  
 }
 
 

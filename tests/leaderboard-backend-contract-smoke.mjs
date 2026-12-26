@@ -6,8 +6,7 @@ const participantStatus = await readFile(new URL("../participant-status.js", imp
 const achievementCss = await readFile(new URL("../achievement-medals-premium.css", import.meta.url), "utf8");
 const leaderboardJs = await readFile(new URL("../event-extras.js", import.meta.url), "utf8");
 const indexHtml = await readFile(new URL("../index.html", import.meta.url), "utf8");
-const datesCss = await readFile(new URL("../support-dates.css", import.meta.url), "utf8");
-const registrationContrastCss = await readFile(new URL("../registration-opening-contrast.css", import.meta.url), "utf8");
+const datesCss = await readFile(new URL("../dates-mural-redesign.css", import.meta.url), "utf8");
 
 assert.match(migration, /get_public_rankings\([\s\S]*p_period text default 'all'/i,
   "public ranking RPC exposes an optional period without changing existing default behavior");
@@ -44,17 +43,15 @@ assert.match(achievementCss, /\.participant-badge\.is-legendary:after\{content:"
   "legendary medals have a distinct label");
 assert.ok(!indexHtml.includes("\\n  <link rel=\"stylesheet\""),
   "homepage head does not contain a visible literal backslash-n before stylesheet links");
-assert.ok(indexHtml.includes("support-dates.css?v=20261223-03"),
-  "homepage loads the refreshed date-section stylesheet");
-assert.ok(indexHtml.includes("registration-opening-contrast.css?v=20261223-03"),
-  "final registration contrast stylesheet is loaded after the other page styles");
-assert.ok(registrationContrastCss.includes("#rokovi .date-row.date-registration {") &&
-  registrationContrastCss.includes("background: linear-gradient(135deg, #173f5d 0%, #102f49 100%) !important;"),
-  "registration opening card has a high-contrast navy background");
-assert.ok(registrationContrastCss.includes("#rokovi .date-registration .date-type,") &&
-  registrationContrastCss.includes("color: #ffffff !important;\n  font-weight: 900 !important;"),
-  "registration opening label is bold white");
-assert.ok(registrationContrastCss.includes("#rokovi .date-registration p {") &&
-  registrationContrastCss.includes("color: #eaf3f9 !important;\n  font-weight: 700 !important;"),
-  "registration opening description is readable and bold");
+assert.ok(indexHtml.includes("dates-mural-redesign.css?v=20261226-mural-01"),
+  "homepage loads the standalone mural stylesheet for key dates");
+assert.ok(!indexHtml.includes("dates-street-art.css") &&
+  !indexHtml.includes("registration-opening-contrast.css"),
+  "superseded key-date stylesheets are not loaded");
+assert.ok(datesCss.includes('#glavni-sadrzaj #rokovi.dates-section') &&
+  datesCss.includes('"Bangers"') && datesCss.includes('"Sora"'),
+  "key dates use the standalone high-contrast mural design and site font system");
+assert.ok(datesCss.includes("@media (max-width: 760px)") &&
+  datesCss.includes("grid-template-columns: minmax(0, 1fr) !important;"),
+  "key dates collapse to a readable single-column layout on mobile");
 console.log("PASS leaderboard backend migration contract");
