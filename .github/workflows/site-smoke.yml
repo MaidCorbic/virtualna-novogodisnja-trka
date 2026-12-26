@@ -1,10 +1,8 @@
 name: Website pre-launch smoke tests
 
+# Heavy browser suite is manual-only to avoid repeatedly hitting the live
+# Supabase project from headless browsers on every website commit.
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
