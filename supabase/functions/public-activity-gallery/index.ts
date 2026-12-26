@@ -33,12 +33,12 @@ Deno.serve(async (req: Request) => {
       auth: { persistSession: false, autoRefreshToken: false }
     });
     const requestUrl = new URL(req.url);
-    const requestedLimit = Number.parseInt(requestUrl.searchParams.get("limit") || "48", 10);
+    const requestedLimit = Number.parseInt(requestUrl.searchParams.get("limit") || "24", 10);
     const requestedOffset = Number.parseInt(requestUrl.searchParams.get("offset") || "0", 10);
-    const limit = Number.isFinite(requestedLimit) ? Math.max(1, Math.min(100, requestedLimit)) : 48;
+    const limit = Number.isFinite(requestedLimit) ? Math.max(1, Math.min(24, requestedLimit)) : 24;
     const offset = Number.isFinite(requestedOffset) ? Math.max(0, requestedOffset) : 0;
-    const { data, error, count } = await admin.from("activity_submissions")
-      .select("id,activity_type,activity_date,distance_km,photo_object_path,participants!inner(full_name,public_name_consent,privacy_consent,is_minor,registration_status)", { count: "exact" })
+    const { data, error } = await admin.from("activity_submissions")
+      .select("id,activity_type,activity_date,distance_km,photo_object_path,participants!inner(full_name,public_name_consent,privacy_consent,is_minor,registration_status)")
       .eq("review_status", "approved")
       .eq("participants.registration_status", "approved")
       .eq("participants.privacy_consent", true)
@@ -46,13 +46,14 @@ Deno.serve(async (req: Request) => {
       .neq("participants.full_name", "Maid Corbic")
       .not("photo_object_path", "is", null)
       .order("reviewed_at", { ascending: false, nullsFirst: false })
-      .range(offset, offset + limit - 1);
+      .range(offset, offset + limit);
     if (error) {
       console.error("Public gallery query failed:", error.message);
       return json(500, { error: "Gallery unavailable" }, origin);
     }
 
-    const rows = await Promise.all((data || []).map(async (row: any) => {
+    const pageRows = (data || []).slice(0, limit);
+    const rows = await Promise.all(pageRows.map(async (row: any) => {
       const participant = Array.isArray(row.participants) ? row.participants[0] : row.participants;
       if (!participant || !row.photo_object_path) return null;
       const storage = admin.storage.from("activity-proofs");
@@ -72,8 +73,8 @@ Deno.serve(async (req: Request) => {
         thumbnail_url: !thumbnailError && thumbnail?.signedUrl ? thumbnail.signedUrl : signed.signedUrl
       };
     }));
-    const nextOffset = offset + (data || []).length;
-    return json(200, { items: rows.filter(Boolean), total: count || 0, next_offset: nextOffset, has_more: nextOffset < (count || 0) }, origin);
+    const nextOffset = offset + pageRows.length;
+    return json(200, { items: rows.filter(Boolean), total: null, next_offset: nextOffset, has_more: (data || []).length > limit }, origin);
   } catch (error) {
     console.error("Public gallery failed:", error instanceof Error ? error.message : "unknown");
     return json(500, { error: "Gallery unavailable" }, origin);
