@@ -4,13 +4,12 @@ import assert from "node:assert/strict";
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
 const browser = await chromium.launch({ headless: true });
 
-async function openWall(page, beforeOpen = null) {
+async function openWall(page) {
   const response = await page.goto(new URL("index.html", base).toString(), {
     waitUntil: "domcontentloaded",
     timeout: 30000
   });
   assert.ok(response?.ok(), "homepage loads");
-  if (beforeOpen) await beforeOpen();
   await page.locator("#wishes-launcher").click();
   await page.locator("#new-year-wishes-dialog").waitFor({ state: "visible" });
 }
@@ -105,7 +104,6 @@ try {
     const calls = [];
     await page.addInitScript(value => {
       localStorage.setItem("vnt27-whats-new-seen-v1", "1");
-      sessionStorage.setItem("vnt27-participant-session", JSON.stringify(value));
       window.raceParticipantChatSession = value;
     }, participant);
     await page.route("**/rest/v1/rpc/**", async route => {
@@ -127,11 +125,7 @@ try {
       }
     });
     page.on("dialog", dialog => dialog.accept());
-    await openWall(page, () => page.evaluate(value => {
-      sessionStorage.setItem("vnt27-participant-session", JSON.stringify(value));
-      window.raceParticipantChatSession = value;
-      document.dispatchEvent(new Event("race-participant-authenticated"));
-    }, participant));
+    await openWall(page);
     const remove = page.locator(".wish-owner-delete");
     await remove.waitFor({ state: "visible" });
     await remove.click();
