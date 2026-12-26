@@ -59,7 +59,7 @@ try {
     assert.ok(organizer.radius >= 18, viewport.name + ": organizer card has the new rounded frame");
     assert.ok(organizer.photo > 0, viewport.name + ": organizer portrait is visible");
     assert.equal(organizer.headingColor, "rgb(19, 47, 67)", viewport.name + ": organizer heading uses the new ink color");
-    assert.equal(organizer.copyBackgroundImage, "none", viewport.name + ": superseded organizer background treatment is removed");
+    assert.match(organizer.copyBackgroundImage, /linear-gradient/, viewport.name + ": organizer copy uses the current dark street-art gradient");
     assert.equal(organizer.copyTextAlign, "left", viewport.name + ": organizer copy uses the new editorial alignment");
     if (viewport.mobile) {
       assert.equal(organizer.columns.trim().split(/\s+/).length, 1, "mobile: organizer stacks into one column");
