@@ -1,0 +1,298 @@
+/* Desktop mural header — replaces the former clean navigation treatment.
+   The existing controls, IDs and anchor targets are retained for site functionality.
+   Mobile header styling is intentionally untouched. */
+@media screen and (min-width: 761px) {
+  html body header.site-header {
+    position: relative !important;
+    z-index: 80 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    isolation: isolate !important;
+    border: 0 !important;
+    border-bottom: 5px solid #071522 !important;
+    border-radius: 0 !important;
+    background:
+      radial-gradient(ellipse at 8% 0%, rgba(255,110,158,.20), transparent 30%),
+      radial-gradient(ellipse at 92% 100%, rgba(72,223,208,.18), transparent 32%),
+      repeating-linear-gradient(132deg, rgba(255,255,255,.035) 0 2px, transparent 2px 13px),
+      linear-gradient(118deg,#091a29 0%,#102b3d 54%,#21172f 100%) !important;
+    box-shadow: 0 9px 0 rgba(7,21,34,.18), 0 18px 38px rgba(7,21,34,.24) !important;
+    color: #f7fbff !important;
+  }
+  html body header.site-header::before {
+    content: "TUZLA  /  SPORTSKA ZAJEDNICA  /  2026—2027";
+    display: block !important;
+    width: max-content !important;
+    max-width: calc(100% - 56px) !important;
+    margin: 0 0 0 max(28px,calc((100% - 1320px)/2)) !important;
+    padding: 7px 15px 6px !important;
+    border: 2px solid #071522 !important;
+    border-top: 0 !important;
+    background: #c7f34a !important;
+    color: #101923 !important;
+    font: 900 9px/1.1 Inter,system-ui,sans-serif !important;
+    letter-spacing: .19em !important;
+    transform: skew(-8deg) !important;
+    box-shadow: 4px 4px 0 #ff6e9e !important;
+  }
+  html body header.site-header::after {
+    content: "RUN THE CITY";
+    position: absolute !important;
+    z-index: -1 !important;
+    right: max(30px,calc((100% - 1320px)/2)) !important;
+    top: 18px !important;
+    color: rgba(72,223,208,.13) !important;
+    font: 400 clamp(42px,6vw,86px)/.9 "Bangers",Impact,sans-serif !important;
+    letter-spacing: .07em !important;
+    transform: rotate(-7deg) !important;
+    pointer-events: none !important;
+    white-space: nowrap !important;
+  }
+  html body header.site-header .header-inner {
+    position: relative !important;
+    display: flex !important;
+    flex-flow: row wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 15px 22px !important;
+    width: min(1320px,calc(100% - 56px)) !important;
+    max-width: 1320px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    padding: 18px 0 20px !important;
+    box-sizing: border-box !important;
+  }
+  html body header.site-header .brand {
+    position: relative !important;
+    z-index: 1 !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    gap: 13px !important;
+    min-width: 220px !important;
+    max-width: 340px !important;
+    padding: 9px 15px 9px 10px !important;
+    border: 2px solid #071522 !important;
+    border-radius: 3px 14px 3px 14px !important;
+    background: #f4f0df !important;
+    color: #101923 !important;
+    text-decoration: none !important;
+    box-shadow: 6px 6px 0 #48dfd0, 10px 10px 0 rgba(255,110,158,.62) !important;
+    transform: rotate(-1deg) !important;
+  }
+  html body header.site-header .brand-logo {
+    display: block !important;
+    flex: 0 0 54px !important;
+    width: 54px !important;
+    height: 54px !important;
+    max-width: 54px !important;
+    max-height: 54px !important;
+    object-fit: contain !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 3px #c7f34a !important;
+  }
+  html body header.site-header .brand-copy strong {
+    color: #101923 !important;
+    -webkit-text-fill-color: #101923 !important;
+    font: 400 28px/.95 "Bangers",Impact,sans-serif !important;
+    letter-spacing: .075em !important;
+    text-shadow: 1px 1px 0 #48dfd0, 2px 2px 0 rgba(255,110,158,.7) !important;
+  }
+  html body header.site-header .brand-copy small {
+    margin-top: 4px !important;
+    color: #25394a !important;
+    -webkit-text-fill-color: #25394a !important;
+    font: 900 9px/1.2 Inter,system-ui,sans-serif !important;
+    letter-spacing: .19em !important;
+  }
+  html body header.site-header .brand-edition-separator,
+  html body header.site-header .brand-edition-mark {
+    display: none !important;
+  }
+  html body header.site-header .mobile-header-social {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    gap: 7px !important;
+    margin-left: auto !important;
+  }
+  html body header.site-header .mobile-header-social-link,
+  html body header.site-header .mobile-header-a11y {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    border: 2px solid #071522 !important;
+    border-radius: 4px 11px 4px 11px !important;
+    background: #48dfd0 !important;
+    color: #101923 !important;
+    box-shadow: 3px 3px 0 #ff6e9e !important;
+  }
+  html body header.site-header .mobile-header-social svg {
+    width: 19px !important;
+    height: 19px !important;
+    fill: currentColor !important;
+  }
+  html body header.site-header .menu-toggle { display: none !important; }
+  html body header.site-header #glavna-navigacija {
+    position: relative !important;
+    inset: auto !important;
+    display: grid !important;
+    flex: 1 0 100% !important;
+    grid-template-columns: minmax(0,2.05fr) minmax(0,1.05fr) minmax(0,1fr) minmax(220px,1.18fr) !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 7px 0 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  html body header.site-header #glavna-navigacija > .nav-mobile-group {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    align-content: flex-start !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    padding: 11px !important;
+    border: 2px solid #071522 !important;
+    border-radius: 3px 12px 3px 12px !important;
+    background:
+      repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2px,transparent 2px 10px),
+      #142c3d !important;
+    box-shadow: 4px 4px 0 rgba(72,223,208,.8) !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-mobile-heading {
+    display: block !important;
+    flex: 0 0 100% !important;
+    margin: 0 0 4px !important;
+    padding: 0 0 6px !important;
+    border-bottom: 1px solid rgba(199,243,74,.48) !important;
+    color: #c7f34a !important;
+    -webkit-text-fill-color: #c7f34a !important;
+    font: 400 19px/1 "Bangers",Impact,sans-serif !important;
+    letter-spacing: .09em !important;
+    text-shadow: 1px 1px 0 #ff6e9e !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-mobile-group > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 30px !important;
+    max-width: 100% !important;
+    padding: 6px 9px !important;
+    border: 1px solid rgba(72,223,208,.35) !important;
+    border-radius: 3px !important;
+    background: rgba(4,16,27,.56) !important;
+    color: #f5f8fb !important;
+    -webkit-text-fill-color: #f5f8fb !important;
+    font: 750 10px/1.25 Inter,system-ui,sans-serif !important;
+    text-decoration: none !important;
+    transition: background .16s ease, color .16s ease, transform .16s ease !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-mobile-group > a:hover,
+  html body header.site-header #glavna-navigacija .nav-mobile-group > a:focus-visible {
+    background: #c7f34a !important;
+    color: #101923 !important;
+    -webkit-text-fill-color: #101923 !important;
+    transform: translateY(-2px) rotate(-1deg) !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-group-participant {
+    background:
+      radial-gradient(circle at 100% 0,rgba(255,110,158,.2),transparent 45%),
+      #142c3d !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-group-participant > a {
+    border-color: rgba(255,110,158,.55) !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-group-participant .nav-workflow-register {
+    background: #c7f34a !important;
+    color: #101923 !important;
+    -webkit-text-fill-color: #101923 !important;
+    font-weight: 950 !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-group-settings {
+    background:
+      radial-gradient(circle at 100% 0,rgba(199,243,74,.14),transparent 48%),
+      #142c3d !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-tools {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-tools > button,
+  html body header.site-header #glavna-navigacija .language-picker {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    min-height: 32px !important;
+    max-width: 100% !important;
+    padding: 6px 8px !important;
+    border: 1px solid rgba(72,223,208,.42) !important;
+    border-radius: 3px !important;
+    background: #091a29 !important;
+    color: #f5f8fb !important;
+    font: 800 9px/1.2 Inter,system-ui,sans-serif !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-tools button { cursor: pointer !important; }
+  html body header.site-header #glavna-navigacija .nav-tools button:hover {
+    border-color: #c7f34a !important;
+    background: #203a49 !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-tools .nav-tool-icon svg {
+    width: 16px !important;
+    height: 16px !important;
+    stroke: currentColor !important;
+    fill: none !important;
+  }
+  html body header.site-header #glavna-navigacija .language-picker select {
+    min-width: 42px !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #fff !important;
+    font-weight: 900 !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-admin {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 32px !important;
+    margin-top: 7px !important;
+    padding: 7px 10px !important;
+    border: 2px solid #071522 !important;
+    border-radius: 3px 10px 3px 10px !important;
+    background: #ff6e9e !important;
+    color: #101923 !important;
+    -webkit-text-fill-color: #101923 !important;
+    box-shadow: 3px 3px 0 #c7f34a !important;
+    font: 900 10px/1.2 Inter,system-ui,sans-serif !important;
+    text-decoration: none !important;
+  }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  html body header.site-header #glavna-navigacija {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+  html body header.site-header .header-inner { width: calc(100% - 36px) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body header.site-header * { transition: none !important; }
+}
