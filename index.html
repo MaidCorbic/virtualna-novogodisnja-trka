@@ -4570,8 +4570,22 @@ html body #prijavi-problem.issue-report-section{
         nav.style.setProperty("max-width", "none", "important");
         nav.style.setProperty("box-sizing", "border-box", "important");
         nav.style.setProperty("z-index", "1200", "important");
+      } else if (!mobile) {
+        nav.style.setProperty("display", "grid", "important");
+        nav.style.setProperty("position", "static", "important");
+        nav.style.setProperty("width", "100%", "important");
+        nav.style.setProperty("max-width", "none", "important");
+        nav.style.setProperty("box-sizing", "border-box", "important");
+        nav.style.setProperty("flex", "1 0 100%", "important");
+        nav.querySelectorAll(":scope > .nav-mobile-group").forEach(group => {
+          group.style.setProperty("display", "flex", "important");
+          group.style.setProperty("visibility", "visible", "important");
+          group.style.setProperty("opacity", "1", "important");
+        });
+        const settings = nav.querySelector(":scope > .nav-group-settings");
+        if (settings) settings.style.setProperty("display", "flex", "important");
       } else {
-        ["display","position","top","left","right","width","max-width","box-sizing","z-index"].forEach(property => nav.style.removeProperty(property));
+        ["display","position","top","left","right","width","max-width","box-sizing","z-index","flex"].forEach(property => nav.style.removeProperty(property));
       }
     }
     document.querySelectorAll("#glavna-navigacija .nav-tools .nav-tool-icon[aria-hidden=\"true\"]").forEach((icon) => {
