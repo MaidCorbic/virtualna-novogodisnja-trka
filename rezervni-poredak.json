@@ -1,7 +1,629 @@
 {
   "schema_version": 1,
-  "generated_at": null,
-  "source": "initial-empty-snapshot",
-  "rankings": [],
-  "clubs": []
+  "generated_at": "2026-12-26T20:59:47.433Z",
+  "source": "Supabase javne RPC funkcije",
+  "rankings": [
+    {
+      "rank_no": 1,
+      "display_name": "Mirza Avdić",
+      "bib_number": 40,
+      "total_km": "153.82",
+      "age": 44,
+      "activity_count": 10,
+      "average_pace_seconds_per_km": "357",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 2,
+      "display_name": "Ivana Gudelj",
+      "bib_number": 14,
+      "total_km": "122.91",
+      "age": 40,
+      "activity_count": 22,
+      "average_pace_seconds_per_km": null,
+      "club_name": "Ind"
+    },
+    {
+      "rank_no": 3,
+      "display_name": "Edin Brigić",
+      "bib_number": 60,
+      "total_km": "100.00",
+      "age": 47,
+      "activity_count": 15,
+      "average_pace_seconds_per_km": "475",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 4,
+      "display_name": "Sreto Krstic",
+      "bib_number": 55,
+      "total_km": "81.34",
+      "age": 32,
+      "activity_count": 7,
+      "average_pace_seconds_per_km": "284",
+      "club_name": "AK Barajevo"
+    },
+    {
+      "rank_no": 5,
+      "display_name": "Lara Ljubez",
+      "bib_number": 35,
+      "total_km": "63.72",
+      "age": 24,
+      "activity_count": 8,
+      "average_pace_seconds_per_km": "430",
+      "club_name": "Atletski Klub Vodopad"
+    },
+    {
+      "rank_no": 6,
+      "display_name": "Azra Jahić",
+      "bib_number": 3,
+      "total_km": "50.00",
+      "age": 44,
+      "activity_count": 6,
+      "average_pace_seconds_per_km": "829",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 7,
+      "display_name": "Denis kličić",
+      "bib_number": 12,
+      "total_km": "35.80",
+      "age": 37,
+      "activity_count": 6,
+      "average_pace_seconds_per_km": "379",
+      "club_name": "St3pskivuk"
+    },
+    {
+      "rank_no": 8,
+      "display_name": "Dragan Nikić",
+      "bib_number": 29,
+      "total_km": "35.17",
+      "age": 26,
+      "activity_count": 2,
+      "average_pace_seconds_per_km": "360",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 9,
+      "display_name": "Jovana Nikić",
+      "bib_number": 54,
+      "total_km": "28.74",
+      "age": 24,
+      "activity_count": 8,
+      "average_pace_seconds_per_km": "677",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 10,
+      "display_name": "Vahid Puškarević",
+      "bib_number": 52,
+      "total_km": "28.55",
+      "age": 37,
+      "activity_count": 4,
+      "average_pace_seconds_per_km": "326",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 11,
+      "display_name": "Marina Marinovic-Ovcina",
+      "bib_number": 21,
+      "total_km": "28.21",
+      "age": 40,
+      "activity_count": 4,
+      "average_pace_seconds_per_km": "363",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 12,
+      "display_name": "Muhidin Hamzic",
+      "bib_number": 58,
+      "total_km": "24.50",
+      "age": 59,
+      "activity_count": 2,
+      "average_pace_seconds_per_km": "368",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 13,
+      "display_name": "Mirha",
+      "bib_number": 11,
+      "total_km": "19.52",
+      "age": 40,
+      "activity_count": 2,
+      "average_pace_seconds_per_km": "336",
+      "club_name": "AK Slobodno Tehnograd"
+    },
+    {
+      "rank_no": 14,
+      "display_name": "Emir Đulovic",
+      "bib_number": 46,
+      "total_km": "12.00",
+      "age": 28,
+      "activity_count": 1,
+      "average_pace_seconds_per_km": "349",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 15,
+      "display_name": "Elmir Gazetic",
+      "bib_number": 42,
+      "total_km": "11.30",
+      "age": 48,
+      "activity_count": 1,
+      "average_pace_seconds_per_km": "561",
+      "club_name": "ARK  List Lukavac - Kojoti"
+    },
+    {
+      "rank_no": 16,
+      "display_name": "Mersad Zahirović",
+      "bib_number": 50,
+      "total_km": "11.00",
+      "age": 45,
+      "activity_count": 1,
+      "average_pace_seconds_per_km": "556",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 17,
+      "display_name": "Armela Kopić",
+      "bib_number": 19,
+      "total_km": "10.52",
+      "age": 38,
+      "activity_count": 2,
+      "average_pace_seconds_per_km": "386",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 18,
+      "display_name": "Suada Adilović",
+      "bib_number": 17,
+      "total_km": "10.00",
+      "age": 31,
+      "activity_count": 1,
+      "average_pace_seconds_per_km": "392",
+      "club_name": "Travnik škola Trčanja"
+    },
+    {
+      "rank_no": 19,
+      "display_name": "Miroslav TIGAR Spasić",
+      "bib_number": 33,
+      "total_km": "10.00",
+      "age": 61,
+      "activity_count": 1,
+      "average_pace_seconds_per_km": "323",
+      "club_name": "Rekreativo"
+    },
+    {
+      "rank_no": 20,
+      "display_name": "Maid Čorbić",
+      "bib_number": 2,
+      "total_km": "9.22",
+      "age": 27,
+      "activity_count": 2,
+      "average_pace_seconds_per_km": null,
+      "club_name": "ARK Gračanica"
+    },
+    {
+      "rank_no": 21,
+      "display_name": "Vedad Hrustić",
+      "bib_number": 36,
+      "total_km": "9.00",
+      "age": 29,
+      "activity_count": 1,
+      "average_pace_seconds_per_km": "365",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 22,
+      "display_name": "Amela Hasić Imamović",
+      "bib_number": 30,
+      "total_km": "8.71",
+      "age": 39,
+      "activity_count": 1,
+      "average_pace_seconds_per_km": "373",
+      "club_name": "CR 387"
+    },
+    {
+      "rank_no": 23,
+      "display_name": "Dino Zulic",
+      "bib_number": 23,
+      "total_km": "8.60",
+      "age": 36,
+      "activity_count": 1,
+      "average_pace_seconds_per_km": "314",
+      "club_name": "Triatlon klub Tuzla"
+    },
+    {
+      "rank_no": 24,
+      "display_name": "Emir Zonić",
+      "bib_number": 27,
+      "total_km": "8.00",
+      "age": 32,
+      "activity_count": 2,
+      "average_pace_seconds_per_km": "456",
+      "club_name": "AK SLOBODA TEHNOGRAD"
+    },
+    {
+      "rank_no": 25,
+      "display_name": "Alen Kuloglija",
+      "bib_number": 7,
+      "total_km": "7.08",
+      "age": 55,
+      "activity_count": 1,
+      "average_pace_seconds_per_km": "397",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 26,
+      "display_name": "Erna Sulejmanovic",
+      "bib_number": 43,
+      "total_km": "5.01",
+      "age": 50,
+      "activity_count": 1,
+      "average_pace_seconds_per_km": "367",
+      "club_name": "AK Svjetlost Bosanska Krupa"
+    },
+    {
+      "rank_no": 27,
+      "display_name": "Adnan Hamzić",
+      "bib_number": 24,
+      "total_km": "5.00",
+      "age": 36,
+      "activity_count": 1,
+      "average_pace_seconds_per_km": "408",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 28,
+      "display_name": "Larisa Sinanović Čergić",
+      "bib_number": 65,
+      "total_km": "5.00",
+      "age": 29,
+      "activity_count": 1,
+      "average_pace_seconds_per_km": "404",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 29,
+      "display_name": "Emina Kadić",
+      "bib_number": 1,
+      "total_km": "4.20",
+      "age": 24,
+      "activity_count": 1,
+      "average_pace_seconds_per_km": "772",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 30,
+      "display_name": "Edita Alibašić",
+      "bib_number": 8,
+      "total_km": "4.11",
+      "age": 34,
+      "activity_count": 1,
+      "average_pace_seconds_per_km": "1328",
+      "club_name": "Sloboda"
+    },
+    {
+      "rank_no": 31,
+      "display_name": "Adin Mehikic",
+      "bib_number": 15,
+      "total_km": "4.04",
+      "age": 20,
+      "activity_count": 1,
+      "average_pace_seconds_per_km": "430",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 32,
+      "display_name": "Marizela Zonić",
+      "bib_number": 62,
+      "total_km": "4.00",
+      "age": 27,
+      "activity_count": 1,
+      "average_pace_seconds_per_km": "609",
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 33,
+      "display_name": "Alan Biro",
+      "bib_number": 4,
+      "total_km": "0.00",
+      "age": 55,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "RG runners Osijek"
+    },
+    {
+      "rank_no": 34,
+      "display_name": "Elvedin Džafic",
+      "bib_number": 5,
+      "total_km": "0.00",
+      "age": 40,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "ARK Gračanica"
+    },
+    {
+      "rank_no": 35,
+      "display_name": "Valentina Palavra",
+      "bib_number": 6,
+      "total_km": "0.00",
+      "age": 42,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "RUNfastic duo"
+    },
+    {
+      "rank_no": 36,
+      "display_name": "Emma Škaljo",
+      "bib_number": 9,
+      "total_km": "0.00",
+      "age": 36,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "TK5element2031"
+    },
+    {
+      "rank_no": 37,
+      "display_name": "Goran Aćamović",
+      "bib_number": 10,
+      "total_km": "0.00",
+      "age": 40,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 38,
+      "display_name": "Marko EREŠ",
+      "bib_number": 13,
+      "total_km": "0.00",
+      "age": 42,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "Bk ljubuski"
+    },
+    {
+      "rank_no": 39,
+      "display_name": "Sadzida Duranovic Bedak",
+      "bib_number": 16,
+      "total_km": "0.00",
+      "age": 33,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "AK PACE"
+    },
+    {
+      "rank_no": 40,
+      "display_name": "Haris Begic",
+      "bib_number": 18,
+      "total_km": "0.00",
+      "age": 23,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "Čelic"
+    },
+    {
+      "rank_no": 41,
+      "display_name": "Nedina Memic",
+      "bib_number": 20,
+      "total_km": "0.00",
+      "age": 35,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 42,
+      "display_name": "Veronika Drittenpreis",
+      "bib_number": 22,
+      "total_km": "0.00",
+      "age": 48,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "KBK Derventa"
+    },
+    {
+      "rank_no": 43,
+      "display_name": "Azur Džafić",
+      "bib_number": 25,
+      "total_km": "0.00",
+      "age": 24,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 44,
+      "display_name": "Nermina Delmanović",
+      "bib_number": 26,
+      "total_km": "0.00",
+      "age": 59,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "AK Sloboda Tehnograd Tuzla"
+    },
+    {
+      "rank_no": 45,
+      "display_name": "Asja Spahić",
+      "bib_number": 28,
+      "total_km": "0.00",
+      "age": 20,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 46,
+      "display_name": "Adel Fatić",
+      "bib_number": 31,
+      "total_km": "0.00",
+      "age": 35,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 47,
+      "display_name": "Ana Teletina",
+      "bib_number": 32,
+      "total_km": "0.00",
+      "age": 18,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "AK PALE"
+    },
+    {
+      "rank_no": 48,
+      "display_name": "Aldin Ikanovic",
+      "bib_number": 34,
+      "total_km": "0.00",
+      "age": 41,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "ARK Banovici"
+    },
+    {
+      "rank_no": 49,
+      "display_name": "Goran Tadic",
+      "bib_number": 37,
+      "total_km": "0.00",
+      "age": 47,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "Cr 387"
+    },
+    {
+      "rank_no": 50,
+      "display_name": "Amir Arnautovic",
+      "bib_number": 38,
+      "total_km": "0.00",
+      "age": 57,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 51,
+      "display_name": "Sead Smajic",
+      "bib_number": 39,
+      "total_km": "0.00",
+      "age": 41,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 52,
+      "display_name": "Marina Banek",
+      "bib_number": 44,
+      "total_km": "0.00",
+      "age": 48,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 53,
+      "display_name": "Nevresa Jasarevic",
+      "bib_number": 45,
+      "total_km": "0.00",
+      "age": 30,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 54,
+      "display_name": "Muhidin Hamzić",
+      "bib_number": 47,
+      "total_km": "0.00",
+      "age": 59,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "Ark\"List\" Lukavac"
+    },
+    {
+      "rank_no": 55,
+      "display_name": "Ahmed Mehikic",
+      "bib_number": 49,
+      "total_km": "0.00",
+      "age": 18,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "NK Koraj"
+    },
+    {
+      "rank_no": 56,
+      "display_name": "Samra Čivić Nalić",
+      "bib_number": 51,
+      "total_km": "0.00",
+      "age": 43,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "Ark Sloboda Tuzla"
+    },
+    {
+      "rank_no": 57,
+      "display_name": "Dejan Ubornji",
+      "bib_number": 56,
+      "total_km": "0.00",
+      "age": 58,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "UK PALIGO PALUS PALIC SRBIJA"
+    },
+    {
+      "rank_no": 58,
+      "display_name": "Selmir Mujdžić",
+      "bib_number": 61,
+      "total_km": "0.00",
+      "age": 18,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 59,
+      "display_name": "Učesnik 0068",
+      "bib_number": 64,
+      "total_km": "0.00",
+      "age": null,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": null
+    }
+  ],
+  "clubs": [
+    {
+      "rank_no": 1,
+      "club_name": "ARK Gračanica",
+      "participant_count": 2,
+      "approved_km": "9.22"
+    },
+    {
+      "rank_no": 2,
+      "club_name": "Cr 387",
+      "participant_count": 2,
+      "approved_km": "8.71"
+    },
+    {
+      "rank_no": 3,
+      "club_name": "Ind",
+      "participant_count": 1,
+      "approved_km": "122.91"
+    },
+    {
+      "rank_no": 4,
+      "club_name": "AK Barajevo",
+      "participant_count": 1,
+      "approved_km": "81.34"
+    },
+    {
+      "rank_no": 5,
+      "club_name": "Atletski Klub Vodopad",
+      "participant_count": 1,
+      "approved_km": "63.72"
+    }
+  ]
 }
