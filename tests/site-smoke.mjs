@@ -1281,6 +1281,15 @@ async function inspectAuxiliary(route, selector) {
       failures.push(`${route}: HTTP ${response.status()} ${response.url()}`);
     }
   });
+  if (route.startsWith("verify.html")) {
+    await page.route("**/rest/v1/rpc/get_public_finisher_card", async request => {
+      await request.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ valid: false })
+      });
+    });
+  }
   const response = await page.goto(new URL(route, base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
   assert.ok(response && response.ok(), `${route}: page response`);
   if (await page.locator(selector).count() === 0) {
