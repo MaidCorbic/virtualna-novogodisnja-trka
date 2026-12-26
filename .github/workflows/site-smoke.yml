@@ -42,6 +42,9 @@ jobs:
           done
           cat /tmp/site.log
           exit 1
+      - name: Verify Supabase SDK CDN fallback
+        if: always()
+        run: BASE_URL=http://127.0.0.1:4173/ node tests/supabase-cdn-fallback-smoke.mjs
       - name: Run street-art race timeline desktop and mobile checks
         if: always()
         run: |
