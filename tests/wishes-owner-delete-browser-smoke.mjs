@@ -10,7 +10,14 @@ async function openWall(page) {
     timeout: 30000
   });
   assert.ok(response?.ok(), "homepage loads");
-  await page.locator("#wishes-launcher").click();
+  await page.waitForFunction(() => {
+    const stylesheet = [...document.querySelectorAll('link[rel="stylesheet"]')]
+      .find(link => link.href.includes("wishes.css"));
+    return stylesheet && stylesheet.media !== "print";
+  }, null, { timeout: 10000 });
+  const launcher = page.locator("#wishes-launcher");
+  await launcher.waitFor({ state: "visible", timeout: 10000 });
+  await launcher.click();
   await page.locator("#new-year-wishes-dialog").waitFor({ state: "visible" });
 }
 
