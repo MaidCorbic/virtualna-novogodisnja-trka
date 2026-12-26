@@ -95,19 +95,75 @@ a{color:#48dfd0}
   <main>
     <div class="kicker">VIRTUALNA NOVOGODIŠNJA TRKA · ARHIVA PROJEKTA</div>
     <h1>Kompletan dnevnik razvoja</h1>
-    <p class="intro"><strong>Hronološki pregled razvoja platforme, uključujući izmjene od 24. decembra 2026.</strong> Dnevnik je usklađen sa spojenim izmjenama na grani <strong>main</strong>. Funkcionalnosti su grupisane po danu prema historiji commitova i PR-ova; kasnija uklanjanja i zamjene navedeni su odvojeno, kako arhiva ne bi prikazivala privremene funkcije kao dio aktuelne stranice.</p>
+    <p class="intro"><strong>Hronološki pregled razvoja platforme, uključujući izmjene od 26. decembra 2026.</strong> Dnevnik je usklađen sa spojenim izmjenama na grani <strong>main</strong>. Funkcionalnosti su grupisane po danu prema historiji commitova i PR-ova; kasnija uklanjanja i zamjene navedeni su odvojeno, kako arhiva ne bi prikazivala privremene funkcije kao dio aktuelne stranice.</p>
 
     <div class="summary">
-      <div><strong>7 dana</strong><span>OBUHVAĆEN PERIOD</span></div>
-      <div><strong>18–24.12.2026.</strong><span>DATUMI RAZVOJA</span></div>
+      <div><strong>9 dana</strong><span>OBUHVAĆEN PERIOD</span></div>
+      <div><strong>18–26.12.2026.</strong><span>DATUMI RAZVOJA</span></div>
       <div><strong>Glavna grana</strong><span>IZVOR: GITHUB HISTORIJA</span></div>
     </div>
 
-    <nav aria-label="Brzi pregled po danima">\n      <a href="#dan24">24. decembar</a>
+    <nav aria-label="Brzi pregled po danima">\n      <a href="#dan26">26. decembar</a><a href="#dan25">25. decembar</a><a href="#dan24">24. decembar</a>
       <a href="#dan23">23. decembar</a><a href="#dan22">22. decembar</a><a href="#dan21">21. decembar</a><a href="#dan20">20. decembar</a><a href="#dan19">19. decembar</a><a href="#dan18">18. decembar</a><a href="#dan17">17. decembar</a><a href="#dan16">16. decembar</a><a href="#dan15">15. decembar</a><a href="#dan14">14. decembar</a>
     </nav>
 
     
+
+    <article id="dan26">
+      <div class="date">26. DECEMBAR 2026.</div>
+      <h2>Stabilizacija platforme, pouzdaniji rezultati i offline prijava aktivnosti</h2>
+      <span class="tag">OFFLINE RAD</span><span class="tag">SIGURNOST</span><span class="tag">RANG-LISTA</span><span class="tag">STABILNOST</span>
+      <h3>Offline obrazac za aktivnosti</h3>
+      <ul>
+        <li>Uveden je lokalni red za aktivnosti: kada slanje ne uspije zbog prekida veze, podržani podaci i prilozi mogu se privremeno sačuvati u pregledniku na istom uređaju.</li>
+        <li>Dodana je lokalna kopija osnovnih fajlova stranice i javnih postavki događaja, kako bi ranije učitana stranica mogla biti dostupna i bez mreže.</li>
+        <li>Dodano je automatsko i ručno pokušavanje slanja sačuvanih aktivnosti nakon povratka veze.</li>
+        <li>Pristupni kodovi i tokeni se ne čuvaju u lokalnom redu. Aktivnosti koje zahtijevaju autentikaciju traže novu potvrdu identiteta prije sinhronizacije.</li>
+        <li>Server ostaje konačni autoritet za provjeru aktivnosti; lokalno sačuvana prijava nije isto što i prihvaćena prijava.</li>
+      </ul>
+      <h3>Javni rezervni poredak</h3>
+      <ul>
+        <li>Dodana je samostalna javna rezervna stranica poretka i JSON snapshot koji se mogu koristiti kao alternativni pregled kada glavni prikaz nije dostupan.</li>
+        <li>Uvedeno je automatsko osvježavanje rezervne kopije svakih pet minuta, uz mogućnost ručnog pokretanja GitHub workflowa.</li>
+      </ul>
+      <h3>Stabilnost i optimizacija</h3>
+      <ul>
+        <li>Popravljena je povratna informacija obrasca za slanje aktivnosti i uvedena strožija provjera da je handler spreman prije prihvatanja slanja.</li>
+        <li>Vraćeni su rezervni načini učitavanja Supabase SDK-a kada primarni CDN nije dostupan.</li>
+        <li>Smanjeno je nepotrebno opterećenje besplatnog Supabase paketa kroz optimizacije javnih želja, galerije i agregacije rang-liste.</li>
+        <li>Usklađeni su Vercel domen i dozvoljeni origin-i za relevantne Edge Functions.</li>
+      </ul>
+      <h3>Rang-lista, navigacija i prikaz</h3>
+      <ul>
+        <li>Unaprijeđen je mobilni i desktop prikaz rang-liste, pretraga učesnika, prikaz godina i tempa te čuvanje tabele kada učitavanje podataka ne uspije.</li>
+        <li>Dotjerani su desktop mural navigacija, kontrole za sklapanje sekcija, profil učesnika, prijava problema i mobilni prikaz privatnosti.</li>
+      </ul>
+      <p class="note"><strong>Ograničenje offline režima:</strong> stranica mora biti prethodno učitana dok internet radi da bi preglednik mogao sačuvati njene fajlove. Offline tok još zahtijeva završni test na stvarnom uređaju, uključujući slanje aktivnosti sa dokazom.</p>
+    </article>
+
+    <article id="dan25">
+      <div class="date">25. DECEMBAR 2026.</div>
+      <h2>Street Art osvježenje kalendara, footera i ključnih sekcija</h2>
+      <span class="tag">STREET ART</span><span class="tag">MOBILNI UX</span><span class="tag">KALENDAR</span><span class="tag">ZAJEDNICA</span>
+      <h3>Vizuelni identitet i početna stranica</h3>
+      <ul>
+        <li>Redizajnirani su hero dio, glavne akcije i vremenska linija trke, uz očuvanje postojećih carousel fotografija.</li>
+        <li>Statistika klubova dobila je mural/street-art prikaz, uz popravke preklapanja naslova na mobilnim ekranima.</li>
+        <li>Napredak učesnika dobio je izraženiju teksturu i bolji kontrast; uklonjeni su pojedini zastarjeli ili suvišni vizuelni paneli.</li>
+      </ul>
+      <h3>Kalendar i informativni sadržaj</h3>
+      <ul>
+        <li>Kalendar događaja redizajniran je kao skup zasebnih mural panela, a kartice datuma i događaja dobile su jasnije boje i hijerarhiju.</li>
+        <li>Kontakt za pitanja o privatnosti dobio je novu mural pozadinu i čitljiviji prikaz.</li>
+      </ul>
+      <h3>Footer, galerija i mobilni prikaz</h3>
+      <ul>
+        <li>Footer je dobio mural pozadinu, naglašeniju grafiti tipografiju i preglednije link-kartice.</li>
+        <li>Galerija je prilagođena manjim ekranima: ograničen je prikaz velikih fotografija prema dimenzijama viewporta i uklonjen je puni lightbox prikaz na mobilnim uređajima.</li>
+        <li>Dodatno su popravljeni kontrast, razmaci i responzivnost sekcija, uključujući klubove, organizatora i priču o Tuzli.</li>
+      </ul>
+    </article>
+
     <article id="dan24">
       <div class="date">24. DECEMBAR 2026.</div>
       <h2>Veliki mural refresh: početna, produženi rok, registracija i priznanja</h2>
@@ -396,7 +452,7 @@ a{color:#48dfd0}
       <p class="note"><strong>Napomena:</strong> Ovaj dan je sažet prema dostupnim porukama commitova u historiji repozitorija. Dnevnik opisuje evidentirane izmjene, a ne tvrdi da je svaka funkcionalnost tog dana prvi put nastala.</p>
     </article>
 
-    <p class="signoff"><strong>Dnevnik se nastavlja.</strong> Pregled je usklađen sa stanjem grane <code>main</code> zaključno sa 24. decembrom 2026. Privremeno uvedene pa uklonjene funkcije navedene su u historijskom kontekstu, a ne kao dio aktuelnog proizvoda.</p>
+    <p class="signoff"><strong>Dnevnik se nastavlja.</strong> Pregled je usklađen sa stanjem grane <code>main</code> zaključno sa 26. decembrom 2026. Privremeno uvedene pa uklonjene funkcije navedene su u historijskom kontekstu, a ne kao dio aktuelnog proizvoda.</p>
     <a class="back" href="./index.html">← Povratak na početnu</a>
   </main>
 </body>
