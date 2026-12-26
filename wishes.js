@@ -12,11 +12,19 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   };
   wishesLauncher.addEventListener("click", openWishes);
   const historyBookSection = document.querySelector("#tuzla-history-book");
-  if (historyBookSection && "IntersectionObserver" in window) {
-    const historyBookObserver = new IntersectionObserver(([entry]) => {
-      wishesLauncher.classList.toggle("is-context-hidden", Boolean(entry?.isIntersecting));
-    }, { threshold: 0.01 });
-    historyBookObserver.observe(historyBookSection);
+  if (historyBookSection) {
+    const syncHistoryBookContext = () => {
+      const rect = historyBookSection.getBoundingClientRect();
+      const intersectsViewport = rect.bottom > 0 && rect.top < window.innerHeight;
+      wishesLauncher.classList.toggle("is-context-hidden", intersectsViewport);
+    };
+    if ("IntersectionObserver" in window) {
+      const historyBookObserver = new IntersectionObserver(syncHistoryBookContext, { threshold: 0 });
+      historyBookObserver.observe(historyBookSection);
+    }
+    window.addEventListener("scroll", syncHistoryBookContext, { passive: true });
+    window.addEventListener("resize", syncHistoryBookContext, { passive: true });
+    syncHistoryBookContext();
   }
 
   document.querySelectorAll('#glavna-navigacija a[href="#new-year-wishes-dialog"]').forEach(link => {
