@@ -160,3 +160,21 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-so
 html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-option[aria-pressed="true"] *{
   color:#fff!important;-webkit-text-fill-color:#fff!important;
 }
+
+
+/* Participant names in the public leaderboard must remain clear and never look crossed out. */
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2),
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) *{
+  text-decoration:none!important;
+  text-decoration-line:none!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-participant-name{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-weight:900!important;
+  opacity:1!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.45)!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-name-and-bib{
+  text-decoration:none!important;
+}
