@@ -68,6 +68,7 @@ try {
       assert.equal(organizer.columns.trim().split(/\s+/).length, 2, "desktop: organizer retains the photo-and-copy split");
     }
 
+    await page.waitForFunction(() => window.__a11yPanelReady === true);
     const trigger = viewport.mobile ? "#nav-a11y-open" : "#nav-a11y-open-desktop";
     await page.locator(trigger).click();
     await page.waitForFunction(() => {
