@@ -162,3 +162,58 @@
   html body header.site-header #glavna-navigacija .nav-group-settings>.nav-tools>.language-picker select {flex-basis:46px!important;width:46px!important;min-width:46px!important;max-width:46px!important}
 }
 @media (prefers-reduced-motion:reduce) {html body header.site-header .desktop-header-action {transition:none!important}}
+
+
+/* Desktop header alignment: keep only the brand and primary navigation actions.
+   Decorative edition chip and utility/hover controls are removed from desktop;
+   mobile header remains untouched. */
+@media (min-width:761px) {
+  html body header.site-header .header-inner {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-areas:"brand actions"!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:24px!important;
+    min-height:70px!important;
+    padding:8px 0!important;
+  }
+  html body header.site-header .brand {
+    justify-self:start!important;
+    align-self:center!important;
+    min-height:46px!important;
+  }
+  html body header.site-header .brand-edition-mark,
+  html body header.site-header .brand-edition-separator,
+  html body header.site-header #glavna-navigacija>.nav-group-settings {
+    display:none!important;
+  }
+  html body header.site-header .desktop-header-actions {
+    grid-area:actions!important;
+    justify-self:end!important;
+    align-self:center!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:12px!important;
+    margin:0!important;
+  }
+  html body header.site-header .desktop-header-action {
+    transform:none!important;
+    transition:none!important;
+  }
+  html body header.site-header .desktop-header-action:hover {
+    transform:none!important;
+    filter:none!important;
+  }
+}
+@media (min-width:761px) and (max-width:1100px) {
+  html body header.site-header .header-inner {
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-areas:"brand actions"!important;
+    gap:16px!important;
+    min-height:66px!important;
+    padding-block:7px!important;
+  }
+  html body header.site-header .desktop-header-actions {gap:8px!important}
+}
