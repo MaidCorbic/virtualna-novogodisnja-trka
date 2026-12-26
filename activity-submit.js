@@ -15,17 +15,18 @@ const syncOfflineActivityQueue = async ({ withCurrentCredentials = false } = {})
       email_session_token: String(form.elements.namedItem("email_session_token")?.value || "").trim()
     } : {};
     const result = await syncPendingActivities(raceSupabase, credentials);
-    if (result.sent || result.remaining) window.dispatchEvent(new CustomEvent("activity-offline-queue-synced", { detail: result }));
+    if (result.sent || result.remaining || result.rejected) window.dispatchEvent(new CustomEvent("activity-offline-queue-synced", { detail: result }));
     const status = document.querySelector("#activity-offline-queue-status");
     if (status) {
       if (result.remaining) {
         const authHint = result.needsAuth ? "; za prijavu s dokazom potvrdi identitet u obrascu." : "";
         const failureHint = result.failure ? " Razlog: " + result.failure : "";
-        status.textContent = result.remaining + " sačuvanih prijava čeka slanje" + authHint + failureHint;
+        const rejectedHint = result.rejected ? " " + result.rejected + " odbijenih prijava izdvojeno je iz reda; detalji su sačuvani na ovom uređaju." : "";
+        status.textContent = result.remaining + " sačuvanih prijava čeka slanje" + authHint + failureHint + rejectedHint;
       } else {
-        status.textContent = result.sent
-          ? "Uspješno poslano: " + result.sent + ". Nema više prijava koje čekaju slanje."
-          : "Nema prijava koje čekaju slanje.";
+        const sentHint = result.sent ? "Uspješno poslano: " + result.sent + ". " : "";
+        const rejectedHint = result.rejectedTotal ? result.rejectedTotal + " odbijenih prijava sačuvano je odvojeno na ovom uređaju; nisu ponovo slane." : "";
+        status.textContent = sentHint + (rejectedHint || "Nema prijava koje čekaju slanje.");
       }
     }
     return result;
