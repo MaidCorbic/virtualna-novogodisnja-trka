@@ -186,3 +186,54 @@
   html body header.site-header #glavna-navigacija .nav-group-settings>.nav-tools {gap:3px!important}
   html body header.site-header #glavna-navigacija .nav-group-settings>.nav-tools>button {width:31px!important;min-width:31px!important;height:31px!important;min-height:31px!important}
 }
+
+/* Dropdown panel positioning: each revealed link occupies its own row. */
+@media screen and (min-width:761px) {
+  html body header.site-header #glavna-navigacija>.nav-mobile-group:hover,
+  html body header.site-header #glavna-navigacija>.nav-mobile-group:focus-within {
+    position:absolute!important;top:calc(100% + 8px)!important;z-index:40!important;
+    display:flex!important;flex-flow:column nowrap!important;align-items:stretch!important;
+    justify-content:flex-start!important;gap:5px!important;min-width:210px!important;
+    max-width:280px!important;margin:0!important;padding:10px!important;
+    border:1px solid rgba(198,228,235,.24)!important;border-radius:9px!important;
+    background:#102b40!important;box-shadow:0 16px 34px rgba(0,0,0,.32)!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-group-explore:hover,
+  html body header.site-header #glavna-navigacija>.nav-group-explore:focus-within {left:0!important}
+  html body header.site-header #glavna-navigacija>.nav-group-participant:hover,
+  html body header.site-header #glavna-navigacija>.nav-group-participant:focus-within {right:170px!important;left:auto!important}
+  html body header.site-header #glavna-navigacija>.nav-group-support:hover,
+  html body header.site-header #glavna-navigacija>.nav-group-support:focus-within {right:0!important;left:auto!important}
+  html body header.site-header #glavna-navigacija>.nav-mobile-group:hover>a,
+  html body header.site-header #glavna-navigacija>.nav-mobile-group:focus-within>a {
+    position:static!important;display:flex!important;inset:auto!important;
+    width:100%!important;min-width:0!important;max-width:none!important;
+    min-height:36px!important;margin:0!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-mobile-group:hover>.nav-mobile-heading,
+  html body header.site-header #glavna-navigacija>.nav-mobile-group:focus-within>.nav-mobile-heading {
+    width:100%!important;justify-content:flex-start!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-group-explore:hover>a[href="#pocetak"],
+  html body header.site-header #glavna-navigacija>.nav-group-explore:focus-within>a[href="#pocetak"],
+  html body header.site-header #glavna-navigacija>.nav-group-explore:hover>a[href="#ucesce"],
+  html body header.site-header #glavna-navigacija>.nav-group-explore:focus-within>a[href="#ucesce"],
+  html body header.site-header #glavna-navigacija>.nav-group-explore:hover>a[href="#aktivnosti"],
+  html body header.site-header #glavna-navigacija>.nav-group-explore:focus-within>a[href="#aktivnosti"],
+  html body header.site-header #glavna-navigacija>.nav-group-explore:hover>a[href="#poredak"],
+  html body header.site-header #glavna-navigacija>.nav-group-explore:focus-within>a[href="#poredak"] {
+    justify-content:flex-start!important;background:rgba(255,255,255,.04)!important;
+    border:1px solid rgba(198,228,235,.14)!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-group-participant:hover>.nav-workflow-register,
+  html body header.site-header #glavna-navigacija>.nav-group-participant:focus-within>.nav-workflow-register {
+    justify-content:center!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-group-settings:hover,
+  html body header.site-header #glavna-navigacija>.nav-group-settings:focus-within {
+    position:relative!important;top:auto!important;right:auto!important;left:auto!important;
+    display:flex!important;flex-flow:row nowrap!important;min-width:0!important;
+    max-width:none!important;margin-left:0!important;padding:0!important;border:0!important;
+    background:transparent!important;box-shadow:none!important;
+  }
+}
