@@ -1073,7 +1073,21 @@ async function loadFinalResults({ append = false, preserveLoaded = false } = {})
     if (requestId !== leaderboardRequestId) return;
     console.warn("Public leaderboard is unavailable.", error);
     if (leaderboardStatus) leaderboardStatus.textContent = labels.error;
-    if (!append && !preserveLoaded) leaderboardHasMore = false;
+    if (!append && !preserveLoaded) {
+      leaderboardHasMore = false;
+      const row = document.createElement("tr");
+      row.className = "leaderboard-load-error";
+      const cell = document.createElement("td");
+      cell.colSpan = 7;
+      const language = document.documentElement.lang || "bs";
+      cell.textContent = language === "en"
+        ? "The public ranking could not be loaded. Refresh the page to try again."
+        : language === "de"
+          ? "Die Rangliste konnte nicht geladen werden. Bitte aktualisiere die Seite."
+          : "Javni poredak trenutno nije moguće učitati. Osvježi stranicu i pokušaj ponovo.";
+      row.append(cell);
+      leaderboardBody.replaceChildren(row);
+    }
   } finally {
     if (requestId === leaderboardRequestId) {
       leaderboardLoadingMore = false;
