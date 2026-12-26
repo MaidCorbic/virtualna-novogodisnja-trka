@@ -894,6 +894,10 @@ html.race-temporary-lock-active body {
 
 /* Final containment for the public issue-report card at narrow and wide viewports. */
 html body #prijavi-problem {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:clamp(20px,3vw,48px)!important;
+  align-items:start!important;
   box-sizing:border-box!important;
   width:min(1180px,calc(100% - 40px))!important;
   max-width:calc(100% - 40px)!important;
@@ -922,6 +926,7 @@ html body #prijavi-problem .issue-report-form textarea {
 }
 @media (max-width:760px) {
   html body #prijavi-problem {
+    grid-template-columns:minmax(0,1fr)!important;
     width:calc(100% - 28px)!important;
     max-width:calc(100% - 28px)!important;
   }
