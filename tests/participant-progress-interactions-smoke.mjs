@@ -164,7 +164,7 @@ try {
       color: getComputedStyle(el).color,
       background: getComputedStyle(el).backgroundColor
     }));
-    assert.equal(headingColor, "rgb(251, 253, 255)", "participant section heading uses the high-contrast graphite theme");
+    assert.equal(headingColor, "rgb(255, 255, 255)", "participant section heading uses high-contrast white text on the graphite panel");
     assert.notEqual(panelBackground, "none", "participant panel uses its dedicated race background");
     const inputContrast = contrastRatio(inputStyle.color, inputStyle.background);
     assert.ok(inputContrast >= 4.5,
