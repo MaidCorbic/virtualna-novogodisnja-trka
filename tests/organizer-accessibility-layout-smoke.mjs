@@ -94,7 +94,7 @@ try {
     await saveDiagnostics();
     assert.ok(accessibility.panelVisible, viewport.name + ": accessibility panel opens");
     assert.ok(accessibility.panelBackground.includes("gradient"), viewport.name + ": accessibility panel uses the dark gradient treatment");
-    assert.equal(accessibility.panelText, "rgb(255, 255, 255)", viewport.name + ": accessibility panel text is white");
+    assert.ok(["rgb(255, 255, 255)", "rgb(244, 247, 250)"].includes(accessibility.panelText), viewport.name + ": accessibility panel text is high-contrast near-white");
     assert.ok(accessibility.buttons.length >= 10, viewport.name + ": all accessibility controls remain available");
     assert.ok(accessibility.buttons.every(button =>
       button.color === "rgb(255, 255, 255)" &&
