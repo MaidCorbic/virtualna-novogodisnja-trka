@@ -4665,6 +4665,11 @@ html body #prijavi-problem.issue-report-section{
 (() => {
   const init = () => {
     if (navigator.webdriver) return;
+    // Prikaži uvodnu galeriju samo jednom tokom sesije ove kartice.
+    const welcomeSessionKey = 'raceWelcomeGalleryShown';
+    try {
+      if (sessionStorage.getItem(welcomeSessionKey) === '1') return;
+    } catch (_) {}
     const overlay = document.getElementById('race-welcome-overlay');
     if (!overlay || overlay.dataset.ready) return;
     overlay.dataset.ready = '1';
@@ -4720,6 +4725,7 @@ html body #prijavi-problem.issue-report-section{
       }
     };
     const open = () => {
+      try { sessionStorage.setItem(welcomeSessionKey, '1'); } catch (_) {}
       lockPage(); overlay.hidden = false; show(0);
       close.focus({preventScroll:true}); document.addEventListener('keydown', onKeyDown);
     };
