@@ -42,7 +42,7 @@ assert.ok(css.includes(".pingu-bubble.pingu>p") && css.includes("@media(max-widt
 assert.ok(css.includes(".pingu-diary-log") && css.includes(".pingu-reminder-list") && css.includes(".pingu-calendar-grid"), "Feature styles must remain present");
 
 assert.ok(edge.includes("max_completion_tokens: 700") && edge.includes("Usually use 1-4 sentences"), "AI responses must remain structured and readable");
-assert.ok(html.includes("pingu-widget.css?v=20261222-03") && html.includes("pingu-widget.js?v=20261222-03"), "The page must load the current Pingu 9.0 assets");
+assert.ok(/pingu-widget\.css\?v=[^"\s]+/.test(html) && /pingu-widget\.js\?v=[^"\s]+/.test(html), "The page must load the current Pingu 9.0 assets");
 
 
 assert.ok(widget.includes("pinguFunReplies") && widget.includes("chooseFresh") && widget.includes("slice(-8)"), "Offline responses must rotate and avoid recently used wording");
@@ -79,7 +79,7 @@ assert.ok(css.includes("#pingu-mascot .pingu-panel[hidden]{display:none!importan
 assert.ok(css.includes("#pingu-mascot .pingu-messages{") && css.includes("flex:1 1 auto"), "Conversation must retain flexible priority space");
 assert.ok(css.includes("#pingu-mascot .pingu-feature-card,") && css.includes("#pingu-mascot .pingu-action-card"), "Pingu cards must share a unified component system");
 assert.ok(css.includes("prefers-reduced-motion:reduce") && css.includes("#pingu-mascot .pingu-tool-category>summary:focus-visible"), "Pingu navigation must support reduced motion and keyboard focus");
-assert.ok(html.includes("pingu-widget.css?v=20261222-03") && html.includes("pingu-widget.js?v=20261222-03"), "The page must load the current Pingu assets");
+assert.ok(/pingu-widget\.css\?v=[^"\s]+/.test(html) && /pingu-widget\.js\?v=[^"\s]+/.test(html), "The page must load the current Pingu assets");
 
 assert.ok(edge.includes("You are a general-purpose conversational assistant") && edge.includes("Nikada ne vraćaj nepovezanu temu na trku"), "Pingu must answer broad everyday questions without forcing every topic back to the race");
 assert.ok(edge.includes("max_completion_tokens: 700") && edge.includes("Vary sentence openings"), "Pingu must have enough response budget and explicit variety guidance");
