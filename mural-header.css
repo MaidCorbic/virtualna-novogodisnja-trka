@@ -645,3 +645,284 @@
   html body header.site-header #glavna-navigacija { gap:5px !important; }
   html body header.site-header #glavna-navigacija .nav-mobile-heading { padding-inline:9px !important;font-size:17px !important; }
 }
+
+
+/* FINAL DESKTOP NAV: one horizontal row of category words with reliable dropdowns.
+   This block intentionally overrides legacy desktop/tablet header rules above.
+   Mobile (<=760px) remains untouched. */
+@media screen and (min-width:761px) {
+  html body header.site-header {
+    position:relative !important;
+    z-index:500 !important;
+    overflow:visible !important;
+  }
+  html body header.site-header .header-inner {
+    display:flex !important;
+    flex-flow:row nowrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:clamp(8px,1.2vw,18px) !important;
+    width:calc(100% - 32px) !important;
+    max-width:1600px !important;
+    min-height:76px !important;
+    padding:9px 0 !important;
+    overflow:visible !important;
+  }
+  html body header.site-header .brand {
+    display:inline-flex !important;
+    flex:0 0 auto !important;
+    min-width:0 !important;
+    max-width:none !important;
+    padding:5px !important;
+    transform:none !important;
+  }
+  html body header.site-header .brand-logo {
+    display:block !important;
+    width:40px !important;
+    height:40px !important;
+    flex:0 0 40px !important;
+  }
+  html body header.site-header .brand-copy { display:none !important; }
+  html body header.site-header .mobile-header-social { display:none !important; }
+  html body header.site-header .menu-toggle { display:none !important; }
+
+  html body header.site-header #glavna-navigacija {
+    position:static !important;
+    inset:auto !important;
+    order:initial !important;
+    display:flex !important;
+    flex:1 1 auto !important;
+    flex-flow:row nowrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:clamp(4px,.9vw,14px) !important;
+    width:auto !important;
+    min-width:0 !important;
+    max-width:none !important;
+    height:auto !important;
+    max-height:none !important;
+    margin:0 !important;
+    padding:0 !important;
+    overflow:visible !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    transform:none !important;
+    visibility:visible !important;
+    opacity:1 !important;
+  }
+  html body header.site-header #glavna-navigacija > .nav-mobile-group {
+    position:relative !important;
+    display:flex !important;
+    flex:0 0 auto !important;
+    flex-flow:column nowrap !important;
+    align-items:stretch !important;
+    justify-content:center !important;
+    gap:0 !important;
+    min-width:0 !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-mobile-heading {
+    display:inline-flex !important;
+    flex:0 0 auto !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:7px !important;
+    min-height:42px !important;
+    margin:0 !important;
+    padding:0 clamp(7px,1vw,15px) !important;
+    border:2px solid #071522 !important;
+    border-radius:3px 11px 3px 11px !important;
+    background:linear-gradient(115deg,#c7f34a 0 6px,#142c3d 6px 100%) !important;
+    color:#f7fbff !important;
+    -webkit-text-fill-color:#f7fbff !important;
+    font:400 clamp(16px,1.35vw,21px)/1 "Bangers",Impact,sans-serif !important;
+    letter-spacing:.08em !important;
+    text-shadow:1px 1px 0 #ff6e9e !important;
+    white-space:nowrap !important;
+    cursor:pointer !important;
+    box-shadow:3px 3px 0 #48dfd0 !important;
+    outline-offset:4px !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-mobile-heading::after {
+    content:"▾" !important;
+    color:#c7f34a !important;
+    font:900 11px/1 Inter,system-ui,sans-serif !important;
+    text-shadow:none !important;
+  }
+  /* Hide submenu contents until its own category is hovered or keyboard-focused. */
+  html body header.site-header #glavna-navigacija .nav-mobile-group > a,
+  html body header.site-header #glavna-navigacija .nav-group-settings > .nav-tools,
+  html body header.site-header #glavna-navigacija .nav-group-settings > .nav-admin {
+    display:none !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-mobile-group:hover,
+  html body header.site-header #glavna-navigacija .nav-mobile-group:focus-within {
+    z-index:1000 !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-mobile-group:hover > a,
+  html body header.site-header #glavna-navigacija .nav-mobile-group:focus-within > a {
+    position:relative !important;
+    display:flex !important;
+    align-items:center !important;
+    min-height:38px !important;
+    width:100% !important;
+    box-sizing:border-box !important;
+    margin:0 !important;
+    padding:9px 13px !important;
+    border:0 !important;
+    border-bottom:1px solid rgba(72,223,208,.25) !important;
+    border-radius:0 !important;
+    background:#102b3d !important;
+    color:#f7fbff !important;
+    -webkit-text-fill-color:#f7fbff !important;
+    font:700 11px/1.25 Inter,system-ui,sans-serif !important;
+    text-decoration:none !important;
+    text-align:left !important;
+    white-space:nowrap !important;
+    box-shadow:none !important;
+    transform:none !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-mobile-group:hover > a:first-of-type,
+  html body header.site-header #glavna-navigacija .nav-mobile-group:focus-within > a:first-of-type {
+    margin-top:7px !important;
+    border-top:3px solid #c7f34a !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-mobile-group:hover > a:hover,
+  html body header.site-header #glavna-navigacija .nav-mobile-group:focus-within > a:focus-visible {
+    background:#c7f34a !important;
+    color:#101923 !important;
+    -webkit-text-fill-color:#101923 !important;
+  }
+  /* One anchored dropdown panel per category; no separately floating elements. */
+  html body header.site-header #glavna-navigacija .nav-mobile-group:hover > a,
+  html body header.site-header #glavna-navigacija .nav-mobile-group:focus-within > a,
+  html body header.site-header #glavna-navigacija .nav-group-settings:hover > .nav-tools,
+  html body header.site-header #glavna-navigacija .nav-group-settings:focus-within > .nav-tools,
+  html body header.site-header #glavna-navigacija .nav-group-settings:hover > .nav-admin,
+  html body header.site-header #glavna-navigacija .nav-group-settings:focus-within > .nav-admin {
+    z-index:1 !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-group-explore:hover > a:first-of-type,
+  html body header.site-header #glavna-navigacija .nav-group-explore:focus-within > a:first-of-type,
+  html body header.site-header #glavna-navigacija .nav-group-participant:hover > a:first-of-type,
+  html body header.site-header #glavna-navigacija .nav-group-participant:focus-within > a:first-of-type,
+  html body header.site-header #glavna-navigacija .nav-group-support:hover > a:first-of-type,
+  html body header.site-header #glavna-navigacija .nav-group-support:focus-within > a:first-of-type {
+    position:absolute !important;
+    top:100% !important;
+    left:0 !important;
+    width:max-content !important;
+    min-width:220px !important;
+    max-width:min(340px,90vw) !important;
+    padding:7px !important;
+    border:2px solid #071522 !important;
+    border-top:3px solid #c7f34a !important;
+    background:#0b1b2a !important;
+    box-shadow:7px 7px 0 rgba(255,110,158,.8),0 16px 30px rgba(0,0,0,.35) !important;
+  }
+  /* Settings dropdown uses a single panel containing the existing controls. */
+  html body header.site-header #glavna-navigacija .nav-group-settings:hover > .nav-tools,
+  html body header.site-header #glavna-navigacija .nav-group-settings:focus-within > .nav-tools {
+    position:absolute !important;
+    top:100% !important;
+    right:0 !important;
+    left:auto !important;
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:6px !important;
+    width:280px !important;
+    min-width:280px !important;
+    max-width:min(340px,90vw) !important;
+    margin:7px 0 0 !important;
+    padding:9px !important;
+    border:2px solid #071522 !important;
+    border-top:3px solid #c7f34a !important;
+    background:#0b1b2a !important;
+    box-shadow:7px 7px 0 rgba(255,110,158,.8),0 16px 30px rgba(0,0,0,.35) !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-group-settings:hover > .nav-admin,
+  html body header.site-header #glavna-navigacija .nav-group-settings:focus-within > .nav-admin {
+    position:absolute !important;
+    top:calc(100% + 178px) !important;
+    right:0 !important;
+    left:auto !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:280px !important;
+    min-height:36px !important;
+    box-sizing:border-box !important;
+    margin:0 !important;
+    padding:8px 12px !important;
+    border:2px solid #071522 !important;
+    background:#ff6e9e !important;
+    color:#101923 !important;
+    -webkit-text-fill-color:#101923 !important;
+    box-shadow:4px 4px 0 #c7f34a !important;
+    text-decoration:none !important;
+    font-weight:900 !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-group-settings .nav-tools > button,
+  html body header.site-header #glavna-navigacija .nav-group-settings .nav-tools > .language-picker {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:7px !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:38px !important;
+    box-sizing:border-box !important;
+    margin:0 !important;
+    padding:7px 9px !important;
+    border:1px solid rgba(72,223,208,.4) !important;
+    border-radius:3px !important;
+    background:#142c3d !important;
+    color:#f7fbff !important;
+    font:750 10px/1.2 Inter,system-ui,sans-serif !important;
+    white-space:normal !important;
+    overflow:visible !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-group-settings .nav-tools .theme-label,
+  html body header.site-header #glavna-navigacija .nav-group-settings .nav-tools #snow-toggle-label,
+  html body header.site-header #glavna-navigacija .nav-group-settings .nav-tools #sky-toggle-label,
+  html body header.site-header #glavna-navigacija .nav-group-settings .nav-tools #nav-share-event-label {
+    display:inline !important;
+    font-size:10px !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-group-settings .language-picker select {
+    width:auto !important;
+    min-width:48px !important;
+    color:#f7fbff !important;
+    background:#102b3d !important;
+  }
+  html body header.site-header #glavna-navigacija .nav-group-participant .nav-workflow-register {
+    background:#c7f34a !important;
+    color:#101923 !important;
+    -webkit-text-fill-color:#101923 !important;
+    font-weight:950 !important;
+  }
+  html body header.site-header #glavna-navigacija a:focus-visible,
+  html body header.site-header #glavna-navigacija .nav-mobile-heading:focus-visible {
+    outline:3px solid #ff6e9e !important;
+    outline-offset:3px !important;
+  }
+}
+
+/* Narrow desktop/laptop: keep category words on one line and reclaim space. */
+@media screen and (min-width:761px) and (max-width:1100px) {
+  html body header.site-header .header-inner { gap:7px !important; }
+  html body header.site-header .brand-logo { width:34px !important;height:34px !important;flex-basis:34px !important; }
+  html body header.site-header #glavna-navigacija { gap:3px !important; }
+  html body header.site-header #glavna-navigacija .nav-mobile-heading {
+    min-height:38px !important;
+    padding-inline:6px !important;
+    font-size:15px !important;
+    letter-spacing:.04em !important;
+  }
+}
