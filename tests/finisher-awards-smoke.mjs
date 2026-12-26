@@ -30,7 +30,7 @@ try {
 
     await page.waitForFunction(() => {
       const link = document.querySelector('link[href*="finisher-awards-layout.css"]');
-      return !!link && !!link.sheet;
+      return !!link && !!link.sheet && link.media !== "print";
     }, undefined, { timeout: 15000 });
 
     const section = page.locator("#nagrade");
