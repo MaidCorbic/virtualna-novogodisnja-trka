@@ -62,6 +62,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
       if (Array.isArray(saved) && saved.length === initialCards.length &&
+          new Set(saved).size === originalOrder.length &&
           saved.every(key => originalOrder.includes(key))) {
         applyOrder(saved);
       }
