@@ -55,6 +55,9 @@ try {
   await page.locator("#dostava-aktivnosti").scrollIntoViewIfNeeded();
 
   const form = page.locator("#activity-submit-form");
+  const formTransport = await form.evaluate(node => ({ method: node.method, enctype: node.enctype, novalidate: node.noValidate }));
+  assert.deepEqual(formTransport, { method: "post", enctype: "multipart/form-data", novalidate: false },
+    "activity form must never fall back to GET or bypass required-field validation");
   await form.waitFor({ state: "attached", timeout: 15000 });
   await page.waitForFunction(() => {
     const form = document.querySelector("#activity-submit-form");
