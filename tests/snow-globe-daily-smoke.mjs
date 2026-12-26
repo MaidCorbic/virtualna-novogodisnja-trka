@@ -14,7 +14,7 @@ try {
     const page = await context.newPage();
     await page.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
     const response = await page.goto(new URL("index.html", base).toString(), {
-      waitUntil: "domcontentloaded",
+      waitUntil: "load",
       timeout: 30000
     });
     assert.ok(response?.ok(), width + "px: homepage loads");
