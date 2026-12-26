@@ -80,8 +80,11 @@ if (root) {
       list.append(card);
     });
   }
-  async function load(quiet=false) {
+  let lastSuccessfulLoadAt = 0;
+  const FEED_REFRESH_MS = 5 * 60 * 1000;
+  async function load(quiet=false, force=false) {
     if (pending) return;
+    if (!force && Date.now() - lastSuccessfulLoadAt < FEED_REFRESH_MS) return;
     pending = true;
     if (!quiet) status.textContent = t("loading");
     refresh.disabled = true;
@@ -92,6 +95,7 @@ if (root) {
       render();
       status.textContent = t("updated");
       root.dataset.state = "ready";
+      lastSuccessfulLoadAt = Date.now();
     } catch (error) {
       console.warn("Public activity feed unavailable.",error);
       if (!records.length) {
@@ -116,7 +120,7 @@ if (root) {
     });
     render();
   }));
-  refresh.addEventListener("click",() => load());
+  refresh.addEventListener("click",() => load(false,true));
   window.addEventListener("race-language-change",() => {
     filters.forEach(button => { button.textContent = t(button.dataset.feedFilter || "all"); });
     refresh.setAttribute("aria-label",t("refresh"));
@@ -127,5 +131,5 @@ if (root) {
   load();
   window.setInterval(() => {
     if (document.visibilityState === "visible") load(true);
-  },60000);
+  },FEED_REFRESH_MS);
 }
