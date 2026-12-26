@@ -99,7 +99,7 @@ try {
     // Keep the unrelated site-wide changelog notice dismissed before its delayed
     // startup callback runs, so it cannot cover the participant dashboard.
     await page.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
-    await page.goto(base, { waitUntil: "domcontentloaded" });
+    await page.goto(base, { waitUntil: "load" });
     await page.waitForFunction(() => [...document.styleSheets].some(sheet => sheet.href?.includes("participant-progress-contrast.css")), null, { timeout: 10000 });
     const panel = page.locator("#provjera-statusa");
     await panel.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
