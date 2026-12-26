@@ -25,12 +25,14 @@ try {
     page.on("pageerror", error => errors.push(error.stack || error.message));
     await page.goto(base, { waitUntil: "load" });
     await page.waitForFunction(() => {
-      const hrefs = [...document.styleSheets].map(sheet => sheet.href || "");
-      return hrefs.some(href => href.includes("organizer-registration-redesign.css")) &&
-        hrefs.some(href => href.includes("accessibility.css")) &&
-        hrefs.some(href => href.includes("experience-refinement.css")) &&
-        hrefs.some(href => href.includes("mobile-menu-street-art.css")) &&
-        hrefs.some(href => href.includes("visual-refinement.css"));
+      const links = [...document.querySelectorAll('link[rel="stylesheet"]')];
+      const applied = name => links.some(link => link.href.includes(name) && link.media !== "print");
+      return applied("organizer-registration-redesign.css") &&
+        applied("accessibility.css") &&
+        applied("experience-refinement.css") &&
+        applied("mobile-menu-street-art.css") &&
+        applied("visual-refinement.css") &&
+        applied("site-responsive-final-cleanup.css");
     }, null, { timeout: 15000 });
     await page.locator("#organizator .organizer-layout").waitFor({ state: "visible" });
 
