@@ -2248,3 +2248,13 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check input {
     word-break:normal!important;
   }
 }
+
+
+@media(max-width:360px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review::before{
+    top:-32px!important;
+    right:0!important;
+    width:110px!important;
+    height:110px!important;
+  }
+}
