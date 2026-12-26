@@ -1906,14 +1906,28 @@ loginForm.addEventListener("submit", async (event) => {
     const formData = new FormData(loginForm);
     const email = String(formData.get("email") || "").trim();
     const password = String(formData.get("password") || "");
-    const response = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
-      method: "POST",
-      headers: {
-        apikey: SUPABASE_PUBLISHABLE_KEY,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ email, password })
-    });
+    // Never leave the mobile login form disabled indefinitely when Auth is unreachable.
+    const authController = new AbortController();
+    const authTimeout = window.setTimeout(() => authController.abort(), 15000);
+    let response;
+    try {
+      response = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+        method: "POST",
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email, password }),
+        signal: authController.signal
+      });
+    } catch (networkError) {
+      if (networkError?.name === "AbortError") {
+        throw new Error("Supabase prijava ne odgovara. Provjeri internet vezu i pokušaj ponovo.");
+      }
+      throw new Error("Nije moguće povezati se sa servisom za prijavu. Provjeri internet vezu i pokušaj ponovo.");
+    } finally {
+      window.clearTimeout(authTimeout);
+    }
     let authData = {};
     try { authData = await response.json(); } catch {}
     if (!response.ok) {
