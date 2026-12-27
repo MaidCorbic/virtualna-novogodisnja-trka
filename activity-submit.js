@@ -770,7 +770,7 @@ if (form) {
   // Compress optional participant portraits in the browser before upload.
   // Evidence screenshots are deliberately excluded so dates and distances remain readable.
   const compressParticipantPhoto = async (file) => {
-    if (!(file instanceof File) || !/^image\\/(jpeg|png|webp)$/i.test(file.type)) return file;
+    if (!(file instanceof File) || !/^image\/(jpeg|png|webp)$/i.test(file.type)) return file;
     try {
       const bitmap = await createImageBitmap(file);
       const maxDimension = 1600;
@@ -790,7 +790,7 @@ if (form) {
       bitmap.close();
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.82));
       if (!(blob instanceof Blob) || blob.size === 0 || blob.size >= file.size) return file;
-      const baseName = file.name.replace(/\\.[^.]+$/, "") || "participant-photo";
+      const baseName = file.name.replace(/\.[^.]+$/, "") || "participant-photo";
       return new File([blob], baseName + ".jpg", { type: "image/jpeg", lastModified: Date.now() });
     } catch (error) {
       console.warn("Participant photo compression skipped; original file will be used.", error);
