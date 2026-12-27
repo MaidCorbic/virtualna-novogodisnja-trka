@@ -476,16 +476,15 @@ Deno.serve(async (req) => {
     }
 
     if (photoThumbnailBytes && photoObjectPath) {
-      photoThumbnailObjectPath = `${participant.participant_id}/photos/thumbs/${crypto.randomUUID()}.jpg`;
-      const { error: thumbnailUploadError } = await admin.storage.from("activity-proofs").upload(photoThumbnailObjectPath, photoThumbnailBytes, {
+      const thumbnailPath = `${participant.participant_id}/photos/thumbs/${crypto.randomUUID()}.jpg`;
+      const { error: thumbnailUploadError } = await admin.storage.from("activity-proofs").upload(thumbnailPath, photoThumbnailBytes, {
         contentType: "image/jpeg", upsert: false
       });
       if (thumbnailUploadError) {
-        await admin.storage.from("activity-proofs").remove([photoObjectPath]);
-        if (objectPath) await admin.storage.from("activity-proofs").remove([objectPath]);
-        await admin.from("activity_submission_requests").delete().eq("request_id", requestId);
-        console.error("Participant photo thumbnail upload failed:", thumbnailUploadError.message);
-        return json(500, { error: "Umanjenu fotografiju nije moguće sačuvati. Pokušaj ponovo." });
+        // A thumbnail is an optimization only; it must never block the activity submission.
+        console.warn("Participant photo thumbnail upload skipped:", thumbnailUploadError.message);
+      } else {
+        photoThumbnailObjectPath = thumbnailPath;
       }
     }
 
