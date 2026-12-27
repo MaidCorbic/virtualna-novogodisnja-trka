@@ -1,4 +1,6 @@
 -- Record separate, optional consent for public display of a participant portrait.
+-- Replace the prior RPC signature so PostgREST has one unambiguous registration function.
+drop function if exists public.register_participant(text,text,text,text,boolean,text,text,boolean,boolean,boolean,integer,text,text,boolean);
 -- Existing participants remain opted out; this migration does not publish or expose any files.
 alter table public.participants
   add column if not exists public_photo_consent boolean not null default false,
