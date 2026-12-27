@@ -848,6 +848,9 @@ if (form && legacyForm) {
         option.setAttribute("aria-selected", "false");
         option.type = "button";
         option.className = "participant-directory-option";
+        // Keep the option surface explicit in computed styles, independent of later theme overrides.
+        option.style.setProperty("background-color", "#f8fbfd", "important");
+        option.style.setProperty("color", "#17374d", "important");
         option.setAttribute("role", "option");
         const identity = document.createElement("span");
         identity.className = "participant-directory-option__identity";
