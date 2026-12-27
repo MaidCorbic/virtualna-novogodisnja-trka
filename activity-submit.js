@@ -767,8 +767,40 @@ if (form) {
   });
 
 
-  // Compress optional participant portraits in the browser before upload.
-  // Evidence screenshots are deliberately excluded so dates and distances remain readable.
+  // Reduce large screenshot uploads without touching PDFs or small images.
+  // Keep the original selected file for the participant's preview and checks;
+  // only the upload payload is optimized. A high-quality WebP keeps text legible.
+  const compressActivityEvidence = async (file) => {
+    if (!(file instanceof File) || !/^image\/(jpeg|png|webp)$/i.test(file.type)) return file;
+    if (file.size <= 1536 * 1024) return file;
+    let bitmap;
+    try {
+      bitmap = await createImageBitmap(file);
+      const maxDimension = 2560;
+      const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
+      const width = Math.max(1, Math.round(bitmap.width * scale));
+      const height = Math.max(1, Math.round(bitmap.height * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext("2d", { alpha: false });
+      if (!context) return file;
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, width, height);
+      context.drawImage(bitmap, 0, 0, width, height);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/webp", 0.92));
+      if (!(blob instanceof Blob) || blob.size < 1 || blob.size >= file.size) return file;
+      const baseName = file.name.replace(/\.[^.]+$/, "") || "activity-proof";
+      return new File([blob], baseName + ".webp", { type: "image/webp", lastModified: Date.now() });
+    } catch (error) {
+      console.warn("Activity evidence compression skipped; original proof will be used.", error);
+      return file;
+    } finally {
+      bitmap?.close?.();
+    }
+  };
+
+  // Compress optional participant portraits and generate their private thumbnail.
   const createParticipantPhotoThumbnail = async (file) => {
     if (!(file instanceof File) || !/^image\/(jpeg|png|webp)$/i.test(file.type)) return null;
     let bitmap;
@@ -872,6 +904,15 @@ if (form) {
     }
 
     let photo = data.get("participant_photo");
+    let proofCompressionSummary = "";
+    if (file instanceof File && file.size > 0 && /^image\/(jpeg|png|webp)$/i.test(file.type)) {
+      const optimizedProof = await compressActivityEvidence(file);
+      if (optimizedProof !== file) {
+        data.set("proof", optimizedProof);
+        const savedPercent = Math.max(0, Math.round((1 - optimizedProof.size / file.size) * 100));
+        proofCompressionSummary = formatFileSize(file.size) + " → " + formatFileSize(optimizedProof.size) + " (" + savedPercent + "% manje)";
+      }
+    }
     data.delete("participant_code");
     data.delete("access_token");
     data.delete("email_session_token");
@@ -907,7 +948,7 @@ if (form) {
     button.setAttribute("aria-busy", "true");
     button.textContent = t("ŠALJEMO AKTIVNOST…");
     message.classList.remove("activity-submit-error");
-    message.textContent = t("Sigurno šaljemo aktivnost organizatoru na provjeru…");
+    message.textContent = t("Sigurno šaljemo aktivnost organizatoru na provjeru…") + (proofCompressionSummary ? " · " + t("Dokaz optimizovan: ") + proofCompressionSummary : "");
     result.hidden = true;
     result.textContent = "";
 
