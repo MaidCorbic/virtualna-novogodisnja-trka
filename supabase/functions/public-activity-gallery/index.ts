@@ -11,6 +11,6 @@ Deno.serve((req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(origin) });
   return new Response(JSON.stringify({ error: "Galerija je privremeno isključena zbog problema s bazom. Podaci nisu obrisani." }), {
     status: 503,
-    headers: { ...corsHeaders(origin), "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Retry-After": "900" }
+    headers: { ...corsHeaders(origin), "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=300, stale-if-error=3600", "CDN-Cache-Control": "public, max-age=900", "Retry-After": "900" }
   });
 });
