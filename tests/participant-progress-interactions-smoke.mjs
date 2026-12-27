@@ -114,7 +114,8 @@ try {
     assert.match(await option.innerText(), /Test Učesnik/);
     assert.match(await option.innerText(), /VDOT 38,3/, "participant suggestions include the calculated VDOT score");
     const optionNameStyle = await option.locator(".participant-directory-option__name").evaluate(el => { const card = el.closest(".participant-directory-option"); return { color: getComputedStyle(el).color, background: getComputedStyle(card).backgroundColor }; });
-    assert.ok(contrastRatio(optionNameStyle.color, optionNameStyle.background) >= 4.5, "participant name in the selection list has readable contrast");
+    const optionNameContrast = contrastRatio(optionNameStyle.color, optionNameStyle.background);
+    assert.ok(optionNameContrast >= 4.5, "participant name in the selection list has readable contrast (fg=" + optionNameStyle.color + ", bg=" + optionNameStyle.background + ", ratio=" + optionNameContrast.toFixed(2) + ":1)");
     const unavailableVdot = options.nth(1).locator(".participant-directory-option__vdot");
     assert.equal(await unavailableVdot.innerText(), "VDOT —", "participants without timed running do not receive an invented score");
     const unavailableStyle = await unavailableVdot.evaluate(el => ({ color: getComputedStyle(el).color, background: getComputedStyle(el).backgroundColor }));
