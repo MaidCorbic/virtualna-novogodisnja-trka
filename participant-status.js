@@ -369,7 +369,31 @@ if (form) {
           profileFeedback.textContent = updateError?.message || t("Izmjene trenutno nije moguće sačuvati.");
         } finally { saveProfile.disabled = false; }
       });
-      profileSection.append(profileTitle,profileHint,profileForm);
+      const withdrawPhotoConsent = document.createElement("button");
+      withdrawPhotoConsent.type = "button";
+      withdrawPhotoConsent.className = "participant-session-end";
+      withdrawPhotoConsent.textContent = t("Povuci saglasnost za javni prikaz fotografije");
+      const photoConsentFeedback = document.createElement("p");
+      photoConsentFeedback.className = "participant-status-note";
+      photoConsentFeedback.setAttribute("aria-live", "polite");
+      withdrawPhotoConsent.addEventListener("click", async () => {
+        if (!window.confirm(t("Da li želiš povući saglasnost za javni prikaz fotografije? Fotografije i ostali podaci neće biti obrisani."))) return;
+        withdrawPhotoConsent.disabled = true;
+        photoConsentFeedback.textContent = t("Obrađujemo zahtjev…");
+        try {
+          const { data: withdrawal, error: withdrawalError } = await raceSupabase.functions.invoke("withdraw-photo-consent", {
+            body: { participant_code: resolvedCode, access_token: token }
+          });
+          if (withdrawalError) throw withdrawalError;
+          if (!withdrawal?.success) throw new Error(withdrawal?.error || t("Saglasnost trenutno nije moguće povući."));
+          photoConsentFeedback.textContent = withdrawal.message || t("Saglasnost je povučena. Fotografije nisu obrisane.");
+          withdrawPhotoConsent.textContent = t("Saglasnost za javni prikaz fotografije je povučena");
+        } catch (withdrawalError) {
+          photoConsentFeedback.textContent = withdrawalError?.message || t("Zahtjev trenutno nije moguće obraditi. Pokušaj ponovo.");
+          withdrawPhotoConsent.disabled = false;
+        }
+      });
+      profileSection.append(profileTitle,profileHint,profileForm,withdrawPhotoConsent,photoConsentFeedback);
       result.append(profileSection);
       if (record.registration_status === "approved" && Number(record.approved_kilometres) > 0) {
         document.dispatchEvent(new CustomEvent("race-participant-achievements", {
