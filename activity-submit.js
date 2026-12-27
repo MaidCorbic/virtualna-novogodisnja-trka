@@ -771,7 +771,7 @@ if (form) {
   // Keep the original selected file for the participant's preview and checks;
   // only the upload payload is optimized. A high-quality WebP keeps text legible.
   const compressActivityEvidence = async (file) => {
-    if (!(file instanceof File) || !/^image\\/(jpeg|png|webp)$/i.test(file.type)) return file;
+    if (!(file instanceof File) || !/^image\/(jpeg|png|webp)$/i.test(file.type)) return file;
     if (file.size <= 1536 * 1024) return file;
     let bitmap;
     try {
@@ -790,7 +790,7 @@ if (form) {
       context.drawImage(bitmap, 0, 0, width, height);
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/webp", 0.92));
       if (!(blob instanceof Blob) || blob.size < 1 || blob.size >= file.size) return file;
-      const baseName = file.name.replace(/\\.[^.]+$/, "") || "activity-proof";
+      const baseName = file.name.replace(/\.[^.]+$/, "") || "activity-proof";
       return new File([blob], baseName + ".webp", { type: "image/webp", lastModified: Date.now() });
     } catch (error) {
       console.warn("Activity evidence compression skipped; original proof will be used.", error);
@@ -800,8 +800,7 @@ if (form) {
     }
   };
 
-  // Compress optional participant portraits in the browser before upload.
-  // Evidence screenshots are deliberately excluded so dates and distances remain readable.
+  // Compress optional participant portraits and generate their private thumbnail.
   const createParticipantPhotoThumbnail = async (file) => {
     if (!(file instanceof File) || !/^image\/(jpeg|png|webp)$/i.test(file.type)) return null;
     let bitmap;
@@ -906,7 +905,7 @@ if (form) {
 
     let photo = data.get("participant_photo");
     let proofCompressionSummary = "";
-    if (file instanceof File && file.size > 0 && /^image\\/(jpeg|png|webp)$/i.test(file.type)) {
+    if (file instanceof File && file.size > 0 && /^image\/(jpeg|png|webp)$/i.test(file.type)) {
       const optimizedProof = await compressActivityEvidence(file);
       if (optimizedProof !== file) {
         data.set("proof", optimizedProof);
