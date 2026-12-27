@@ -41,11 +41,12 @@ Deno.serve(async (req: Request) => {
     const pageSize = 12;
     const from = page * pageSize;
     const { data: rows, error } = await admin.from("activity_submissions")
-      .select("photo_thumbnail_object_path,created_at,participants!inner(public_photo_consent,registration_status)")
+      .select("photo_thumbnail_object_path,photo_object_path,created_at,participants!inner(public_photo_consent,public_photo_consent_at,registration_status)")
       .eq("review_status", "approved")
       .eq("participants.registration_status", "approved")
       .eq("participants.public_photo_consent", true)
       .not("photo_thumbnail_object_path", "is", null)
+      .not("photo_object_path", "is", null)
       .order("created_at", { ascending: false })
       .range(from, from + pageSize - 1);
 
@@ -56,8 +57,13 @@ Deno.serve(async (req: Request) => {
 
     const items: Array<{ image_url: string; date: string }> = [];
     for (const row of rows || []) {
+      const participant = Array.isArray(row.participants) ? row.participants[0] : row.participants;
+      const consentAt = participant?.public_photo_consent_at ? Date.parse(participant.public_photo_consent_at) : NaN;
+      const submittedAt = row.created_at ? Date.parse(row.created_at) : NaN;
+      // Never expose a portrait submitted before the participant's explicit consent.
+      if (!Number.isFinite(consentAt) || !Number.isFinite(submittedAt) || submittedAt < consentAt) continue;
       const path = row.photo_thumbnail_object_path;
-      if (typeof path !== "string" || !path || path.includes("..") || path.startsWith("/")) continue;
+      if (typeof path !== "string" || !path || path.includes("..") || path.startsWith("/") || !/\/photos\/thumbs\/[^/]+\.jpg$/i.test(path)) continue;
       const { data: signed, error: signError } = await admin.storage.from("activity-proofs")
         .createSignedUrl(path, 60);
       if (signError || !signed?.signedUrl) {
