@@ -66,10 +66,10 @@
       "rank_no": 7,
       "display_name": "Denis kličić",
       "bib_number": 12,
-      "total_km": 35.8,
+      "total_km": 40.89,
       "age": 37,
-      "activity_count": 6,
-      "average_pace_seconds_per_km": 379,
+      "activity_count": 7,
+      "average_pace_seconds_per_km": 371,
       "club_name": "St3pskivuk"
     },
     {
@@ -154,6 +154,16 @@
     },
     {
       "rank_no": 16,
+      "display_name": "Armela Kopić",
+      "bib_number": 19,
+      "total_km": 16.92,
+      "age": 38,
+      "activity_count": 3,
+      "average_pace_seconds_per_km": 473,
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 17,
       "display_name": "Emir Đulovic",
       "bib_number": 46,
       "total_km": 12,
@@ -163,7 +173,7 @@
       "club_name": "Samostalno"
     },
     {
-      "rank_no": 17,
+      "rank_no": 18,
       "display_name": "Elmir Gazetic",
       "bib_number": 42,
       "total_km": 11.3,
@@ -173,23 +183,13 @@
       "club_name": "ARK  List Lukavac - Kojoti"
     },
     {
-      "rank_no": 18,
+      "rank_no": 19,
       "display_name": "Mersad Zahirović",
       "bib_number": 50,
       "total_km": 11,
       "age": 45,
       "activity_count": 1,
       "average_pace_seconds_per_km": 556,
-      "club_name": "Samostalno"
-    },
-    {
-      "rank_no": 19,
-      "display_name": "Armela Kopić",
-      "bib_number": 19,
-      "total_km": 10.52,
-      "age": 38,
-      "activity_count": 2,
-      "average_pace_seconds_per_km": 386,
       "club_name": "Samostalno"
     },
     {
@@ -635,5 +635,5 @@
       "approved_km": 63.72
     }
   ],
-  "generated_at": "2026-12-27T13:58:31.905Z"
+  "generated_at": "2026-12-27T22:42:11.287Z"
 }
