@@ -89,6 +89,7 @@ Deno.serve(async (req) => {
     const age = Number(body?.age);
     const gender = String(body?.gender || "").trim() || null;
     const publicNameConsent = body?.public_name_consent === true;
+    const publicPhotoConsent = body?.public_photo_consent === true;
     const isMinor = body?.is_minor === true;
     const adultConfirmation = body?.adult_confirmation === true;
     const guardianName = isMinor ? String(body?.guardian_name || "").trim() : null;
@@ -149,7 +150,8 @@ Deno.serve(async (req) => {
       p_rules_consent: rulesConsent,
       p_club_name: clubName || null,
       p_gender: gender,
-      p_public_name_consent: publicNameConsent
+      p_public_name_consent: publicNameConsent,
+      p_public_photo_consent: publicPhotoConsent
     });
     if (error) {
       const message = error.message || "";

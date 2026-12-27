@@ -769,6 +769,34 @@ if (form) {
 
   // Compress optional participant portraits in the browser before upload.
   // Evidence screenshots are deliberately excluded so dates and distances remain readable.
+  const createParticipantPhotoThumbnail = async (file) => {
+    if (!(file instanceof File) || !/^image\/(jpeg|png|webp)$/i.test(file.type)) return null;
+    let bitmap;
+    try {
+      bitmap = await createImageBitmap(file);
+      const maxDimension = 480;
+      const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
+      const width = Math.max(1, Math.round(bitmap.width * scale));
+      const height = Math.max(1, Math.round(bitmap.height * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext("2d", { alpha: false });
+      if (!context) return null;
+      context.drawImage(bitmap, 0, 0, width, height);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.68));
+      if (!(blob instanceof Blob) || blob.size < 1 || blob.size > 120 * 1024) return null;
+      return new File([blob], "participant-photo-thumbnail.jpg", {
+        type: "image/jpeg", lastModified: Date.now()
+      });
+    } catch (error) {
+      console.warn("Participant photo thumbnail skipped; original photo remains available.", error);
+      return null;
+    } finally {
+      bitmap?.close?.();
+    }
+  };
+
   const compressParticipantPhoto = async (file) => {
     if (!(file instanceof File) || !/^image\/(jpeg|png|webp)$/i.test(file.type)) return file;
     try {
@@ -863,6 +891,9 @@ if (form) {
     if (photo instanceof File && photo.size > 0) {
       photo = await compressParticipantPhoto(photo);
       data.set("participant_photo", photo);
+      const thumbnail = await createParticipantPhotoThumbnail(photo);
+      if (thumbnail) data.set("participant_photo_thumbnail", thumbnail);
+      else data.delete("participant_photo_thumbnail");
     }
     if (photo instanceof File && photo.size > 0 && (photo.size > 5 * 1024 * 1024 || !["image/jpeg", "image/png", "image/webp"].includes(photo.type))) {
       message.textContent = t("Fotografija mora biti JPG, PNG ili WEBP i ne smije biti veća od 5 MB.");
