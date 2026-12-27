@@ -1,5 +1,38 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
+// Best-effort per-isolate throttle: no database table, paid service, or persistent IP log.
+const RATE_WINDOW_MS = 60_000;
+const RATE_MAX_REQUESTS = 20;
+const RATE_MAX_KEYS = 1_000;
+const requestWindows = new Map<string, { startedAt: number; count: number }>();
+
+function allowRequest(req: Request): { allowed: boolean; retryAfter: number } {
+  const forwarded = req.headers.get("cf-connecting-ip")
+    || req.headers.get("x-real-ip")
+    || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const key = forwarded || "unknown-client";
+  const now = Date.now();
+  const current = requestWindows.get(key);
+
+  if (current && now - current.startedAt < RATE_WINDOW_MS) {
+    if (current.count >= RATE_MAX_REQUESTS) {
+      return { allowed: false, retryAfter: Math.max(1, Math.ceil((RATE_WINDOW_MS - (now - current.startedAt)) / 1000)) };
+    }
+    current.count += 1;
+    return { allowed: true, retryAfter: 0 };
+  }
+
+  // Bound memory use and discard expired entries; addresses are never persisted or logged.
+  for (const [storedKey, window] of requestWindows) {
+    if (now - window.startedAt >= RATE_WINDOW_MS) requestWindows.delete(storedKey);
+  }
+  if (requestWindows.size >= RATE_MAX_KEYS) {
+    return { allowed: false, retryAfter: 60 };
+  }
+  requestWindows.set(key, { startedAt: now, count: 1 });
+  return { allowed: true, retryAfter: 0 };
+}
+
 const defaultOrigin = "https://maidcorbic.github.io";
 const allowedOrigins = new Set([
   defaultOrigin,
@@ -23,6 +56,19 @@ Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") return new Response("ok", { headers: headers(origin) });
   if (req.method !== "GET") return json(405, { error: "Dozvoljen je samo GET zahtjev." }, origin);
+
+  const rate = allowRequest(req);
+  if (!rate.allowed) {
+    return new Response(JSON.stringify({ error: "Previše zahtjeva. Pokušaj ponovo za kratko vrijeme." }), {
+      status: 429,
+      headers: {
+        ...headers(origin),
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store",
+        "Retry-After": String(rate.retryAfter)
+      }
+    });
+  }
 
   const url = new URL(req.url);
   const rawPage = url.searchParams.get("page") || "0";
