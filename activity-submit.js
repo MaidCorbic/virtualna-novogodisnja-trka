@@ -905,12 +905,13 @@ if (form) {
     }
 
     let photo = data.get("participant_photo");
+    let proofCompressionSummary = "";
     if (file instanceof File && file.size > 0 && /^image\\/(jpeg|png|webp)$/i.test(file.type)) {
       const optimizedProof = await compressActivityEvidence(file);
       if (optimizedProof !== file) {
         data.set("proof", optimizedProof);
         const savedPercent = Math.max(0, Math.round((1 - optimizedProof.size / file.size) * 100));
-        message.textContent = t("Dokaz je optimizovan za slanje.") + " · " + formatFileSize(file.size) + " → " + formatFileSize(optimizedProof.size) + " (" + savedPercent + "% manje)";
+        proofCompressionSummary = formatFileSize(file.size) + " → " + formatFileSize(optimizedProof.size) + " (" + savedPercent + "% manje)";
       }
     }
     data.delete("participant_code");
@@ -948,7 +949,7 @@ if (form) {
     button.setAttribute("aria-busy", "true");
     button.textContent = t("ŠALJEMO AKTIVNOST…");
     message.classList.remove("activity-submit-error");
-    message.textContent = t("Sigurno šaljemo aktivnost organizatoru na provjeru…");
+    message.textContent = t("Sigurno šaljemo aktivnost organizatoru na provjeru…") + (proofCompressionSummary ? " · " + t("Dokaz optimizovan: ") + proofCompressionSummary : "");
     result.hidden = true;
     result.textContent = "";
 
