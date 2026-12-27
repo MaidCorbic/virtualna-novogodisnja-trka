@@ -38,8 +38,8 @@ Deno.serve(async (req: Request) => {
       auth: { persistSession: false, autoRefreshToken: false }
     });
 
-    // Reuse the same token-gated identity check used by the participant dashboard.
-    const { data: verified, error: verifyError } = await admin.rpc("get_participant_status", {
+    // Use the token-gated profile RPC, which returns participant_code after validating the access token.
+    const { data: verified, error: verifyError } = await admin.rpc("get_participant_profile", {
       p_participant_code: participantCode,
       p_access_token: accessToken
     });
