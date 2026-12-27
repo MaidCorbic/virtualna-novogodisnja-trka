@@ -6,6 +6,15 @@ const legacyForm = document.querySelector("#participant-status-form");
 
 if (form && legacyForm) {
   const search = form.elements.namedItem("participant_search");
+  // Enforce readable input foreground/background even when later theme styles use !important.
+  [search, form.elements.namedItem("participant_email"), form.elements.namedItem("verification_code")]
+    .filter(Boolean)
+    .forEach((input) => {
+      input.style.setProperty("background-color", "#f8fbfd", "important");
+      input.style.setProperty("color", "#15364d", "important");
+      input.style.setProperty("-webkit-text-fill-color", "#15364d", "important");
+      input.style.setProperty("color-scheme", "light", "important");
+    });
   const results = form.querySelector("[data-directory-results]");
   const selectedView = form.querySelector("[data-selected-participant]");
   const email = form.elements.namedItem("participant_email");
