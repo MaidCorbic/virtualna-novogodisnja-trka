@@ -860,7 +860,11 @@ if (form) {
       message.classList.add("activity-submit-error");
       return;
     }
-    if (photo instanceof File && photo.size > 0) {\n      photo = await compressParticipantPhoto(photo);\n      data.set("participant_photo", photo);\n    }\n    if (photo instanceof File && photo.size > 0 && (photo.size > 5 * 1024 * 1024 || !["image/jpeg", "image/png", "image/webp"].includes(photo.type))) {
+    if (photo instanceof File && photo.size > 0) {
+      photo = await compressParticipantPhoto(photo);
+      data.set("participant_photo", photo);
+    }
+    if (photo instanceof File && photo.size > 0 && (photo.size > 5 * 1024 * 1024 || !["image/jpeg", "image/png", "image/webp"].includes(photo.type))) {
       message.textContent = t("Fotografija mora biti JPG, PNG ili WEBP i ne smije biti veća od 5 MB.");
       message.classList.add("activity-submit-error");
       return;
