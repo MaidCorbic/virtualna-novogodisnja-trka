@@ -140,6 +140,7 @@ Deno.serve(async (req) => {
     const submissionMethod = String(form.get("submission_method") || "evidence");
     const proof = form.get("proof");
     const participantPhoto = form.get("participant_photo");
+    const participantPhotoThumbnail = form.get("participant_photo_thumbnail");
 
     const quickMode = submissionMethod === "quick";
     const nameBasedMode = quickMode || submissionMethod === "manual";
@@ -317,10 +318,18 @@ Deno.serve(async (req) => {
 
     let photoBytes: Uint8Array | null = null;
     let photoExtension = "";
+    let photoThumbnailBytes: Uint8Array | null = null;
     if (participantPhoto instanceof File && participantPhoto.size > 0) {
       photoBytes = new Uint8Array(await participantPhoto.arrayBuffer());
       if (!validFileSignature(photoBytes, participantPhoto.type)) return json(400, { error: "Sadržaj fotografije ne odgovara odabranom formatu." });
       photoExtension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp" } as Record<string,string>)[participantPhoto.type];
+      if (participantPhotoThumbnail instanceof File && participantPhotoThumbnail.size > 0) {
+        if (participantPhotoThumbnail.size > 120 * 1024 || participantPhotoThumbnail.type !== "image/jpeg") {
+          return json(400, { error: "Umanjena fotografija nije u dozvoljenom formatu." });
+        }
+        photoThumbnailBytes = new Uint8Array(await participantPhotoThumbnail.arrayBuffer());
+        if (!validFileSignature(photoThumbnailBytes, "image/jpeg")) return json(400, { error: "Umanjena fotografija nije ispravna." });
+      }
     }
 
     await admin.from("activity_submission_requests").delete()
@@ -452,6 +461,7 @@ Deno.serve(async (req) => {
     }
 
     let photoObjectPath: string | null = null;
+    let photoThumbnailObjectPath: string | null = null;
     if (photoBytes && participantPhoto instanceof File) {
       photoObjectPath = `${participant.participant_id}/photos/${crypto.randomUUID()}.${photoExtension}`;
       const { error: photoUploadError } = await admin.storage.from("activity-proofs").upload(photoObjectPath, photoBytes, {
@@ -465,6 +475,20 @@ Deno.serve(async (req) => {
       }
     }
 
+    if (photoThumbnailBytes && photoObjectPath) {
+      photoThumbnailObjectPath = `${participant.participant_id}/photos/thumbs/${crypto.randomUUID()}.jpg`;
+      const { error: thumbnailUploadError } = await admin.storage.from("activity-proofs").upload(photoThumbnailObjectPath, photoThumbnailBytes, {
+        contentType: "image/jpeg", upsert: false
+      });
+      if (thumbnailUploadError) {
+        await admin.storage.from("activity-proofs").remove([photoObjectPath]);
+        if (objectPath) await admin.storage.from("activity-proofs").remove([objectPath]);
+        await admin.from("activity_submission_requests").delete().eq("request_id", requestId);
+        console.error("Participant photo thumbnail upload failed:", thumbnailUploadError.message);
+        return json(500, { error: "Umanjenu fotografiju nije moguće sačuvati. Pokušaj ponovo." });
+      }
+    }
+
     const { data: submission, error: insertError } = await admin.from("activity_submissions").insert({
       submission_request_id: requestId,
       participant_id: participant.participant_id,
@@ -475,12 +499,13 @@ Deno.serve(async (req) => {
       proof_object_path: objectPath,
       submission_method: submissionMethod,
       photo_object_path: photoObjectPath,
+      photo_thumbnail_object_path: photoThumbnailObjectPath,
       participant_note: note || null,
       proof_sha256: proofSha256,
       review_status: "pending"
     }).select("id,review_status").single();
     if (insertError || !submission?.id) {
-      await admin.storage.from("activity-proofs").remove([...(objectPath ? [objectPath] : []), ...(photoObjectPath ? [photoObjectPath] : [])]);
+      await admin.storage.from("activity-proofs").remove([...(objectPath ? [objectPath] : []), ...(photoObjectPath ? [photoObjectPath] : []), ...(photoThumbnailObjectPath ? [photoThumbnailObjectPath] : [])]);
       await admin.from("activity_submission_requests").delete().eq("request_id", requestId);
       if (insertError?.code === "23505") {
         const { data: existingByRequest, error: requestConflictLookupError } = await admin.from("activity_submissions")
