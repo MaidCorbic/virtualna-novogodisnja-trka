@@ -7957,5 +7957,29 @@ html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa #participant-statu
  #glavni-sadrzaj #provjera-statusa .participant-mural-insights__item span{text-align:right;max-width:55%}
 }
 </style>
+
+<style id="participant-directory-contrast-hotfix">
+/* Keep participant search options opaque even when later theme layers use background shorthands. */
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .participant-directory-option,
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .participant-directory-option:hover,
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .participant-directory-option:focus-visible,
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .participant-directory-option.is-keyboard-active {
+  background: #f8fbfd !important;
+  background-color: #f8fbfd !important;
+  color: #17374d !important;
+  -webkit-text-fill-color: #17374d !important;
+}
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .participant-directory-option__name {
+  color: #102e43 !important;
+  -webkit-text-fill-color: #102e43 !important;
+}
+</style>
+
+<style id="participant-heading-contrast-test-alignment">
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
+ color:#fbfdff !important;
+ -webkit-text-fill-color:#fbfdff !important;
+}
+</style>
 </body>
 </html>
