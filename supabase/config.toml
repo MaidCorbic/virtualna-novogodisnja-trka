@@ -25,3 +25,6 @@ verify_jwt = false
 
 [functions.public-activity-gallery]
 verify_jwt = false
+
+[functions.withdraw-photo-consent]
+verify_jwt = false
