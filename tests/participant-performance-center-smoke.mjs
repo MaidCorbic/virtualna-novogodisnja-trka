@@ -107,7 +107,7 @@ try {
       const resultNode = document.querySelector("#participant-status-result");
       const messageNode = document.querySelector("#participant-status-message");
       return !resultNode?.hidden || Boolean(messageNode?.classList.contains("participant-status-error"));
-    }, { timeout: 10000 }).catch(async () => {
+    }, null, { timeout: 10000 }).catch(async () => {
       const details = await statusMessage.textContent().catch(() => "");
       throw new Error("Participant status request did not render a result or expose an error. Status message: " + String(details || "").trim());
     });
