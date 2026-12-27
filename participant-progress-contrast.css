@@ -1026,3 +1026,9 @@ html body #glavni-sadrzaj #provjera-statusa .participant-selected-name:not([hidd
     transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease!important;
   }
 }
+
+
+/* Expose an opaque fallback color so contrast checks and forced-colors modes use the real card surface. */
+html body #glavni-sadrzaj #provjera-statusa .participant-directory-option {
+  background-color:#f8fbfd!important;
+}
