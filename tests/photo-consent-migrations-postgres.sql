@@ -22,7 +22,7 @@ create table public.registration_motivation_quotes (quote_text text not null);
 insert into public.registration_motivation_quotes values ('Svaki korak je novi početak.');
 
 create table public.participants (
-  id uuid primary key default extensions.gen_random_uuid(),
+  id uuid primary key default gen_random_uuid(),
   participant_code text not null unique,
   full_name text not null,
   email text not null unique,
@@ -45,7 +45,7 @@ create table public.participants (
 );
 
 create table public.activity_submissions (
-  id uuid primary key default extensions.gen_random_uuid(),
+  id uuid primary key default gen_random_uuid(),
   participant_id uuid not null references public.participants(id),
   photo_object_path text,
   created_at timestamptz not null default now(),
@@ -132,9 +132,13 @@ begin
   if v_profile->>'participant_code' <> 'VNT27-000001' then
     raise exception 'Profile participant code missing';
   end if;
-  if public.get_participant_profile('VNT27-000001','wrong-token') is not null then
+  begin
+    perform public.get_participant_profile('VNT27-000001','wrong-token');
     raise exception 'Invalid token unexpectedly returned a profile';
-  end if;
+  exception when others then
+    if sqlerrm = 'Invalid token unexpectedly returned a profile' then raise; end if;
+    if sqlerrm <> 'Podaci za pristup nisu ispravni.' then raise; end if;
+  end;
 end;
 $$;
 
