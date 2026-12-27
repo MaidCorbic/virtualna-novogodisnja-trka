@@ -766,6 +766,38 @@ if (form) {
     console.warn("Activity form remains closed because central event settings could not be loaded.", error);
   });
 
+
+  // Compress optional participant portraits in the browser before upload.
+  // Evidence screenshots are deliberately excluded so dates and distances remain readable.
+  const compressParticipantPhoto = async (file) => {
+    if (!(file instanceof File) || !/^image\\/(jpeg|png|webp)$/i.test(file.type)) return file;
+    try {
+      const bitmap = await createImageBitmap(file);
+      const maxDimension = 1600;
+      const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
+      const width = Math.max(1, Math.round(bitmap.width * scale));
+      const height = Math.max(1, Math.round(bitmap.height * scale));
+      if (file.size <= 900 * 1024 && scale === 1) {
+        bitmap.close();
+        return file;
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext("2d", { alpha: false });
+      if (!context) { bitmap.close(); return file; }
+      context.drawImage(bitmap, 0, 0, width, height);
+      bitmap.close();
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.82));
+      if (!(blob instanceof Blob) || blob.size === 0 || blob.size >= file.size) return file;
+      const baseName = file.name.replace(/\\.[^.]+$/, "") || "participant-photo";
+      return new File([blob], baseName + ".jpg", { type: "image/jpeg", lastModified: Date.now() });
+    } catch (error) {
+      console.warn("Participant photo compression skipped; original file will be used.", error);
+      return file;
+    }
+  };
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!activityWindowOpen || button.disabled || !form.reportValidity()) return;
@@ -811,7 +843,7 @@ if (form) {
       }
     }
 
-    const photo = data.get("participant_photo");
+    let photo = data.get("participant_photo");
     data.delete("participant_code");
     data.delete("access_token");
     data.delete("email_session_token");
@@ -828,7 +860,7 @@ if (form) {
       message.classList.add("activity-submit-error");
       return;
     }
-    if (photo instanceof File && photo.size > 0 && (photo.size > 5 * 1024 * 1024 || !["image/jpeg", "image/png", "image/webp"].includes(photo.type))) {
+    if (photo instanceof File && photo.size > 0) {\n      photo = await compressParticipantPhoto(photo);\n      data.set("participant_photo", photo);\n    }\n    if (photo instanceof File && photo.size > 0 && (photo.size > 5 * 1024 * 1024 || !["image/jpeg", "image/png", "image/webp"].includes(photo.type))) {
       message.textContent = t("Fotografija mora biti JPG, PNG ili WEBP i ne smije biti veća od 5 MB.");
       message.classList.add("activity-submit-error");
       return;
@@ -866,7 +898,7 @@ if (form) {
       }
       data.set("submission_request_id", pendingRequestId);
       let invocation;
-      const maxAttempts = 5;
+      const maxAttempts = 2;
       for (let attempt = 0; attempt < maxAttempts; attempt++) {
         invocation = await raceSupabase.functions.invoke("submit-activity", { body: data });
         if (!invocation.error) break;
