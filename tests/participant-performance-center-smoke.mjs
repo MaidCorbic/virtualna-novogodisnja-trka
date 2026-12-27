@@ -102,7 +102,18 @@ try {
     await page.locator('#participant-status-form button[type="submit"]').click();
 
     const result = page.locator("#participant-status-result");
-    await result.waitFor({ state: "visible", timeout: 10000 });
+    const statusMessage = page.locator("#participant-status-message");
+    await page.waitForFunction(() => {
+      const resultNode = document.querySelector("#participant-status-result");
+      const messageNode = document.querySelector("#participant-status-message");
+      return !resultNode?.hidden || Boolean(messageNode?.classList.contains("participant-status-error"));
+    }, { timeout: 10000 }).catch(async () => {
+      const details = await statusMessage.textContent().catch(() => "");
+      throw new Error("Participant status request did not render a result or expose an error. Status message: " + String(details || "").trim());
+    });
+    const statusError = await statusMessage.textContent();
+    assert.equal(await result.isVisible(), true,
+      "participant status RPC and profile rendering should succeed; received: " + String(statusError || "").trim());
     const center = result.locator(".participant-performance-center").first();
     await center.waitFor({ state: "visible", timeout: 10000 });
     await center.getByText("Tvoja trkačka analitika").waitFor({ state: "visible" });
