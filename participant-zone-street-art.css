@@ -391,3 +391,38 @@ html body #glavni-sadrzaj #zona-za-ucesnike > .participant-panel{
     background-repeat:no-repeat!important;
   }
 }
+
+/* Restore the activity-proof upload panel to the same dark mural card surface. */
+html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti .activity-evidence-upload{
+  position:relative!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  padding:16px!important;
+  border:1px dashed rgba(72,223,208,.62)!important;
+  border-radius:14px 5px!important;
+  background:
+    radial-gradient(ellipse at 100% 0,rgba(72,223,208,.10),transparent 42%),
+    linear-gradient(145deg,#1b344d,#12263d)!important;
+  color:#f2f7fc!important;
+  box-shadow:4px 4px 0 rgba(255,102,133,.48)!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti .activity-evidence-upload :is(label,span,small,p,strong){
+  color:#eaf3fb!important;
+  -webkit-text-fill-color:#eaf3fb!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti .activity-evidence-upload .activity-distance-help{
+  color:#bfd0df!important;
+  -webkit-text-fill-color:#bfd0df!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti .activity-evidence-upload input[type="file"]{
+  color:#eaf3fb!important;
+  -webkit-text-fill-color:#eaf3fb!important;
+  background:rgba(8,24,39,.55)!important;
+  border:1px dashed rgba(72,223,208,.45)!important;
+  border-radius:9px!important;
+  padding:9px!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti .activity-evidence-upload input[type="file"]::file-selector-button{
+  background:#48dfd0!important;color:#10283a!important;
+  -webkit-text-fill-color:#10283a!important;border:0!important;
+}
