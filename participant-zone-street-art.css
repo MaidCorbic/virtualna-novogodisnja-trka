@@ -590,3 +590,40 @@ html body #glavni-sadrzaj #dostava-aktivnosti > .street-art-toggle{
     padding:13px 11px!important;
   }
 }
+
+
+/* HERO + ACTIVITY SUBMIT CTA — mural paint, no gold palette. */
+html body #glavni-sadrzaj .hero-actions > a.button.button-how-to{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  color:#102438!important;-webkit-text-fill-color:#102438!important;
+  background:linear-gradient(105deg,#d8ff3e 0%,#7be9c4 48%,#48c9e8 100%)!important;
+  border:2px solid #101a31!important;border-radius:5px 17px!important;
+  box-shadow:5px 5px 0 #ff6685,8px 8px 0 rgba(72,223,208,.42),inset 0 1px rgba(255,255,255,.55)!important;
+  text-shadow:0 1px rgba(255,255,255,.3)!important;
+  letter-spacing:.055em!important;font-weight:950!important;transform:skewX(-1.5deg)!important;
+}
+html body #glavni-sadrzaj .hero-actions > a.button.button-how-to:after{
+  content:""!important;position:absolute!important;z-index:-1!important;inset:4px!important;
+  border:1px dashed rgba(16,36,56,.32)!important;border-radius:3px 12px!important;pointer-events:none!important;
+}
+html body #glavni-sadrzaj .hero-actions > a.button.button-how-to:hover{
+  filter:brightness(1.06) saturate(1.1)!important;transform:skewX(-1.5deg) translateY(-2px)!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti #activity-submit-primary{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  min-height:56px!important;padding:14px 20px!important;
+  border:2px solid #101a31!important;border-radius:5px 16px!important;
+  background:linear-gradient(105deg,#d8ff3e 0%,#7be9c4 48%,#48c9e8 100%)!important;
+  color:#102438!important;-webkit-text-fill-color:#102438!important;
+  box-shadow:5px 5px 0 #ff6685,8px 8px 0 rgba(72,223,208,.35)!important;
+  font-weight:950!important;letter-spacing:.08em!important;text-transform:uppercase!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti #activity-submit-primary:focus-visible,
+html body #glavni-sadrzaj .hero-actions > a.button.button-how-to:focus-visible{
+  outline:3px solid #fff!important;outline-offset:4px!important;
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj .hero-actions > a.button.button-how-to{
+    min-height:52px!important;padding:13px 16px!important;border-radius:5px 14px!important;
+  }
+}
