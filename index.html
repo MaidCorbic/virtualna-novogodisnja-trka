@@ -88,7 +88,55 @@
           center,center,center;
         animation:siteSkeletonMobileShimmer 1.9s ease-in-out infinite;
       }
-      html:not(.mural-ready)::after { content:none;display:none; }
+      html:not(.mural-ready)::before {
+        background-image:
+          linear-gradient(108deg,transparent 28%,rgba(255,255,255,.13) 46%,transparent 64%),
+          linear-gradient(90deg,rgba(216,255,75,.9),rgba(72,223,208,.82)),
+          linear-gradient(90deg,rgba(255,255,255,.13),rgba(255,255,255,.13)),
+          linear-gradient(135deg,#263b59,#172a46 58%,#193b48),
+          linear-gradient(90deg,rgba(255,255,255,.84),rgba(255,255,255,.84)),
+          linear-gradient(90deg,rgba(255,255,255,.32),rgba(255,255,255,.32)),
+          linear-gradient(90deg,#d8ff4b,#48dfd0),
+          linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),
+          linear-gradient(90deg,rgba(255,255,255,.76),rgba(255,255,255,.76)),
+          linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,.28)),
+          linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),
+          linear-gradient(90deg,rgba(255,255,255,.76),rgba(255,255,255,.76)),
+          linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,.28)),
+          linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),
+          linear-gradient(90deg,rgba(255,255,255,.76),rgba(255,255,255,.76)),
+          linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,.28)),
+          linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),
+          radial-gradient(ellipse at 12% 20%,rgba(72,223,208,.20),transparent 42%),
+          radial-gradient(ellipse at 88% 65%,rgba(255,102,133,.18),transparent 46%),
+          linear-gradient(145deg,#0b1428,#17213a 58%,#0d3039);
+        background-size:
+          230% 100%,76px 4px,calc(100% - 34px) 1px,calc(100% - 28px) 34vh,
+          58% 15px,82% 9px,118px 38px,
+          calc(100% - 40px) 104px,42% 10px,76% 7px,32% 6px,
+          42% 10px,76% 7px,32% 6px,
+          42% 10px,76% 7px,32% 6px,
+          100% 100%,100% 100%,100% 100%;
+        background-position:
+          200% 0,17px 18px,center 48px,center 68px,
+          18px calc(34vh + 120px),18px calc(34vh + 145px),18px calc(34vh + 174px),
+          center calc(34vh + 238px),18px calc(34vh + 254px),18px calc(34vh + 273px),18px calc(34vh + 291px),
+          18px calc(34vh + 356px),18px calc(34vh + 372px),18px calc(34vh + 390px),
+          18px calc(34vh + 474px),18px calc(34vh + 490px),18px calc(34vh + 508px),
+          center,center,center;
+      }
+      html:not(.mural-ready)::after {
+        content:"";display:block;position:fixed;z-index:2147483001;
+        left:50%;bottom:calc(18px + env(safe-area-inset-bottom));
+        transform:translateX(-50%);width:64px;height:5px;padding:0;
+        border:0;border-radius:99px;background:linear-gradient(90deg,#d8ff4b,#48dfd0,#ff6685);
+        box-shadow:0 0 0 7px rgba(255,255,255,.055),0 0 24px rgba(72,223,208,.28);
+        animation:siteSkeletonMobilePulse 1.35s ease-in-out infinite alternate;
+      }
+    }
+    @keyframes siteSkeletonMobilePulse {
+      from { opacity:.48;transform:translateX(-50%) scaleX(.82); }
+      to { opacity:1;transform:translateX(-50%) scaleX(1); }
     }
     @keyframes siteSkeletonMobileShimmer {
       0% { background-position:200% 0,17px 18px,center 48px,center 68px,18px calc(34vh + 120px),18px calc(34vh + 145px),18px calc(34vh + 174px),center calc(34vh + 238px),center calc(34vh + 356px),center calc(34vh + 474px),center,center,center; }
@@ -96,8 +144,8 @@
     }
     @media(max-width:390px) {
       html:not(.mural-ready)::before {
-        background-size:230% 100%,64px 4px,calc(100% - 30px) 1px,calc(100% - 24px) 32vh,62% 13px,86% 8px,108px 36px,calc(100% - 34px) 96px,calc(100% - 34px) 96px,calc(100% - 34px) 96px,100% 100%,100% 100%,100% 100%;
-        background-position:200% 0,15px 17px,center 45px,center 62px,16px calc(32vh + 108px),16px calc(32vh + 130px),16px calc(32vh + 156px),center calc(32vh + 214px),center calc(32vh + 322px),center calc(32vh + 430px),center,center,center;
+        background-size:230% 100%,64px 4px,calc(100% - 30px) 1px,calc(100% - 24px) 32vh,62% 13px,86% 8px,108px 36px,calc(100% - 34px) 96px,42% 9px,76% 6px,32% 5px,42% 9px,76% 6px,32% 5px,42% 9px,76% 6px,32% 5px,100% 100%,100% 100%,100% 100%;
+        background-position:200% 0,15px 17px,center 45px,center 62px,16px calc(32vh + 108px),16px calc(32vh + 130px),16px calc(32vh + 156px),center calc(32vh + 214px),16px calc(32vh + 228px),16px calc(32vh + 245px),16px calc(32vh + 261px),16px calc(32vh + 322px),16px calc(32vh + 336px),16px calc(32vh + 352px),16px calc(32vh + 430px),16px calc(32vh + 444px),16px calc(32vh + 460px),center,center,center;
       }
     }
     @media(prefers-reduced-motion:reduce) {
