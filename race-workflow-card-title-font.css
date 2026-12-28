@@ -1,0 +1,7 @@
+/* Use the site's normal inherited typeface for the six workflow card titles. */
+html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card h3,
+html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card .step-copy h3 {
+  font-family: inherit !important;
+  letter-spacing: normal !important;
+  text-shadow: none !important;
+}
