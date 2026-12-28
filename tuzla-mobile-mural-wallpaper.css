@@ -1,47 +1,38 @@
-/* Full-site Tuzla mural wallpaper: fixed behind the page on desktop and mobile.
-   Content cards retain their own surfaces for readability. */
+/* One continuous Tuzla mural behind the entire site on desktop and mobile.
+   Major section shells are transparent; cards/components keep their own readable surfaces. */
 html {
   min-height: 100%;
-  background-color: #0b1428 !important;
-  background-image:
-    linear-gradient(180deg,rgba(8,17,34,.48),rgba(8,17,34,.66) 48%,rgba(8,17,34,.76)),
-    url("./assets/file_0000000048c8920ab9f810c8f724346c.png?v=20261229-tuzla-mural-03");
-  background-repeat: no-repeat,no-repeat;
-  background-position: center center,center center;
-  background-size: cover,cover;
-  background-attachment: fixed,fixed;
+  background: #0b1428 url("./assets/file_0000000048c8920ab9f810c8f724346c.png?v=20261229-tuzla-mural-04") center top / cover fixed no-repeat !important;
 }
 body {
   min-height: 100vh;
   background: transparent !important;
-  background-color: transparent !important;
   background-image: none !important;
 }
-#glavni-sadrzaj,
+body > header,
 body > footer,
-body > header {
+#glavni-sadrzaj,
+#glavni-sadrzaj > section,
+#glavni-sadrzaj > section:not(.hero),
+#glavni-sadrzaj > section.hero {
   background-color: transparent !important;
   background-image: none !important;
 }
-#glavni-sadrzaj > section {
+/* Remove opaque section-level pseudo overlays, not card-level artwork. */
+#glavni-sadrzaj > section::before,
+#glavni-sadrzaj > section::after {
   background-color: transparent !important;
   background-image: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 #glavni-sadrzaj > section > .wrap {
   position: relative;
 }
-
-/* Portrait artwork: prioritize its full vertical composition on narrow screens. */
 @media (max-width: 760px) {
   html {
-    background-position: center top,center top;
-    background-size: cover,100% auto;
-    background-attachment: fixed,scroll;
-  }
-}
-@media (max-width: 420px) {
-  html {
-    background-size: cover,112% auto;
-    background-position: center top,54% top;
+    background-position: center top !important;
+    background-size: auto 100vh !important;
+    background-attachment: scroll !important;
   }
 }
