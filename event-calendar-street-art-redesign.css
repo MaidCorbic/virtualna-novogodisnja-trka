@@ -271,3 +271,43 @@ html body #glavni-sadrzaj #dnevni-izazovi .calendar-kicker {
   box-shadow:none!important;
   transform:none!important;
 }
+
+
+/* Accessible skeleton shown while the live event calendar refreshes. */
+#event-calendar-grid[aria-busy="true"] {
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr))!important;
+  gap:12px!important;
+  min-height:180px;
+  padding:12px!important;
+}
+#event-calendar-grid .calendar-skeleton-card {
+  display:block!important;
+  min-height:116px!important;
+  padding:14px!important;
+  border:1px solid #d7e0e7!important;
+  border-top:4px solid #48bfb7!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  box-shadow:0 2px 8px rgba(16,35,51,.08)!important;
+}
+#event-calendar-grid .calendar-skeleton-line {
+  display:block!important;
+  height:10px!important;
+  margin:0 0 12px!important;
+  border-radius:999px!important;
+  background:linear-gradient(90deg,#e7eef2 25%,#f5f8fa 45%,#e7eef2 65%)!important;
+  background-size:220% 100%!important;
+  animation:calendarSkeletonShimmer 1.25s ease-in-out infinite!important;
+}
+#event-calendar-grid .calendar-skeleton-line.day {width:38%;height:24px!important;margin-bottom:17px!important}
+#event-calendar-grid .calendar-skeleton-line.title {width:82%}
+#event-calendar-grid .calendar-skeleton-line.detail {width:58%;margin-bottom:0!important}
+@keyframes calendarSkeletonShimmer {to {background-position:-220% 0}}
+@media(prefers-reduced-motion:reduce) {
+  #event-calendar-grid .calendar-skeleton-line {animation:none!important;background:#edf2f5!important}
+}
+@media(max-width:520px) {
+  #event-calendar-grid[aria-busy="true"] {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding:8px!important}
+  #event-calendar-grid .calendar-skeleton-card {min-height:104px!important;padding:11px!important}
+}
