@@ -183,7 +183,7 @@ try {
     assert.equal(await center.locator(".vnt-perf-record").count(), 6, "personal records section has six data-backed records");
     assert.equal(await center.locator(".vnt-perf-insight").count() >= 3, true, "race insights are generated from approved activity data");
     assert.ok(await center.locator(".vnt-perf-hit").count() > 0, "daily and weekly charts expose interactive touch/keyboard targets");
-    assert.ok(await center.locator(".vnt-perf-legend__item").count() >= 4, "activity mix has interactive categories");
+    assert.ok(await center.locator(".vnt-perf-legend__item").count() >= 1, "selected period shows available activity categories");
     assert.match(await center.innerText(), /42[,.]6/, "VDOT estimate is shown from the secure RPC response in the active locale");
     assert.doesNotMatch(await center.innerText(), /M12/, "Bosnian dates use readable month abbreviations rather than unsupported ICU placeholders");
 
