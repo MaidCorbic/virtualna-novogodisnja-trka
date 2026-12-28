@@ -45,10 +45,63 @@
     @keyframes siteSkeletonShimmer { to { background-position:-220% 0,center 18px,center 92px,center calc(34vh + 110px),center calc(34vh + 220px),center calc(34vh + 330px),center calc(34vh + 440px),center,center,center; } }
     @media(max-width:600px) {
       html:not(.mural-ready)::before {
-        background-size:220% 100%,calc(100% - 30px) 38px,76% 28vh,calc(100% - 30px) 72px,calc(100% - 30px) 72px,calc(100% - 30px) 72px,calc(100% - 30px) 72px,100% 100%,100% 100%,100% 100%;
-        background-position:200% 0,center 14px,center 78px,center calc(28vh + 96px),center calc(28vh + 184px),center calc(28vh + 272px),center calc(28vh + 360px),center,center,center;
+        inset:0;
+        background-color:#0b1428;
+        background-image:
+          linear-gradient(108deg,transparent 28%,rgba(255,255,255,.13) 46%,transparent 64%),
+          linear-gradient(90deg,rgba(216,255,75,.9),rgba(72,223,208,.82)),
+          linear-gradient(90deg,rgba(255,255,255,.13),rgba(255,255,255,.13)),
+          linear-gradient(135deg,#263b59,#172a46 58%,#193b48),
+          linear-gradient(90deg,rgba(255,255,255,.82),rgba(255,255,255,.82)),
+          linear-gradient(90deg,rgba(255,255,255,.34),rgba(255,255,255,.34)),
+          linear-gradient(90deg,#d8ff4b,#48dfd0),
+          linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),
+          linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),
+          linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),
+          radial-gradient(ellipse at 12% 20%,rgba(72,223,208,.20),transparent 42%),
+          radial-gradient(ellipse at 88% 65%,rgba(255,102,133,.18),transparent 46%),
+          linear-gradient(145deg,#0b1428,#17213a 58%,#0d3039);
+        background-repeat:no-repeat;
+        background-size:
+          230% 100%,
+          76px 4px,
+          calc(100% - 34px) 1px,
+          calc(100% - 28px) 34vh,
+          58% 15px,
+          82% 9px,
+          118px 38px,
+          calc(100% - 40px) 104px,
+          calc(100% - 40px) 104px,
+          calc(100% - 40px) 104px,
+          100% 100%,100% 100%,100% 100%;
+        background-position:
+          200% 0,
+          17px 18px,
+          center 48px,
+          center 68px,
+          18px calc(34vh + 120px),
+          18px calc(34vh + 145px),
+          18px calc(34vh + 174px),
+          center calc(34vh + 238px),
+          center calc(34vh + 356px),
+          center calc(34vh + 474px),
+          center,center,center;
+        animation:siteSkeletonMobileShimmer 1.9s ease-in-out infinite;
       }
-      html:not(.mural-ready)::after { top:16px;width:min(226px,calc(100% - 30px));padding:28px 12px 12px;background-size:34px 34px,100% 100%;font-size:9px; }
+      html:not(.mural-ready)::after { content:none;display:none; }
+    }
+    @keyframes siteSkeletonMobileShimmer {
+      0% { background-position:200% 0,17px 18px,center 48px,center 68px,18px calc(34vh + 120px),18px calc(34vh + 145px),18px calc(34vh + 174px),center calc(34vh + 238px),center calc(34vh + 356px),center calc(34vh + 474px),center,center,center; }
+      100% { background-position:-230% 0,17px 18px,center 48px,center 68px,18px calc(34vh + 120px),18px calc(34vh + 145px),18px calc(34vh + 174px),center calc(34vh + 238px),center calc(34vh + 356px),center calc(34vh + 474px),center,center,center; }
+    }
+    @media(max-width:390px) {
+      html:not(.mural-ready)::before {
+        background-size:230% 100%,64px 4px,calc(100% - 30px) 1px,calc(100% - 24px) 32vh,62% 13px,86% 8px,108px 36px,calc(100% - 34px) 96px,calc(100% - 34px) 96px,calc(100% - 34px) 96px,100% 100%,100% 100%,100% 100%;
+        background-position:200% 0,15px 17px,center 45px,center 62px,16px calc(32vh + 108px),16px calc(32vh + 130px),16px calc(32vh + 156px),center calc(32vh + 214px),center calc(32vh + 322px),center calc(32vh + 430px),center,center,center;
+      }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      html:not(.mural-ready)::before { animation:none!important; }
     }
     @media(prefers-reduced-motion:reduce) { html:not(.mural-ready)::before { animation:none; } }
   </style>
