@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1800" role="img" aria-label="Street-art mural Tuzle">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10172d"/><stop offset=".52" stop-color="#182c43"/><stop offset="1" stop-color="#0c3037"/></linearGradient>
+ <linearGradient id="lake" x2="1" y2="1"><stop stop-color="#36d9cf"/><stop offset="1" stop-color="#087f9b"/></linearGradient>
+ <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#fff" opacity=".14"/></pattern>
+ <filter id="rough"><feTurbulence baseFrequency=".7" numOctaves="2" seed="7" type="fractalNoise"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+</defs>
+<rect width="900" height="1800" fill="url(#bg)"/><rect width="900" height="1800" fill="url(#dots)"/>
+<!-- angular graffiti panels -->
+<path d="M0 0H900L760 250 900 460 620 620 900 820V1800H0L130 1500 0 1280 180 1030 0 760 160 480Z" fill="#13233c" opacity=".8"/>
+<path d="M0 330L350 180 470 310 160 520Z" fill="#ff6685" opacity=".9"/><path d="M900 680L650 540 540 690 830 850Z" fill="#d8ff4b" opacity=".9"/>
+<!-- salt crystal -->
+<g transform="translate(690 230)" filter="url(#rough)"><path d="M0 -120L92 -54 80 55 0 120 -88 55 -92 -54Z" fill="#eafcff" stroke="#48dfd0" stroke-width="12"/><path d="M0 -120V120M-92 -54L80 55M92 -54L-88 55" stroke="#8ddfe0" stroke-width="8" opacity=".8"/><path d="M0 -120L0 0 92 -54M0 0L80 55M0 0L-88 55" fill="none" stroke="#fff" stroke-width="5"/></g>
+<!-- Panonian lakes / salt waterfalls -->
+<path d="M0 470Q160 390 300 470T600 470T900 470V850H0Z" fill="url(#lake)" opacity=".9"/>
+<path d="M0 555Q170 485 330 555T650 555T900 555M0 620Q170 550 330 620T650 620T900 620" fill="none" stroke="#d8ff4b" stroke-width="14"/>
+<path d="M120 690Q170 730 220 690T320 690M430 730Q480 770 530 730T630 730" fill="none" stroke="#fff" stroke-width="8" opacity=".8"/>
+<!-- skyline: Baroque facade and mosque silhouette -->
+<g transform="translate(60 850)" stroke="#f3e9d2" stroke-width="10" fill="#d7c5a4">
+ <path d="M0 170V70H45V35H90V70H130V170Z"/><path d="M-10 70L65 5 140 70Z" fill="#ff6685"/>
+ <path d="M22 170V105Q65 65 108 105V170" fill="#17243b"/>
+ <path d="M230 170V90H260V45H300V90H330V170Z"/><path d="M220 90L280 35 340 90Z" fill="#48dfd0"/>
+ <path d="M390 170V105H440V60H490V105H540V170Z"/><path d="M380 105L465 35 550 105Z" fill="#d8ff4b"/>
+</g>
+<!-- Soni trg salt well -->
+<g transform="translate(650 1010)"><path d="M-115 65L0 -5 115 65V185H-115Z" fill="#e7d5b5" stroke="#10172d" stroke-width="14"/><path d="M-90 68H90M-75 68V170M75 68V170" stroke="#a56b42" stroke-width="12"/><path d="M0 -5V-110M-55 -110H55L0 -160Z" fill="#ff6685" stroke="#f3e9d2" stroke-width="9"/><path d="M-35 110Q0 75 35 110V185H-35Z" fill="#10233a"/></g>
+<!-- stecak motif and ornamental line -->
+<g transform="translate(110 1270)" fill="#d8ff4b" stroke="#10172d" stroke-width="12"><path d="M0 120L40 0H170L210 120V175H0Z"/><path d="M38 115Q105 25 172 115M105 30V160" fill="none" stroke="#17233b" stroke-width="12"/><path d="M20 145H190" stroke="#ff6685" stroke-width="12"/></g>
+<!-- graffiti lettering -->
+<g font-family="Arial Black, sans-serif" font-weight="900" transform="rotate(-7 450 1550)"><text x="450" y="1510" font-size="118" text-anchor="middle" fill="#d8ff4b" stroke="#10172d" stroke-width="18" paint-order="stroke">TUZLA</text><text x="450" y="1600" font-size="38" letter-spacing="12" text-anchor="middle" fill="#fff">GRAD SOLI · GRAD ŽIVOTA</text></g>
+<path d="M40 1660L860 1660M40 1680L860 1680" stroke="#48dfd0" stroke-width="8" stroke-dasharray="22 18"/>
+<g fill="#ff6685"><circle cx="120" cy="250" r="22"/><circle cx="800" cy="1220" r="28"/><circle cx="760" cy="1480" r="15"/></g>
+<g fill="none" stroke="#d8ff4b" stroke-width="9"><path d="M45 920l80 -60 65 45M710 400l80 -55 55 30M40 1450l70 -55 65 45"/></g>
+</svg>
