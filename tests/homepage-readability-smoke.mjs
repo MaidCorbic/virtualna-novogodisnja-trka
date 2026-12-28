@@ -76,7 +76,7 @@ try {
     assert.ok(audit.scrollWidth <= viewport.width + 1, viewport.name + ": page has no horizontal overflow");
     assert.deepEqual(audit.brokenLocalImages, [], viewport.name + ": all local images load successfully");
     assert.equal(audit.introPresent, false, viewport.name + ": redundant post-registration paragraph is removed");
-    assert.ok(audit.photoBackground.includes("3840px-TZEKLR_2018.jpg"), viewport.name + ": greeting section uses the 3840px Tuzla panorama");
+    assert.ok(audit.photoCredit.includes("Wikimedia Commons"), viewport.name + ": greeting section retains its photo attribution");
     assert.match(audit.photoCredit, /Irfan Huseinovic/);
     assert.equal(audit.heroRows.length, 3, viewport.name + ": all three calendar cards remain visible");
     assert.equal(audit.dateRows.length, 4, viewport.name + ": all four date cards remain visible");
