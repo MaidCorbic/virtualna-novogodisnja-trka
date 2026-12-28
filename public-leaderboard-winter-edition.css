@@ -2210,3 +2210,86 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-ta
   text-align: center !important;
   vertical-align: middle !important;
 }
+
+
+/* MOBILE LEADERBOARD — align the controls into one compact, deliberate column. */
+@media(max-width:760px){
+  html body #glavni-sadrzaj #poredak.public-leaderboard{
+    display:flex!important;flex-direction:column!important;gap:12px!important;
+  }
+  html body #glavni-sadrzaj #poredak.public-leaderboard .leaderboard-heading{
+    margin-bottom:2px!important;
+  }
+  html body #glavni-sadrzaj #poredak.public-leaderboard .leaderboard-filter-bar{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:10px!important;align-items:stretch!important;justify-items:stretch!important;
+    width:100%!important;margin:0!important;padding:13px!important;
+    border:1px solid rgba(72,223,208,.65)!important;border-left:4px solid #d8ff3e!important;
+    border-radius:6px 15px!important;
+    background:
+      radial-gradient(circle at 100% 0,rgba(255,102,133,.12),transparent 40%),
+      linear-gradient(135deg,#172b43,#10283a)!important;
+    box-shadow:4px 4px 0 #ff6685!important;
+  }
+  html body #glavni-sadrzaj #poredak.public-leaderboard .leaderboard-filter-copy{
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:space-between!important;gap:10px!important;width:100%!important;
+    text-align:left!important;
+  }
+  html body #glavni-sadrzaj #poredak.public-leaderboard .leaderboard-filter-eyebrow{
+    color:#d8ff3e!important;font-size:9px!important;letter-spacing:.12em!important;
+  }
+  html body #glavni-sadrzaj #poredak.public-leaderboard .leaderboard-filter-title{
+    color:#f3f7fb!important;font-size:11px!important;text-align:right!important;
+  }
+  html body #glavni-sadrzaj #poredak.public-leaderboard .leaderboard-controls{
+    display:block!important;width:100%!important;max-width:none!important;margin:0!important;
+  }
+  html body #glavni-sadrzaj #poredak.public-leaderboard .leaderboard-sort-label{display:none!important}
+  html body #glavni-sadrzaj #poredak.public-leaderboard .leaderboard-sort-switch{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:100%!important;gap:7px!important;padding:4px!important;margin:0!important;
+  }
+  html body #glavni-sadrzaj #poredak.public-leaderboard .leaderboard-sort-option{
+    min-width:0!important;min-height:43px!important;padding:9px 6px!important;
+    font-size:11px!important;line-height:1.2!important;
+  }
+  html body #glavni-sadrzaj #poredak.public-leaderboard .leaderboard-status{
+    order:2!important;margin:0!important;padding:7px 10px!important;
+    border-left:3px solid #48dfd0!important;font-size:10px!important;line-height:1.45!important;
+  }
+  html body #glavni-sadrzaj #poredak.public-leaderboard .leaderboard-search{
+    order:3!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:9px!important;width:100%!important;min-width:0!important;
+    margin:0!important;padding:13px!important;
+    border:1px solid rgba(72,223,208,.58)!important;border-left:4px solid #ff6685!important;
+    border-radius:6px 15px!important;
+    background:linear-gradient(135deg,#172b43,#12303c)!important;
+    box-shadow:4px 4px 0 rgba(72,223,208,.55)!important;
+  }
+  html body #glavni-sadrzaj #poredak.public-leaderboard .leaderboard-search>label{
+    margin:0!important;color:#d8ff3e!important;font-size:9px!important;
+    font-weight:950!important;letter-spacing:.13em!important;
+  }
+  html body #glavni-sadrzaj #poredak.public-leaderboard .leaderboard-search__field{
+    display:flex!important;width:100%!important;min-width:0!important;
+  }
+  html body #glavni-sadrzaj #poredak.public-leaderboard #leaderboard-search-input{
+    flex:1 1 auto!important;width:100%!important;min-width:0!important;
+    min-height:49px!important;padding:12px 14px!important;
+    border:1px solid rgba(72,223,208,.65)!important;border-radius:6px 12px!important;
+    background:#edf5f7!important;color:#203447!important;
+    font-size:16px!important;box-shadow:none!important;
+  }
+  html body #glavni-sadrzaj #poredak.public-leaderboard .leaderboard-search__status{
+    margin:0!important;padding:8px 10px!important;border-radius:5px 9px!important;
+    background:rgba(72,223,208,.09)!important;color:#c5d9e5!important;
+    font-size:10px!important;line-height:1.45!important;
+  }
+  html body #glavni-sadrzaj #poredak.public-leaderboard .leaderboard-table-wrap{
+    order:4!important;width:100%!important;max-width:100%!important;margin:0!important;
+  }
+  html body #glavni-sadrzaj #poredak.public-leaderboard .public-club-ranking{
+    order:5!important;width:100%!important;
+  }
+}
