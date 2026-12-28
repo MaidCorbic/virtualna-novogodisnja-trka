@@ -536,3 +536,112 @@ html body #glavni-sadrzaj section#nagrade .awards-note {
     transform: none !important;
   }
 }
+
+
+/* ==========================================================
+   FINISHER / MURAL GLITCH GLASS — 2026-12-29
+   ========================================================== */
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 8% 18%,rgba(255,65,160,.17),transparent 31%),
+    radial-gradient(ellipse at 91% 74%,rgba(35,225,220,.16),transparent 34%),
+    linear-gradient(145deg,#080f22 0%,#101a34 54%,#102d3b 100%)!important;
+}
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section:before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
+  pointer-events:none!important;opacity:.55!important;
+  background:
+    repeating-linear-gradient(132deg,transparent 0 30px,rgba(255,255,255,.035) 31px 32px,transparent 33px 58px),
+    radial-gradient(circle at 15% 80%,rgba(216,255,75,.2) 0 2px,transparent 3px),
+    radial-gradient(circle at 78% 22%,rgba(255,65,160,.2) 0 2px,transparent 3px);
+  background-size:auto,28px 28px,34px 34px!important;
+}
+html body #glavni-sadrzaj section#nagrade .section-heading.centered{
+  position:relative!important;max-width:850px!important;margin:0 auto 42px!important;
+  padding:clamp(22px,4vw,38px)!important;
+  border:1px solid rgba(104,239,235,.42)!important;
+  border-radius:8px 30px 8px 30px!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035))!important;
+  -webkit-backdrop-filter:blur(18px) saturate(145%)!important;backdrop-filter:blur(18px) saturate(145%)!important;
+  box-shadow:0 0 0 1px rgba(255,65,160,.16),0 20px 55px rgba(0,0,0,.3),7px 7px 0 rgba(255,65,160,.78)!important;
+}
+html body #glavni-sadrzaj section#nagrade .section-heading.centered:after{
+  content:"FINISHER / TUZLA 2026—27"!important;display:inline-flex!important;
+  margin-top:20px!important;padding:8px 13px!important;
+  border:1px solid rgba(216,255,75,.55)!important;border-radius:3px 12px!important;
+  background:rgba(216,255,75,.1)!important;color:#d8ff4b!important;
+  font:900 10px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.2em!important;
+  text-shadow:2px 1px 0 rgba(255,65,160,.75)!important;
+}
+html body #glavni-sadrzaj section#nagrade .section-heading.centered h2{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  text-shadow:3px 3px 0 rgba(255,65,160,.65),-2px 0 rgba(54,224,224,.45)!important;
+  letter-spacing:-.055em!important;
+}
+html body #glavni-sadrzaj section#nagrade .section-heading.centered h2 em{
+  color:#d8ff4b!important;-webkit-text-fill-color:#d8ff4b!important;
+  text-shadow:3px 3px 0 rgba(255,65,160,.65)!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-awards-grid{
+  position:relative!important;gap:clamp(18px,2.5vw,30px)!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-award-card{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border:1px solid rgba(111,237,235,.48)!important;
+  border-radius:8px 26px 8px 26px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.035) 48%,rgba(12,25,48,.74))!important;
+  -webkit-backdrop-filter:blur(16px) saturate(145%)!important;backdrop-filter:blur(16px) saturate(145%)!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.28),6px 6px 0 #ff4f91,9px 9px 0 rgba(72,223,208,.55)!important;
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-award-card:before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+  opacity:.75!important;
+  background:linear-gradient(112deg,transparent 0 35%,rgba(72,223,208,.11) 42%,transparent 49% 72%,rgba(255,79,145,.1) 78%,transparent 84%)!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-award-card:after{
+  content:""!important;position:absolute!important;top:0!important;left:0!important;width:100%!important;height:4px!important;
+  background:linear-gradient(90deg,#d8ff3e 0 28%,#49dfcf 28% 66%,#ff4f91 66% 100%)!important;
+  box-shadow:0 0 18px rgba(72,223,208,.65)!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-award-card:hover{
+  transform:translateY(-7px) rotate(-.35deg)!important;
+  border-color:rgba(216,255,75,.8)!important;
+  box-shadow:0 24px 55px rgba(0,0,0,.38),7px 7px 0 #ff4f91,11px 11px 0 rgba(72,223,208,.68)!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-award-media,
+html body #glavni-sadrzaj section#nagrade .finisher-start-number-media{
+  border:1px solid rgba(255,255,255,.25)!important;border-radius:5px 20px!important;
+  background:
+    radial-gradient(circle at 20% 15%,rgba(216,255,75,.22),transparent 36%),
+    linear-gradient(145deg,rgba(72,223,208,.17),rgba(255,79,145,.13)),
+    rgba(5,13,31,.72)!important;
+  -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+  box-shadow:inset 0 0 30px rgba(72,223,208,.12),0 10px 28px rgba(0,0,0,.22)!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-award-copy{
+  position:relative!important;z-index:1!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-award-label{
+  border-radius:3px 11px!important;
+  box-shadow:3px 3px 0 rgba(255,79,145,.65)!important;
+  transform:rotate(-1.4deg)!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-award-copy h3{
+  text-shadow:2px 2px 0 rgba(255,79,145,.55),-1px 0 rgba(72,223,208,.4)!important;
+}
+html body #glavni-sadrzaj section#nagrade .awards-note{
+  border:1px solid rgba(72,223,208,.55)!important;border-left:6px solid #d8ff3e!important;
+  border-radius:6px 20px!important;
+  background:linear-gradient(125deg,rgba(72,223,208,.13),rgba(255,79,145,.1)),rgba(8,17,36,.72)!important;
+  -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
+  box-shadow:5px 5px 0 rgba(255,79,145,.72)!important;
+}
+@media(max-width:640px){
+ html body #glavni-sadrzaj section#nagrade .section-heading.centered{padding:22px 17px!important;margin-bottom:30px!important}
+ html body #glavni-sadrzaj section#nagrade .finisher-award-card{box-shadow:5px 5px 0 #ff4f91,7px 7px 0 rgba(72,223,208,.55)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body #glavni-sadrzaj section#nagrade .finisher-award-card{transition:none!important}
+}
