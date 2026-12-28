@@ -75,6 +75,12 @@ const unreferencedAssetCandidates = assetFiles.filter((file) => {
   const basename = path.posix.basename(file);
   return !sourceText.includes(file) && !sourceText.includes(basename);
 });
+// CSS candidates are report-only: dynamic loading and runtime-generated paths
+// can make a stylesheet appear unused even when the site still needs it.
+const unreferencedCssCandidates = cssFiles.filter((file) => {
+  const basename = path.posix.basename(file);
+  return !sourceText.includes(file) && !sourceText.includes(basename);
+});
 const oversizedAssets = assetFiles.map((file) => ({ path: file, bytes: sizeOf(file) }))
   .filter((item) => item.bytes >= 500 * 1024).sort((a, b) => b.bytes - a.bytes);
 
@@ -94,6 +100,7 @@ const result = {
   localReferenceAudit: { missingCount: missing.length, missing: missing.slice(0, 200) },
   duplicateAssets,
   unreferencedAssetCandidates,
+  unreferencedCssCandidates,
   oversizedAssets,
   largestAssets
 };
