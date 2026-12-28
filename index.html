@@ -7279,6 +7279,113 @@ html body #dostava-aktivnosti #activity-submit-primary[aria-busy="true"]{
   html body #glavni-sadrzaj #privatnost .ny-privacy-nav a{min-height:40px!important;font-size:11px!important}
   html body #glavni-sadrzaj #privatnost .ny-privacy-main-heading{align-items:flex-start!important}
 }
+
+/* PRIVACY PHONE — questions only. Remove all intro, highlights, navigation and labels. */
+@media(max-width:760px){
+  html body #glavni-sadrzaj #privatnost.privacy-section{
+    padding:20px 0 26px!important;margin:0!important;
+    background:
+      radial-gradient(ellipse at 0% 0%,rgba(72,223,208,.10),transparent 42%),
+      linear-gradient(145deg,#101827 0%,#1c1933 58%,#102b35 100%)!important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-shell{
+    width:calc(100% - 24px)!important;max-width:540px!important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-hero,
+  html body #glavni-sadrzaj #privatnost .ny-privacy-aside,
+  html body #glavni-sadrzaj #privatnost .ny-privacy-main-heading,
+  html body #glavni-sadrzaj #privatnost .ny-privacy-contact{
+    display:none!important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-layout,
+  html body #glavni-sadrzaj #privatnost .ny-privacy-main,
+  html body #glavni-sadrzaj #privatnost .privacy-grid{
+    display:block!important;width:100%!important;max-width:100%!important;
+    min-width:0!important;margin:0!important;padding:0!important;
+  }
+  html body #glavni-sadrzaj #privatnost .privacy-grid{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:9px!important;
+  }
+  html body #glavni-sadrzaj #privatnost .privacy-card{
+    display:block!important;overflow:hidden!important;min-width:0!important;
+    margin:0!important;border:1px solid rgba(105,225,218,.38)!important;
+    border-left:4px solid #48dfd0!important;border-radius:7px 14px!important;
+    background:linear-gradient(135deg,rgba(31,35,61,.98),rgba(19,25,45,.98))!important;
+    box-shadow:0 4px 14px rgba(0,0,0,.18)!important;
+    scroll-margin-top:18px!important;
+    transition:border-color .18s ease,background .18s ease,transform .18s ease!important;
+  }
+  html body #glavni-sadrzaj #privatnost .privacy-card:nth-child(3n+2){
+    border-left-color:#d8ff3e!important;
+  }
+  html body #glavni-sadrzaj #privatnost .privacy-card:nth-child(3n){
+    border-left-color:#ff7896!important;
+  }
+  html body #glavni-sadrzaj #privatnost .privacy-card summary{
+    display:grid!important;grid-template-columns:34px minmax(0,1fr) 27px!important;
+    align-items:center!important;gap:11px!important;
+    min-height:66px!important;padding:12px 13px!important;
+    list-style:none!important;cursor:pointer!important;
+    -webkit-tap-highlight-color:transparent!important;
+  }
+  html body #glavni-sadrzaj #privatnost .privacy-card summary::-webkit-details-marker{
+    display:none!important;
+  }
+  html body #glavni-sadrzaj #privatnost .privacy-card summary>span:first-child{
+    display:grid!important;place-items:center!important;
+    width:32px!important;height:32px!important;
+    border:1px solid rgba(216,255,62,.9)!important;border-radius:8px 3px!important;
+    background:rgba(216,255,62,.12)!important;color:#d8ff3e!important;
+    font:850 11px/1 Inter,system-ui,sans-serif!important;
+    box-shadow:none!important;
+  }
+  html body #glavni-sadrzaj #privatnost .privacy-card summary h3{
+    min-width:0!important;margin:0!important;padding:0!important;
+    color:#f8f7ff!important;-webkit-text-fill-color:#f8f7ff!important;
+    font:750 13px/1.42 Sora,Inter,system-ui,sans-serif!important;
+    letter-spacing:-.01em!important;text-align:left!important;
+    overflow-wrap:anywhere!important;
+  }
+  html body #glavni-sadrzaj #privatnost .privacy-card .privacy-toggle-icon{
+    display:grid!important;place-items:center!important;
+    width:27px!important;height:27px!important;
+    border:1px solid rgba(72,223,208,.58)!important;border-radius:8px!important;
+    background:rgba(72,223,208,.07)!important;color:#65e6dc!important;
+    font:600 18px/1 Inter,system-ui,sans-serif!important;
+    transition:transform .18s ease,background .18s ease!important;
+  }
+  html body #glavni-sadrzaj #privatnost .privacy-card[open]{
+    border-color:rgba(72,223,208,.8)!important;
+    background:linear-gradient(145deg,#252641,#171c32)!important;
+  }
+  html body #glavni-sadrzaj #privatnost .privacy-card[open] .privacy-toggle-icon{
+    transform:rotate(45deg)!important;background:#48dfd0!important;color:#101827!important;
+  }
+  html body #glavni-sadrzaj #privatnost .privacy-card-content{
+    padding:0 14px 15px 58px!important;
+    border-top:1px solid rgba(190,205,235,.13)!important;
+  }
+  html body #glavni-sadrzaj #privatnost .privacy-card-content p{
+    margin:12px 0 0!important;color:#dce5f1!important;
+    font:450 12px/1.72 Inter,system-ui,sans-serif!important;
+    overflow-wrap:anywhere!important;
+  }
+  html body #glavni-sadrzaj #privatnost .privacy-card-content a{
+    color:#67e5dc!important;-webkit-text-fill-color:#67e5dc!important;
+  }
+  html body #glavni-sadrzaj #privatnost .privacy-card summary:focus-visible{
+    outline:2px solid #d8ff3e!important;outline-offset:-3px!important;
+  }
+}
+@media(max-width:380px){
+  html body #glavni-sadrzaj #privatnost .privacy-card summary{
+    grid-template-columns:30px minmax(0,1fr) 25px!important;
+    gap:8px!important;padding:11px!important;
+  }
+  html body #glavni-sadrzaj #privatnost .privacy-card summary h3{font-size:12px!important}
+  html body #glavni-sadrzaj #privatnost .privacy-card-content{padding-left:49px!important}
+}
 </style>
 
 
