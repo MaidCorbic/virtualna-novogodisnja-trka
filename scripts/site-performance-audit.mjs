@@ -88,19 +88,19 @@ const oversizedAssets = assetFiles.map((file) => ({ path: file, bytes: sizeOf(fi
 const imagesMissingDimensions = [];
 for (const file of htmlFiles) {
   const source = fs.readFileSync(path.join(root, file), "utf8");
-  for (const match of source.matchAll(/<img\\b([^>]*)>/gi)) {
-    const attrs = match[1];
-    const getAttr = (name) => attrs.match(new RegExp('\\\\b' + name + '\\\\s*=\\\\s*["\\\\']([^"\\\\']*)["\\\\']', "i"))?.[1] ?? null;
-    const width = getAttr("width");
-    const height = getAttr("height");
-    if (width && height) continue;
+  for (const match of source.matchAll(/<img\b([^>]*)>/gi)) {
+    const attrs = Object.fromEntries(
+      [...match[1].matchAll(/([:\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)]
+        .map((attr) => [attr[1].toLowerCase(), attr[2] ?? attr[3] ?? attr[4] ?? ""])
+    );
+    if (attrs.width && attrs.height) continue;
     imagesMissingDimensions.push({
       file,
-      source: getAttr("src") ?? getAttr("data-src") ?? getAttr("data-lazy-src"),
-      width,
-      height,
-      loading: getAttr("loading"),
-      fetchpriority: getAttr("fetchpriority")
+      source: attrs.src ?? attrs["data-src"] ?? attrs["data-lazy-src"] ?? null,
+      width: attrs.width ?? null,
+      height: attrs.height ?? null,
+      loading: attrs.loading ?? null,
+      fetchpriority: attrs.fetchpriority ?? null
     });
   }
 }
