@@ -189,8 +189,9 @@ try {
 
     await center.locator('.vnt-perf-range[data-range="7"]').click();
     assert.equal(await center.locator('.vnt-perf-range[data-range="7"]').getAttribute("aria-pressed"), "true", "selected period state is accessible");
-    assert.ok(await center.locator(".vnt-perf-chart-detail").count() >= 2, "selected chart points show details");
     const dayHit = center.locator(".vnt-perf-hit").first();
+    await dayHit.click();
+    assert.ok(await center.locator(".vnt-perf-chart-detail").count() >= 1, "selecting a chart point reveals its detail");
     assert.ok((await dayHit.getAttribute("style") || "").includes("fill:rgba(255,255,255,.002)"), "SVG chart hit area has a real, near-transparent fill for reliable pointer input");
     await dayHit.evaluate((element) => element.dispatchEvent(new MouseEvent("click", {
       bubbles: true, cancelable: true, view: window
