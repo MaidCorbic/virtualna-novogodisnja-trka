@@ -1,5 +1,5 @@
 /* Continuous mural backdrop: pinned behind the whole document while content scrolls.
-   Structural sections are transparent; component cards keep their own surfaces. */
+   The mural gets a restrained soft-focus treatment; page content stays crisp. */
 html {
   min-height: 100%;
   background: #0b1428 !important;
@@ -11,16 +11,33 @@ body {
   background: transparent !important;
   background-image: none !important;
 }
-/* A dedicated fixed layer avoids mobile html/body background-attachment quirks. */
+/* Fixed layer keeps the mural continuous on desktop and mobile scrolling. */
 body::before {
+  content: "";
+  position: fixed;
+  inset: -5px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(7, 17, 34, .24), rgba(7, 17, 34, .12) 48%, rgba(7, 17, 34, .30)),
+    radial-gradient(ellipse at 18% 18%, rgba(72, 223, 208, .10), transparent 42%),
+    radial-gradient(ellipse at 86% 76%, rgba(255, 102, 133, .09), transparent 44%),
+    url("./assets/file_0000000048c8920ab9f810c8f724346c.png?v=20261229-tuzla-mural-06") center center / cover no-repeat,
+    #0b1428;
+  filter: blur(1.6px);
+  transform: scale(1.012);
+  transform-origin: center;
+}
+/* Gentle edge vignette adds depth without dimming the center excessively. */
+body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: #0b1428 url("./assets/file_0000000048c8920ab9f810c8f724346c.png?v=20261229-tuzla-mural-05") center center / cover no-repeat;
+  background: radial-gradient(ellipse at center, transparent 48%, rgba(5, 13, 27, .18) 100%);
 }
-/* Page-wide structural shells must not paint over the mural. */
+/* Page-wide structural shells reveal the mural. */
 body > .site-meta-bar,
 body > .site-header,
 body > footer,
@@ -30,10 +47,15 @@ body > footer,
   background-color: transparent !important;
   background-image: none !important;
 }
-/* Keep content cards and controls untouched so text remains readable. */
+/* Cards and controls retain their own surfaces and remain sharp. */
 @media (max-width: 760px) {
   body::before {
     background-position: center center;
     background-size: cover;
+    filter: blur(1.3px);
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after { transition: none !important; }
 }
