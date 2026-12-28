@@ -230,3 +230,41 @@ html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel [type=submit]{
    padding:12px!important;
  }
 }
+
+/* MOBILE CTA LAYOUT — keep each shortcut button inside its own card. */
+@media (max-width:760px){
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-quick-nav{
+    display:grid!important;
+    grid-auto-flow:row!important;
+    grid-auto-rows:auto!important;
+    align-items:stretch!important;
+    gap:22px!important;
+    padding:0 3px 8px!important;
+  }
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    height:auto!important;
+    min-height:0!important;
+    padding:17px 15px 16px!important;
+    gap:9px!important;
+    overflow:visible!important;
+  }
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-description{
+    display:block!important;
+    flex:0 0 auto!important;
+    margin:0!important;
+  }
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-cta{
+    position:static!important;
+    display:flex!important;
+    flex:0 0 auto!important;
+    align-self:stretch!important;
+    width:100%!important;
+    min-height:44px!important;
+    margin:4px 0 0!important;
+    box-sizing:border-box!important;
+  }
+}
