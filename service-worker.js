@@ -1,5 +1,5 @@
 /* Network-first shell: never flash stale CSS/JS after a refresh. */
-const CACHE_NAME = "vnt-offline-shell-v4";
+const CACHE_NAME = "vnt-offline-shell-v5";
 const CORE_ASSETS = [
   "./",
   "./index.html",
