@@ -2598,3 +2598,46 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard:before{
    box-shadow:5px 5px 0 #ff4f91,8px 8px 0 rgba(72,223,208,.72)!important;
  }
 }
+
+
+/* SEARCH PARTICIPANT PANEL — same outer box as CLUB STATISTICS, desktop + mobile. */
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-search{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  gap:12px!important;width:100%!important;max-width:100%!important;
+  box-sizing:border-box!important;margin:16px 0 20px!important;padding:18px!important;
+  border:2px solid #10172e!important;border-left:6px solid #d8ff3e!important;
+  border-radius:5px 19px!important;
+  background:
+    radial-gradient(circle at 8% 10%,rgba(255,79,145,.16),transparent 25%),
+    radial-gradient(circle at 92% 90%,rgba(72,223,208,.18),transparent 28%),
+    repeating-linear-gradient(132deg,rgba(255,255,255,.035) 0 1px,transparent 1px 12px),
+    linear-gradient(135deg,#20203d 0%,#11172f 55%,#123c43 100%)!important;
+  box-shadow:5px 5px 0 #ff4f91,8px 8px 0 rgba(72,223,208,.72)!important;
+  overflow:visible!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-search>label{
+  margin:0!important;color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important;
+  font-weight:950!important;letter-spacing:.14em!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-search__field{
+  display:flex!important;width:100%!important;min-width:0!important;
+  padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-search__status{
+  margin:0!important;padding:8px 2px 0!important;border:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#e8f1ed!important;-webkit-text-fill-color:#e8f1ed!important;
+}
+@media(max-width:760px){
+ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-search{
+  margin:12px 0 16px!important;padding:13px!important;gap:10px!important;
+  border:2px solid #10172e!important;border-left:5px solid #d8ff3e!important;
+  border-radius:5px 19px!important;
+  background:
+    radial-gradient(circle at 8% 10%,rgba(255,79,145,.16),transparent 25%),
+    radial-gradient(circle at 92% 90%,rgba(72,223,208,.18),transparent 28%),
+    repeating-linear-gradient(132deg,rgba(255,255,255,.035) 0 1px,transparent 1px 12px),
+    linear-gradient(135deg,#20203d 0%,#11172f 55%,#123c43 100%)!important;
+  box-shadow:5px 5px 0 #ff4f91,8px 8px 0 rgba(72,223,208,.72)!important;
+ }
+}
