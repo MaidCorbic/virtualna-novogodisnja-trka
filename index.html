@@ -2758,6 +2758,7 @@ html body #prijavi-problem.issue-report-section{
 
   <link rel="stylesheet" href="./desktop-stability-overrides.css?v=20261226-mural-header-final-02">
   <link rel="stylesheet" href="./desktop-header-mural-final.css?v=20261226-mural-header-final-03">
+  <link rel="stylesheet" href="./race-distance-planner.css?v=20261228-01">
 </head>
 <body>
 
@@ -3880,6 +3881,30 @@ html body #prijavi-problem.issue-report-section{
     <p class="community-empty">Dnevni izazovi će se prikazati kada ih organizator objavi.</p>
   </div>
   <p class="community-footnote">Učešće u posebnim izazovima je potpuno dobrovoljno. Validne aktivnosti prijavljene kroz uobičajeni obrazac automatski se prihvataju i ulaze u kilometražu.</p>
+</section>
+
+<section class="community-section section wrap race-distance-planner" id="plan-4km" aria-labelledby="race-planner-title">
+  <div class="section-kicker">JEDNOSTAVAN PLAN · BEZ PRITISKA</div>
+  <h2 id="race-planner-title">Saberi svoje aktivnosti.</h2>
+  <p class="community-intro">Unesi kilometre iz jedne ili više aktivnosti i provjeri njihov zbir prema osnovnom cilju događaja od 4 km.</p>
+  <div class="race-planner-card">
+    <div>
+      <div class="race-planner-fields" id="race-planner-fields" aria-label="Planirane aktivnosti"></div>
+      <div class="race-planner-actions">
+        <button type="button" id="race-planner-add">Dodaj aktivnost</button>
+        <button type="button" class="secondary" id="race-planner-clear">Očisti plan</button>
+      </div>
+    </div>
+    <div class="race-planner-summary">
+      <small>Ukupno planirano</small>
+      <strong class="race-planner-total" id="race-planner-total">0,0 km</strong>
+      <div class="race-planner-progress" role="progressbar" aria-label="Napredak prema cilju od 4 km" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+        <span id="race-planner-progress"></span>
+      </div>
+      <p class="race-planner-status" id="race-planner-status" aria-live="polite">Unesi kilometre da vidiš zbir.</p>
+    </div>
+  </div>
+  <p class="race-planner-note">Ovaj kalkulator služi samo za planiranje. Ne čuva unesene podatke i ne zamjenjuje službenu prijavu aktivnosti niti provjeru rezultata.</p>
 </section>
 
 <section class="homepage-section-group tuzla-content-group" aria-labelledby="tuzla-content-group-title">
@@ -7981,5 +8006,6 @@ html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
  -webkit-text-fill-color:#fbfdff !important;
 }
 </style>
+  <script src="./race-distance-planner.js?v=20261228-01" defer></script>
 </body>
 </html>
