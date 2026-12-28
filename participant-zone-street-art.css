@@ -471,3 +471,30 @@ html body .hero-actions > a.button.button-public-ranking-mobile:focus-visible{
     letter-spacing:.045em!important;
   }
 }
+
+
+/* FINAL HERO CTA CASCADE FIX — outrank the older inline CTA rule in index.html. */
+html body #glavni-sadrzaj .hero-actions > a.button.button-register-open{
+  color:#102b27!important;
+  -webkit-text-fill-color:#102b27!important;
+  background:linear-gradient(135deg,#d7ff58 0%,#8eea72 48%,#49d9b6 100%)!important;
+  border:1px solid rgba(226,255,176,.9)!important;
+  box-shadow:0 7px 0 #267b69,0 12px 24px rgba(63,218,171,.22),inset 0 1px rgba(255,255,255,.65)!important;
+  text-shadow:0 1px rgba(255,255,255,.25)!important;
+}
+html body #glavni-sadrzaj .hero-actions > a.button.button-how-to{
+  color:#321c22!important;
+  -webkit-text-fill-color:#321c22!important;
+  background:linear-gradient(135deg,#ffcf70 0%,#ff9a68 52%,#ff6685 100%)!important;
+  border:1px solid rgba(255,218,164,.95)!important;
+  box-shadow:0 7px 0 #a8445d,0 12px 24px rgba(255,112,127,.2),inset 0 1px rgba(255,255,255,.65)!important;
+  text-shadow:0 1px rgba(255,255,255,.22)!important;
+}
+html body #glavni-sadrzaj .hero-actions > a.button.button-public-ranking-mobile{
+  color:#f8f5ff!important;
+  -webkit-text-fill-color:#f8f5ff!important;
+  background:linear-gradient(135deg,#9d8bff 0%,#6d8dff 52%,#42c9e8 100%)!important;
+  border:1px solid rgba(199,207,255,.95)!important;
+  box-shadow:0 7px 0 #394e9b,0 12px 24px rgba(100,128,255,.23),inset 0 1px rgba(255,255,255,.45)!important;
+  text-shadow:0 1px rgba(24,33,88,.28)!important;
+}
