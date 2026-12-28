@@ -1,0 +1,169 @@
+/* PARTICIPANT ZONE — stable street-art mural system. Scoped to this section only. */
+html body #glavni-sadrzaj #zona-za-ucesnike.participant-zone{
+  position:relative!important;isolation:isolate!important;overflow:visible!important;
+  box-sizing:border-box!important;width:min(100% - 32px,1240px)!important;max-width:1240px!important;
+  margin:44px auto 58px!important;padding:clamp(22px,3.4vw,42px)!important;
+  border:2px solid rgba(72,223,208,.82)!important;border-radius:7px 28px!important;
+  background:
+    radial-gradient(circle,rgba(216,255,62,.11) 0 1.2px,transparent 2px) 0 0/22px 22px,
+    repeating-linear-gradient(132deg,rgba(255,255,255,.028) 0 1px,transparent 1px 16px),
+    radial-gradient(ellipse at 4% 4%,rgba(255,102,133,.18),transparent 34%),
+    radial-gradient(ellipse at 96% 30%,rgba(72,223,208,.16),transparent 35%),
+    linear-gradient(140deg,#10182e 0%,#19344b 54%,#211b39 100%)!important;
+  box-shadow:8px 8px 0 #48dfd0,14px 14px 0 #ff6685,0 25px 60px rgba(0,0,0,.24)!important;
+  color:#f4f8ff!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-shortcuts{
+  position:relative!important;isolation:isolate!important;display:block!important;
+  width:100%!important;min-width:0!important;margin:0 0 30px!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-zone-heading{
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;width:100%!important;max-width:850px!important;
+  margin:0 auto 28px!important;padding:8px 12px 22px!important;text-align:center!important;
+  border-bottom:1px dashed rgba(216,255,62,.48)!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-zone-heading .section-kicker{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  padding:8px 12px!important;border:2px solid #101323!important;border-radius:3px 9px!important;
+  background:#d8ff3e!important;color:#101323!important;-webkit-text-fill-color:#101323!important;
+  font:900 10px/1.3 Inter,system-ui,sans-serif!important;letter-spacing:.13em!important;
+  box-shadow:4px 4px 0 #ff6685!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-zone-heading h2{
+  margin:18px 0 10px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:950 clamp(30px,4.2vw,48px)/1.08 "Sora",Inter,sans-serif!important;
+  letter-spacing:-.05em!important;text-shadow:3px 3px 0 #101323,6px 6px 0 #ff6685!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-zone-heading h2 em{
+  color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important;font-style:normal!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-zone-heading p{
+  max-width:66ch!important;margin:0 auto!important;color:#d7e3ef!important;
+  -webkit-text-fill-color:#d7e3ef!important;font-size:14px!important;line-height:1.7!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-quick-nav{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:16px!important;width:100%!important;min-width:0!important;
+  margin:0!important;padding:2px 3px 6px!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action{
+  --pa:#48dfd0;
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:flex-start!important;gap:11px!important;
+  box-sizing:border-box!important;min-width:0!important;min-height:230px!important;height:100%!important;
+  margin:0!important;padding:22px 20px 18px!important;overflow:hidden!important;
+  border:1px solid rgba(72,223,208,.5)!important;border-top:4px solid var(--pa)!important;
+  border-radius:4px 17px!important;
+  background:
+    radial-gradient(circle at 100% 0,rgba(255,255,255,.09),transparent 38%),
+    linear-gradient(145deg,rgba(29,48,70,.98),rgba(12,27,46,.98))!important;
+  color:#f5f8ff!important;-webkit-text-fill-color:#f5f8ff!important;
+  text-decoration:none!important;box-shadow:5px 5px 0 rgba(72,223,208,.3),0 12px 25px rgba(0,0,0,.17)!important;
+  transform:none!important;translate:none!important;animation:none!important;
+  transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-register{--pa:#d8ff3e}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-activity{--pa:#48dfd0}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-status{--pa:#b58aff}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-award{--pa:#ff6685}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-rules{--pa:#ffc45c}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-help{--pa:#70c9ff}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action::before{
+  content:"";position:absolute;right:-26px;bottom:-38px;width:112px;height:112px;
+  border:1px solid color-mix(in srgb,var(--pa) 35%,transparent);border-radius:50%;
+  box-shadow:0 0 0 12px color-mix(in srgb,var(--pa) 5%,transparent),0 0 0 25px color-mix(in srgb,var(--pa) 4%,transparent);
+  pointer-events:none;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-number{
+  display:inline-flex!important;align-items:center!important;min-height:27px!important;
+  max-width:100%!important;padding:5px 9px!important;border:1px solid var(--pa)!important;
+  border-radius:3px 8px!important;background:color-mix(in srgb,var(--pa) 14%,#14283d)!important;
+  color:var(--pa)!important;-webkit-text-fill-color:var(--pa)!important;
+  font-size:9px!important;font-weight:950!important;letter-spacing:.1em!important;line-height:1.3!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action strong{
+  display:block!important;margin:2px 0 0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:900 clamp(16px,1.45vw,20px)/1.25 "Sora",Inter,sans-serif!important;letter-spacing:-.025em!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-description{
+  display:block!important;margin:0!important;color:#cbd9e7!important;-webkit-text-fill-color:#cbd9e7!important;
+  font-size:12px!important;font-weight:500!important;line-height:1.6!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-cta{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:36px!important;margin-top:auto!important;padding:8px 12px!important;
+  border:1px solid #101323!important;border-radius:3px 9px!important;
+  background:var(--pa)!important;color:#101323!important;-webkit-text-fill-color:#101323!important;
+  font-size:10px!important;font-weight:950!important;letter-spacing:.04em!important;
+  box-shadow:3px 3px 0 rgba(0,0,0,.38)!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:hover{
+  transform:none!important;translate:none!important;animation:none!important;
+  border-color:var(--pa)!important;box-shadow:5px 5px 0 var(--pa),0 14px 28px rgba(0,0,0,.2)!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:focus-visible{
+  outline:3px solid var(--pa)!important;outline-offset:4px!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel{
+  position:relative!important;isolation:isolate!important;box-sizing:border-box!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;margin:24px 0 0!important;
+  padding:clamp(18px,2.7vw,30px)!important;overflow:visible!important;
+  border:1px solid rgba(72,223,208,.58)!important;border-top:5px solid #d8ff3e!important;
+  border-radius:5px 20px!important;
+  background:
+    radial-gradient(ellipse at 100% 0,rgba(72,223,208,.1),transparent 38%),
+    linear-gradient(145deg,#172b43,#102238)!important;
+  box-shadow:6px 6px 0 rgba(255,102,133,.72),0 16px 36px rgba(0,0,0,.16)!important;
+  color:#f4f8ff!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel .registration-card-heading h2,
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel .registration-card-heading h3{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  text-shadow:2px 2px 0 #101323,4px 4px 0 rgba(72,223,208,.55)!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel .registration-card-heading .section-kicker{
+  color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important;
+  letter-spacing:.12em!important;font-weight:950!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel :is(label,legend,p,small){
+  overflow-wrap:anywhere!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+  box-sizing:border-box!important;max-width:100%!important;min-width:0!important;
+  border:2px solid #48dfd0!important;border-radius:4px 10px!important;
+  background:#edf5fa!important;color:#14283b!important;-webkit-text-fill-color:#14283b!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel button{
+  touch-action:manipulation!important;
+}
+@media(min-width:761px){
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-quick-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(min-width:761px) and (max-width:1050px){
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-quick-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #zona-za-ucesnike.participant-zone{
+    width:calc(100% - 22px)!important;margin:28px auto 42px!important;
+    padding:20px 13px 24px!important;border-radius:5px 19px!important;
+    box-shadow:5px 5px 0 #48dfd0,8px 8px 0 #ff6685!important;
+  }
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-zone-heading{margin-bottom:20px!important;padding:5px 2px 18px!important}
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-zone-heading h2{font-size:clamp(28px,8vw,38px)!important}
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-zone-heading p{font-size:13px!important;line-height:1.6!important}
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-quick-nav{
+    grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:0 2px 5px!important;
+  }
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action{
+    min-height:0!important;height:auto!important;padding:17px 15px!important;gap:9px!important;
+    box-shadow:4px 4px 0 rgba(72,223,208,.27)!important;
+  }
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action strong{font-size:17px!important}
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-description{font-size:12px!important}
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-cta{min-height:38px!important}
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel{padding:18px 13px!important;margin-top:19px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #glavni-sadrzaj #zona-za-ucesnike *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
