@@ -185,33 +185,38 @@
     if (!main) return;
     addStyles();
 
-    // Add one independent control to every eligible visible section, nested or not.
-    Array.from(main.querySelectorAll("section"))
-      .filter(section =>
+    // Collapse controls belong only to the main page-level sections.
+    // Nested sections, content groups, cards and utility panels stay expanded.
+    const primarySectionSelectors = [
+      "#ucesce",
+      ".registration-countdown-group",
+      "#aktivnosti",
+      "#zona-za-ucesnike",
+      "#pravila",
+      "#rokovi",
+      "#pitanja",
+      "#rezultati",
+      "#nagrade",
+      "#dnevni-izazovi",
+      "#plan-4km",
+      ".tuzla-content-group",
+      "#ny27-experience",
+      ".about-project-group"
+    ];
+
+    const primarySections = primarySectionSelectors
+      .flatMap(selector => Array.from(main.querySelectorAll(":scope > section" + selector)))
+      .filter((section, index, all) =>
+        all.indexOf(section) === index &&
         !section.hidden &&
         !section.closest("[hidden],[data-no-collapse]") &&
         !section.hasAttribute("data-no-collapse") &&
-        !section.closest('[role="dialog"],.race-welcome-dialog') &&
-        !section.matches("#leaderboard-participant-card,#activity-evidence-review")
-      )
-      .forEach((section, index) => makeToggle(section, "section", null, index + 1));
+        !section.closest('[role="dialog"],.race-welcome-dialog')
+      );
 
-    // Keep independent controls on the existing non-section panels.
-    const innerPanels = [
-      ...main.querySelectorAll(".participant-panel"),
-      ...main.querySelectorAll(".tuzla-anthem-card"),
-      ...main.querySelectorAll("#organizator .organizer-subsection")
-    ];
-
-    innerPanels.forEach((panel, index) => {
-      if (panel.closest("[hidden],[data-no-collapse]")) return;
-      const headingSelector = panel.classList.contains("participant-panel")
-        ? ".registration-card-heading"
-        : panel.classList.contains("organizer-subsection")
-          ? ".organizer-subsection-heading"
-          : ".tuzla-anthem__heading";
-      makeToggle(panel, "panel", headingSelector, index + 1);
-    });
+    primarySections.forEach((section, index) =>
+      makeToggle(section, "section", null, index + 1)
+    );
   }
 
   if (document.readyState === "loading") {
