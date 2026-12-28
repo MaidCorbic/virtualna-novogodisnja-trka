@@ -169,7 +169,7 @@ document.querySelector("#download-medal").addEventListener("click", async () => 
   button.disabled = true;
   try {
     const image = new Image();
-    image.src = new URL("./assets/diploma.png?v=20261215-03", location.href).href;
+    image.src = new URL("./assets/diploma.webp?v=20261228-01", location.href).href;
     await new Promise((resolve, reject) => {
       image.onload = resolve;
       image.onerror = () => reject(new Error("Predložak diplome trenutno nije dostupan."));
