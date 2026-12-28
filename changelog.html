@@ -783,408 +783,59 @@ a:focus-visible {
     <p class="intro"><strong>Hronološki pregled razvoja platforme, uključujući izmjene od 28. decembra 2026.</strong> Dnevnik je usklađen sa spojenim izmjenama na grani <strong>main</strong>. Funkcionalnosti su grupisane po danu prema historiji commitova i PR-ova; kasnija uklanjanja i zamjene navedeni su odvojeno, kako arhiva ne bi prikazivala privremene funkcije kao dio aktuelne stranice.</p>
 
     <div class="summary">
-      <div><strong>10 dana</strong><span>OBUHVAĆEN PERIOD</span></div>
-      <div><strong>18–28.12.2026.</strong><span>DATUMI RAZVOJA</span></div>
-      <div><strong>Glavna grana</strong><span>IZVOR: GITHUB HISTORIJA</span></div>
+      <div><strong>Jedan pregled</strong><span>NAJVAŽNIJE PROMJENE</span></div>
+      <div><strong>14–29.12.2026.</strong><span>PERIOD RAZVOJA</span></div>
+      <div><strong>main</strong><span>GLAVNA GRANA</span></div>
     </div>
 
+    <article id="pregled" class="changelog-overview">
+      <div class="date">PREGLED PLATFORME · DECEMBAR 2026.</div>
+      <h2>Šta je novo na Virtualnoj novogodišnjoj trci?</h2>
+      <p>Najvažnije funkcije i unapređenja objedinjeni su na jednom mjestu. Umjesto ponavljanja istih tema iz dana u dan, promjene su grupisane prema dijelu platforme na koji se odnose.</p>
 
-<nav aria-label="Brzi pregled po danima">
-  <a href="#dan26">26. decembar</a>
-  <a href="#dan25">25. decembar</a>
-  <a href="#dan24">24. decembar</a>
-  <a href="#dan23">23. decembar</a>
-  <a href="#dan22">22. decembar</a>
-  <a href="#dan21">21. decembar</a>
-  <a href="#dan20">20. decembar</a>
-  <a href="#dan19">19. decembar</a>
-  <a href="#dan18">18. decembar</a>
-  <a href="#dan17">17. decembar</a>
-  <a href="#dan16">16. decembar</a>
-  <a href="#dan15">15. decembar</a>
-  <a href="#dan14">14. decembar</a>
-</nav>
+      <h3>Učešće i profil takmičara</h3>
+      <ul>
+        <li>Uređeni su registracija, slanje aktivnosti, dodavanje dokaza i praćenje statusa prijava.</li>
+        <li>Unaprijeđeni su profili učesnika, prikaz napretka, historija rezultata i personalizovane diplome.</li>
+        <li>Dodani su jasniji tokovi za učesnike i organizatora, uz preglednije obrasce na telefonu i računaru.</li>
+      </ul>
 
-    
+      <h3>Rezultati i statistika zajednice</h3>
+      <ul>
+        <li>Javna rang-lista prikazuje odobrene aktivnosti, kilometre i dodatne podatke, uz pretragu učesnika i načine rangiranja.</li>
+        <li>Dodani su prikazi klubova, zbirnih rezultata, zajedničkog kilometarskog cilja i zemalja učesnika.</li>
+        <li>Mobilni prikaz rang-liste, filtera, pretrage i tabele dodatno je prilagođen manjim ekranima.</li>
+      </ul>
 
-    <article id="dan28">
-      <div class="date">28. DECEMBAR 2026.</div>
-      <h2>Čišćenje CSS-a organizatora i preciznije održavanje kalendara događaja</h2>
-      <span class="tag">ORGANIZATOR</span><span class="tag">CSS</span><span class="tag">KALENDAR</span><span class="tag">ODRŽAVANJE</span>
-      <h3>Organizator</h3>
+      <h3>Zajednica i interakcije</h3>
       <ul>
-        <li>Uklonjeni su zastarjeli CSS blokovi za prethodnu verziju organizatorske sekcije i staru strukturu podsekcija/kartica.</li>
-        <li>Uklonjeni su stari stilovi carousel-a koji su ciljali prethodne klase; nova kolekcija kartica ostaje stilizovana kroz <code>organizer-street-art-refresh.css</code>.</li>
-        <li>Sačuvani su ostali stilovi u <code>organizer-registration-redesign.css</code> koji nisu dio uklonjenog starog Organizer prikaza.</li>
-        <li>Provjereno je da JavaScript carousel koristi trenutni kontejner <code>.organizer-facts</code>, a ne zastarjelu klasu <code>.organizer-stats-subsection</code>.</li>
+        <li>Race Chat je proširen profilima, privatnim razgovorima, reakcijama, fotografijama, anketama, događajima i kontrolama privatnosti.</li>
+        <li>Zid želja omogućava objave uz moderaciju, kategorije, reakcije i dijeljenje sadržaja.</li>
+        <li>Galerija prikazuje aktivnosti zajednice, uz optimizovano učitavanje fotografija i prilagođavanje mobilnim uređajima.</li>
       </ul>
-      <h3>Kalendar događaja</h3>
-      <ul>
-        <li>Identifikovan je aktivni fajl <code>event-calendar-street-art-redesign.css</code> kao mjesto za podešavanje izgleda kalendarskih pločica i njihovih boja.</li>
-        <li>Postojeći svijetli stil pločica i tamni mural okvir ostavljeni su nepromijenjeni; nije evidentirana promjena palete kalendara u ovoj izmjeni.</li>
-        <li>Dodane su skeleton kartice sa shimmer efektom koje se prikazuju odmah pri otvaranju stranice i tokom ponovnog učitavanja podataka kalendara; raspored je prilagođen desktopu i telefonima.</li>
-        <li>Po završetku uspješnog učitavanja skeleton se zamjenjuje stvarnim danima i objavljenim izazovima, a oznaka zauzetosti se uklanja. Za korisnike koji preferiraju smanjeno kretanje animacija je isključena.</li>
-        <li>Osvježena je verzija CSS/JavaScript resursa kalendara, a verzija cache-a servisnog workera povećana je sa v4 na v5 kako bi novi offline shell zamijenio prethodni.</li>
-        <li>Dodano je zasebno skeleton učitavanje za glavnu fotografiju hero carousel-a: muralna pozadina sa diskretnim shimmer efektom prikazuje se dok se prva fotografija ne učita, a zatim se uklanja. Pravilo važi i na mobilnim i na desktop ekranima.</li>
-        <li>Skeleton se uklanja i u slučaju greške pri učitavanju fotografije, a animacija poštuje sistemsku postavku smanjenog kretanja.</li>
-        <li>Početno učitavanje prošireno je na cijelu stranicu: prije prikaza sadržaja pojavljuje se responzivni skeleton sa placeholder blokovima i diskretnim shimmer efektom. Skeleton se uklanja nakon završetka početnog učitavanja resursa, uz sigurnosno vremensko ograničenje od 6,5 sekundi.</li>
-        <li>Globalni skeleton prilagođen je uskim ekranima, a animacija poštuje postavku smanjenog kretanja. Postojeći skeleton hero fotografije i dinamičkog kalendara ostaju zasebni za kasnija učitavanja.</li>
-        <li>Globalni skeleton vizuelno je brendiran postojećim logotipom Virtualne novogodišnje trke. Logo je dodatno povećan i smješten u istaknutu značku sa tirkiznim obrubom, kontrastnom podlogom, diskretnim sjajem i ružičastim akcentom; dimenzije su prilagođene mobilnim ekranima.</li>
-        <li>Redizajnirana je Zona za učesnike u street-art/mural stilu: šest navigacijskih kartica dobilo je tamnu kontrastnu podlogu, zasebne neon akcente, jasniju tipografiju i ujednačene CTA oznake. Obrasci i postojeće navigacijske destinacije ostaju sačuvani.</li>
-        <li>Uklonjeno je pomjeranje kartica na hover i isključene su transformacije/animacije koje su mogle izazvati vizuelno poskakivanje pri skrolanju. Desktop raspored koristi tri kolone, tablet dvije, a mobilni jednu kolonu.</li>
-        <li>Obrasci za slanje aktivnosti i praćenje napretka dobili su usklađene muralne okvire i kontrastne kontrole. Izmjene su ograničene na Zonu za učesnike.</li>
-        <li>Dodatno je popravljeno odsijecanje CTA dugmadi na karticama: uklonjen je clipping na roditeljskim elementima, povećan je prostor za dugmad i osigurano njihovo prikazivanje na mobilnim ekranima.</li>
-        <li>Svijetle unutrašnje plohe u obrascima, panelima dokaza, statusa i aktivnosti zamijenjene su tamnim muralnim površinama sa tirkiznim obrubima i svijetlim tekstom. Polja za unos ostaju svijetla radi čitljivosti.</li>
-      </ul>
-      <p class="note"><strong>Opseg provjere:</strong> izmjene su provjerene pregledom sadržaja grane <code>main</code>. Izmjene su provjerene na nivou izvornog koda; vizuelno testiranje u pregledniku i provjera ponašanja na stvarnim mobilnim uređajima nisu obuhvaćeni ovim zapisom.</p>
-    </article>
 
-    <article id="dan26">
-      <div class="date">26. DECEMBAR 2026.</div>
-      <h2>Stabilizacija platforme, pouzdaniji rezultati i offline prijava aktivnosti</h2>
-      <span class="tag">OFFLINE RAD</span><span class="tag">SIGURNOST</span><span class="tag">RANG-LISTA</span><span class="tag">STABILNOST</span>
-      <h3>Offline obrazac za aktivnosti</h3>
+      <h3>Dizajn, navigacija i pristupačnost</h3>
       <ul>
-        <li>Uveden je lokalni red za aktivnosti: kada slanje ne uspije zbog prekida veze, podržani podaci i prilozi mogu se privremeno sačuvati u pregledniku na istom uređaju.</li>
-        <li>Dodana je lokalna kopija osnovnih fajlova stranice i javnih postavki događaja, kako bi ranije učitana stranica mogla biti dostupna i bez mreže.</li>
-        <li>Dodano je automatsko i ručno pokušavanje slanja sačuvanih aktivnosti nakon povratka veze.</li>
-        <li>Pristupni kodovi i tokeni se ne čuvaju u lokalnom redu. Aktivnosti koje zahtijevaju autentikaciju traže novu potvrdu identiteta prije sinhronizacije.</li>
-        <li>Server ostaje konačni autoritet za provjeru aktivnosti; lokalno sačuvana prijava nije isto što i prihvaćena prijava.</li>
+        <li>Ključne sekcije, uključujući Zonu za učesnike, pravila, rokove, rang-listu i obrasce, dobile su usklađen street-art/mural izgled.</li>
+        <li>Ujednačeni su kontrast, tipografija, dugmad, kartice i raspored sadržaja na desktopu i telefonu.</li>
+        <li>Postavke pristupačnosti uključuju veći tekst, kontrast, podvlačenje linkova, smanjeno kretanje i druge prilagodbe prikaza.</li>
       </ul>
-      <h3>Javni rezervni poredak</h3>
-      <ul>
-        <li>Dodana je samostalna javna rezervna stranica poretka i JSON snapshot koji se mogu koristiti kao alternativni pregled kada glavni prikaz nije dostupan.</li>
-        <li>Uvedeno je automatsko osvježavanje rezervne kopije svakih pet minuta, uz mogućnost ručnog pokretanja GitHub workflowa.</li>
-      </ul>
-      <h3>Stabilnost i optimizacija</h3>
-      <ul>
-        <li>Popravljena je povratna informacija obrasca za slanje aktivnosti i uvedena strožija provjera da je handler spreman prije prihvatanja slanja.</li>
-        <li>Vraćeni su rezervni načini učitavanja Supabase SDK-a kada primarni CDN nije dostupan.</li>
-        <li>Smanjeno je nepotrebno opterećenje besplatnog Supabase paketa kroz optimizacije javnih želja, galerije i agregacije rang-liste.</li>
-        <li>Usklađeni su Vercel domen i dozvoljeni origin-i za relevantne Edge Functions.</li>
-      </ul>
-      <h3>Rang-lista, navigacija i prikaz</h3>
-      <ul>
-        <li>Unaprijeđen je mobilni i desktop prikaz rang-liste, pretraga učesnika, prikaz godina i tempa te čuvanje tabele kada učitavanje podataka ne uspije.</li>
-        <li>Dotjerani su desktop mural navigacija, kontrole za sklapanje sekcija, profil učesnika, prijava problema i mobilni prikaz privatnosti.</li>
-      </ul>
-      <p class="note"><strong>Ograničenje offline režima:</strong> stranica mora biti prethodno učitana dok internet radi da bi preglednik mogao sačuvati njene fajlove. Offline tok još zahtijeva završni test na stvarnom uređaju, uključujući slanje aktivnosti sa dokazom.</p>
-    </article>
 
-    <article id="dan25">
-      <div class="date">25. DECEMBAR 2026.</div>
-      <h2>Street Art osvježenje kalendara, footera i ključnih sekcija</h2>
-      <span class="tag">STREET ART</span><span class="tag">MOBILNI UX</span><span class="tag">KALENDAR</span><span class="tag">ZAJEDNICA</span>
-      <h3>Vizuelni identitet i početna stranica</h3>
+      <h3>Pouzdanost i sigurnost</h3>
       <ul>
-        <li>Redizajnirani su hero dio, glavne akcije i vremenska linija trke, uz očuvanje postojećih carousel fotografija.</li>
-        <li>Statistika klubova dobila je mural/street-art prikaz, uz popravke preklapanja naslova na mobilnim ekranima.</li>
-        <li>Napredak učesnika dobio je izraženiju teksturu i bolji kontrast; uklonjeni su pojedini zastarjeli ili suvišni vizuelni paneli.</li>
+        <li>Unaprijeđeno je učitavanje stranice i pojedinih sadržaja kroz skeleton prikaze, optimizaciju resursa i rezervne načine učitavanja.</li>
+        <li>Podržano je privremeno čuvanje prijava aktivnosti na uređaju kada veza nije dostupna, uz naknadni pokušaj slanja; server i dalje potvrđuje prijavu.</li>
+        <li>Uvedeni su rezervni javni prikaz rezultata, optimizacije opterećenja i dodatne provjere privatnosti.</li>
       </ul>
-      <h3>Kalendar i informativni sadržaj</h3>
-      <ul>
-        <li>Kalendar događaja redizajniran je kao skup zasebnih mural panela, a kartice datuma i događaja dobile su jasnije boje i hijerarhiju.</li>
-        <li>Kontakt za pitanja o privatnosti dobio je novu mural pozadinu i čitljiviji prikaz.</li>
-      </ul>
-      <h3>Footer, galerija i mobilni prikaz</h3>
-      <ul>
-        <li>Footer je dobio mural pozadinu, naglašeniju grafiti tipografiju i preglednije link-kartice.</li>
-        <li>Galerija je prilagođena manjim ekranima: ograničen je prikaz velikih fotografija prema dimenzijama viewporta i uklonjen je puni lightbox prikaz na mobilnim uređajima.</li>
-        <li>Dodatno su popravljeni kontrast, razmaci i responzivnost sekcija, uključujući klubove, organizatora i priču o Tuzli.</li>
-      </ul>
-    </article>
 
-    <article id="dan24">
-      <div class="date">24. DECEMBAR 2026.</div>
-      <h2>Veliki mural refresh: početna, produženi rok, registracija i priznanja</h2>
-      <span class="tag">STREET ART</span><span class="tag">MOBILNI UX</span><span class="tag">REGISTRACIJA</span><span class="tag">PRIZNANJA</span>
-      <h3>Footer – izraženiji mural i vidljivi naslovi</h3>
+      <h3>Najnovije vizuelne dorade</h3>
       <ul>
-        <li>Footer je dobio snažniju oslikanu pozadinu sa toplim žutim, koralnim, tirkiznim i plavim plohama.</li>
-        <li>Četiri navigacijske cjeline sada imaju velike muralne naslove u kontrastnim bojama, na neprozirnim svijetlim karticama sa tamnim tekstom.</li>
-        <li>Pojačana je vidljivost brenda, linkova i copyright teksta, uz prilagođen raspored za tablet i mobilne ekrane.</li>
+        <li>Rang-lista, polje „Pronađi učesnika“ i njihovi okviri usklađeni su sa mural dizajnom klupske statistike.</li>
+        <li>Filteri rang-liste na telefonu organizovani su u četiri kolone, uz prelamanje dodatnih kontrola u naredne redove.</li>
+        <li>Sa globalnog skeletona uklonjeni su tekst „Virtualna novogodišnja trka · Učitavanje“ i okvir oko njega; animirana pozadina je zadržana.</li>
       </ul>
-      <h3>Vizuelni sistem i početna stranica</h3>
-      <ul>
-        <li>Ujednačena je tipografija platforme: Bangers za snažne display naslove, Sora za čitljiv sadržaj, polja, oznake i kontrole. Popravljeni su kontrast i veličine teksta na telefonu.</li>
-        <li>Osvježene su društvene ikone, boje kontrola za skrivanje/prikazivanje sekcija, hero CTA dugmad, kalendar, vremenska linija trke, kartice aktivnosti i prikaz najbrojnijih klubova.</li>
-        <li>Pravila trke, rokovi i informativne kartice dobili su jasniju hijerarhiju, zasebne akcentne boje i prilagođene mobilne razmake.</li>
-      </ul>
-      <h3>Produženi rok i kalendar</h3>
-      <ul>
-        <li>Redizajniran je uvodni panel produženog perioda u slojevitom mural stilu; vraćena je oznaka EXTRA TIME / 2027 kao kompaktan element.</li>
-        <li>Odbrojavanje do završetka produženog perioda dobilo je čitljiviji naslovni panel i zasebnu numeričku karticu. Privremeni blijedi/pink tretmani i tačkasti uzorci zamijenjeni su izraženijom teksturom i uravnoteženijim bojama.</li>
-        <li>Oba bloka kalendara dobila su jasno odvojene površine i kartice s boljim kontrastom, uključujući posebno isticanje dana s objavljenim izazovom.</li>
-      </ul>
-      <h3>Registracija i načini učešća</h3>
-      <ul>
-        <li>Sekcija „Pokret nema samo jedan oblik” dobila je mural pozadinu, čitljiv naslovni panel i kartice aktivnosti u različitim nježnim bojama na tamnoj podlozi.</li>
-        <li>Kartica „Podaci za registraciju” redizajnirana je u tamnoj navy/plum paleti s cyan, coral i lime akcentima. Oznake i naslovi su svijetli, polja za unos bijela s tamnim tekstom, a saglasnosti i dugme imaju pojačan kontrast.</li>
-      </ul>
-      <h3>Zona za učesnike i stabilnost prikaza</h3>
-      <ul>
-        <li>Zona za učesnike dobila je mural okvir i novu hijerarhiju sadržaja. Šest prečica koristi šest zasebnih tamnih tonova, a oznake 01–06 jarke podloge s tamnim tekstom.</li>
-        <li>Uklonjeni su pomaci pri hoveru/dodiru, transformacije, scale, animacije i scroll-snap ponašanje na šest kartica kako bi ostale stabilne u toku stranice pri skrolanju.</li>
-        <li>Mobilni raspored podešen je za jednu kolonu, jasne razmake i čitljive opise.</li>
-      </ul>
-      <h3>„Tvoj put do cilja” — novi Street Art redizajn</h3>
-      <ul>
-        <li>Prethodni dizajn šest kartica koraka zamijenjen je novim brutalnim Street Art izgledom: svaka kartica sada ima vlastitu punu akcentnu boju — acid lime, cyan, narandžastu, coral pink, električno plavu i ljubičastu.</li>
-        <li>Kartice su dobile tamne grafitne okvire, izražene offset sjene, tipografiju u Bangers/Sora stilu, kontrastne numeričke oznake i zasebne bojene površine; sadržaj i redoslijed šest koraka ostali su nepromijenjeni.</li>
-        <li>Desktop prikaz koristi blage poster nagibe, dok je mobilni prikaz stabilan bez rotacija, sa dvije kolone i jednom kolonom na vrlo uskim ekranima. Tekst ostaje taman i čitljiv na svakoj boji.</li>
-      </ul>
-      <h3>Dodatno mobilno vizuelno dotjerivanje kartica</h3>
-      <ul>
-        <li>Nakon provjere prikaza na dostavljenom snimku, dodatno su pojačane pune boje svih šest kartica i uklonjen je blijedi, gotovo sivi utisak površina.</li>
-        <li>Brojevi koraka sada imaju tamne kontrastne kružne oznake, dok su nazivi koraka jasnije izdvojeni tamnim grafitnim bedževima. Tekst je podešen za čitljivost na manjim ekranima.</li>
-        <li>Nova završna CSS datoteka učitava se posljednja kako bi njena pravila imala prednost nad ranijim stilovima. Cache oznake su osvježene.</li>
-      </ul>
-      <h3>Vidljivost numeracije i centriranje sadržaja kartica</h3>
-      <ul>
-        <li>Oznake 01–06 postavljene su kao zasebni, apsolutno pozicionirani bedževi u gornjem desnom uglu svake kartice, sa eksplicitnom vidljivošću, neprozirnošću i visokim slojem prikaza.</li>
-        <li>Oznake kategorije, naslovi i opisi svih šest koraka sada su centrirani horizontalno; opisi imaju kontrolisanu širinu radi urednijeg prelamanja redova.</li>
-        <li>Završna pravila premještena su na kraj liste stilova kako ih kasniji globalni mobilni stilovi ne bi prepisivali. Cache oznake osvježene.</li>
-      </ul>
-      <h3>Mural za pitanje o obradi ličnih podataka</h3>
-      <ul>
-        <li>Kontakt za pitanja o obradi ličnih podataka izdvojen je u svijetli, oslikani mural-panel sa velikim upitnikom, toplim i hladnim kolorističkim plohama i jasnim kontrastom.</li>
-        <li>Naslov ima žutu podlogu i tamna slova, a kontakt e-mail je istaknut kao jasno vidljiv poziv na akciju. Postojeći mailto link i tekst su sačuvani.</li>
-        <li>Panel je prilagođen mobilnim ekranima i podržava tastaturni fokus i smanjeno kretanje.</li>
-      </ul>
-      <h3>Svijetli oslikani mural footera i čitljivi naslovi</h3>
-      <ul>
-        <li>Prethodni tamni/grafitni tretman footera zamijenjen je svijetlom oslikanom mural kompozicijom sa velikim toplim i hladnim kolorističkim plohama.</li>
-        <li>Naslovi navigacijskih grupa sada imaju pune žute podloge, tamnu tipografiju, jasne okvire i eksplicitnu vidljivost; linkovi su tamni i čitljivi na svijetlim karticama.</li>
-        <li>Zadržani su postojeći linkovi, sadržaj i responzivni raspored. Cache oznaka je osvježena.</li>
-      </ul>
-      <h3>Veliki Street Art mural redizajn footera</h3>
-      <ul>
-        <li>Footer je pretvoren u završni mural-poster trke: duboka ponoćna podloga, višeslojna grafitna tekstura, sprej-tačkice, dijagonalni potezi i snažna neon-lime, cyan i coral paleta.</li>
-        <li>Brend Tuzle dobio je istaknutu završnu zonu, a navigacijske grupe organizovane su u jasno odvojene tamne kartice sa obojenim naslovima, kontrastnim linkovima i prepoznatljivim hover/focus stanjima.</li>
-        <li>Donja copyright traka oblikovana je kao završni potpis postera, uz čitljiv tekst i akcentnu liniju. Na telefonu footer prelazi u pregledan raspored jedne kolone, bez horizontalnog prelijevanja.</li>
-        <li>Postojeći linkovi, odredišta i sadržaj footera ostali su sačuvani. Novi CSS sloj učitava se posljednji, uz osvježenu cache oznaku.</li>
-      </ul>
-      <h3>Street Art završni redizajn: numeracija, pravila, carousel i praznici</h3>
-      <ul>
-        <li>Oznake koraka 01–06 dobile su šest različitih Street Art boja: lime, cyan, narandžastu, pink, plavu i ljubičastu.</li>
-        <li>Sekcija „Pravila trke” centrirana je kroz naslov, podnaslove i kartice pravila. Oznaka „Uslovi učešća” sada ima crni tekst na lime podlozi.</li>
-        <li>Carousel trkačkog puta organizatora dobio je moderniji mural tretman: grafitne površine, kontrastne naljepnice, bojene okvire i snažniju tipografiju.</li>
-        <li>Odbrojavanja za Novu godinu, Katolički Božić i Pravoslavni Božić dobila su tri različita vizuelna identiteta i palete, uz očuvane postojeće datume i funkcionalnost.</li>
-        <li>Iz footera je uklonjena oznaka datuma ažuriranja, a uklonjen je i zalutali doslovni zapis „\\n” iz HTML-a. CSS cache oznake osvježene su na novu verziju.</li>
-      </ul>
-      <h3>Podrška i digitalna priznanja</h3>
-      <ul>
-        <li>Iz panela „Svaki problem ima rješenje” uklonjen je suvišni dekorativni znak zvjezdice.</li>
-        <li>Sekcija „Tvoj trud zaslužuje priznanje” pretvorena je u mural galeriju s tri kartice: digitalna medalja, personalizovana diploma i startni broj. Slike su zadržane u svijetlim okvirima, a naslovi i opisi dobili su bolji kontrast.</li>
-      </ul>
-      <h3>Uklonjeno ili zamijenjeno 24. decembra</h3>
-      <ul>
-        <li>Uklonjeni su slabo čitljivi svijetli/blijedi paneli i zamijenjeni tamnim mural površinama s jasnim tekstom.</li>
-        <li>Uklonjen je dekorativni simbol zvijezde iz panela podrške.</li>
-        <li>Uklonjeni su efekti koji su vizuelno pomjerali kartice Zone za učesnike tokom interakcije i skrolanja.</li>
-        <li>Privremeni dizajni produženog roka zamijenjeni su konačnijim mural tretmanom, uz vraćenu kompaktnu EXTRA TIME oznaku.</li>
-      </ul>
-      <p class="note"><strong>Implementacijska napomena:</strong> izmjene su spojene u glavnu granu <code>main</code>. CSS cache oznake su osvježene kako bi mobilni preglednici povukli nove stilove. Muzika koja se pokreće prvim dodirom nije dodana u ovom izdanju.</p>
-    </article>
 
-    <article id="dan23">
-      <div class="date">23. DECEMBAR 2026.</div>
-      <h2>Uklanjanje vremenske blokade i usklađivanje svih informativnih boxova</h2>
-      <span class="tag">JAVNI PRISTUP</span><span class="tag">PRAVILA I DATUMI</span><span class="tag">MOBILNI DIZAJN</span><span class="tag">MAPA ZAJEDNICE</span><span class="tag">DNEVNIK RAZVOJA</span>
-      <h3>Uvedeno i unaprijeđeno</h3>
-      <ul>
-        <li>Uklonjen je privremeni globalni ekran koji je skrivao stranicu i automatski računao otključavanje u 21:15. Uklonjena je pripadajuća JavaScript provjera i brojač; javni sadržaj više ne zavisi od tog vremenskog uslova.</li>
-        <li>Sekcija „Zabilježi datume“ dobija isti tamni poster/street-art vizuelni jezik kao „Pravila trke“, sa numerisanim karticama i različitim akcentnim bojama.</li>
-        <li>Rokovi i vremenska linija koriste postojeći street-art sistem iz „Pravila trke“: tamni poster-panel, numerisane oznake, akcentne boje, jasnu hijerarhiju naslova i mobilni raspored.</li>
-        <li>Kontrole „Sakrij“ i „Prikaži“ povezane su s četiri zasebne street-art boje kroz stvarni generator dugmadi, umjesto oslanjanja na nepouzdane selektore.</li><li>„Mapa uspjeha“ dobija isti okvir i poster stil kao boxovi pravila; postojeći prikaz država i zbirnih podataka ostaje sačuvan.</li><li>Changelog je redizajniran: svaki dan je zaseban poster-box, a svaka pojedinačna stavka unutar dana ima vlastiti numerisani box u istom stilu kao pojedinačna pravila.</li>
-      
-        <li>Mobilni raspored prečica u „Zoni za učesnike“ dodatno je ispravljen: svaka kartica sada zadržava dugme unutar vlastite površine, uz odvojeni razmak između kartica i puni CTA prikaz na uskim ekranima.</li>
-        <li>Učvršćen je redoslijed šest mobilnih prečica i odvojen tok navigacijskih kartica od panela za prijavu aktivnosti, kako naslov obrasca ne bi ulazio ispod posljednje kartice.</li>
-        <li>Na mobilnim ekranima sakrivene su samo šest navigacijskih kartica u Zoni za učesnike; obrasci, praćenje statusa i ostali sadržaj sekcije ostaju dostupni. Dodan je kratki skeleton shimmer pri prvom prikazu glavnih dijelova, uz poštovanje postavke smanjenog kretanja.</li>
-        <li>Vraćena je tamna mural pozadina kartice za dostavu dokaza aktivnosti, usklađena s ostalim karticama Zone za učesnike na mobilnim i desktop ekranima.</li>
-        <li>Tri glavna CTA dugmeta u hero sekciji dobila su zasebne, usklađene street-art palete: zelenu/tirkiznu za prijave, toplu narandžasto-koralnu za prijavu aktivnosti i ljubičasto-plavu za javni poredak.</li></ul>
-      <h3>Dodatno implementirano 23. decembra</h3>
-      <ul>
-        <li>Mobilna navigacija je dobila Street Art obradu, tamnu gradijentnu pozadinu, bijele oznake, pozadinski sloj i jasniji prikaz kontrole zatvaranja.</li>
-        <li>Glavna dugmad, pravila trke i vremenska linija dobili su zasebne akcentne boje i responsive raspored. Metrike 4 km, 0 KM i ∞ poravnate su za različite širine ekrana.</li>
-        <li>Javni poredak je dobio redizajn filtera, dosljedno filtriranje svih učesnika i popravku mobilnog prikaza, uključujući skrivanje redova izvan odabranog filtera.</li>
-        <li>Zona za učesnike je redizajnirana, a zatim dodatno stabilizovana kroz prilagođene kartice, forme, razmake i kontrast na mobilnim i desktop ekranima.</li>
-        <li>Dotjerani su pristupačni prikaz, kontrole interfejsa, organizatorska sekcija i vizuelni prikaz priznanja.</li>
-        <li>Grafitni Zid želja je vraćen kao zaseban novogodišnji sadržaj, uz sprečavanje kratkog bljeska pogrešne teme pri učitavanju.</li>
-      </ul>
-      <h3>Uklonjeno</h3>
-      <ul>
-        <li>Uklonjen je globalni ekran zaključavanja i kompletna vremenska logika koja je čekala 21:15. Stranica se više ne skriva do određenog vremena i taj termin se ne prikazuje korisnicima ni administratoru.</li>
-        <li>Nisu brisani podaci učesnika, prijave niti repozitorij. Uklonjen je samo mehanizam zaključavanja javne stranice.</li>
-      </ul>
-      <p class="note">Mapa koja postoji u projektu jeste „Mapa uspjeha“ sa zbirnim prikazom zemalja učesnika; dobila je novi box dizajn. Zasebna geografska ruta/staza utrke nije pronađena u postojećem sadržaju, pa nije izmišljena niti zamijenjena mapom učesnika.</p>
-    </article>
-
-    <article id="dan22">
-      <div class="date">22. DECEMBAR 2026.</div>
-      <h2>Zid želja, privatnost Pingu asistenta i uklanjanje privremenog iznenađenja</h2>
-      <span class="tag">ZID ŽELJA</span><span class="tag">PINGU</span><span class="tag">MOBILNO ISKUSTVO</span><span class="tag">UKLANJANJA</span>
-      <h3>Uvedeno i unaprijeđeno</h3>
-      <ul>
-        <li>Na Zidu želja dodane su automatske kategorije: Porodica, Zdravlje, Uspjeh, Putovanja i Ostalo, uz responzivni filter kategorija.</li>
-        <li>Dodana je jedna dnevno istaknuta želja, odabrana dosljedno za kalendarski dan.</li>
-        <li>Zid želja osvježava odobrene objave i broj reakcija svakih 60 sekundi dok je dijalog otvoren i kartica preglednika aktivna; starije učitane stranice ostaju sačuvane.</li>
-        <li>Dodana je opcionalna pomoć pri pisanju „Predloži mi ideju“ sa šest izmjenjivih početaka novogodišnjih želja. Prijedlog se dodaje postojećem tekstu, uz ograničenje od 280 znakova i ažuriranje pregleda/brojača.</li>
-        <li>Unaprijeđeni su izgled i responzivnost dnevnika izmjena, pristupačnost tastaturom, podrška za smanjeno kretanje i stilovi za štampu.</li>
-        <li>Pingu razgovori se čuvaju samo u memoriji trenutne stranice/sesije i ne upisuju se niti vraćaju iz browser storage-a. Posebna lokalna memorija ostaje odvojena i koristi se samo uz izričito odobrenje korisnika.</li>
-        <li>Dodano je pristupačno stanje slanja poruke u Pingu chatu i pouzdano vraćanje kontrole nakon završetka slanja.</li>
-      </ul>
-      <h3>Uklonjeno ili zamijenjeno</h3>
-      <ul>
-        <li>Uklonjena je snježna kugla/novogodišnji overlay sa početne stranice, zajedno sa pripadajućim stilovima i skriptnim referencama. Funkcija je bila uvedena i vizuelno dorađena ranije istog dana, ali nije dio aktuelne verzije.</li>
-        <li>Uklonjen je automatski modalni prikaz dnevnika pri ulasku na početnu stranicu; dnevnik je sada zasebna stranica <code>changelog.html</code> sa linkovima u navigaciji i footeru.</li>
-        <li>Uklonjena je zabrana zumiranja stranice na mobilnim uređajima kako bi pinch-to-zoom ponovo bio dostupan.</li>
-        <li>U mobilnom meniju uklonjen je duplirani red za pristupačnost; zadržan je zaseban, vidljiv prečac.</li>
-      </ul>
-      <p class="note"><strong>Stvarno stanje na kraju dana:</strong> snježna kugla nije aktivna funkcionalnost početne stranice. Dnevnik izmjena ostaje dostupan kao samostalna stranica. Zid želja zadržava kategorije, dnevni izbor i automatsko osvježavanje.</p>
-    </article>
-
-    <article id="dan21">
-      <div class="date">21. DECEMBAR 2026.</div>
-      <h2>Novogodišnja čestitka 2027, Zid želja i izvoz sadržaja</h2>
-      <span class="tag">ČESTITKA 2027</span><span class="tag">ZID ŽELJA</span><span class="tag">GALERIJA</span><span class="tag">IZVOZ</span>
-      <h3>Uvedeno i unaprijeđeno</h3>
-      <ul>
-        <li>Dodana je interaktivna brutalistička novogodišnja čestitka za 2027, sa personalizacijom poruke, interakcijama kartice i izvozom prilagođene PNG slike. Dugačke poruke prilagođavaju se prostoru.</li>
-        <li>Dodana je interaktivna „Zid želja“ tabla sa pomičnim i rotirajućim bilješkama te personalizovani alat za izradu čestitke.</li>
-        <li>Dodana je novogodišnja sekcija sa panoramom Tuzle, a njen položaj je pomjeren ispod glavnog hero dijela trke.</li>
-        <li>Uveden je javni Zid želja za 2027: slanje želja kao gost ili učesnik, moderatorsko odobravanje i administrativno upravljanje objavama.</li>
-        <li>Dodani su uređivanje vlastite želje u ograničenom roku, sigurno brisanje vlastite želje za gosta i registrovanog učesnika te zadržana moderatorska kontrola.</li>
-        <li>Dodani su administrativni pregled, moderacija i privatni CSV izvoz želja. CSV izvoz štiti od formula u tabelama i pravilno obrađuje UTF-8/BOM i separatore.</li>
-        <li>Dodana je galerija aktivnosti u polaroid stilu, uz postepeno učitavanje na mobilnim uređajima i poboljšanu obradu slika.</li>
-        <li>Za odobrene želje dodan je PNG izvoz kartica, uz pravilno prelamanje dužeg teksta; korisniku je dostupan CSV izvoz filtriranog prikaza.</li>
-        <li>Uređeni su prečaci u navigaciji, Facebook poveznica, mobilno pozicioniranje pokretača Zida želja i osvježavanje prikaza nakon učitavanja.</li>
-      </ul>
-      <h3>Pristupačnost i provjere</h3>
-      <ul>
-        <li>Novogodišnja čestitka dobila je tastaturne kontrole i podršku za smanjeno kretanje.</li>
-        <li>Dodane su browser provjere za personalizaciju čestitke, PNG/CSV izvoz, filtrirani CSV, mobilnu galeriju, gostujuće slanje i brisanje vlastite želje.</li>
-      </ul>
-      <p class="note"><strong>Napomena:</strong> automatsko brisanje želja i otvoreni tekstualni prijedlozi nisu predstavljeni kao funkcije osim onih koje su stvarno spojene u ovoj fazi. Administrativni CSV je privatan; javni Zid želja nije izvor administrativnog izvoza.</p>
-    </article>
-
-    <article id="dan20">
-      <div class="date">20. DECEMBAR 2026.</div>
-      <h2>Chat, zajednica, profili i završno dotjerivanje platforme</h2>
-      <span class="tag">RACE CHAT</span><span class="tag">MOBILNI PRIKAZ</span><span class="tag">PROFILI</span><span class="tag">DNEVNIK</span>
-      <h3>Razgovor i poruke</h3>
-      <ul>
-        <li>Unaprijeđen je izgled chat balončića, poravnanje pošiljaoca i avatara te prilagođavanje širine sadržaju poruke.</li>
-        <li>Dodano je slanje poruke tipkom Enter na podržanim prikazima, kružno dugme za slanje i brže slanje bez nepotrebnog čekanja na osvježavanje razgovora.</li>
-        <li>Različiti zvučni signali koriste se za slanje i prijem poruka, uz doradu kontrola zvuka.</li>
-        <li>Fotografije su postavljene iznad teksta/opisa unutar iste poruke, a okvir poruke prilagođava se sadržaju. Poboljšani su i prikazi poruka koje sadrže samo sliku.</li>
-        <li>Dodane su grupne oznake spominjanja sa automatskim prijedlozima, isticanjem i obavijestima; uvedeno je sigurno čuvanje i istek starih obavijesti.</li>
-        <li>Dodani su sačuvane poruke, kopiranje, nacrti poruka, ankete, događaji, kratki videozapisi i zajednička galerija medija.</li>
-      </ul>
-      <h3>Profili i izgled</h3>
-      <ul>
-        <li>Unaprijeđeno je uređivanje profilne fotografije, izrezivanje i zumiranje te trenutno prikazivanje nove fotografije nakon promjene.</li>
-        <li>Dodani su kvadratni avatari i izbor od 20 animiranih okvira profila, uz poštovanje postavke smanjenog kretanja.</li>
-        <li>Uređene su postavke izgleda chata: palete, pozadine, gradijenti, kontrast, obrasci i vraćanje preporučenog izgleda.</li>
-        <li>Unaprijeđeni su javni profili takmičara, historija rezultata, mobilni prikaz profila i položaj pokretača chata.</li>
-      </ul>
-      <h3>Galerija i obavijesti</h3>
-      <ul>
-        <li>Galerija aktivnosti dobila je poboljšano učitavanje fotografija, WebP sličice, automatsko prikazivanje, urednije opise i mobilni prikaz.</li>
-        <li>Preuređene su obavijesti organizatora i dizajn obavijesne kartice.</li>
-        <li>Umjesto višestranične obavijesne knjige uveden je jednokratni prozor „Šta je novo?“ i javna stranica dnevnika izmjena.</li>
-        <li>Istaknuti su naslov i uvod dnevnika, a tipografija je usklađena sa izgledom pisaće mašine i naglašenim ključnim informacijama.</li>
-      </ul>
-    </article>
-
-    <article id="dan19">
-      <div class="date">19. DECEMBAR 2026.</div>
-      <h2>Race Chat 2.0, Pingu 9.0, galerija i mobilno iskustvo</h2>
-      <span class="tag">ZAJEDNICA</span><span class="tag">PINGU</span><span class="tag">GALERIJA</span><span class="tag">RESPONZIVNOST</span>
-      <ul>
-        <li>Postavljena je nova vizuelna osnova Race Chat 2.0 sa tamnom noćnom temom, prilagođenim bojama i preglednijim porukama.</li>
-        <li>Chat je proširen privatnim razgovorima, ulaznim sandučićem nepročitanih poruka, profilima trkača, statusima/objavama, obavijestima i kontrolama privatnosti.</li>
-        <li>Dodani su glasovni i kratki video sadržaji, zajednička galerija, ankete i događaji; poboljšani su mobilni raspored, skrolovanje i dimenzije medija.</li>
-        <li>Uvedeni su javni profili takmičara i pregled verificirane historije rezultata.</li>
-        <li>Galerija aktivnosti je unaprijeđena: dostupnost fotografija, učitavanje, automatske WebP sličice, opisi i prikaz na telefonu.</li>
-        <li>Mobilna navigacija, javna rang-lista, sekcija čestih pitanja, kartice učesničkog procesa i prikaz početne stranice dodatno su prilagođeni manjim ekranima.</li>
-        <li>Pingu je dobio bogatiji sadržaj, raznovrsnije odgovore, zanimljivosti, bolje razumijevanje konteksta i dotjerane kontrole razgovora.</li>
-        <li>Dodane su provjere pristupačnosti i stabilnosti: tastaturna navigacija, vraćanje fokusa, podrška za smanjeno kretanje, zaštita od zastarjelih odgovora i nepotrebnog pozadinskog učitavanja.</li>
-      </ul>
-    </article>
-
-    <article id="dan18">
-      <div class="date">18. DECEMBAR 2026.</div>
-      <h2>Pingu kao interaktivni vodič i unapređenje administracije</h2>
-      <span class="tag">PINGU</span><span class="tag">ADMINISTRACIJA</span><span class="tag">DIPLOME</span>
-      <ul>
-        <li>Pingu je razvijan kroz više verzija u interaktivnog vodiča za trku, sa provjerenim informacijama o pravilima, rokovima, čestim pitanjima i zbirnim statistikama.</li>
-        <li>Dodani su dnevnik, coaching elementi, izazovi, kalendar aktivnosti, lični uvidi, podsjetnici i personalizovaniji razgovor.</li>
-        <li>Unaprijeđeni su izgled lika, animacije, chat kontrole, mobilna alatna traka, zimske scene i mogućnost prenosa/čuvanja podataka.</li>
-        <li>Uvedeni su pregledniji administrativni KPI prikazi, centar za diplome, validacija pojedinačnih e-mail adresa i izvoz e-mailova učesnika.</li>
-        <li>Unaprijeđen je centar obavijesti, trajne kontrole sekcija, označavanje poruka kao pročitanih i pregled prijavljenih aktivnosti na mobilnim uređajima.</li>
-      </ul>
-    </article>
-
-    <article id="dan17">
-      <div class="date">17. DECEMBAR 2026.</div>
-      <h2>Race Operations Center, e-mail kampanje i precizniji rezultati</h2>
-      <span class="tag">OPERACIJE</span><span class="tag">E-MAIL</span><span class="tag">RANG-LISTA</span><span class="tag">CHAT</span>
-      <ul>
-        <li>Administracija je preuređena u Race Operations Center, sa poboljšanim prikazom statistike, registracija, obavijesti i tehničke spremnosti.</li>
-        <li>Dodano je kreiranje i slanje pojedinačnih e-mailova učesnicima, kopija organizatoru, te siguran red za slanje organizatorskih kampanja.</li>
-        <li>Uvedeno je zakazivanje e-mail kampanja i obrada reda za slanje u pravilnim intervalima.</li>
-        <li>Unaprijeđeni su mobilni prikaz administracije, uređivač e-mailova, automatsko pronalaženje učesnika i obavijesti o događajima slanja.</li>
-        <li>Rang-lista je proširena tempom trčanja i hodanja na osnovu odobrenih aktivnosti sa validnim trajanjem.</li>
-        <li>Dodana je validacija trajanja aktivnosti, obrada nedostajućih vrijednosti i automatsko osvježavanje javne rang-liste nakon izmjena.</li>
-        <li>Race Messenger je proširen potvrdom isporuke/pročitanosti i moderacijom, uz popravke historije razgovora i mobilnih postavki.</li>
-        <li>Sportska kontrolna tabla dobila je vizuelno osvježenje, a završni prikaz i navigacija dodatno su prilagođeni različitim ekranima.</li>
-      </ul>
-    </article>
-
-    <article id="dan16">
-      <div class="date">16. DECEMBAR 2026.</div>
-      <h2>Centar sportskih performansi, napredni chat i mobilna pristupačnost</h2>
-      <span class="tag">ANALITIKA</span><span class="tag">MESSENGER</span><span class="tag">AKTIVNOSTI</span>
-      <ul>
-        <li>Izgrađen je privatni Race Performance Center sa ličnim rekordima, uvidima, poređenjem perioda i grafikonima napretka.</li>
-        <li>Dodani su interaktivni sedmični grafikoni, izbor podataka, prikaz tempa i kalendar aktivnosti u okviru trajanja događaja.</li>
-        <li>Unaprijeđeno je javno pretraživanje učesnika, prijava putem e-mail jednokratnog koda i pregled napretka na osnovu šifre učesnika.</li>
-        <li>Javna rang-lista dobila je izračun i prikaz tempa, uz provjeru trajanja trčanja i hodanja.</li>
-        <li>Chat je razvijen u responzivni Messenger prostor sa privatnošću identiteta, glasovnim porukama, prilozima, pregledom fotografija, reakcijama i postavkama zvuka.</li>
-        <li>Dodani su anonimni pristup chatu, imenovani gostujući profili, događaji pridruživanja, indikatori kucanja i sigurnije Realtime obavještavanje.</li>
-        <li>Unaprijeđene su mobilna navigacija, dodirne kontrole, kontrast, prikaz obrazaca i povratne informacije nakon prijave aktivnosti.</li>
-        <li>Dodane su automatske provjere za ključne tokove, analitiku, prikaz na telefonu i računaru, pristupačnost i interakcije grafikona.</li>
-      </ul>
-    </article>
-
-    <article id="dan15">
-      <div class="date">15. DECEMBAR 2026.</div>
-      <h2>Jednostavnija prijava aktivnosti, javni rezultati i zajednički chat</h2>
-      <span class="tag">PRIJAVA AKTIVNOSTI</span><span class="tag">DIPLOME</span><span class="tag">CHAT</span>
-      <ul>
-        <li>Prijava aktivnosti pojednostavljena je u jedinstveniji tok zasnovan na izboru učesnika, uz opcionalni dokaz aktivnosti i jasniji status pregleda.</li>
-        <li>Uveden je brži način unosa aktivnosti sa imenom i pređenom udaljenošću, uz dodatnu provjeru i pregled prije odobravanja.</li>
-        <li>Učesnici se mogu lakše pronaći kroz pretraživi izbor, a obrazac je prilagođen telefonu i računaru.</li>
-        <li>Uređeni su javna rang-lista, prikaz završenih učesnika, mobilne kartice rezultata i oznake FINISHER.</li>
-        <li>Diplome su unaprijeđene: personalizacija imena, čišći predložak i preuzimanje prilagođene PNG verzije.</li>
-        <li>Pokrenut je zajednički Messenger-style chat, odvojen od pregleda napretka i dostupan nakon odgovarajuće provjere učesnika.</li>
-        <li>Chat je dobio profile i avatare, reakcije, odgovore, indikatore kucanja, fotografije, historiju, potvrde pročitanosti, nepročitane poruke i službene objave.</li>
-        <li>Dodane su kontrole zvuka, utišavanja i aktivnosti, mobilni plutajući pokretač chata i administrativna moderacija.</li>
-        <li>Unaprijeđeni su privatnost, rokovi čuvanja poruka i upravljanje chat sesijama.</li>
-      </ul>
-    </article>
-
-    <article id="dan14">
-      <div class="date">14. DECEMBAR 2026.</div>
-      <h2>Organizacija početne stranice i tokova učesnika</h2>
-      <span class="tag">POČETNA STRANICA</span><span class="tag">TOK UČESNIKA</span>
-      <ul>
-        <li>Uređivana je struktura početne stranice i raspored povezanih sekcija kako bi važni koraci i informacije bili logičnije povezani.</li>
-        <li>Unaprijeđen je položaj napretka prijave aktivnosti u odnosu na uvodni sadržaj.</li>
-        <li>Dotjerivani su prikazi registracije, informacija o događaju i sadržaja namijenjenog učesnicima.</li>
-      </ul>
-      <p class="note"><strong>Napomena:</strong> Ovaj dan je sažet prema dostupnim porukama commitova u historiji repozitorija. Dnevnik opisuje evidentirane izmjene, a ne tvrdi da je svaka funkcionalnost tog dana prvi put nastala.</p>
+      <p class="note"><strong>Napomena:</strong> Ovo je sažeti pregled najvažnijih funkcionalnosti i izmjena, a ne dnevna lista svakog pojedinačnog commita. Privremene funkcije koje su kasnije uklonjene nisu predstavljene kao dio aktuelnog iskustva.</p>
     </article>
 
     <p class="signoff"><strong>Dnevnik se nastavlja.</strong> Pregled je usklađen sa stanjem grane <code>main</code> zaključno sa 28. decembrom 2026. Privremeno uvedene pa uklonjene funkcije navedene su u historijskom kontekstu, a ne kao dio aktuelnog proizvoda.</p>
