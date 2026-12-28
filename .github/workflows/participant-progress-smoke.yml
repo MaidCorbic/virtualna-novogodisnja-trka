@@ -20,6 +20,8 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "requested-homepage-readability.css"
+      - "tests/homepage-readability-smoke.mjs"
       - "participant-status.js"
       - "participant-dashboard-login.js"
       - "participant-dashboard-login.css"
