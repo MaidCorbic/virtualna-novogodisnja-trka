@@ -2573,3 +2573,28 @@ html body #glavni-sadrzaj #rezultati #poredak .public-club-ranking{
     linear-gradient(145deg,#20203d 0%,#11172f 58%,#123c43 100%)!important;
  }
 }
+
+
+/* OUTER RANKING BOX — exact same mural frame as the Club Statistics panel. */
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  box-sizing:border-box!important;width:100%!important;max-width:1160px!important;
+  margin:32px auto!important;padding:18px!important;
+  border:2px solid #10172e!important;border-radius:5px 19px!important;
+  background:
+    radial-gradient(circle at 8% 10%,rgba(255,79,145,.16),transparent 25%),
+    radial-gradient(circle at 92% 90%,rgba(72,223,208,.18),transparent 28%),
+    repeating-linear-gradient(132deg,rgba(255,255,255,.035) 0 1px,transparent 1px 12px),
+    linear-gradient(135deg,#20203d 0%,#11172f 55%,#123c43 100%)!important;
+  box-shadow:5px 5px 0 #ff4f91,8px 8px 0 rgba(72,223,208,.72)!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard:before{
+  content:none!important;
+}
+@media(max-width:760px){
+ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard{
+   width:calc(100% - 20px)!important;margin:22px auto 30px!important;
+   padding:13px!important;border-radius:5px 19px!important;
+   box-shadow:5px 5px 0 #ff4f91,8px 8px 0 rgba(72,223,208,.72)!important;
+ }
+}
