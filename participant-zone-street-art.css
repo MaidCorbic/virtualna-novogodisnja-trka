@@ -379,3 +379,15 @@ html body #glavni-sadrzaj #zona-za-ucesnike > .participant-panel{
   html body #glavni-sadrzaj #zona-za-ucesnike .activity-evidence-upload::after,
   html body #glavni-sadrzaj #zona-za-ucesnike .participant-email-login::after{animation:none!important;display:none!important}
 }
+
+/* Remove the striped scanner-line effect from the activity submission section. */
+@media(max-width:760px){
+  html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti::after,
+  html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti .activity-quick-entry::after,
+  html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti .activity-submit-fields::after,
+  html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti .activity-evidence-upload::after{
+    background-image:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.10) 48%,transparent 96%)!important;
+    background-size:220% 100%!important;
+    background-repeat:no-repeat!important;
+  }
+}
