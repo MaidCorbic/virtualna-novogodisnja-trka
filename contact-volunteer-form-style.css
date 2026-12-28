@@ -79,3 +79,41 @@ html[data-palette="dark"] #kontakt .contact-form-status{color:#eadff7!important}
   #kontakt .contact-field :is(input,textarea){font-size:16px!important}
 }
 @media(prefers-reduced-motion:reduce){#kontakt .contact-submit{transition:none!important}}
+
+
+/* ISSUE REPORT ATTACHMENT — high-contrast mural file picker. */
+html body #issue-report-form .problem-attachment-field input[type="file"]{
+  display:block!important;width:100%!important;max-width:100%!important;
+  min-height:58px!important;padding:8px!important;box-sizing:border-box!important;
+  overflow:hidden!important;border:1px dashed rgba(72,223,208,.78)!important;
+  border-radius:5px 14px!important;background:linear-gradient(135deg,#17394d,#102b42)!important;
+  color:#f3f8ff!important;-webkit-text-fill-color:#f3f8ff!important;
+  font-size:13px!important;font-weight:700!important;
+}
+html body #issue-report-form .problem-attachment-field input[type="file"]::file-selector-button{
+  min-height:42px!important;margin:0 12px 0 0!important;padding:10px 16px!important;
+  border:2px solid #101a31!important;border-radius:4px 11px!important;
+  background:linear-gradient(110deg,#d8ff3e 0%,#7be9c4 52%,#48c9e8 100%)!important;
+  color:#102438!important;-webkit-text-fill-color:#102438!important;
+  font:900 12px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.035em!important;
+  box-shadow:3px 3px 0 #ff6685!important;cursor:pointer!important;
+}
+html body #issue-report-form .problem-attachment-field input[type="file"]::-webkit-file-upload-button{
+  min-height:42px!important;margin:0 12px 0 0!important;padding:10px 16px!important;
+  border:2px solid #101a31!important;border-radius:4px 11px!important;
+  background:linear-gradient(110deg,#d8ff3e 0%,#7be9c4 52%,#48c9e8 100%)!important;
+  color:#102438!important;font:900 12px/1.2 Inter,system-ui,sans-serif!important;
+  box-shadow:3px 3px 0 #ff6685!important;cursor:pointer!important;
+}
+html body #issue-report-form .problem-attachment-field input[type="file"]:focus-visible{
+  outline:3px solid #ff6685!important;outline-offset:3px!important;
+}
+@media(max-width:700px){
+ html body #issue-report-form .problem-attachment-field input[type="file"]{
+   min-height:62px!important;padding:8px!important;font-size:12px!important;
+ }
+ html body #issue-report-form .problem-attachment-field input[type="file"]::file-selector-button{
+   min-height:42px!important;padding:9px 12px!important;margin-right:9px!important;
+   font-size:11px!important;
+ }
+}
