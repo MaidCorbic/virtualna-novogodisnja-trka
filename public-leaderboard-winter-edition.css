@@ -2293,3 +2293,51 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-ta
     order:5!important;width:100%!important;
   }
 }
+
+
+/* MOBILE FILTERS — compact two-column controls, same fields and behavior. */
+@media(max-width:760px){
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard :is(.leaderboard-filter-panel,.leaderboard-filters,.ranking-filter-panel,.ranking-filters){
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:end!important;gap:10px!important;
+    width:100%!important;min-width:0!important;margin:10px 0 14px!important;
+    padding:13px!important;box-sizing:border-box!important;
+    border:1px solid rgba(72,223,208,.62)!important;
+    border-left:4px solid #d8ff3e!important;border-radius:6px 15px!important;
+    background:
+      radial-gradient(circle at 100% 0,rgba(255,102,133,.12),transparent 38%),
+      linear-gradient(145deg,#172b43 0%,#10283a 100%)!important;
+    box-shadow:4px 4px 0 rgba(255,102,133,.82)!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard :is(.leaderboard-filter-panel,.leaderboard-filters,.ranking-filter-panel,.ranking-filters) > :first-child{
+    grid-column:1/-1!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard :is(.leaderboard-filter-panel,.leaderboard-filters,.ranking-filter-panel,.ranking-filters) label,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard label:has(+ select){
+    display:block!important;margin:0 0 6px!important;
+    color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important;
+    font:900 9px/1.25 Inter,system-ui,sans-serif!important;letter-spacing:.11em!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard :is(.leaderboard-filter-panel,.leaderboard-filters,.ranking-filter-panel,.ranking-filters) :is(input,select),
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard select{
+    box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
+    min-height:45px!important;padding:10px 11px!important;
+    border:1px solid rgba(72,223,208,.58)!important;border-radius:5px 11px!important;
+    background:#edf5f7!important;color:#203447!important;
+    font:650 12px/1.3 Inter,system-ui,sans-serif!important;
+    box-shadow:2px 2px 0 rgba(72,223,208,.22)!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard :is(.leaderboard-filter-panel,.leaderboard-filters,.ranking-filter-panel,.ranking-filters) :is(input,select):focus,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard select:focus{
+    outline:2px solid #d8ff3e!important;outline-offset:2px!important;
+  }
+}
+@media(max-width:390px){
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard :is(.leaderboard-filter-panel,.leaderboard-filters,.ranking-filter-panel,.ranking-filters){
+    gap:8px!important;padding:11px!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard :is(.leaderboard-filter-panel,.leaderboard-filters,.ranking-filter-panel,.ranking-filters) :is(input,select),
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard select{
+    min-height:43px!important;padding:9px!important;font-size:11px!important;
+  }
+}
