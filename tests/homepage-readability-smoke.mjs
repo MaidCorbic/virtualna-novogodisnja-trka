@@ -21,7 +21,9 @@ try {
 
     await page.evaluate(async () => {
       const images = [...document.images].filter(img => {
-        try { return new URL(img.currentSrc || img.src, location.href).origin === location.origin; }
+        const raw = img.currentSrc || img.getAttribute("src");
+        if (!raw) return false;
+        try { return new URL(raw, location.href).origin === location.origin; }
         catch { return false; }
       });
       for (const img of images) {
@@ -63,9 +65,11 @@ try {
         viewport: document.documentElement.clientWidth,
         scrollWidth: document.documentElement.scrollWidth,
         brokenLocalImages: [...document.images].filter(img => {
-          try { return new URL(img.currentSrc || img.src, location.href).origin === location.origin && img.complete && img.naturalWidth === 0; }
+          const raw = img.currentSrc || img.getAttribute("src");
+          if (!raw) return false;
+          try { return new URL(raw, location.href).origin === location.origin && img.complete && img.naturalWidth === 0; }
           catch { return false; }
-        }).map(img => img.getAttribute("src"))
+        }).map(img => img.currentSrc || img.getAttribute("src"))
       };
     });
 
