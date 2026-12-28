@@ -268,3 +268,63 @@ html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel [type=submit]{
     box-sizing:border-box!important;
   }
 }
+
+/* FLOW FIX: keep the complete six-card navigation above the activity panel. */
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-shortcuts{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  position:relative!important;
+  z-index:3!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0 0 38px!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-quick-nav{
+  position:relative!important;
+  z-index:3!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-flow:row!important;
+  grid-auto-rows:max-content!important;
+  align-content:start!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0 3px 8px!important;
+  gap:22px!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action{
+  position:relative!important;
+  z-index:1!important;
+  display:flex!important;
+  height:auto!important;
+  min-height:0!important;
+  align-self:stretch!important;
+  margin:0!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike > .participant-panel{
+  position:relative!important;
+  z-index:1!important;
+  clear:both!important;
+  display:block!important;
+  margin-top:0!important;
+}
+@media(min-width:761px){
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-quick-nav{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:16px!important;
+  }
+}
+@media(min-width:761px) and (max-width:1050px){
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-quick-nav{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-shortcuts{margin-bottom:38px!important}
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-quick-nav{gap:22px!important}
+  html body #glavni-sadrzaj #zona-za-ucesnike > .participant-panel{margin-top:0!important}
+}
