@@ -426,3 +426,48 @@ html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti .activity-eviden
   background:#48dfd0!important;color:#10283a!important;
   -webkit-text-fill-color:#10283a!important;border:0!important;
 }
+
+/* HERO ACTIONS — three distinct, coordinated street-art button palettes. */
+html body .hero-actions > a.button.button-register-open{
+  color:#102b27!important;
+  background:linear-gradient(135deg,#d7ff58 0%,#8eea72 48%,#49d9b6 100%)!important;
+  border:1px solid rgba(226,255,176,.9)!important;
+  box-shadow:0 7px 0 #267b69,0 12px 24px rgba(63,218,171,.22),inset 0 1px rgba(255,255,255,.65)!important;
+  text-shadow:0 1px rgba(255,255,255,.25)!important;
+}
+html body .hero-actions > a.button.button-how-to{
+  color:#321c22!important;
+  background:linear-gradient(135deg,#ffcf70 0%,#ff9a68 52%,#ff6685 100%)!important;
+  border:1px solid rgba(255,218,164,.95)!important;
+  box-shadow:0 7px 0 #a8445d,0 12px 24px rgba(255,112,127,.2),inset 0 1px rgba(255,255,255,.65)!important;
+  text-shadow:0 1px rgba(255,255,255,.22)!important;
+}
+html body .hero-actions > a.button.button-public-ranking-mobile{
+  color:#f8f5ff!important;
+  background:linear-gradient(135deg,#9d8bff 0%,#6d8dff 52%,#42c9e8 100%)!important;
+  border:1px solid rgba(199,207,255,.95)!important;
+  box-shadow:0 7px 0 #394e9b,0 12px 24px rgba(100,128,255,.23),inset 0 1px rgba(255,255,255,.45)!important;
+  text-shadow:0 1px rgba(24,33,88,.28)!important;
+}
+html body .hero-actions > a.button.button-register-open:hover,
+html body .hero-actions > a.button.button-how-to:hover,
+html body .hero-actions > a.button.button-public-ranking-mobile:hover{
+  filter:brightness(1.07) saturate(1.08)!important;
+  transform:translateY(-2px)!important;
+}
+html body .hero-actions > a.button.button-register-open:focus-visible,
+html body .hero-actions > a.button.button-how-to:focus-visible,
+html body .hero-actions > a.button.button-public-ranking-mobile:focus-visible{
+  outline:3px solid #fff!important;
+  outline-offset:4px!important;
+}
+@media(max-width:760px){
+  html body .hero-actions > a.button.button-register-open,
+  html body .hero-actions > a.button.button-how-to,
+  html body .hero-actions > a.button.button-public-ranking-mobile{
+    min-height:48px!important;
+    border-radius:13px 5px!important;
+    font-weight:900!important;
+    letter-spacing:.045em!important;
+  }
+}
