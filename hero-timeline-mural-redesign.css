@@ -378,3 +378,39 @@ html body #glavni-sadrzaj .hero .hero-timeline-heading h2 {
     0 0 12px rgba(216,255,62,.3),
     0 0 22px rgba(216,255,62,.16)!important;
 }
+
+
+/* Hero refresh skeleton: cover the photo area only until the first slide image is ready. */
+html body #glavni-sadrzaj #hero-carousel.is-loading {
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 18% 24%,rgba(72,223,208,.18),transparent 42%),
+    radial-gradient(ellipse at 82% 76%,rgba(255,102,133,.2),transparent 45%),
+    linear-gradient(135deg,#101a31 0%,#252044 52%,#10313c 100%)!important;
+}
+html body #glavni-sadrzaj #hero-carousel.is-loading::after {
+  content:""!important;
+  position:absolute!important;
+  z-index:8!important;
+  inset:0!important;
+  pointer-events:none!important;
+  background:
+    linear-gradient(105deg,transparent 25%,rgba(255,255,255,.12) 42%,transparent 58%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 18px)!important;
+  background-size:220% 100%,auto!important;
+  animation:heroPhotoSkeletonShimmer 1.5s ease-in-out infinite!important;
+}
+html body #glavni-sadrzaj #hero-carousel.is-loading .hero-carousel-slide.is-active img {
+  opacity:0!important;
+}
+html body #glavni-sadrzaj #hero-carousel .hero-carousel-slide.is-active img {
+  transition:opacity .24s ease!important;
+}
+@keyframes heroPhotoSkeletonShimmer {
+  to { background-position:-220% 0,0 0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html body #glavni-sadrzaj #hero-carousel.is-loading::after { animation:none!important; }
+}
