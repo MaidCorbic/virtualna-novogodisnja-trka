@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p image-optimization-preview
+          mkdir -p image-optimization-preview/originals
           files=(
             assets/diploma.png
             assets/file_000000002810921086f98b40c7da0a9c.png
@@ -38,6 +38,7 @@ jobs:
             assets/1797942669165.jpg
           )
           for source in "${files[@]}"; do
+            cp "$source" "image-optimization-preview/originals/$(basename "$source")"
             name="$(basename "${source%.*}")"
             if [[ "${source##*.}" == "png" ]]; then
               magick "$source" -strip -define webp:method=6 -define webp:alpha-quality=100 -quality 94 "image-optimization-preview/$name.webp"
