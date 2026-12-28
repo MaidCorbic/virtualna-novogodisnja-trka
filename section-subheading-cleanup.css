@@ -1,0 +1,38 @@
+/* Keep the primary page-section titles; reduce nested heading noise.
+   Content-card titles, form labels, FAQ summaries and privacy accordions remain. */
+#glavni-sadrzaj > section section > .section-kicker,
+#glavni-sadrzaj > section section .rules-group-heading,
+#glavni-sadrzaj > section section .faq-topic-header,
+#glavni-sadrzaj > section section .activity-gallery-heading,
+#glavni-sadrzaj > section section .tuzla-history-book-intro,
+#glavni-sadrzaj > section section .tuzla-anthem__heading,
+#glavni-sadrzaj > section section .tuzla-postcards-intro,
+#glavni-sadrzaj > section section .leaderboard-heading h3,
+#glavni-sadrzaj > section section .event-results-note-heading,
+#glavni-sadrzaj > section section .status-legend-heading > .section-kicker,
+#glavni-sadrzaj > section section .community-goal-kicker {
+  display:none!important;
+}
+
+/* Nested content headings are removed only when they introduce a whole
+   subsection; headings inside cards, forms and disclosure widgets stay visible. */
+#glavni-sadrzaj > section section > header:not(.ny-privacy-hero):not(.tuzla-anthem__heading),
+#glavni-sadrzaj > section section > .section-heading:not(.keep-subsection-heading) {
+  display:none!important;
+}
+
+/* Keep the main headings as the visual anchors and tighten empty space left
+   by removed subsection headers. */
+#glavni-sadrzaj > section section > .rules-groups,
+#glavni-sadrzaj > section section > .faq-list,
+#glavni-sadrzaj > section section > .activity-gallery-grid,
+#glavni-sadrzaj > section section > .tuzla-history-book-stage {
+  margin-top:0!important;
+}
+
+@media(max-width:760px) {
+  #glavni-sadrzaj > section section > .rules-groups,
+  #glavni-sadrzaj > section section > .faq-list {
+    padding-top:0!important;
+  }
+}
