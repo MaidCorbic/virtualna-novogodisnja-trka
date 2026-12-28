@@ -498,3 +498,95 @@ html body #glavni-sadrzaj .hero-actions > a.button.button-public-ranking-mobile{
   box-shadow:0 7px 0 #394e9b,0 12px 24px rgba(100,128,255,.23),inset 0 1px rgba(255,255,255,.45)!important;
   text-shadow:0 1px rgba(24,33,88,.28)!important;
 }
+
+ 
+/* ACTIVITY FORM — clearer hierarchy, calmer spacing and readable saved-submission notice. */
+html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti.activity-submit-card{
+  padding:clamp(18px,3vw,30px)!important;
+  border:2px solid rgba(72,223,208,.82)!important;
+  border-radius:8px 22px!important;
+  background:
+    radial-gradient(ellipse at 100% 0,rgba(72,223,208,.12),transparent 38%),
+    linear-gradient(145deg,#172d45 0%,#12243a 58%,#1d203c 100%)!important;
+  box-shadow:6px 6px 0 #ff6685,0 18px 42px rgba(0,0,0,.2)!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti > .registration-card-heading{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  gap:10px!important;margin:0 0 22px!important;padding:4px 4px 20px!important;
+  text-align:center!important;border-bottom:1px solid rgba(72,223,208,.3)!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti > .registration-card-heading .section-kicker{
+  max-width:100%!important;text-align:center!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti > .registration-card-heading h2{
+  margin:2px 0 0!important;font-size:clamp(27px,6vw,39px)!important;line-height:1.12!important;
+  text-wrap:balance!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti #activity-submit-message{
+  display:block!important;margin:0 0 16px!important;padding:13px 15px!important;
+  border:1px solid rgba(72,223,208,.42)!important;border-left:4px solid #d8ff3e!important;
+  border-radius:5px 12px!important;background:rgba(7,20,35,.52)!important;
+  color:#eaf4fb!important;-webkit-text-fill-color:#eaf4fb!important;
+  font-size:13px!important;line-height:1.65!important;text-align:left!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti #activity-submit-result{
+  margin:0 0 16px!important;padding:15px 16px!important;
+  border:1px solid rgba(72,223,208,.7)!important;border-left:5px solid #d8ff3e!important;
+  border-radius:5px 13px!important;background:#102b3c!important;
+  color:#f5fbff!important;-webkit-text-fill-color:#f5fbff!important;
+  font-size:14px!important;line-height:1.65!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti #activity-quick-entry{
+  gap:12px!important;padding:18px!important;
+  border:1px solid rgba(72,223,208,.58)!important;border-left:5px solid #d8ff3e!important;
+  border-radius:6px 16px!important;
+  background:linear-gradient(145deg,rgba(72,223,208,.09),rgba(255,255,255,.025)),#172d45!important;
+  box-shadow:4px 4px 0 rgba(72,223,208,.16)!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti #activity-quick-entry h4{
+  font-size:clamp(19px,4.8vw,24px)!important;line-height:1.25!important;
+  margin:0 0 2px!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-submit-fields{
+  gap:12px!important;margin-top:2px!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-submit-form .registration-field{
+  padding:14px!important;border-left-width:4px!important;
+  border-radius:6px 13px!important;background:rgba(255,255,255,.055)!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-submit-form .registration-field small{
+  font-size:12px!important;line-height:1.6!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-submit-form fieldset > button:not(#activity-submit-primary){
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-height:50px!important;margin:12px 0 4px!important;padding:12px 16px!important;
+  border:2px solid #10251d!important;border-radius:6px 13px!important;
+  background:linear-gradient(105deg,#d8ff3e 0%,#a8ef55 48%,#48dfd0 100%)!important;
+  color:#10251d!important;-webkit-text-fill-color:#10251d!important;
+  box-shadow:4px 4px 0 #ff6685!important;font-weight:950!important;letter-spacing:.035em!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti > .panel-collapse-toggle,
+html body #glavni-sadrzaj #dostava-aktivnosti > .street-art-toggle{
+  min-height:38px!important;padding:8px 13px!important;margin:0 0 14px auto!important;
+  border-radius:5px 11px!important;font-size:10px!important;letter-spacing:.08em!important;
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti.activity-submit-card{
+    width:100%!important;margin:18px 0!important;padding:16px 12px 19px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti > .registration-card-heading{
+    margin-bottom:16px!important;padding-bottom:16px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti #activity-submit-message{
+    padding:12px!important;margin-bottom:13px!important;font-size:12px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti #activity-quick-entry{
+    padding:15px 12px!important;gap:10px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-submit-fields{
+    grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-submit-form .registration-field{
+    padding:13px 11px!important;
+  }
+}
