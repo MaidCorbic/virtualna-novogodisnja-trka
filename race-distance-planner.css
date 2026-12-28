@@ -1,0 +1,21 @@
+/* Lightweight, self-contained activity-distance planner. Uses the site's existing neutral palette. */
+#plan-4km .race-planner-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:24px;margin-top:24px;padding:clamp(18px,3vw,30px);border:1px solid rgba(183,145,76,.42);border-radius:18px;background:linear-gradient(145deg,#fff,#f4f7fa);box-shadow:0 12px 34px rgba(11,25,48,.08)}
+#plan-4km .race-planner-fields{display:grid;gap:10px;align-content:start}
+#plan-4km .race-planner-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,150px) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid #e0e7ef;border-radius:12px;background:#fff}
+#plan-4km .race-planner-row label{font-size:13px;font-weight:800;color:#24364d}
+#plan-4km .race-planner-row input{width:100%;min-height:44px;padding:9px 11px;border:1px solid #cbd6e2;border-radius:9px;background:#f9fbfd;color:#17243a;font:700 15px/1.2 Inter,system-ui,sans-serif}
+#plan-4km .race-planner-row input:focus-visible,#plan-4km button:focus-visible{outline:3px solid #3157ff;outline-offset:3px}
+#plan-4km .race-planner-remove{width:40px;height:40px;border:1px solid #e2c5c2;border-radius:9px;background:#fff7f6;color:#9b352d;font-size:20px;font-weight:800;cursor:pointer}
+#plan-4km .race-planner-summary{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:22px;border-radius:14px;background:#102541;color:#fff}
+#plan-4km .race-planner-summary small{color:#d8e3ef;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+#plan-4km .race-planner-total{font-size:clamp(32px,4vw,48px);font-weight:900;line-height:1.05;letter-spacing:-.04em}
+#plan-4km .race-planner-progress{height:12px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.18)}
+#plan-4km .race-planner-progress span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d7ff00,#e8c477);transition:width .2s ease}
+#plan-4km .race-planner-status{margin:0;color:#eef4fa;font-size:13px;line-height:1.55}
+#plan-4km .race-planner-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#plan-4km .race-planner-actions button{min-height:44px;padding:10px 16px;border:1px solid #173b59;border-radius:10px;background:#173b59;color:#fff;font:800 13px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+#plan-4km .race-planner-actions button.secondary{background:#fff;color:#173b59;border-color:#cbd6e2}
+#plan-4km .race-planner-actions button:disabled{opacity:.5;cursor:not-allowed}
+#plan-4km .race-planner-note{margin:14px 0 0;color:#65748a;font-size:12px;line-height:1.5}
+@media(max-width:760px){#plan-4km .race-planner-card{grid-template-columns:minmax(0,1fr)}#plan-4km .race-planner-row{grid-template-columns:minmax(0,1fr) minmax(88px,120px) 40px;gap:7px;padding:9px}#plan-4km .race-planner-actions{display:grid;grid-template-columns:1fr 1fr}#plan-4km .race-planner-actions button{width:100%}}
+@media(prefers-reduced-motion:reduce){#plan-4km .race-planner-progress span{transition:none}}

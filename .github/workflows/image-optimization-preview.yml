@@ -1,0 +1,81 @@
+name: Image optimization preview
+
+on:
+  push:
+    branches:
+      - chore/whole-site-performance-and-desktop-ux
+    paths:
+      - .github/workflows/image-optimization-preview.yml
+
+permissions:
+  contents: write
+
+jobs:
+  optimize-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Install ImageMagick
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+
+      - name: Generate WebP preview variants
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p image-optimization-preview/originals
+          files=(
+            assets/diploma.png
+            assets/file_000000002810921086f98b40c7da0a9c.png
+            assets/file_0000000074a892108bd54786f29fab86.png
+            assets/cijeli_plakat_izolovan.png
+            assets/1798119421920.jpg
+            assets/file_000000000218920a81209b4ba3e420bd.jpg
+            assets/1797942669165.jpg
+          )
+          for source in "${files[@]}"; do
+            cp "$source" "image-optimization-preview/originals/$(basename "$source")"
+            name="$(basename "${source%.*}")"
+            if [[ "${source##*.}" == "png" ]]; then
+              magick "$source" -strip -define webp:method=6 -define webp:alpha-quality=100 -quality 94 "image-optimization-preview/$name.webp"
+            else
+              magick "$source" -strip -define webp:method=6 -quality 88 "image-optimization-preview/$name.webp"
+            fi
+          done
+          {
+            echo "source,source_bytes,webp,webp_bytes,saved_percent"
+            for source in "${files[@]}"; do
+              name="$(basename "${source%.*}")"
+              output="image-optimization-preview/$name.webp"
+              source_bytes="$(stat -c %s "$source")"
+              output_bytes="$(stat -c %s "$output")"
+              saved="$(awk -v a="$source_bytes" -v b="$output_bytes" 'BEGIN { printf "%.1f", (1-b/a)*100 }')"
+              echo "$source,$source_bytes,$output,$output_bytes,$saved"
+            done
+          } > image-optimization-preview/report.csv
+
+
+      - name: Commit optimized WebP assets to the PR branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp image-optimization-preview/*.webp assets/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/*.webp
+          if ! git diff --cached --quiet; then
+            git commit -m "perf: add optimized WebP image assets"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Upload preview variants (original assets remain unchanged)
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-optimization-preview
+          path: image-optimization-preview/
+          if-no-files-found: error
+          retention-days: 7

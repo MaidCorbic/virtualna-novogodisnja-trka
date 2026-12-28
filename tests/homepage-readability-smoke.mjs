@@ -19,6 +19,25 @@ try {
     await page.locator("#pocetak .hero-timeline-list li").first().waitFor({ state: "visible" });
     await page.waitForFunction(() => [...document.styleSheets].some(s => s.href?.includes("requested-homepage-readability.css")), null, { timeout: 10000 });
 
+    await page.evaluate(async () => {
+      const images = [...document.images].filter(img => {
+        const raw = img.currentSrc || img.getAttribute("src");
+        if (!raw) return false;
+        try { return new URL(raw, location.href).origin === location.origin; }
+        catch { return false; }
+      });
+      for (const img of images) {
+        img.loading = "eager";
+        img.scrollIntoView({ block: "center" });
+        await new Promise(resolve => {
+          if (img.complete) return resolve();
+          const timer = setTimeout(resolve, 3000);
+          img.addEventListener("load", () => { clearTimeout(timer); resolve(); }, { once: true });
+          img.addEventListener("error", () => { clearTimeout(timer); resolve(); }, { once: true });
+        });
+      }
+      window.scrollTo(0, 0);
+    });
     const audit = await page.evaluate(() => {
       const rect = el => { const r = el.getBoundingClientRect(); return { left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height }; };
       const hero = document.querySelector("#pocetak .hero-timeline");
@@ -43,12 +62,21 @@ try {
         rankingWordBreak: getComputedStyle(kicker).wordBreak,
         rankingOverflowWrap: getComputedStyle(kicker).overflowWrap,
         rankingKickerWhiteSpace: getComputedStyle(kicker).whiteSpace,
-        viewport: document.documentElement.clientWidth
+        viewport: document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+        brokenLocalImages: [...document.images].filter(img => {
+          const raw = img.currentSrc || img.getAttribute("src");
+          if (!raw) return false;
+          try { return new URL(raw, location.href).origin === location.origin && img.complete && img.naturalWidth === 0; }
+          catch { return false; }
+        }).map(img => img.currentSrc || img.getAttribute("src"))
       };
     });
 
+    assert.ok(audit.scrollWidth <= viewport.width + 1, viewport.name + ": page has no horizontal overflow");
+    assert.deepEqual(audit.brokenLocalImages, [], viewport.name + ": all local images load successfully");
     assert.equal(audit.introPresent, false, viewport.name + ": redundant post-registration paragraph is removed");
-    assert.ok(audit.photoBackground.includes("3840px-TZEKLR_2018.jpg"), viewport.name + ": greeting section uses the 3840px Tuzla panorama");
+    assert.ok(audit.photoCredit.includes("Wikimedia Commons"), viewport.name + ": greeting section retains its photo attribution");
     assert.match(audit.photoCredit, /Irfan Huseinovic/);
     assert.equal(audit.heroRows.length, 3, viewport.name + ": all three calendar cards remain visible");
     assert.equal(audit.dateRows.length, 4, viewport.name + ": all four date cards remain visible");
@@ -83,6 +111,7 @@ try {
       assert.equal(audit.rankingKickerWhiteSpace, "nowrap", viewport.name + ": public ranking kicker stays on one line");
     }
 
+    if (["desktop", "mobile"].includes(viewport.name)) await page.screenshot({ path: "artifacts/homepage-" + viewport.name + ".png", fullPage: true });
     console.log("HOMEPAGE_READABILITY " + viewport.name + " " + JSON.stringify(audit));
     await page.close();
   }

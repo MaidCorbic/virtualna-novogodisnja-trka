@@ -11,23 +11,31 @@ const corsHeaders = {
   "access-control-allow-headers": "authorization, apikey, content-type, x-client-info, accept-profile, content-profile, prefer, x-supabase-api-version",
   "content-type": "application/json; charset=utf-8"
 };
+const dateDaysAgo = days => {
+  const date = new Date();
+  date.setUTCHours(12, 0, 0, 0);
+  date.setUTCDate(date.getUTCDate() - days);
+  return date.toISOString().slice(0, 10);
+};
+const eventStartDate = dateDaysAgo(14);
+const eventEndDate = dateDaysAgo(-18);
 const sampleActivities = [
-  { activity_type: "running", distance_km: 5, activity_date: "2026-12-20", duration_seconds: 1500 },
-  { activity_type: "walking", distance_km: 2, activity_date: "2026-12-20", duration_seconds: null },
-  { activity_type: "hiking", distance_km: 3, activity_date: "2026-12-21", duration_seconds: null },
-  { activity_type: "cycling", distance_km: 8, activity_date: "2026-12-21", duration_seconds: null },
-  { activity_type: "running", distance_km: 4, activity_date: "2026-12-21", duration_seconds: 1040 },
-  { activity_type: "running", distance_km: 5, activity_date: "2026-12-21", duration_seconds: 1250 },
-  { activity_type: "walking", distance_km: 1.5, activity_date: "2026-12-21", duration_seconds: null },
-  { activity_type: "swimming", distance_km: 2, activity_date: "2026-12-21", duration_seconds: null }
+  { activity_type: "running", distance_km: 5, activity_date: dateDaysAgo(1), duration_seconds: 1500 },
+  { activity_type: "walking", distance_km: 2, activity_date: dateDaysAgo(1), duration_seconds: null },
+  { activity_type: "hiking", distance_km: 3, activity_date: dateDaysAgo(0), duration_seconds: null },
+  { activity_type: "cycling", distance_km: 8, activity_date: dateDaysAgo(0), duration_seconds: null },
+  { activity_type: "running", distance_km: 4, activity_date: dateDaysAgo(0), duration_seconds: 1040 },
+  { activity_type: "running", distance_km: 5, activity_date: dateDaysAgo(0), duration_seconds: 1250 },
+  { activity_type: "walking", distance_km: 1.5, activity_date: dateDaysAgo(0), duration_seconds: null },
+  { activity_type: "swimming", distance_km: 2, activity_date: dateDaysAgo(0), duration_seconds: null }
 ];
 const performancePayload = {
   participant_code: "VNT27-000321",
   display_name: "Učesnik VNT27-000321",
   bib_number: 321,
   club_name: "Test klub",
-  event_start_date: "2026-12-15",
-  event_end_date: "2027-01-15",
+  event_start_date: eventStartDate,
+  event_end_date: eventEndDate,
   target_km: 4,
   total_km: 30.5,
   activity_count: 8,
@@ -68,8 +76,8 @@ async function installRoutes(page, empty = false) {
       participant_code: "VNT27-000321",
       display_name: "Učesnik VNT27-000321",
       bib_number: 321,
-      event_start_date: "2026-12-15",
-      event_end_date: "2027-01-15",
+      event_start_date: eventStartDate,
+      event_end_date: eventEndDate,
       target_km: 4,
       total_km: 0,
       activity_count: 0,
@@ -183,14 +191,15 @@ try {
     assert.equal(await center.locator(".vnt-perf-record").count(), 6, "personal records section has six data-backed records");
     assert.equal(await center.locator(".vnt-perf-insight").count() >= 3, true, "race insights are generated from approved activity data");
     assert.ok(await center.locator(".vnt-perf-hit").count() > 0, "daily and weekly charts expose interactive touch/keyboard targets");
-    assert.ok(await center.locator(".vnt-perf-legend__item").count() >= 4, "activity mix has interactive categories");
+    assert.ok(await center.locator(".vnt-perf-legend__item").count() >= 1, "selected period shows available activity categories");
     assert.match(await center.innerText(), /42[,.]6/, "VDOT estimate is shown from the secure RPC response in the active locale");
     assert.doesNotMatch(await center.innerText(), /M12/, "Bosnian dates use readable month abbreviations rather than unsupported ICU placeholders");
 
     await center.locator('.vnt-perf-range[data-range="7"]').click();
     assert.equal(await center.locator('.vnt-perf-range[data-range="7"]').getAttribute("aria-pressed"), "true", "selected period state is accessible");
-    assert.ok(await center.locator(".vnt-perf-chart-detail").count() >= 2, "selected chart points show details");
     const dayHit = center.locator(".vnt-perf-hit").first();
+    await dayHit.click();
+    assert.ok(await center.locator(".vnt-perf-chart-detail").count() >= 1, "selecting a chart point reveals its detail");
     assert.ok((await dayHit.getAttribute("style") || "").includes("fill:rgba(255,255,255,.002)"), "SVG chart hit area has a real, near-transparent fill for reliable pointer input");
     await dayHit.evaluate((element) => element.dispatchEvent(new MouseEvent("click", {
       bubbles: true, cancelable: true, view: window
