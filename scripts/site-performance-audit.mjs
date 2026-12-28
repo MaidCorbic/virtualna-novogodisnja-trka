@@ -83,6 +83,27 @@ const unreferencedCssCandidates = cssFiles.filter((file) => {
 });
 const oversizedAssets = assetFiles.map((file) => ({ path: file, bytes: sizeOf(file) }))
   .filter((item) => item.bytes >= 500 * 1024).sort((a, b) => b.bytes - a.bytes);
+// Missing intrinsic dimensions are reported, not auto-fixed: remote and
+// responsive images need verified dimensions before changing layout behavior.
+const imagesMissingDimensions = [];
+for (const file of htmlFiles) {
+  const source = fs.readFileSync(path.join(root, file), "utf8");
+  for (const match of source.matchAll(/<img\\b([^>]*)>/gi)) {
+    const attrs = match[1];
+    const getAttr = (name) => attrs.match(new RegExp('\\\\b' + name + '\\\\s*=\\\\s*["\\\\']([^"\\\\']*)["\\\\']', "i"))?.[1] ?? null;
+    const width = getAttr("width");
+    const height = getAttr("height");
+    if (width && height) continue;
+    imagesMissingDimensions.push({
+      file,
+      source: getAttr("src") ?? getAttr("data-src") ?? getAttr("data-lazy-src"),
+      width,
+      height,
+      loading: getAttr("loading"),
+      fetchpriority: getAttr("fetchpriority")
+    });
+  }
+}
 
 const result = {
   generatedAt: new Date().toISOString(),
