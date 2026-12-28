@@ -93,10 +93,17 @@ const result = {
   },
   localReferenceAudit: { missingCount: missing.length, missing: missing.slice(0, 200) },
   duplicateAssets,
+  unreferencedAssetCandidates,
   oversizedAssets,
   largestAssets
 };
 const outputArg = process.argv.find((arg) => arg.startsWith("--output="));
 if (outputArg) fs.writeFileSync(outputArg.slice("--output=".length), JSON.stringify(result, null, 2) + "\n");
 console.log(JSON.stringify(result, null, 2));
-if (missing.length) console.warn("\nReview the missing local references above; this baseline audit is report-only.");
+if (missing.length) {
+  console.error("\nStatic asset audit failed: unresolved local references were found.");
+  process.exitCode = 1;
+}
+if (unreferencedAssetCandidates.length) {
+  console.warn("\nPotentially unreferenced assets are report-only; verify dynamic usage before removing anything.");
+}
