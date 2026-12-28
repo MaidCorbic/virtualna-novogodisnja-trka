@@ -123,6 +123,7 @@ const result = {
   unreferencedAssetCandidates,
   unreferencedCssCandidates,
   oversizedAssets,
+  imagesMissingDimensions,
   largestAssets
 };
 const outputArg = process.argv.find((arg) => arg.startsWith("--output="));
