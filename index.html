@@ -5049,7 +5049,7 @@ html body #prijavi-problem.issue-report-section{
   if (!track || track.dataset.carouselReady) return;
   track.dataset.carouselReady = "1";
   const cards = [...track.querySelectorAll(".organizer-run-card")];
-  const root = track.closest(".organizer-stats-subsection");
+  const root = track.closest(".organizer-facts");
   const prev = root?.querySelector("[data-run-prev]");
   const next = root?.querySelector("[data-run-next]");
   const count = root?.querySelector(".organizer-run-carousel-count");
