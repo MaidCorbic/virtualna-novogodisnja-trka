@@ -827,6 +827,8 @@ a:focus-visible {
         <li>Osvježena je verzija CSS/JavaScript resursa kalendara, a verzija cache-a servisnog workera povećana je sa v4 na v5 kako bi novi offline shell zamijenio prethodni.</li>
         <li>Dodano je zasebno skeleton učitavanje za glavnu fotografiju hero carousel-a: muralna pozadina sa diskretnim shimmer efektom prikazuje se dok se prva fotografija ne učita, a zatim se uklanja. Pravilo važi i na mobilnim i na desktop ekranima.</li>
         <li>Skeleton se uklanja i u slučaju greške pri učitavanju fotografije, a animacija poštuje sistemsku postavku smanjenog kretanja.</li>
+        <li>Početno učitavanje prošireno je na cijelu stranicu: prije prikaza sadržaja pojavljuje se responzivni skeleton sa placeholder blokovima i diskretnim shimmer efektom. Skeleton se uklanja nakon završetka početnog učitavanja resursa, uz sigurnosno vremensko ograničenje od 6,5 sekundi.</li>
+        <li>Globalni skeleton prilagođen je uskim ekranima, a animacija poštuje postavku smanjenog kretanja. Postojeći skeleton hero fotografije i dinamičkog kalendara ostaju zasebni za kasnija učitavanja.</li>
       </ul>
       <p class="note"><strong>Opseg provjere:</strong> izmjene su provjerene pregledom sadržaja grane <code>main</code>. Izmjene su provjerene na nivou izvornog koda; vizuelno testiranje u pregledniku i provjera ponašanja na stvarnim mobilnim uređajima nisu obuhvaćeni ovim zapisom.</p>
     </article>
