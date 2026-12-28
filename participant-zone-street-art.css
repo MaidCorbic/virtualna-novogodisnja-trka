@@ -167,3 +167,66 @@ html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel button{
 @media(prefers-reduced-motion:reduce){
   html body #glavni-sadrzaj #zona-za-ucesnike *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* FIX PASS: prevent CTA clipping and replace pale nested surfaces with mural panels. */
+html body #glavni-sadrzaj #zona-za-ucesnike,
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-shortcuts,
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-quick-nav{
+  overflow:visible!important;clip-path:none!important;contain:initial!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action{
+  overflow:visible!important;min-height:248px!important;padding-bottom:22px!important;
+  isolation:isolate!important;z-index:0!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action::before{z-index:-1!important}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-cta{
+  position:relative!important;z-index:2!important;display:inline-flex!important;
+  width:auto!important;max-width:100%!important;min-width:0!important;
+  min-height:42px!important;white-space:normal!important;overflow:visible!important;
+  box-sizing:border-box!important;line-height:1.35!important;flex:0 0 auto!important;
+  margin-top:8px!important;padding:10px 14px!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-description{
+  flex:0 1 auto!important;overflow:visible!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel :is(.activity-submit-fields,.activity-quick-entry,.activity-evidence-upload,.activity-evidence-review,.activity-evidence-checklist,.participant-status-legend,.participant-status-result,.participant-progress,.participant-activity-history,.participant-profile-editor,.participant-appeal-form,.participant-legacy-login,.participant-email-login){
+  border-color:rgba(72,223,208,.48)!important;
+  background:
+    radial-gradient(ellipse at 100% 0,rgba(72,223,208,.09),transparent 42%),
+    linear-gradient(145deg,#1b344d,#12263d)!important;
+  color:#f2f7fc!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel :is(.activity-submit-fields,.activity-quick-entry,.activity-evidence-upload,.activity-evidence-review,.activity-evidence-checklist,.participant-status-legend,.participant-status-result,.participant-progress,.participant-activity-history,.participant-profile-editor,.participant-appeal-form,.participant-legacy-login,.participant-email-login) :is(h2,h3,h4,strong,label,p,small,span,legend){
+  color:#eaf3fb!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel :is(.activity-evidence-preview,.activity-evidence-file,.activity-evidence-checklist__items,.participant-status-metric,.participant-badge,.participant-activity-item){
+  border-color:rgba(72,223,208,.4)!important;
+  background:linear-gradient(145deg,#203b55,#172d45)!important;
+  color:#f4f8ff!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel :is(.activity-evidence-preview,.activity-evidence-file,.activity-evidence-checklist__items,.participant-status-metric,.participant-badge,.participant-activity-item) :is(h3,h4,strong,p,span,small,em){
+  color:#edf5fc!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel :is(.activity-submit-result,.registration-form-status,[role=status]){
+  color:#eaf4fb!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel button,
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel [type=submit]{
+  position:relative!important;z-index:2!important;max-width:100%!important;
+  min-height:44px!important;white-space:normal!important;overflow:visible!important;
+  border:2px solid #101323!important;border-radius:4px 10px!important;
+  background:linear-gradient(110deg,#d8ff3e,#48dfd0)!important;
+  color:#101323!important;-webkit-text-fill-color:#101323!important;
+  font-weight:900!important;box-shadow:4px 4px 0 #ff6685!important;
+}
+@media(max-width:760px){
+ html body #glavni-sadrzaj #zona-za-ucesnike .participant-action{
+   min-height:0!important;padding:17px 15px 19px!important;overflow:visible!important;
+ }
+ html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-cta{
+   width:100%!important;justify-content:center!important;margin-top:7px!important;
+ }
+ html body #glavni-sadrzaj #zona-za-ucesnike .participant-panel :is(.activity-submit-fields,.activity-quick-entry,.activity-evidence-upload,.activity-evidence-review,.activity-evidence-checklist,.participant-status-legend,.participant-status-result,.participant-progress,.participant-activity-history,.participant-profile-editor,.participant-appeal-form,.participant-legacy-login,.participant-email-login){
+   padding:12px!important;
+ }
+}
