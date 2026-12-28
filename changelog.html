@@ -825,6 +825,8 @@ a:focus-visible {
         <li>Dodane su skeleton kartice sa shimmer efektom koje se prikazuju odmah pri otvaranju stranice i tokom ponovnog učitavanja podataka kalendara; raspored je prilagođen desktopu i telefonima.</li>
         <li>Po završetku uspješnog učitavanja skeleton se zamjenjuje stvarnim danima i objavljenim izazovima, a oznaka zauzetosti se uklanja. Za korisnike koji preferiraju smanjeno kretanje animacija je isključena.</li>
         <li>Osvježena je verzija CSS/JavaScript resursa kalendara, a verzija cache-a servisnog workera povećana je sa v4 na v5 kako bi novi offline shell zamijenio prethodni.</li>
+        <li>Dodano je zasebno skeleton učitavanje za glavnu fotografiju hero carousel-a: muralna pozadina sa diskretnim shimmer efektom prikazuje se dok se prva fotografija ne učita, a zatim se uklanja. Pravilo važi i na mobilnim i na desktop ekranima.</li>
+        <li>Skeleton se uklanja i u slučaju greške pri učitavanju fotografije, a animacija poštuje sistemsku postavku smanjenog kretanja.</li>
       </ul>
       <p class="note"><strong>Opseg provjere:</strong> izmjene su provjerene pregledom sadržaja grane <code>main</code>. Izmjene su provjerene na nivou izvornog koda; vizuelno testiranje u pregledniku i provjera ponašanja na stvarnim mobilnim uređajima nisu obuhvaćeni ovim zapisom.</p>
     </article>
