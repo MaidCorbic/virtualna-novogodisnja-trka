@@ -1,31 +1,42 @@
-/* Mobile-only full-page Tuzla street-art mural wallpaper.
-   Uses the uploaded Tuzla mural artwork from the repository assets folder. */
+/* Full-site Tuzla mural wallpaper: fixed behind the page on desktop and mobile.
+   Content cards retain their own surfaces for readability. */
+html {
+  min-height: 100%;
+  background-color: #0b1428 !important;
+  background-image:
+    linear-gradient(180deg,rgba(8,17,34,.48),rgba(8,17,34,.66) 48%,rgba(8,17,34,.76)),
+    url("./assets/file_0000000048c8920ab9f810c8f724346c.png?v=20261229-tuzla-mural-03");
+  background-repeat: no-repeat,no-repeat;
+  background-position: center center,center center;
+  background-size: cover,cover;
+  background-attachment: fixed,fixed;
+}
+body {
+  min-height: 100vh;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+#glavni-sadrzaj,
+body > footer,
+body > header {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+#glavni-sadrzaj > section {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+#glavni-sadrzaj > section > .wrap {
+  position: relative;
+}
+
+/* Portrait artwork: prioritize its full vertical composition on narrow screens. */
 @media (max-width: 760px) {
   html {
-    background-color: #0b1428 !important;
-    background-image:
-      linear-gradient(180deg,rgba(8,17,34,.54),rgba(8,17,34,.70) 48%,rgba(8,17,34,.82)),
-      url("./assets/file_0000000048c8920ab9f810c8f724346c.png?v=20261229-tuzla-mural-02");
-    background-repeat: no-repeat,no-repeat;
     background-position: center top,center top;
     background-size: cover,100% auto;
-    background-attachment: fixed,fixed;
-  }
-  body {
-    background-color: transparent !important;
-    background-image: none !important;
-  }
-  #glavni-sadrzaj,
-  body > footer,
-  body > header {
-    background-color: transparent;
-  }
-  /* Keep content readable while allowing the mural to show through the gaps. */
-  #glavni-sadrzaj > section {
-    background-color: transparent;
-  }
-  #glavni-sadrzaj > section > .wrap {
-    position: relative;
+    background-attachment: fixed,scroll;
   }
 }
 @media (max-width: 420px) {
