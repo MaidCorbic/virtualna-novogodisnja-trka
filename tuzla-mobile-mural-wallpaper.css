@@ -1,0 +1,37 @@
+/* Mobile-only full-page Tuzla street-art mural wallpaper.
+   The artwork uses verified local motifs: salt crystal, Pannonian lakes,
+   the historic salt-well square, Baroque-era architecture and stecak ornament. */
+@media (max-width: 760px) {
+  html {
+    background-color: #0b1428 !important;
+    background-image:
+      linear-gradient(180deg,rgba(8,17,34,.54),rgba(8,17,34,.70) 48%,rgba(8,17,34,.82)),
+      url("./assets/tuzla-mobile-mural.svg?v=20261229-tuzla-mural-01");
+    background-repeat: no-repeat,no-repeat;
+    background-position: center top,center top;
+    background-size: cover,100% auto;
+    background-attachment: fixed,fixed;
+  }
+  body {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+  #glavni-sadrzaj,
+  body > footer,
+  body > header {
+    background-color: transparent;
+  }
+  /* Keep content readable while allowing the mural to show through the gaps. */
+  #glavni-sadrzaj > section {
+    background-color: transparent;
+  }
+  #glavni-sadrzaj > section > .wrap {
+    position: relative;
+  }
+}
+@media (max-width: 420px) {
+  html {
+    background-size: cover,112% auto;
+    background-position: center top,54% top;
+  }
+}
