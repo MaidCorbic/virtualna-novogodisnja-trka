@@ -2394,7 +2394,7 @@ html body #prijavi-problem.issue-report-section{
 <main id="glavni-sadrzaj">
 
     <section class="hero" id="pocetak">
-      <div class="hero-carousel" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Novogodišnja Tuzla">
+      <div class="hero-carousel is-loading" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Novogodišnja Tuzla" aria-busy="true">
         <div class="hero-carousel-slide is-active" data-title="Praznični sjaj Gradskog parka" data-title-en="Festive lights in the City Park" data-title-de="Festliche Lichter im Stadtpark" data-credit='<a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Foto: BH Reporter / Mersiha Bajrić-Bešić</a> · <a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Izvor: Turistička zajednica grada Tuzla</a>' data-credit-en='<a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Photo: BH Reporter / Mersiha Bajrić-Bešić</a> · <a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Source: Tuzla Tourist Board</a>' data-credit-de='<a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Foto: BH Reporter / Mersiha Bajrić-Bešić</a> · <a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Quelle: Tourismusverband Tuzla</a>' aria-hidden="false">
           <img src="https://tztz.ba/ba/wp-content/uploads/2023/11/400539292_307342342148241_2612580435091219563_n.jpg" alt="Osvijetljeni praznični snješko u Gradskom parku u Tuzli" data-alt-en="Illuminated festive snowman in Tuzla City Park" data-alt-de="Beleuchteter Weihnachtsschneemann im Stadtpark Tuzla" fetchpriority="high" decoding="async">
         </div>
@@ -2486,6 +2486,21 @@ html body #prijavi-problem.issue-report-section{
         </div>
       </div>
     </section>
+
+    <script>
+      (() => {
+        const carousel = document.getElementById("hero-carousel");
+        const image = carousel?.querySelector(".hero-carousel-slide.is-active img");
+        if (!carousel || !image) return;
+        const finish = () => {
+          carousel.classList.remove("is-loading");
+          carousel.removeAttribute("aria-busy");
+        };
+        image.addEventListener("load", finish, { once: true });
+        image.addEventListener("error", finish, { once: true });
+        if (image.complete) finish();
+      })();
+    </script>
 
     <section id="ny27-experience" aria-labelledby="ny27-title">
       <div class="ny27-topline"><span>Tuzla / Digitalna čestitka</span><span>31.12.2026 → 01.01.2027</span><span class="ny27-photo-credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:TZEKLR_2018.jpg" target="_blank" rel="noopener">Irfan Huseinovic / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></div>
@@ -6820,7 +6835,7 @@ html body #dostava-aktivnosti > .street-art-toggle{
   <link rel="stylesheet" href="./tuzla-mural-responsive-fixes.css?v=20261228-mural-final-04">
   <link rel="stylesheet" href="./club-wall-mobile-redesign.css?v=20261228-mural-final-04">
   <link rel="stylesheet" href="./new-year-greeting-clean-redesign.css?v=20261228-mural-final-04">
-  <link rel="stylesheet" href="./hero-timeline-mural-redesign.css?v=20261228-mural-final-04">
+  <link rel="stylesheet" href="./hero-timeline-mural-redesign.css?v=20261228-hero-skeleton-01">
   <link rel="stylesheet" href="./participant-progress-mural-texture.css?v=20261228-mural-final-04">
   <link rel="stylesheet" href="./footer-street-art-heading-boost.css?v=20261228-mural-final-04">
   <link rel="stylesheet" href="./footer-heading-centered-compact.css?v=20261228-mural-final-04">
