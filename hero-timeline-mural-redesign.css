@@ -220,3 +220,14 @@ html body #glavni-sadrzaj #pocetak .hero-copy .location-tag .location-dot {
     padding:8px 12px 9px!important;
   }
 }
+
+/* Boja naslova Vremenski okvir trke */
+html body #glavni-sadrzaj .hero .hero-timeline-heading h2 {
+    background: #D8FF3E !important;
+    color: #101323 !important;
+    -webkit-text-fill-color: #101323 !important;
+    padding: 13px 16px !important;
+    border: 2px solid #101323 !important;
+    border-radius: 4px 12px !important;
+    box-shadow: 4px 4px 0 #FF6685 !important;
+}
