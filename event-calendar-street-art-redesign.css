@@ -219,7 +219,7 @@ html body main#glavni-sadrzaj section#pocetak aside.hero-timeline .hero-timeline
 
 /* White event-calendar surface with dark, high-contrast text. */
 html body #glavni-sadrzaj #event-calendar-grid.event-calendar-grid {
-  background:#fff!important;
+  background: #e8f3f7 !important;
   border:2px solid #d9e2e8!important;
   box-shadow:inset 0 0 0 3px rgba(16,35,51,.035),7px 7px 0 rgba(16,35,51,.16)!important;
 }
@@ -243,7 +243,7 @@ html body #glavni-sadrzaj #event-calendar-grid .event-calendar-day.has-challenge
   box-shadow:none!important;
 }
 html body #glavni-sadrzaj #event-calendar-grid .event-calendar-day > span {
-  color:#18394c!important;-webkit-text-fill-color:#18394c!important;
+color: #173746 !important;-webkit-text-fill-color:#18394c!important;
 }
 html body #glavni-sadrzaj #event-calendar-grid .event-calendar-day small {
   color:#526474!important;-webkit-text-fill-color:#526474!important;
