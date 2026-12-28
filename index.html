@@ -3416,7 +3416,7 @@ html body #prijavi-problem.issue-report-section{
   <div class="section-kicker calendar-kicker">KALENDAR DOGAĐAJA · 15.12.2026–15.01.2027</div>
   <h3>Sportski kalendar</h3>
   <p class="community-intro">Objavljeni dnevni izazovi označeni su zlatnom bojom. Ostali dani ostaju otvoreni za tvoj vlastiti sportski ritam.</p>
-  <div class="event-calendar-grid" id="event-calendar-grid" aria-live="polite"><p class="community-empty">Učitavanje kalendara…</p></div>
+  <div class="event-calendar-grid" id="event-calendar-grid" aria-live="polite" aria-busy="true" aria-label="Učitavanje kalendara događaja"><div class="calendar-skeleton-card" aria-hidden="true"><span class="calendar-skeleton-line day"></span><span class="calendar-skeleton-line title"></span><span class="calendar-skeleton-line detail"></span></div><div class="calendar-skeleton-card" aria-hidden="true"><span class="calendar-skeleton-line day"></span><span class="calendar-skeleton-line title"></span><span class="calendar-skeleton-line detail"></span></div><div class="calendar-skeleton-card" aria-hidden="true"><span class="calendar-skeleton-line day"></span><span class="calendar-skeleton-line title"></span><span class="calendar-skeleton-line detail"></span></div><div class="calendar-skeleton-card" aria-hidden="true"><span class="calendar-skeleton-line day"></span><span class="calendar-skeleton-line title"></span><span class="calendar-skeleton-line detail"></span></div><div class="calendar-skeleton-card" aria-hidden="true"><span class="calendar-skeleton-line day"></span><span class="calendar-skeleton-line title"></span><span class="calendar-skeleton-line detail"></span></div><div class="calendar-skeleton-card" aria-hidden="true"><span class="calendar-skeleton-line day"></span><span class="calendar-skeleton-line title"></span><span class="calendar-skeleton-line detail"></span></div></div>
   <div class="community-challenge-grid" id="daily-challenges-list" aria-live="polite">
     <p class="community-empty">Dnevni izazovi će se prikazati kada ih organizator objavi.</p>
   </div>
@@ -4142,7 +4142,7 @@ html body #prijavi-problem.issue-report-section{
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261228-mural-final-04"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261228-mural-final-04"] },
       { selector: "#volonteri", sources: ["./community-features.js?v=20261228-mural-final-04"] },
-      { selector: "#event-calendar-grid", sources: ["./public-community.js?v=20261228-mural-final-04"] }
+      { selector: "#event-calendar-grid", sources: ["./public-community.js?v=20261228-calendar-skeleton-01"] }
     ];
     const started = new Set();
     const loadJob = (job) => {
@@ -6827,7 +6827,7 @@ html body #dostava-aktivnosti > .street-art-toggle{
   <link rel="stylesheet" href="./privacy-contact-mural-background.css?v=20261228-mural-final-04">
   <link rel="stylesheet" href="./footer-race-column-background.css?v=20261228-mural-final-04">
   <link rel="stylesheet" href="./footer-link-cards-graffiti-font.css?v=20261228-mural-final-04">
-  <link rel="stylesheet" href="./event-calendar-street-art-redesign.css?v=20261228-mural-final-04">
+  <link rel="stylesheet" href="./event-calendar-street-art-redesign.css?v=20261228-calendar-skeleton-01">
   <link rel="stylesheet" href="./site-responsive-final-cleanup.css?v=20261228-mural-final-04">
   <link rel="stylesheet" href="./privacy-policy.css?v=20261228-mural-final-04">
   <link rel="stylesheet" href="./participant-status-desktop-final.css?v=20261228-mural-final-04">
