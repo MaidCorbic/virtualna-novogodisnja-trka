@@ -68,6 +68,13 @@ for (const file of assetFiles) {
 const duplicateAssets = [...hashes.values()].filter((group) => group.length > 1);
 const largestAssets = assetFiles.map((file) => ({ path: file, bytes: sizeOf(file) }))
   .sort((a, b) => b.bytes - a.bytes).slice(0, 15);
+const sourceText = [...htmlFiles, ...cssFiles, ...jsFiles]
+  .map((file) => fs.readFileSync(path.join(root, file), "utf8"))
+  .join("\\n");
+const unreferencedAssetCandidates = assetFiles.filter((file) => {
+  const basename = path.posix.basename(file);
+  return !sourceText.includes(file) && !sourceText.includes(basename);
+});
 const oversizedAssets = assetFiles.map((file) => ({ path: file, bytes: sizeOf(file) }))
   .filter((item) => item.bytes >= 500 * 1024).sort((a, b) => b.bytes - a.bytes);
 
