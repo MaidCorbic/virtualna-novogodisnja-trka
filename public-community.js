@@ -52,8 +52,8 @@ async function loadCountryMap(){
 }
 
 async function loadEventCalendar(){
- const host=$("#event-calendar-grid");if(!host)return;const {data,error}=await raceSupabase.from("event_daily_challenges").select("id,title,description,challenge_date,category").eq("is_published",true).gte("challenge_date","2026-12-15").lte("challenge_date","2027-01-15").order("challenge_date",{ascending:true}).limit(40);if(error)throw error;
- const byDate=new Map((data||[]).map(item=>[item.challenge_date,item]));host.replaceChildren();const start=new Date("2026-12-15T12:00:00"),end=new Date("2027-01-15T12:00:00");
+ const host=$("#event-calendar-grid");if(!host)return;host.setAttribute("aria-busy","true");const {data,error}=await raceSupabase.from("event_daily_challenges").select("id,title,description,challenge_date,category").eq("is_published",true).gte("challenge_date","2026-12-15").lte("challenge_date","2027-01-15").order("challenge_date",{ascending:true}).limit(40);if(error)throw error;
+ const byDate=new Map((data||[]).map(item=>[item.challenge_date,item]));host.replaceChildren();host.removeAttribute("aria-busy");const start=new Date("2026-12-15T12:00:00"),end=new Date("2027-01-15T12:00:00");
  for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){const key=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"),item=byDate.get(key),cell=el("article","event-calendar-day"+(item?" has-challenge":""));cell.append(el("time","",dateLabel(key)),el("strong","",String(d.getDate())));if(item)cell.append(el("span","",item.title),el("small","",item.description));else cell.append(el("small","calendar-rest","Dan za vlastiti ritam"));host.append(cell);}
 }
 async function loadAll(){const results=await Promise.allSettled([loadCountryMap(),loadEventCalendar()]);results.forEach(r=>{if(r.status==="rejected")console.warn("Javna funkcija zajednice nije dostupna.",r.reason);});}
