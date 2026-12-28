@@ -1,0 +1,95 @@
+#!/usr/bin/env node
+/**
+ * Static-site performance and asset inventory.
+ * Reports a baseline without rewriting or deleting project files.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+
+const root = process.cwd();
+const ignoredDirs = new Set([".git", ".vercel", "node_modules"]);
+const files = [];
+function walk(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (!ignoredDirs.has(entry.name)) walk(path.join(dir, entry.name));
+    } else if (entry.isFile()) {
+      files.push(path.relative(root, path.join(dir, entry.name)).split(path.sep).join("/"));
+    }
+  }
+}
+walk(root);
+
+const byExt = (ext) => files.filter((file) => path.posix.extname(file).toLowerCase() === ext);
+const htmlFiles = byExt(".html");
+const cssFiles = byExt(".css");
+const jsFiles = byExt(".js");
+const assetFiles = files.filter((file) => file.startsWith("assets/"));
+const sizeOf = (file) => fs.statSync(path.join(root, file)).size;
+const totalBytes = (list) => list.reduce((sum, file) => sum + sizeOf(file), 0);
+
+const missing = [];
+function resolveLocal(raw, fromFile, kind) {
+  const value = raw.trim().replace(/^['"]|['"]$/g, "");
+  if (!value || /^(?:[a-z]+:|\/\/|#|data:|blob:|javascript:|mailto:|tel:)/i.test(value)) return;
+  if (/\$\{|^var\(/i.test(value)) return;
+  const clean = decodeURIComponent(value.split(/[?#]/, 1)[0]);
+  if (!clean) return;
+  const target = clean.startsWith("/")
+    ? path.posix.normalize(clean.slice(1))
+    : path.posix.normalize(path.posix.join(path.posix.dirname(fromFile), clean));
+  if (target === "." || target === "") return;
+  const absolute = path.join(root, target);
+  if (!fs.existsSync(absolute)) missing.push({ from: fromFile, reference: value, kind, target });
+}
+for (const file of htmlFiles) {
+  const source = fs.readFileSync(path.join(root, file), "utf8");
+  for (const match of source.matchAll(/\b(?:src|href|poster|data-src)\s*=\s*["']([^"']+)["']/gi)) {
+    resolveLocal(match[1], file, "html");
+  }
+}
+for (const file of cssFiles) {
+  const source = fs.readFileSync(path.join(root, file), "utf8");
+  for (const match of source.matchAll(/url\(\s*(['"]?)(.*?)\1\s*\)/gi)) {
+    resolveLocal(match[2], file, "css-url");
+  }
+  for (const match of source.matchAll(/@import\s+(?:url\()?\s*["']([^"']+)["']/gi)) {
+    resolveLocal(match[1], file, "css-import");
+  }
+}
+
+const hashes = new Map();
+for (const file of assetFiles) {
+  const digest = crypto.createHash("sha256").update(fs.readFileSync(path.join(root, file))).digest("hex");
+  if (!hashes.has(digest)) hashes.set(digest, []);
+  hashes.get(digest).push(file);
+}
+const duplicateAssets = [...hashes.values()].filter((group) => group.length > 1);
+const largestAssets = assetFiles.map((file) => ({ path: file, bytes: sizeOf(file) }))
+  .sort((a, b) => b.bytes - a.bytes).slice(0, 15);
+const oversizedAssets = assetFiles.map((file) => ({ path: file, bytes: sizeOf(file) }))
+  .filter((item) => item.bytes >= 500 * 1024).sort((a, b) => b.bytes - a.bytes);
+
+const result = {
+  generatedAt: new Date().toISOString(),
+  inventory: {
+    files: files.length,
+    html: htmlFiles.length,
+    css: cssFiles.length,
+    javascript: jsFiles.length,
+    assets: assetFiles.length,
+    htmlBytes: totalBytes(htmlFiles),
+    cssBytes: totalBytes(cssFiles),
+    javascriptBytes: totalBytes(jsFiles),
+    assetBytes: totalBytes(assetFiles)
+  },
+  localReferenceAudit: { missingCount: missing.length, missing: missing.slice(0, 200) },
+  duplicateAssets,
+  oversizedAssets,
+  largestAssets
+};
+const outputArg = process.argv.find((arg) => arg.startsWith("--output="));
+if (outputArg) fs.writeFileSync(outputArg.slice("--output=".length), JSON.stringify(result, null, 2) + "\n");
+console.log(JSON.stringify(result, null, 2));
+if (missing.length) console.warn("\nReview the missing local references above; this baseline audit is report-only.");
