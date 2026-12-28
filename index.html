@@ -3,15 +3,51 @@
 <head>
   <meta charset="utf-8">
   <style id="mural-first-paint-guard">
-    /* Do not reveal the page until the complete stylesheet cascade is ready. */
+    /* Full-page loading skeleton stays visible until initial page resources finish. */
     html:not(.mural-ready) body { visibility: hidden !important; }
     html.mural-ready body { visibility: visible !important; }
+    html:not(.mural-ready)::before {
+      content:"";position:fixed;z-index:2147483000;inset:0;display:block;
+      background-color:#101a31;
+      background-image:
+        linear-gradient(105deg,transparent 25%,rgba(255,255,255,.11) 43%,transparent 60%),
+        linear-gradient(#25344a 0 0),
+        linear-gradient(#31445a 0 0),
+        linear-gradient(#26384e 0 0),
+        linear-gradient(#26384e 0 0),
+        linear-gradient(#26384e 0 0),
+        linear-gradient(#26384e 0 0),
+        radial-gradient(ellipse at 20% 25%,rgba(72,223,208,.15),transparent 42%),
+        radial-gradient(ellipse at 85% 70%,rgba(255,102,133,.16),transparent 45%),
+        linear-gradient(135deg,#101a31,#211d3b 55%,#10313c);
+      background-repeat:no-repeat;
+      background-size:220% 100%,calc(100% - 36px) 44px,70% 34vh,calc(100% - 36px) 90px,calc(100% - 36px) 90px,calc(100% - 36px) 90px,calc(100% - 36px) 90px,100% 100%,100% 100%,100% 100%;
+      background-position:200% 0,center 18px,center 92px,center calc(34vh + 110px),center calc(34vh + 220px),center calc(34vh + 330px),center calc(34vh + 440px),center,center,center;
+      animation:siteSkeletonShimmer 1.45s ease-in-out infinite;
+    }
+    html:not(.mural-ready)::after {
+      content:"UČITAVANJE STRANICE";position:fixed;z-index:2147483001;left:50%;top:calc(34vh + 72px);
+      transform:translateX(-50%);padding:9px 13px;border:1px solid rgba(72,223,208,.55);
+      border-radius:4px 10px;background:#17263b;color:#f5f8ff;
+      font:800 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.12em;white-space:nowrap;
+    }
+    @keyframes siteSkeletonShimmer { to { background-position:-220% 0,center 18px,center 92px,center calc(34vh + 110px),center calc(34vh + 220px),center calc(34vh + 330px),center calc(34vh + 440px),center,center,center; } }
+    @media(max-width:600px) {
+      html:not(.mural-ready)::before {
+        background-size:220% 100%,calc(100% - 30px) 38px,76% 28vh,calc(100% - 30px) 72px,calc(100% - 30px) 72px,calc(100% - 30px) 72px,calc(100% - 30px) 72px,100% 100%,100% 100%,100% 100%;
+        background-position:200% 0,center 14px,center 78px,center calc(28vh + 96px),center calc(28vh + 184px),center calc(28vh + 272px),center calc(28vh + 360px),center,center,center;
+      }
+      html:not(.mural-ready)::after { top:calc(28vh + 58px);font-size:10px; }
+    }
+    @media(prefers-reduced-motion:reduce) { html:not(.mural-ready)::before { animation:none; } }
   </style>
-  <noscript><style>body { visibility: visible !important; }</style></noscript>
+  <noscript><style>body { visibility: visible !important; }html::before,html::after{display:none!important}</style></noscript>
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      document.documentElement.classList.add("mural-ready");
-    }, { once: true });
+    (() => {
+      const reveal = () => document.documentElement.classList.add("mural-ready");
+      window.addEventListener("load", reveal, { once: true });
+      window.setTimeout(reveal, 6500);
+    })();
   </script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -56,7 +92,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Patrick+Hand&family=Permanent+Marker&family=Sora:wght@400;500;600;700;800&display=swap">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="./site-bundle.css?v=20261228-mural-final-04">
+  <link rel="stylesheet" href="./site-bundle.css?v=20261228-full-site-skeleton-01">
   <style id="scroll-progress-reveal">.ny-progress{opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}.ny-progress.is-visible{opacity:1;visibility:visible}@media(prefers-reduced-motion:reduce){.ny-progress{transition:none}}</style>
   <link rel="stylesheet" href="./activity-proof-refresh.css?v=20261228-mural-final-04">
   <link rel="stylesheet" href="./participant-bib.css?v=20261228-mural-final-04">
