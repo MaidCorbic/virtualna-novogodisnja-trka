@@ -45,7 +45,7 @@ self.addEventListener("fetch", event => {
   // when the network is unavailable, and query strings remain part of the key.
   if (request.mode === "navigate" || isStaticAsset) {
     event.respondWith(
-      fetch(request).then(response => {
+      fetch(new Request(request, { cache: "no-cache" })).then(response => {
         if (response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
