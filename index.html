@@ -2482,6 +2482,105 @@ html body #glavni-sadrzaj #kontakt #contact-form .contact-form-status{
 }
 </style>
 
+
+<style id="leaderboard-mobile-mural-simplify-20261228">
+@media(max-width:760px){
+  /* Compact ranking mode: one small mural panel instead of a tall control block. */
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-filter-bar{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:9px!important;padding:13px!important;margin:10px 0 13px!important;
+    border:1px solid rgba(72,223,208,.65)!important;border-left:4px solid #d8ff3e!important;
+    border-radius:6px 15px!important;
+    background:
+      radial-gradient(circle at 100% 0,rgba(255,102,133,.14),transparent 42%),
+      linear-gradient(135deg,#172b43 0%,#10283a 100%)!important;
+    box-shadow:4px 4px 0 #ff6685!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-filter-copy{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:8px!important;text-align:left!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-filter-eyebrow{
+    color:#d8ff3e!important;font-size:8px!important;font-weight:950!important;letter-spacing:.14em!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-filter-title{
+    color:#f3f7fb!important;font-size:11px!important;font-weight:800!important;text-align:right!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-controls{
+    display:block!important;width:100%!important;max-width:none!important;margin:0!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-label{display:none!important}
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-switch{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:100%!important;gap:6px!important;padding:4px!important;
+    border:1px solid rgba(72,223,208,.35)!important;border-radius:9px!important;
+    background:rgba(5,17,31,.7)!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-option{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:6px!important;min-width:0!important;min-height:42px!important;padding:8px 7px!important;
+    border:1px solid rgba(255,255,255,.12)!important;border-radius:6px 10px!important;
+    background:rgba(255,255,255,.055)!important;color:#eaf3fb!important;
+    font-size:11px!important;font-weight:850!important;line-height:1.2!important;
+    box-shadow:none!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-option[aria-pressed="true"]{
+    border:1px solid #d8ff3e!important;
+    background:linear-gradient(110deg,#d8ff3e,#48dfd0)!important;
+    color:#12283a!important;-webkit-text-fill-color:#12283a!important;
+    box-shadow:2px 2px 0 #ff6685!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-option[aria-pressed="true"] span{
+    color:#12283a!important;-webkit-text-fill-color:#12283a!important;
+  }
+  /* Keep one clear participant search, styled as a single compact mural card. */
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-search{
+    display:grid!important;gap:8px!important;width:100%!important;min-width:0!important;
+    margin:0 0 14px!important;padding:13px!important;
+    border:1px solid rgba(72,223,208,.55)!important;border-left:4px solid #ff6685!important;
+    border-radius:6px 15px!important;
+    background:linear-gradient(135deg,#172b43,#12303c)!important;
+    box-shadow:3px 3px 0 rgba(72,223,208,.55)!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-search>label{
+    color:#d8ff3e!important;font-size:9px!important;font-weight:950!important;
+    letter-spacing:.13em!important;margin:0!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-search__field{
+    display:flex!important;width:100%!important;min-width:0!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard #leaderboard-search-input{
+    width:100%!important;min-width:0!important;min-height:48px!important;
+    padding:12px 14px!important;border:1px solid rgba(72,223,208,.6)!important;
+    border-radius:6px 12px!important;background:#edf5f7!important;
+    color:#203447!important;-webkit-text-fill-color:#203447!important;
+    font-size:15px!important;box-shadow:none!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard #leaderboard-search-input::placeholder{
+    color:#64788a!important;-webkit-text-fill-color:#64788a!important;opacity:1!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-search__status{
+    margin:0!important;padding:8px 10px!important;border-radius:5px 9px!important;
+    background:rgba(72,223,208,.09)!important;color:#c5d9e5!important;
+    font-size:10px!important;line-height:1.45!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-status{
+    margin:8px 0!important;font-size:11px!important;line-height:1.45!important;
+  }
+  /* If the existing page has a secondary filter toolbar, stack its controls compactly. */
+  html body #glavni-sadrzaj #rezultati #poredak :is(.leaderboard-filter-panel,.leaderboard-extra-filters,.leaderboard-table-filters){
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:9px!important;padding:12px!important;margin:10px 0!important;
+    border:1px solid rgba(72,223,208,.48)!important;border-radius:7px 14px!important;
+    background:linear-gradient(135deg,#172b43,#10283a)!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak :is(.leaderboard-filter-panel,.leaderboard-extra-filters,.leaderboard-table-filters) :is(input,select){
+    width:100%!important;min-width:0!important;min-height:47px!important;
+    border-radius:6px 11px!important;
+  }
+}
+</style>
+
 </head>
 <body>
 
