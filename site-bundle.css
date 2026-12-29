@@ -15219,3 +15219,73 @@ html body #poredak .leaderboard-table tbody tr[hidden]{display:none!important}
     opacity: 1 !important;
   }
 }
+
+
+/* Mobile top strip: date left, air quality centered, digital time right. */
+@media (max-width: 620px) {
+  html body .site-meta-bar {
+    box-sizing: border-box !important;
+    padding: 0 12px !important;
+  }
+  html body .site-meta-bar > .site-meta-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr) !important;
+    align-items: center !important;
+    justify-content: initial !important;
+    column-gap: 6px !important;
+    min-height: 42px !important;
+  }
+  html body .site-meta-clock {
+    display: contents !important;
+  }
+  html body .site-meta-clock .site-meta-date {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+    white-space: nowrap !important;
+    font-size: clamp(8px, 2.35vw, 10px) !important;
+    letter-spacing: .045em !important;
+  }
+  html body .site-meta-weather {
+    display: flex !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: center !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 1px 5px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    font-size: clamp(8px, 2.25vw, 10px) !important;
+    line-height: 1.15 !important;
+  }
+  html body .site-meta-weather-current,
+  html body .site-meta-air {
+    display: inline !important;
+    min-width: 0 !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+  }
+  html body .site-meta-clock time:not(.site-meta-date) {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    min-width: 0 !important;
+    padding: 5px 6px !important;
+    font-size: clamp(12px, 3.5vw, 15px) !important;
+    letter-spacing: .045em !important;
+  }
+  html body .site-meta-countdown,
+  html body .site-meta-status {
+    display: none !important;
+  }
+}
+@media (max-width: 360px) {
+  html body .site-meta-bar { padding-left: 8px !important; padding-right: 8px !important; }
+  html body .site-meta-bar > .site-meta-inner { column-gap: 3px !important; }
+  html body .site-meta-weather { gap: 1px 3px !important; }
+  html body .site-meta-clock .site-meta-date { letter-spacing: .015em !important; }
+}
