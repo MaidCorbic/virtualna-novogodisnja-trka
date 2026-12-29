@@ -15289,3 +15289,74 @@ html body #poredak .leaderboard-table tbody tr[hidden]{display:none!important}
   html body .site-meta-weather { gap: 1px 3px !important; }
   html body .site-meta-clock .site-meta-date { letter-spacing: .015em !important; }
 }
+
+
+/* Hard alignment override for GitHub Pages/mobile: three fixed zones. */
+@media (max-width: 620px) {
+  html body .site-meta-bar > .site-meta-inner {
+    position: relative !important;
+    display: block !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html body .site-meta-bar .site-meta-clock {
+    display: contents !important;
+  }
+  html body .site-meta-bar #tuzla-date {
+    position: absolute !important;
+    left: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 2 !important;
+    max-width: 31% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+  }
+  html body .site-meta-bar #tuzla-weather {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%,-50%) !important;
+    display: flex !important;
+    width: 39% !important;
+    max-width: 39% !important;
+    min-width: 0 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    line-height: 1.05 !important;
+    overflow: hidden !important;
+  }
+  html body .site-meta-bar #tuzla-weather > span {
+    display: block !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    font-size: clamp(7px, 2.1vw, 9px) !important;
+    line-height: 1.1 !important;
+  }
+  html body .site-meta-bar #tuzla-clock > time:not(.site-meta-date) {
+    position: absolute !important;
+    right: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 2 !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+}
+@media (max-width: 360px) {
+  html body .site-meta-bar #tuzla-date { max-width: 29% !important; font-size: 8px !important; }
+  html body .site-meta-bar #tuzla-weather { width: 37% !important; max-width: 37% !important; }
+  html body .site-meta-bar #tuzla-clock > time:not(.site-meta-date) { padding-left: 4px !important; padding-right: 4px !important; font-size: 12px !important; }
+}
