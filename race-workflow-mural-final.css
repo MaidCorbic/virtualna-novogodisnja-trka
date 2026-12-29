@@ -134,3 +134,23 @@ html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-si
     transition:none!important;
   }
 }
+
+
+/* Align all six workflow labels and titles consistently inside their cards. */
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six > article.step-card > .step-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six > article.step-card .step-eyebrow {
+  align-self: center !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six > article.step-card .step-copy h3 {
+  width: 100% !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+  text-wrap: balance !important;
+}
