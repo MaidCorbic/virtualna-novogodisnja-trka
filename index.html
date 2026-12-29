@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <style id="mural-first-paint-guard">
-    /* Jednostavni početni skeleton: nekoliko placeholder blokova i diskretan shimmer. */
-    html:not(.mural-ready) body { visibility:visible!important; }
-    html:not(.mural-ready) body > :not(.mobile-bottom-nav) { visibility:hidden!important; }
-    html.mural-ready body { visibility:visible!important; }
+    /* Full-page loading skeleton stays visible until initial page resources finish. */
+    /* Keep the document visible so the fixed mobile navigation can paint above the skeleton. */
+    html:not(.mural-ready) body { visibility: visible !important; }
+    html:not(.mural-ready) body > :not(.mobile-bottom-nav) { visibility: hidden !important; }
+    html.mural-ready body { visibility: visible !important; }
     html:not(.mural-ready)::before {
       content:"";position:fixed;z-index:2147483000;inset:0;display:block;
       background-color:#101a31;
@@ -27,40 +28,198 @@
       animation:siteSkeletonShimmer 1.45s ease-in-out infinite;
     }
     html:not(.mural-ready)::after {
-      content:"UČITAVANJE STRANICE";position:fixed;z-index:2147483001;left:50%;top:calc(34vh + 72px);
-      transform:translateX(-50%);padding:9px 13px;border:1px solid rgba(72,223,208,.55);
-      border-radius:4px 10px;background:#17263b;color:#f5f8ff;
-      font:800 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.12em;white-space:nowrap;
+      content:none;display:none;
+      position:fixed;z-index:2147483001;left:50%;top:22px;
+      transform:translateX(-50%);box-sizing:border-box;width:min(246px,calc(100% - 36px));
+      padding:30px 14px 14px;border:2px solid #48dfd0;
+      border-radius:9px 21px;background-color:rgba(15,29,49,.98);
+      background-image:
+        radial-gradient(circle at center 15px,rgba(72,223,208,.20) 0 15px,transparent 16px),
+        linear-gradient(135deg,rgba(255,102,133,.15),transparent 58%);
+      background-repeat:no-repeat;
+      background-position:center 0,center;
+      background-size:40px 40px,100% 100%;
+      color:#fff;text-align:center;
+      font:900 10px/1.4 Inter,system-ui,sans-serif;letter-spacing:.085em;
+      text-shadow:0 1px 2px rgba(0,0,0,.55);
+      box-shadow:0 10px 28px rgba(0,0,0,.34),5px 5px 0 #ff6685,0 0 0 5px rgba(72,223,208,.10);
     }
     @keyframes siteSkeletonShimmer { to { background-position:-220% 0,center 18px,center 92px,center calc(34vh + 110px),center calc(34vh + 220px),center calc(34vh + 330px),center calc(34vh + 440px),center,center,center; } }
     @media(max-width:600px) {
       html:not(.mural-ready)::before {
-        background-size:220% 100%,calc(100% - 30px) 38px,76% 28vh,calc(100% - 30px) 72px,calc(100% - 30px) 72px,calc(100% - 30px) 72px,calc(100% - 30px) 72px,100% 100%,100% 100%,100% 100%;
-        background-position:200% 0,center 14px,center 78px,center calc(28vh + 96px),center calc(28vh + 184px),center calc(28vh + 272px),center calc(28vh + 360px),center,center,center;
+        inset:0;
+        background-color:#0b1428;
+        background-image:
+          linear-gradient(108deg,transparent 28%,rgba(255,255,255,.13) 46%,transparent 64%),
+          linear-gradient(90deg,rgba(216,255,75,.9),rgba(72,223,208,.82)),
+          linear-gradient(90deg,rgba(255,255,255,.13),rgba(255,255,255,.13)),
+          linear-gradient(135deg,#263b59,#172a46 58%,#193b48),
+          linear-gradient(90deg,rgba(255,255,255,.82),rgba(255,255,255,.82)),
+          linear-gradient(90deg,rgba(255,255,255,.34),rgba(255,255,255,.34)),
+          linear-gradient(90deg,#d8ff4b,#48dfd0),
+          linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),
+          linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),
+          linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),
+          radial-gradient(ellipse at 12% 20%,rgba(72,223,208,.20),transparent 42%),
+          radial-gradient(ellipse at 88% 65%,rgba(255,102,133,.18),transparent 46%),
+          linear-gradient(145deg,#0b1428,#17213a 58%,#0d3039);
+        background-repeat:no-repeat;
+        background-size:
+          230% 100%,
+          76px 4px,
+          calc(100% - 34px) 1px,
+          calc(100% - 28px) 34vh,
+          58% 15px,
+          82% 9px,
+          118px 38px,
+          calc(100% - 40px) 104px,
+          calc(100% - 40px) 104px,
+          calc(100% - 40px) 104px,
+          100% 100%,100% 100%,100% 100%;
+        background-position:
+          200% 0,
+          17px 18px,
+          center 48px,
+          center 68px,
+          18px calc(34vh + 120px),
+          18px calc(34vh + 145px),
+          18px calc(34vh + 174px),
+          center calc(34vh + 238px),
+          center calc(34vh + 356px),
+          center calc(34vh + 474px),
+          center,center,center;
+        animation:siteSkeletonMobileShimmer 1.9s ease-in-out infinite;
       }
-      html:not(.mural-ready)::after { top:calc(28vh + 58px);font-size:10px; }
+      html:not(.mural-ready)::before {
+        background-image:
+          linear-gradient(108deg,transparent 28%,rgba(255,255,255,.13) 46%,transparent 64%),
+          linear-gradient(90deg,rgba(216,255,75,.9),rgba(72,223,208,.82)),
+          linear-gradient(90deg,rgba(255,255,255,.13),rgba(255,255,255,.13)),
+          linear-gradient(135deg,#263b59,#172a46 58%,#193b48),
+          linear-gradient(90deg,rgba(255,255,255,.84),rgba(255,255,255,.84)),
+          linear-gradient(90deg,rgba(255,255,255,.32),rgba(255,255,255,.32)),
+          linear-gradient(90deg,#d8ff4b,#48dfd0),
+          linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),
+          linear-gradient(90deg,rgba(255,255,255,.76),rgba(255,255,255,.76)),
+          linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,.28)),
+          linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),
+          linear-gradient(90deg,rgba(255,255,255,.76),rgba(255,255,255,.76)),
+          linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,.28)),
+          linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),
+          linear-gradient(90deg,rgba(255,255,255,.76),rgba(255,255,255,.76)),
+          linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,.28)),
+          linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.12)),
+          radial-gradient(ellipse at 12% 20%,rgba(72,223,208,.20),transparent 42%),
+          radial-gradient(ellipse at 88% 65%,rgba(255,102,133,.18),transparent 46%),
+          linear-gradient(145deg,#0b1428,#17213a 58%,#0d3039);
+        background-size:
+          230% 100%,76px 4px,calc(100% - 34px) 1px,calc(100% - 28px) 34vh,
+          58% 15px,82% 9px,118px 38px,
+          calc(100% - 40px) 104px,42% 10px,76% 7px,32% 6px,
+          42% 10px,76% 7px,32% 6px,
+          42% 10px,76% 7px,32% 6px,
+          100% 100%,100% 100%,100% 100%;
+        background-position:
+          200% 0,17px 18px,center 48px,center 68px,
+          18px calc(34vh + 120px),18px calc(34vh + 145px),18px calc(34vh + 174px),
+          center calc(34vh + 238px),18px calc(34vh + 254px),18px calc(34vh + 273px),18px calc(34vh + 291px),
+          18px calc(34vh + 356px),18px calc(34vh + 372px),18px calc(34vh + 390px),
+          18px calc(34vh + 474px),18px calc(34vh + 490px),18px calc(34vh + 508px),
+          center,center,center;
+      }
+      html:not(.mural-ready)::after {
+        content:"";display:block;position:fixed;z-index:2147483001;
+        left:50%;bottom:calc(18px + env(safe-area-inset-bottom));
+        transform:translateX(-50%);width:64px;height:5px;padding:0;
+        border:0;border-radius:99px;background:linear-gradient(90deg,#d8ff4b,#48dfd0,#ff6685);
+        box-shadow:0 0 0 7px rgba(255,255,255,.055),0 0 24px rgba(72,223,208,.28);
+        animation:siteSkeletonMobilePulse 1.35s ease-in-out infinite alternate;
+      }
+    }
+    @keyframes siteSkeletonMobilePulse {
+      from { opacity:.48;transform:translateX(-50%) scaleX(.82); }
+      to { opacity:1;transform:translateX(-50%) scaleX(1); }
+    }
+    @keyframes siteSkeletonMobileShimmer {
+      0% { background-position:200% 0,17px 18px,center 48px,center 68px,18px calc(34vh + 120px),18px calc(34vh + 145px),18px calc(34vh + 174px),center calc(34vh + 238px),center calc(34vh + 356px),center calc(34vh + 474px),center,center,center; }
+      100% { background-position:-230% 0,17px 18px,center 48px,center 68px,18px calc(34vh + 120px),18px calc(34vh + 145px),18px calc(34vh + 174px),center calc(34vh + 238px),center calc(34vh + 356px),center calc(34vh + 474px),center,center,center; }
+    }
+    @media(max-width:390px) {
+      html:not(.mural-ready)::before {
+        background-size:230% 100%,64px 4px,calc(100% - 30px) 1px,calc(100% - 24px) 32vh,62% 13px,86% 8px,108px 36px,calc(100% - 34px) 96px,42% 9px,76% 6px,32% 5px,42% 9px,76% 6px,32% 5px,42% 9px,76% 6px,32% 5px,100% 100%,100% 100%,100% 100%;
+        background-position:200% 0,15px 17px,center 45px,center 62px,16px calc(32vh + 108px),16px calc(32vh + 130px),16px calc(32vh + 156px),center calc(32vh + 214px),16px calc(32vh + 228px),16px calc(32vh + 245px),16px calc(32vh + 261px),16px calc(32vh + 322px),16px calc(32vh + 336px),16px calc(32vh + 352px),16px calc(32vh + 430px),16px calc(32vh + 444px),16px calc(32vh + 460px),center,center,center;
+      }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      html:not(.mural-ready)::before { animation:none!important; }
     }
     @media(prefers-reduced-motion:reduce) { html:not(.mural-ready)::before { animation:none; } }
-  </style>
-  <style id="mobile-power-saver-20261229">
-    /* Avoid full-viewport animated shimmer on touch/mobile: it continuously repaints. */
-    @media (max-width: 760px), (prefers-reduced-motion: reduce) {
-      html:not(.mural-ready)::before,
-      html:not(.mural-ready)::after { animation: none !important; }
-      html:not(.mural-ready)::before { background-position: center !important; }
-    }
-    /* Stop decorative motion while the page is backgrounded or the device asks for less motion. */
-    @media (prefers-reduced-motion: reduce) {
-      html *, html *::before, html *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
+
+    /* Desktop loading skeleton: a recognizable page composition, not generic bars. */
+    @media (min-width:601px) {
+      html:not(.mural-ready)::before {
+        inset:0;
+        background-color:#0b1428;
+        background-image:
+          linear-gradient(108deg,transparent 28%,rgba(255,255,255,.13) 46%,transparent 64%),
+          linear-gradient(90deg,#d8ff4b,#48dfd0),
+          linear-gradient(90deg,rgba(255,255,255,.78),rgba(255,255,255,.78)),
+          linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.10)),
+          linear-gradient(135deg,#172c49,#263b59 52%,#17404a),
+          linear-gradient(90deg,#d8ff4b,#48dfd0),
+          linear-gradient(90deg,rgba(255,255,255,.88),rgba(255,255,255,.88)),
+          linear-gradient(90deg,rgba(255,255,255,.88),rgba(255,255,255,.88)),
+          linear-gradient(90deg,rgba(255,255,255,.30),rgba(255,255,255,.30)),
+          linear-gradient(90deg,rgba(255,255,255,.30),rgba(255,255,255,.30)),
+          linear-gradient(135deg,rgba(72,223,208,.22),rgba(255,102,133,.22)),
+          linear-gradient(90deg,rgba(255,255,255,.72),rgba(255,255,255,.72)),
+          linear-gradient(90deg,rgba(255,255,255,.20),rgba(255,255,255,.20)),
+          linear-gradient(90deg,rgba(255,255,255,.76),rgba(255,255,255,.76)),
+          linear-gradient(90deg,rgba(255,255,255,.76),rgba(255,255,255,.76)),
+          linear-gradient(90deg,rgba(255,255,255,.76),rgba(255,255,255,.76)),
+          radial-gradient(ellipse at 18% 24%,rgba(72,223,208,.19),transparent 42%),
+          radial-gradient(ellipse at 83% 62%,rgba(255,102,133,.18),transparent 44%),
+          repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 1px,transparent 1px 8px),
+          linear-gradient(145deg,#0b1428,#17213a 58%,#0d3039);
+        background-repeat:no-repeat;
+        background-size:
+          220% 100%,78px 4px,132px 16px,34% 1px,
+          44% 47%,96px 4px,34% 22px,29% 22px,38% 9px,30% 9px,
+          39% 42%,142px 36px,24% 8px,
+          27% 150px,27% 150px,27% 150px,
+          100% 100%,100% 100%,100% 100%,100% 100%;
+        background-position:
+          200% 0, max(28px,calc((100% - 1180px)/2)) 26px,
+          max(124px,calc((100% - 1180px)/2 + 112px)) 20px,
+          center 68px,
+          calc(50% + 265px) 112px,
+          max(28px,calc((100% - 1180px)/2)) 142px,
+          max(28px,calc((100% - 1180px)/2)) 176px,
+          max(28px,calc((100% - 1180px)/2)) 205px,
+          max(28px,calc((100% - 1180px)/2)) 252px,
+          max(28px,calc((100% - 1180px)/2)) 270px,
+          calc(50% + 265px) 112px,
+          max(28px,calc((100% - 1180px)/2)) 322px,
+          max(28px,calc((100% - 1180px)/2)) 370px,
+          calc(50% - 390px) 650px,
+          50% 650px,
+          calc(50% + 390px) 650px,
+          center,center,center,center;
+        animation:siteSkeletonDesktopShimmer 1.8s ease-in-out infinite;
+      }
+      html:not(.mural-ready)::after {
+        content:"";display:block;position:fixed;z-index:2147483001;
+        left:50%;bottom:28px;transform:translateX(-50%);
+        width:74px;height:5px;padding:0;border:0;border-radius:99px;
+        background:linear-gradient(90deg,#d8ff4b,#48dfd0,#ff6685);
+        box-shadow:0 0 0 7px rgba(255,255,255,.045),0 0 24px rgba(72,223,208,.24);
+        animation:siteSkeletonMobilePulse 1.5s ease-in-out infinite alternate;
       }
     }
-    html.power-save-mode .snow-layer,
-    html.power-save-mode .snow-layer *,
-    html.power-save-mode .hero-carousel-slide:not(.is-active) { animation-play-state: paused !important; }
+    @keyframes siteSkeletonDesktopShimmer {
+      0% { background-position:-220% 0,max(28px,calc((100% - 1180px)/2)) 26px,max(124px,calc((100% - 1180px)/2 + 112px)) 20px,center 68px,calc(50% + 265px) 112px,max(28px,calc((100% - 1180px)/2)) 142px,max(28px,calc((100% - 1180px)/2)) 176px,max(28px,calc((100% - 1180px)/2)) 205px,max(28px,calc((100% - 1180px)/2)) 252px,max(28px,calc((100% - 1180px)/2)) 270px,calc(50% + 265px) 112px,max(28px,calc((100% - 1180px)/2)) 322px,max(28px,calc((100% - 1180px)/2)) 370px,calc(50% - 390px) 650px,50% 650px,calc(50% + 390px) 650px,center,center,center,center; }
+      100% { background-position:220% 0,max(28px,calc((100% - 1180px)/2)) 26px,max(124px,calc((100% - 1180px)/2 + 112px)) 20px,center 68px,calc(50% + 265px) 112px,max(28px,calc((100% - 1180px)/2)) 142px,max(28px,calc((100% - 1180px)/2)) 176px,max(28px,calc((100% - 1180px)/2)) 205px,max(28px,calc((100% - 1180px)/2)) 252px,max(28px,calc((100% - 1180px)/2)) 270px,calc(50% + 265px) 112px,max(28px,calc((100% - 1180px)/2)) 322px,max(28px,calc((100% - 1180px)/2)) 370px,calc(50% - 390px) 650px,50% 650px,calc(50% + 390px) 650px,center,center,center,center; }
+    }
   </style>
   <noscript><style>body { visibility: visible !important; }html::before,html::after{display:none!important}</style></noscript>
   <script>
@@ -2590,13 +2749,139 @@ html body #glavni-sadrzaj #kontakt #contact-form .contact-form-status{
 }
 </style>
 
+  <style id="mobile-bottom-nav-inline">
+/* Mobile bottom navigation — Tuzla Virtual Race mural palette */
+.mobile-bottom-nav{display:none}
+@media(max-width:760px){
+  body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+  .mobile-bottom-nav{
+    position:fixed;z-index:1200;left:12px;right:12px;
+    bottom:calc(10px + env(safe-area-inset-bottom,0px));
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;
+    min-height:68px;padding:8px 7px 7px;
+    border:1px solid rgba(72,223,208,.48);border-radius:21px 21px 15px 15px;
+    background:
+      radial-gradient(ellipse at 50% -20%,rgba(199,243,74,.15),transparent 48%),
+      linear-gradient(145deg,rgba(13,29,48,.97),rgba(20,39,59,.97) 58%,rgba(36,34,58,.97));
+    box-shadow:0 12px 34px rgba(2,9,22,.42),0 0 0 3px rgba(72,223,208,.08),inset 0 1px 0 rgba(255,255,255,.10);
+    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+    isolation:isolate;
+  }
+  .mobile-bottom-nav::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+    background:repeating-linear-gradient(132deg,rgba(255,255,255,.018) 0 1px,transparent 1px 10px);
+  }
+  .mobile-bottom-nav__item{
+    position:relative;display:flex;min-width:0;min-height:52px;flex-direction:column;
+    align-items:center;justify-content:center;gap:4px;padding:5px 1px 2px;
+    border:0;border-radius:13px;background:transparent;color:#b8c9d8;
+    font:700 9px/1.15 Inter,system-ui,sans-serif;letter-spacing:.015em;text-align:center;
+    text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    transition:color .18s ease,background .18s ease,transform .18s ease;
+  }
+  .mobile-bottom-nav__item svg{width:21px;height:21px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .mobile-bottom-nav__item[aria-current="page"]{color:#d8ff4b;background:rgba(199,243,74,.09)}
+  .mobile-bottom-nav__item[aria-current="page"]::after{
+    content:"";position:absolute;bottom:-2px;width:17px;height:3px;border-radius:4px;
+    background:linear-gradient(90deg,#d8ff4b,#48dfd0);box-shadow:0 0 10px rgba(72,223,208,.45)
+  }
+  .mobile-bottom-nav__item:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .mobile-bottom-nav__item:active{transform:scale(.94)}
+  .mobile-bottom-nav__item--primary{transform:translateY(-10px);gap:5px;color:#14263a;font-weight:900}
+  .mobile-bottom-nav__item--primary svg{
+    width:48px;height:48px;padding:12px;border:2px solid rgba(255,255,255,.8);border-radius:16px 16px 12px 16px;
+    background:linear-gradient(135deg,#d8ff4b,#48dfd0);color:#10283a;stroke-width:2.2;
+    box-shadow:0 5px 0 #ff6e9e,0 9px 20px rgba(0,0,0,.3),0 0 18px rgba(72,223,208,.24)
+  }
+  .mobile-bottom-nav__item--primary[aria-current="page"]{background:transparent;color:#d8ff4b}
+  .mobile-bottom-nav__item--primary[aria-current="page"]::after{bottom:-8px}
+  .mobile-bottom-nav__item--primary:active{transform:translateY(-8px) scale(.95)}
+  @media(hover:hover){.mobile-bottom-nav__item:hover{color:#d8ff4b;background:rgba(72,223,208,.08)}}
+  body:has(#glavna-navigacija.is-open) .mobile-bottom-nav,
+  body:has(#glavna-navigacija.nav-open) .mobile-bottom-nav{
+    opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px)
+  }
+  .mobile-bottom-nav{transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
+}
+@media(max-width:370px){
+  .mobile-bottom-nav{left:7px;right:7px;padding-inline:4px}
+  .mobile-bottom-nav__item{font-size:8px}
+  .mobile-bottom-nav__item svg{width:19px;height:19px}
+  .mobile-bottom-nav__item--primary svg{width:44px;height:44px;padding:11px}
+}
+@media(prefers-reduced-motion:reduce){.mobile-bottom-nav,.mobile-bottom-nav *{transition:none!important}}
 
+  </style>
+  <style id="mobile-bottom-nav-visibility-fix">
+    @media (max-width:760px) {
+      html body nav.mobile-bottom-nav,
+      html body .mobile-bottom-nav,
+      body:has(#glavna-navigacija.is-open) nav.mobile-bottom-nav,
+      body:has(#glavna-navigacija.nav-open) nav.mobile-bottom-nav {
+        position:fixed!important;
+        z-index:2147482000!important;
+        left:12px!important;
+        right:12px!important;
+        bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+        display:grid!important;
+        grid-template-columns:repeat(5,minmax(0,1fr))!important;
+        visibility:visible!important;
+        opacity:1!important;
+        transform:none!important;
+        pointer-events:auto!important;
+      }
+    }
+    @media (max-width:370px) {
+      html body nav.mobile-bottom-nav {left:7px!important;right:7px!important}
+    }
+  
+    /* Keep the mobile quick navigation outside the long page content and above the loading skeleton. */
+    @media screen and (max-width:760px) {
+      html body > nav.mobile-bottom-nav {
+        display:grid!important;
+        position:fixed!important;
+        z-index:2147483647!important;
+        left:12px!important;
+        right:12px!important;
+        bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+        grid-template-columns:repeat(5,minmax(0,1fr))!important;
+        visibility:visible!important;
+        opacity:1!important;
+        transform:none!important;
+        pointer-events:auto!important;
+      }
+      html body > nav.mobile-bottom-nav > a {
+        display:flex!important;
+        visibility:visible!important;
+        opacity:1!important;
+        pointer-events:auto!important;
+      }
+    }
+    @media screen and (max-width:370px) {
+      html body > nav.mobile-bottom-nav {left:7px!important;right:7px!important}
+    }
 
-
+  </style>
 </head>
 <body>
 
-
+  <nav class="mobile-bottom-nav" aria-label="Brza mobilna navigacija">
+    <a class="mobile-bottom-nav__item" href="#pocetak" data-bottom-target="pocetak" data-bottom-link="0" aria-label="Početna" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg><span data-bottom-label="0">Početna</span>
+    </a>
+    <a class="mobile-bottom-nav__item" href="#aktivnosti" data-bottom-target="aktivnosti" data-bottom-link="1" aria-label="Aktivnosti">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-bottom-label="1">Aktivnosti</span>
+    </a>
+    <a class="mobile-bottom-nav__item mobile-bottom-nav__item--primary" href="#dostava-aktivnosti" data-bottom-target="dostava-aktivnosti" data-bottom-link="2" aria-label="Pošalji">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span data-bottom-label="2">Pošalji</span>
+    </a>
+    <a class="mobile-bottom-nav__item" href="#poredak" data-bottom-target="poredak" data-bottom-link="3" aria-label="Poredak">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 7H4v2a4 4 0 0 0 4 4M17 7h3v2a4 4 0 0 1-4 4"/></svg><span data-bottom-label="3">Poredak</span>
+    </a>
+    <a class="mobile-bottom-nav__item" href="#provjera-statusa" data-bottom-target="provjera-statusa" data-bottom-link="4" aria-label="Profil">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-bottom-label="4">Profil</span>
+    </a>
+  </nav>
 
 
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Putanja kroz stranicu, prikazana u kilometrima" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
@@ -4423,45 +4708,10 @@ html body #glavni-sadrzaj #kontakt #contact-form .contact-form-status{
   <script type="module" src="./script.js?v=20261228-mural-final-04"></script>
   <script src="./site-meta.js?v=20261228-mural-final-04" defer></script>
   <script src="./i18n.js?v=20261228-mural-final-04" defer></script>
-  <!-- Load non-critical cultural features only shortly before they enter view. -->
-  <script id="lazy-cultural-features-20261229">
-    (() => {
-      "use strict";
-      const features = [
-        { selector: "#tuzla-history-book", src: "./tuzla-history-book.js?v=20261228-mural-final-04" },
-        { selector: "#tuzla-postcards", src: "./tuzla-postcards.js?v=20261228-mural-final-04" },
-        { selector: "#tuzla-notable-people", src: "./prominent-tuzlans.js?v=20261228-mural-final-04" }
-      ];
-      const loadFeature = (feature) => {
-        if (feature.loaded) return;
-        feature.loaded = true;
-        const script = document.createElement("script");
-        script.src = feature.src;
-        script.async = false;
-        script.onerror = () => { feature.loaded = false; };
-        document.head.appendChild(script);
-      };
-      if (!("IntersectionObserver" in window)) {
-        features.forEach((feature) => {
-          if (document.querySelector(feature.selector)) loadFeature(feature);
-        });
-        return;
-      }
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const feature = features.find((item) => item.target === entry.target);
-          if (!feature) return;
-          observer.unobserve(entry.target);
-          loadFeature(feature);
-        });
-      }, { rootMargin: "600px 0px", threshold: 0 });
-      features.forEach((feature) => {
-        feature.target = document.querySelector(feature.selector);
-        if (feature.target) observer.observe(feature.target);
-      });
-    })();
-  </script>
+  <script src="./tuzla-history-book.js?v=20261228-mural-final-04" defer></script>
+  <script src="./tuzla-video.js?v=20261228-mural-final-04" defer></script>
+  <script src="./tuzla-postcards.js?v=20261228-mural-final-04" defer></script>
+  <script src="./prominent-tuzlans.js?v=20261228-mural-final-04" defer></script>
   <script src="./hero-typewriter.js?v=20261228-mural-final-04" defer></script>
 <script src="./new-year-progress.js?v=20261229-km-06" defer></script>
   <script type="module" src="./participant-status.js?v=20261228-mural-final-04"></script>
@@ -8268,22 +8518,89 @@ html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
   <link rel="stylesheet" href="./section-mural-differentiation.css?v=20261229-section-mural-02">
   <link rel="stylesheet" href="./mobile-menu-neon-glitch.css?v=20261229-neon-glitch-01">
   <script src="./race-distance-planner.js?v=20261228-mural-final-04" defer></script>
-  <script id="mobile-power-save-controller-20261229">
-    (() => {
-      const root = document.documentElement;
-      const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const syncPowerSave = () => {
-        const shouldPause = document.hidden || motionQuery.matches;
-        root.classList.toggle("power-save-mode", shouldPause);
-      };
-      document.addEventListener("visibilitychange", syncPowerSave, { passive: true });
-      window.addEventListener("pageshow", syncPowerSave, { passive: true });
-      if (motionQuery.addEventListener) motionQuery.addEventListener("change", syncPowerSave);
-      else motionQuery.addListener(syncPowerSave);
-      syncPowerSave();
-    })();
-  </script>
+  <script id="mobile-bottom-nav-inline-script">
+/* Functional mobile bottom navigation. Links point to existing page sections. */
+(() => {
+  "use strict";
+  const start = () => {
+    const existingNav = document.querySelector(".mobile-bottom-nav");
+    const labels = {
+      bs: ["Početna","Aktivnosti","Pošalji","Poredak","Profil"],
+      en: ["Home","Activities","Submit","Ranking","Profile"],
+      de: ["Start","Aktivitäten","Senden","Rangliste","Profil"]
+    };
+    const entries = [
+      { id:"pocetak", key:0, icon:'<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/>' },
+      { id:"aktivnosti", key:1, icon:'<path d="M3 12h4l3-8 4 16 3-8h4"/>' },
+      { id:"dostava-aktivnosti", key:2, primary:true, icon:'<path d="M12 5v14M5 12h14"/>' },
+      { id:"poredak", key:3, icon:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 7H4v2a4 4 0 0 0 4 4M17 7h3v2a4 4 0 0 1-4 4"/>' },
+      { id:"provjera-statusa", key:4, icon:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>' }
+    ];
+    const nav = existingNav || document.createElement("nav");
+    if (!existingNav) {
+      nav.className = "mobile-bottom-nav";
+      nav.setAttribute("aria-label","Brza mobilna navigacija");
+      nav.innerHTML = entries.map(item => {
+        const text = labels.bs[item.key];
+        return '<a class="mobile-bottom-nav__item'+(item.primary?' mobile-bottom-nav__item--primary':'')+'" href="#'+item.id+'" data-bottom-target="'+item.id+'" aria-label="'+text+'">'+
+          '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+item.icon+'</svg>'+
+          '<span data-bottom-label="'+item.key+'">'+text+'</span></a>';
+      }).join("");
+      document.body.appendChild(nav);
+    }
 
+    const language = document.getElementById("language-select");
+    const translate = () => {
+      const lang = labels[language && labels[language.value] ? language.value : "bs"];
+      nav.querySelectorAll("[data-bottom-label]").forEach(el => {
+        el.textContent = lang[Number(el.dataset.bottomLabel)];
+      });
+      nav.setAttribute("aria-label", language && language.value === "en" ? "Quick mobile navigation" : language && language.value === "de" ? "Mobile Schnellnavigation" : "Brza mobilna navigacija");
+    };
+    if (language) language.addEventListener("change", translate);
+    translate();
+
+    const links = [...nav.querySelectorAll("a[data-bottom-target]")];
+    const setActive = id => {
+      links.forEach(link => {
+        if (link.dataset.bottomTarget === id) link.setAttribute("aria-current","page");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    links.forEach(link => link.addEventListener("click", () => {
+      setActive(link.dataset.bottomTarget);
+      const menu = document.getElementById("glavna-navigacija");
+      if (menu && menu.classList.contains("is-open")) {
+        menu.classList.remove("is-open","nav-open");
+        const toggle = document.querySelector(".menu-toggle");
+        if (toggle) toggle.setAttribute("aria-expanded","false");
+      }
+    }));
+
+    const targets = entries.map(item => document.getElementById(item.id)).filter(Boolean);
+    if ("IntersectionObserver" in window && targets.length) {
+      const observer = new IntersectionObserver(items => {
+        const visible = items.filter(item => item.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+        if (visible) setActive(visible.target.id);
+      }, { rootMargin:"-22% 0px -58% 0px", threshold:[0,.15,.35,.6] });
+      targets.forEach(target => observer.observe(target));
+    } else {
+      const update = () => {
+        let current = "pocetak";
+        targets.forEach(target => { if (target.getBoundingClientRect().top < window.innerHeight * .42) current = target.id; });
+        setActive(current);
+      };
+      window.addEventListener("scroll",update,{passive:true});
+      update();
+    }
+    if (location.hash) setActive(location.hash.slice(1));
+    else setActive("pocetak");
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",start,{once:true});
+  else start();
+})();
+
+  </script>
 
 
 </body>
