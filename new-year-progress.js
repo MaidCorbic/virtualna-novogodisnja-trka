@@ -8,8 +8,8 @@
   // The page journey is represented as the event's 4 km challenge.
   const TOTAL_KM = 4;
   const formatKm = (km) => km.toLocaleString("bs-BA", {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
   });
 
   // Keep the indicator completely dormant while the page is still loading.
@@ -36,19 +36,19 @@
       fill.style.width = "0%";
       return;
     }
-    const root = document.documentElement;
-    const scrolling = document.scrollingElement || root;
-    const pageHeight = Math.max(root.scrollHeight, document.body ? document.body.scrollHeight : 0);
-    const maxScroll = Math.max(0, pageHeight - window.innerHeight);
+    const scrolling = document.scrollingElement || document.documentElement;
+    // Use the browser's actual scrollable range, not a separately estimated page height.
+    // clientHeight is more reliable than window.innerHeight on mobile browsers.
+    const maxScroll = Math.max(0, scrolling.scrollHeight - scrolling.clientHeight);
     const position = Math.max(0, scrolling.scrollTop || window.scrollY || 0);
-    const progress = maxScroll === 0 ? 0 : Math.min(1, Math.max(0, position / maxScroll));
+    const progress = maxScroll <= 0 ? 0 : Math.min(1, Math.max(0, position / maxScroll));
     const distanceKm = progress * TOTAL_KM;
     const roundedKm = Math.round(distanceKm * 100) / 100;
 
     bar.classList.toggle("is-visible", position > 0);
     fill.style.width = (progress * 100) + "%";
     bar.classList.toggle("is-finished", progress >= 1);
-    const reachedMilestone = Math.floor(progress * TOTAL_KM + 1e-8);
+    const reachedMilestone = Math.min(TOTAL_KM, Math.floor(distanceKm + 1e-7));
     milestones.forEach((marker, index) => {
       const reached = index < reachedMilestone;
       marker.classList.toggle("is-reached", reached);
@@ -72,6 +72,10 @@
 
   window.addEventListener("scroll", requestRender, { passive: true });
   window.addEventListener("resize", requestRender, { passive: true });
+  window.addEventListener("orientationchange", requestRender, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", requestRender, { passive: true });
+  }
   window.addEventListener("load", () => {
     pageReady = true;
     requestRender();
