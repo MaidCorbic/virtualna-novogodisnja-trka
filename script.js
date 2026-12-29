@@ -174,10 +174,23 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
         window.clearInterval(countdownTimer);
       }
     };
+    const syncCountdownTimer = () => {
+      window.clearInterval(countdownTimer);
+      countdownTimer = null;
+      if (!document.hidden && !countdownEnded) {
+        countdownTimer = window.setInterval(updateCountdown, 1000);
+      }
+    };
     updateCountdown();
-    if (!countdownEnded) countdownTimer = window.setInterval(updateCountdown, 1000);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) updateCountdown(); });
-    window.addEventListener("pageshow", updateCountdown);
+    syncCountdownTimer();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) updateCountdown();
+      syncCountdownTimer();
+    });
+    window.addEventListener("pageshow", () => {
+      updateCountdown();
+      syncCountdownTimer();
+    });
     window.addEventListener("race-language-change", refreshOpenLabel);
     window.addEventListener("beforeunload", () => {
       window.clearInterval(countdownTimer);
@@ -220,10 +233,23 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
         window.clearInterval(timer);
       }
     };
+    const syncTimer = () => {
+      window.clearInterval(timer);
+      timer = null;
+      if (!document.hidden && Date.now() < target) {
+        timer = window.setInterval(update, 1000);
+      }
+    };
     update();
-    if (Date.now() < target) timer = window.setInterval(update, 1000);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
-    window.addEventListener("pageshow", update);
+    syncTimer();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) update();
+      syncTimer();
+    });
+    window.addEventListener("pageshow", () => {
+      update();
+      syncTimer();
+    });
     window.addEventListener("race-language-change", refreshLabel);
     window.addEventListener("beforeunload", () => {
       window.clearInterval(timer);
