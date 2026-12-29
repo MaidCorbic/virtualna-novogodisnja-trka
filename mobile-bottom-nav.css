@@ -58,3 +58,29 @@
   .mobile-bottom-nav__item--primary svg{width:44px;height:44px;padding:11px}
 }
 @media(prefers-reduced-motion:reduce){.mobile-bottom-nav,.mobile-bottom-nav *{transition:none!important}}
+
+/* Final mobile visibility override: the quick nav must stay visible on phones.
+   The desktop menu state must never hide this fixed bottom navigation. */
+@media (max-width: 760px) {
+  html body nav.mobile-bottom-nav,
+  html body .mobile-bottom-nav {
+    display: grid !important;
+    position: fixed !important;
+    z-index: 2147482000 !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+  body:has(#glavna-navigacija.is-open) nav.mobile-bottom-nav,
+  body:has(#glavna-navigacija.nav-open) nav.mobile-bottom-nav {
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+}
