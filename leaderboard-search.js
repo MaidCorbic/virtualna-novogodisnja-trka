@@ -9,6 +9,7 @@ import { raceSupabase } from "./supabase-client.js";
   if (!input || !results || !status || !clear || !detail) return;
 
   const cache = new Map();
+  const inFlight = new Map();
   const PAGE_SIZE = 50;
   const MAX_ROWS = 10000;
   const MAX_VISIBLE_RESULTS = 30;
@@ -40,7 +41,12 @@ import { raceSupabase } from "./supabase-client.js";
     const cached = cache.get(sortBy);
     if (cached && Date.now() - cached.at < CACHE_TTL) return cached.rows;
 
-    const all = [];
+    // Reuse an active request when multiple input events ask for the same sort.
+    const pending = inFlight.get(sortBy);
+    if (pending) return pending;
+
+    const request = (async () => {
+      const all = [];
     let total = Infinity;
 
     for (let offset = 0; offset < total && offset < MAX_ROWS; offset += PAGE_SIZE) {
@@ -62,8 +68,16 @@ import { raceSupabase } from "./supabase-client.js";
       if (data.length < PAGE_SIZE || data.length === 0) break;
     }
 
-    cache.set(sortBy, { rows: all, at: Date.now() });
-    return all;
+      cache.set(sortBy, { rows: all, at: Date.now() });
+      return all;
+    })();
+
+    inFlight.set(sortBy, request);
+    try {
+      return await request;
+    } finally {
+      if (inFlight.get(sortBy) === request) inFlight.delete(sortBy);
+    }
   }
 
   function render(matches, query) {
