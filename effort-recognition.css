@@ -1,0 +1,110 @@
+.effort-recognition {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  max-width: 900px;
+  margin: 28px auto;
+  padding: 28px 32px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #f8fbff;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(72, 223, 208, .2), transparent 35%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.025) 0 2px, transparent 2px 13px),
+    linear-gradient(135deg, #14283e, #203b53);
+  border: 2px solid #48dfd0;
+  border-radius: 5px 24px 5px 24px;
+  box-shadow: 8px 8px 0 #ff6685;
+}
+
+.effort-recognition__icon {
+  flex: 0 0 64px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  color: #14283e;
+  background: linear-gradient(135deg, #d8ff4b, #48dfd0);
+  font-size: 36px;
+  font-weight: 900;
+  border: 2px solid #101a2b;
+  border-radius: 50%;
+  box-shadow: 4px 4px 0 #ff6685;
+}
+
+.effort-recognition__content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.effort-recognition__eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #d8ff4b;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .16em;
+}
+
+.effort-recognition h1 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: clamp(22px, 4vw, 34px);
+  font-weight: 950;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 #087e80;
+}
+
+.effort-recognition p {
+  margin: 0;
+  color: #dce9f2;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.effort-recognition__stamp {
+  flex: 0 0 auto;
+  color: #ff6685;
+  font-family: Impact, sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: .05em;
+  text-align: center;
+  transform: rotate(-9deg);
+  text-shadow: 2px 2px 0 #101a2b;
+}
+
+@media (max-width: 600px) {
+  .effort-recognition {
+    gap: 14px;
+    margin: 22px 14px;
+    padding: 22px 17px;
+    box-shadow: 5px 5px 0 #ff6685;
+  }
+
+  .effort-recognition__icon {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    font-size: 27px;
+  }
+
+  .effort-recognition__stamp {
+    display: none;
+  }
+
+  .effort-recognition p {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .effort-recognition {
+    animation: none !important;
+    transition: none !important;
+  }
+}
