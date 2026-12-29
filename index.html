@@ -2751,6 +2751,141 @@ html body #glavni-sadrzaj #kontakt #contact-form .contact-form-status{
 </style>
 
 
+<nav class="mobile-bottom-navigation" aria-label="Mobilna navigacija">
+
+  <a href="#pocetak" aria-label="Početna">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m3 10 9-7 9 7"/>
+      <path d="M5 9v11h14V9M9 20v-6h6v6"/>
+    </svg>
+    <span>Početna</span>
+  </a>
+
+  <a href="#aktivnosti" aria-label="Aktivnosti">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 12h4l3-8 4 16 3-8h4"/>
+    </svg>
+    <span>Aktivnosti</span>
+  </a>
+
+  <a href="#dostava-aktivnosti" aria-label="Pošalji aktivnost">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 5v14M5 12h14"/>
+    </svg>
+    <span>Pošalji</span>
+  </a>
+
+  <a href="#poredak" aria-label="Poredak">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/>
+      <path d="M7 7H4v2a4 4 0 0 0 4 4M17 7h3v2a4 4 0 0 1-4 4"/>
+    </svg>
+    <span>Poredak</span>
+  </a>
+
+  <a href="#provjera-statusa" aria-label="Profil">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4 21a8 8 0 0 1 16 0"/>
+    </svg>
+    <span>Profil</span>
+  </a>
+
+</nav>
+
+<style id="mobile-bottom-navigation">
+@media (max-width: 980px) {
+  body {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+  }
+
+  html.mural-ready body > nav.mobile-bottom-navigation {
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  body > nav.mobile-bottom-navigation {
+    position: fixed !important;
+    z-index: 2147483647 !important;
+    left: 10px !important;
+    right: 10px !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-around !important;
+    gap: 3px !important;
+
+    min-height: 72px !important;
+    padding: 6px !important;
+    box-sizing: border-box !important;
+
+    border: 1px solid #48dfd0 !important;
+    border-radius: 20px !important;
+    background: rgba(12, 27, 47, .98) !important;
+    box-shadow: 0 8px 28px rgba(0,0,0,.45) !important;
+
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+
+  body > nav.mobile-bottom-navigation > a {
+    all: unset !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex: 1 1 20% !important;
+    min-width: 0 !important;
+    min-height: 58px !important;
+
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+  }
+
+  body > nav.mobile-bottom-navigation > a > svg {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 23px !important;
+    height: 23px !important;
+    stroke: #48dfd0 !important;
+    stroke-width: 2 !important;
+    fill: none !important;
+  }
+
+  body > nav.mobile-bottom-navigation > a > span {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    white-space: nowrap !important;
+  }
+
+  body > nav.mobile-bottom-navigation > a:active {
+    color: #d8ff4b !important;
+  }
+}
+
+@media (min-width: 981px) {
+  body > nav.mobile-bottom-navigation {
+    display: none !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
