@@ -83,3 +83,86 @@
 @media(prefers-reduced-motion:reduce) {
   .ny-progress__fill { transition: none; }
 }
+
+
+/* Subtle race effects: a moving highlight, kilometre markers and finish glow. */
+.ny-progress { isolation: isolate; }
+.ny-progress__fill { position: relative; overflow: visible; }
+.ny-progress__fill::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: clamp(28px, 7vw, 54px);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.82), transparent);
+  opacity: .72;
+  transform: translateX(100%);
+  animation: ny-progress-shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.ny-progress__milestones {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.ny-progress__milestone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,.42);
+  transition: background-color .25s ease, box-shadow .25s ease;
+}
+.ny-progress__milestone::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  border: 1px solid rgba(9,25,45,.85);
+  border-radius: 50%;
+  background: #dce8ef;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.35);
+  transition: background-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.ny-progress__milestone.is-reached {
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 0 5px rgba(255,255,255,.5);
+}
+.ny-progress__milestone.is-reached::after {
+  background: #d8ff4b;
+  box-shadow: 0 0 7px rgba(216,255,75,.95), 0 0 12px rgba(72,223,208,.65);
+}
+.ny-progress__milestone.is-celebrating::after {
+  transform: translate(-50%,-50%) scale(2.1);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(216,255,75,.2), 0 0 18px rgba(72,223,208,.95);
+}
+.ny-progress.is-finished .ny-progress__fill {
+  filter: drop-shadow(0 0 5px rgba(216,255,75,.75));
+}
+.ny-progress.is-finished {
+  box-shadow: 0 0 12px rgba(72,223,208,.42), 0 0 22px rgba(216,255,75,.2);
+}
+@keyframes ny-progress-shine {
+  0%, 58% { transform: translateX(100%); opacity: 0; }
+  68% { opacity: .72; }
+  88%, 100% { transform: translateX(-240%); opacity: 0; }
+}
+@media(max-width:640px) {
+  .ny-progress__milestones {
+    height: 4px;
+    bottom: auto;
+  }
+  .ny-progress__milestone::after { width: 5px; height: 5px; }
+  .ny-progress.is-finished {
+    box-shadow: 0 -2px 16px rgba(72,223,208,.35), 0 -3px 22px rgba(216,255,75,.14);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ny-progress__fill::after { animation: none !important; display: none; }
+  .ny-progress__milestone, .ny-progress__milestone::after { transition: none !important; }
+}
