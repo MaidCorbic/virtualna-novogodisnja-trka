@@ -26,10 +26,10 @@
       "rank_no": 3,
       "display_name": "Edin Brigić",
       "bib_number": 60,
-      "total_km": 118,
+      "total_km": 128,
       "age": 47,
-      "activity_count": 18,
-      "average_pace_seconds_per_km": 464,
+      "activity_count": 19,
+      "average_pace_seconds_per_km": 457,
       "club_name": "Samostalno"
     },
     {
@@ -44,6 +44,16 @@
     },
     {
       "rank_no": 5,
+      "display_name": "Azra Jahić",
+      "bib_number": 3,
+      "total_km": 65,
+      "age": 44,
+      "activity_count": 8,
+      "average_pace_seconds_per_km": 825,
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 6,
       "display_name": "Lara Ljubez",
       "bib_number": 35,
       "total_km": 63.72,
@@ -51,16 +61,6 @@
       "activity_count": 8,
       "average_pace_seconds_per_km": 430,
       "club_name": "Atletski Klub Vodopad"
-    },
-    {
-      "rank_no": 6,
-      "display_name": "Azra Jahić",
-      "bib_number": 3,
-      "total_km": 59,
-      "age": 44,
-      "activity_count": 7,
-      "average_pace_seconds_per_km": 824,
-      "club_name": "Samostalno"
     },
     {
       "rank_no": 7,
@@ -74,32 +74,32 @@
     },
     {
       "rank_no": 8,
+      "display_name": "Jovana Nikić",
+      "bib_number": 54,
+      "total_km": 37.8,
+      "age": 24,
+      "activity_count": 10,
+      "average_pace_seconds_per_km": 705,
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 9,
+      "display_name": "Vahid Puškarević",
+      "bib_number": 52,
+      "total_km": 36.26,
+      "age": 37,
+      "activity_count": 5,
+      "average_pace_seconds_per_km": 325,
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 10,
       "display_name": "Dragan Nikić",
       "bib_number": 29,
       "total_km": 35.17,
       "age": 26,
       "activity_count": 2,
       "average_pace_seconds_per_km": 360,
-      "club_name": "Samostalno"
-    },
-    {
-      "rank_no": 9,
-      "display_name": "Jovana Nikić",
-      "bib_number": 54,
-      "total_km": 28.74,
-      "age": 24,
-      "activity_count": 8,
-      "average_pace_seconds_per_km": 677,
-      "club_name": "Samostalno"
-    },
-    {
-      "rank_no": 10,
-      "display_name": "Vahid Puškarević",
-      "bib_number": 52,
-      "total_km": 28.55,
-      "age": 37,
-      "activity_count": 4,
-      "average_pace_seconds_per_km": 326,
       "club_name": "Samostalno"
     },
     {
@@ -635,5 +635,5 @@
       "approved_km": 63.72
     }
   ],
-  "generated_at": "2026-12-28T20:55:19.012Z"
+  "generated_at": "2026-12-29T03:32:35.427Z"
 }
