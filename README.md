@@ -1,196 +1,238 @@
-# Prva virtualna novogodišnja trka u Tuzli
+# Virtualna novogodišnja trka Tuzla 2026/2027
 
-Zvanična informativna stranica prvog izdanja virtualne novogodišnje trke u Tuzli (2026/2027).
+Zvanična web-platforma prvog izdanja Virtualne novogodišnje trke u Tuzli.
 
-**Poruka događaja:** Iz Tuzle, pokret za cijeli svijet.
+> **Iz Tuzle, pokret za cijeli svijet.**
+
+Projekat povezuje učesnike kroz virtualne sportske aktivnosti, zajednički kilometarski cilj, javni poredak, bedževe i digitalna priznanja. Učesnici aktivnosti obavljaju na lokaciji koju sami izaberu, a rezultate prijavljuju putem web-stranice uz odgovarajući dokaz udaljenosti.
+
+---
+
+## Sadržaj
+
+- [Osnovne informacije](#osnovne-informacije)
+- [Periodi i pravila učešća](#periodi-i-pravila-učešća)
+- [Aktivnosti i dokazivanje](#aktivnosti-i-dokazivanje)
+- [Funkcionalnosti web-platforme](#funkcionalnosti-web-platforme)
+- [Administratorski panel](#administratorski-panel)
+- [Tehnologije](#tehnologije)
+- [Supabase i serverska logika](#supabase-i-serverska-logika)
+- [Sigurnost i privatnost](#sigurnost-i-privatnost)
+- [Automatizacije i e-mail](#automatizacije-i-e-mail)
+- [Lokalno pokretanje](#lokalno-pokretanje)
+- [Objava i održavanje](#objava-i-održavanje)
+- [Organizator i kontakt](#organizator-i-kontakt)
 
 ## Osnovne informacije
 
-- **Registracija:** 1. decembar 2026. – 15. januar 2027.
-- **Glavni period aktivnosti:** 15. decembar 2026. – 3. januar 2027. za učesnike prijavljene najkasnije 3. januara.
-- **Produženi period:** 4–15. januar 2027. za učesnike koji se prijave od 4. januara.
-- **Minimum:** 4 km ukupno, ostvarivo jednom ili sabiranjem više prihvaćenih aktivnosti u odgovarajućem periodu.
-- **Minimalna udaljenost:** 4 km.
-- **Kotizacija:** besplatno.
-- **Aktivnosti:** trčanje, hodanje, planinarenje, biciklizam, plivanje i druge prihvatljive aktivnosti uz vjerodostojan dokaz udaljenosti.
-- **Dobna granica:** učešće je namijenjeno punoljetnim osobama (18+); obrazac i serverski endpoint zahtijevaju izričitu samopotvrdu punoljetnosti. To nije nezavisna provjera dobi, pa organizator treba odlučiti da li je dodatna provjera potrebna prije javnog otvaranja.
+| Stavka | Informacija |
+|---|---|
+| Događaj | Virtualna novogodišnja trka Tuzla |
+| Izdanje | Prvo izdanje, 2026/2027 |
+| Organizator | Maid Čorbić |
+| Lokacija organizatora | Tuzla, Bosna i Hercegovina |
+| Kotizacija | Besplatno |
+| Minimalni zbir | 4 km |
+| Dobna granica | 18+ |
+| Period prijava | 1. decembar 2026. – 15. januar 2027. |
+| Period aktivnosti | 15. decembar 2026. – 15. januar 2027. |
 
-Tačni rokovi, pravila, način dokazivanja aktivnosti i informacije o privatnosti objavljeni su na web-stranici.
+Svi datumi i rokovi računaju se prema pravilima događaja i serverskim provjerama. Informacije objavljene na web-stranici predstavljaju mjerodavan izvor za učesnike.
 
-## Web-stranica
+## Periodi i pravila učešća
 
-- [Objavljena stranica](https://virtualna-novogodisnja-trka.vercel.app/)
-- [GitHub repozitorij](https://github.com/MaidCorbic/virtualna-novogodisnja-trka)
+Događaj ima dva perioda za evidentiranje aktivnosti:
 
-## Tehnologije
+1. **Glavni period: 15.12.2026. – 03.01.2027.** Namijenjen je učesnicima koji se prijave najkasnije 03.01.2027.
+2. **Produženi period: 04.01.2027. – 15.01.2027.** Namijenjen je učesnicima koji se prijave od 04.01.2027.
 
-Stranica je statički web-projekat izrađen pomoću:
+Za ispunjenje osnovnog uslova potrebno je ostvariti najmanje **4 km ukupno** u periodu koji važi za datum prijave. Kilometri se mogu ostvariti jednom aktivnošću ili sabiranjem više prihvaćenih aktivnosti.
 
-- HTML5
-- CSS3
-- JavaScript (bez frameworka)
-- SVG ilustracija i grafičkih elemenata
+Registracija je besplatna. Učešće je namijenjeno punoljetnim osobama (18+); obrazac traži samopotvrdu punoljetnosti.
 
-Podržani jezici su bosanski, engleski i njemački. Dostupni su svijetli i tamni prikaz, responzivna navigacija, uvodni zimski ekran i kontrolisani carousel fotografija.
+## Aktivnosti i dokazivanje
 
-## Struktura projekta
+Prihvatljive aktivnosti uključuju:
 
-```text
-.
-├── assets/
-│   ├── favicon.svg
-│   ├── logo.svg
-├── index.html
-├── admin.html
-├── admin.css
-├── admin.js
-├── style.css
-├── script.js
-├── i18n.js
-├── registration.js
-├── activity-submit.js
-├── participant-status.js
-├── supabase-client.js
-├── visual-refinement.css
-└── supabase/
-    ├── functions/submit-activity/index.ts
-    └── migrations/
-```
+- trčanje;
+- hodanje;
+- planinarenje;
+- biciklizam;
+- plivanje;
+- druge sportske aktivnosti za koje je moguće dostaviti vjerodostojan dokaz udaljenosti.
 
-## Lokalni pregled
+Svaka aktivnost prijavljuje se zasebno. Dokaz treba jasno prikazivati datum i ostvarenu udaljenost. Prijavljene aktivnosti prolaze administratorsku provjeru; u zbir i javnu statistiku ulaze samo odobrene aktivnosti.
 
-1. Preuzmi ili kloniraj repozitorij.
-2. Otvori `index.html` u pregledniku ili pokreni lokalni statički server.
-3. Izmjene objavi na GitHub Pages kroz granu `main`.
+## Funkcionalnosti web-platforme
 
-## Status obrazaca
+### Javna web-stranica
 
-Registracije su otvorene od 01.12.2026. do 15.01.2027. Frontend obrazac je aktivan, a baza dodatno provjerava početni i završni datum u `register_participant`. Slanje aktivnosti automatski se otvara 15.12.2026. i zatvara 15.01.2027.; frontend i Edge Function provjeravaju isti period, uz glavni rok 15.12–03.01. za ranije prijavljene i produženi rok 04.01–15.01. za kasnije prijavljene. Ne uklanjati serverske datumske provjere.
+- Responzivni prikaz za mobilne telefone, tablete i računare.
+- Bosanski, engleski i njemački jezik.
+- Svijetla i tamna tema.
+- Navigacija prilagođena mobilnim uređajima.
+- Informacije o događaju, pravilima, rokovima i kalendaru.
+- Lokalni datum i digitalni sat za vremensku zonu Europe/Sarajevo.
+- Prikaz temperature i kvaliteta zraka za Tuzlu kada je servis podataka dostupan.
+- Uvodni zimski ekran, vizuelni efekti i galerijski sadržaji.
 
-Minimalnih 4 km predstavlja zbir prihvaćenih aktivnosti u periodu koji važi za datum registracije. Svaka aktivnost se šalje zasebno, a dokaz mora prikazivati datum i udaljenost.
+### Registracija i učesnički prostor
 
-## Predotvaranje prijava
+- Online prijava učesnika.
+- Provjera statusa prijave.
+- Privatni pristup učesničkim podacima putem koda učesnika i pristupnog tokena.
+- Prijava aktivnosti i dostavljanje dokaza.
+- Pregled historije aktivnosti i napretka.
+- Bedževi za kilometarske pragove, kontinuitet, broj aktivnosti i raznovrsnost sportova.
+- Status i verifikacija finisher priznanja.
 
-- Kontrolna lista za završnu provjeru: [PRELAUNCH_CHECKLIST.md](./PRELAUNCH_CHECKLIST.md)
-- Automatske desktop/mobile provjere pokreću se kroz GitHub Actions workflow **Website pre-launch smoke tests**.
-- Brendirana slika za dijeljenje: [assets/social-preview.svg](./assets/social-preview.svg)
-- Slanje aktivnosti ima serverski limit od 10 zahtjeva po IP adresi na sat i 5 aktivnosti po učesniku dnevno.
-- GitHub Actions workflow `Daily data-retention cleanup` poziva `cleanup-retention` svaki dan u 03:17 UTC; zahtijeva `CRON_SECRET` u GitHub Actions i `CRON_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `EVENT_END_AT` u Supabase secrets.
-- GitHub Actions workflow `Transactional email queue` poziva `send-admin-emails` svakih 15 minuta; zahtijeva isti `CRON_SECRET` u GitHub Actions i `CRON_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL` u Supabase secrets.
-- Registracije su otvorene; slanje aktivnosti ostaje automatski zatvoreno do 15.12.2026. prema datumskoj provjeri.
+### Zajednica i javni rezultati
 
-## Kontakt-forma
+- Javni poredak zasnovan na odobrenim aktivnostima i učesnicima.
+- Mogućnost izbora načina sortiranja poretka.
+- Javni prikaz imena samo uz odgovarajuću saglasnost; u suprotnom se koristi pseudonim.
+- Zajednički kilometarski cilj, čija se vrijednost može mijenjati iz administratorskog panela.
+- Javni prikaz zbirnih kilometara i broja odobrenih učesnika.
+- Mapa zbirnih podataka po državama, bez prikaza lokacija pojedinaca.
+- Zid finishera za izdata i neponištena priznanja.
+- Sportski kalendar dobrovoljnih izazova.
+- Kartica rezultata za dijeljenje u formatima Instagram Story (9:16) i feed (4:5), uz izvoz PNG-a kada preglednik podržava generisanje.
 
-Kontakt-forma i prijava problema šalju podatke na Supabase Edge Function `submit-contact-message`, koja provjerava unos i saglasnost, ograničava učestalost slanja i pohranjuje poruke u privatnu tabelu `contact_messages`. Opcionalni screenshot prijave problema pohranjuje se u privatni Storage bucket. Poruke se pregledaju kroz zaštićeni administratorski panel. Nema FormSubmit aktivacije.
-
-## Organizator
-
-Maid Čorbić · Tuzla, Bosna i Hercegovina
-
-
-## Javna statistika
-
-Brojači se učitavaju iz Supabase RPC funkcije `get_public_event_stats`. Prikazuju samo zbirni broj odobrenih učesnika i kilometre iz odobrenih aktivnosti; lični podaci nisu javno izloženi. Ako Supabase nije dostupan, stranica zadržava početni statički prikaz.
-
-## Zajednički cilj, bedževi i dijeljenje rezultata
-
-- Javni kilometarski cilj počinje na **5.000 km** i može ga promijeniti ovlašteni administrator u Admin panelu. Zbir se računa isključivo iz aktivnosti sa statusom `approved` i učesnika sa odobrenom prijavom.
-- Javni prikaz cilja osvježava se automatski svakih 60 sekundi. Funkcija `get_public_community_goal()` vraća samo agregatne vrijednosti i postavke cilja.
-- Učesnički panel dohvaća bedževe kroz `get_participant_badges(p_participant_code, p_access_token)`. Bedževi se računaju na serveru iz odobrenih aktivnosti; uključuju kilometarske pragove, kontinuitet, broj aktivnosti, raznovrsnost sportova, novogodišnju aktivnost i službeni finisher status.
-- Kartica rezultata se generiše lokalno u pregledniku, bez slanja imena ili kilometraže trećoj strani. Dostupni su formati Instagram Story (9:16) i feed objava (4:5), preuzimanje PNG-a i izvorno dijeljenje fajla kada ga preglednik podržava.
-- Admin podešavanje zajedničkog cilja zahtijeva postojeću administratorsku dozvolu `activities.review`; javni korisnici mogu čitati samo cilj, nikako ga mijenjati.
-- SQL migracija: `supabase/migrations/20261202094724_community_goal_and_advanced_badges.sql`. Migracija je primijenjena na povezanu Supabase bazu.
-
-## Kontakt-forma
-
-Kontakt-forma i prijava problema šalju podatke na Supabase Edge Function `submit-contact-message`, koja provjerava unos i saglasnost, ograničava učestalost slanja i pohranjuje poruke u privatnu tabelu `contact_messages`. Opcionalni screenshot prijave problema pohranjuje se u privatni Storage bucket. Poruke se pregledaju kroz zaštićeni administratorski panel. Nema FormSubmit aktivacije.
-
+Dnevni izazovi su dobrovoljni i ne mijenjaju osnovni uslov od 4 km.
 
 ## Administratorski panel
 
-- Administratorski panel: https://virtualna-novogodisnja-trka.vercel.app/admin.html
-- Pristup je moguć samo postojećim Supabase Auth korisnicima koji su upisani u public.event_admins.
-- Panel omogućava pregled registracija, odobravanje/odbijanje učesnika, pregled prijavljenih aktivnosti, donošenje odluka o dokazima i generisanje vremenski ograničenih linkova za privatne dokaze.
-- Panel ne prikazuje niti čita pristupne tokene učesnika. Lični podaci i dokazi dostupni su samo kroz Supabase RLS pravila.
-- Registracije se otvaraju 01.12.2026.; aktivnosti se otvaraju automatski 15.12.2026. uz serversku provjeru datuma.
+Administratorski panel nalazi se na:
 
-### Funkcije kontrolnog centra
+[Otvori administratorski panel](https://virtualna-novogodisnja-trka.vercel.app/admin.html)
 
-- Analitika: prijave po danima, odobreni kilometri po vrsti aktivnosti i zbirni pokazatelji događaja.
-- Karton učesnika: osnovni podaci, status prijave, ostvarena distanca, diploma i historija aktivnosti.
-- Radne liste sa stranicama za registracije, aktivnosti i kontakt-poruke; podaci se učitavaju u blokovima.
-- Podrška: statusi poruka i predlošci odgovora za e-mail.
-- Historija administratorskih radnji: odluke o prijavama i aktivnostima, promjene statusa poruka, upravljanje diplomama i kontrolnom listom.
-- Zajednička kontrolna lista događaja čuva se u Supabase bazi i dostupna je ovlaštenim administratorima.
-- Završni CSV izvještaj objedinjuje sažetak, učesnike i aktivnosti; ne sadrži pristupne tokene.
+Pristup je ograničen na postojeće Supabase Auth korisnike koji imaju odgovarajuće ovlaštenje u tabeli `public.event_admins`.
 
-### Sigurnost i migracija kontrolnog centra
+Panel podržava:
 
-- Migracija: `supabase/migrations/20261201194617_admin_control_centre.sql`.
-- Migracija je primijenjena na povezanu Supabase bazu.
-- Tabele `admin_audit_logs` i `admin_event_checklist` imaju uključen RLS. Anon korisnik nema pristup tim podacima.
-- Upis u audit evidenciju ide kroz `admin_write_audit_log`, koja provjerava `auth.uid()` i administratorsku listu događaja.
-- Ako se projekat postavlja na novu Supabase bazu, primijeniti migracije iz direktorija `supabase/migrations` prije korištenja ovih funkcija.
+- pregled, filtriranje i obradu registracija;
+- odobravanje i odbijanje prijava;
+- pregled prijavljenih aktivnosti i dokaza;
+- odobravanje ili odbijanje aktivnosti;
+- generisanje vremenski ograničenih linkova za privatne dokaze;
+- pregled profila učesnika i historije aktivnosti;
+- analitiku prijava, aktivnosti i ostvarenih kilometara;
+- upravljanje zajedničkim kilometarskim ciljem;
+- upravljanje diplomama i finisher statusom;
+- pregled i obradu kontakt-poruka;
+- administratorsku kontrolnu listu događaja;
+- audit evidenciju administratorskih radnji;
+- CSV i izvještaje za završnu obradu događaja;
+- provjere dostupnosti ključnih tabela i RPC funkcija.
 
+Podaci se učitavaju stranicu po stranicu, a agregatne statistike računaju se na serveru. Izvoz kompletnih rezultata pokreće se na zahtjev ovlaštenog administratora.
 
-## Administratorski kontrolni centar
+## Tehnologije
 
-Admin panel uključuje centar obavijesti, napredni pregled dokaza i odluka, CSV/PDF izvještavanje, red transakcijskih e-mailova, provjere dostupnosti ključnih tabela i sigurnosni dnevnik sa automatskom odjavom nakon 30 minuta. MFA TOTP se može aktivirati iz administratorskog panela.
+Projekat je razvijen kao web-aplikacija bez klasičnog frontend frameworka.
 
-Transakcijski e-mailovi se pripremaju u tabeli `email_outbox`. Za stvarnu dostavu potrebno je u Supabase Edge Function secrets postaviti:
+- **HTML5** – struktura stranica i sadržaj.
+- **CSS3** – responzivni raspored, teme, animacije i vizuelni identitet.
+- **JavaScript** – interakcije, validacije, lokalizacija i komunikacija sa servisima.
+- **Supabase** – PostgreSQL baza, autentifikacija, Row Level Security, Storage, RPC i Edge Functions.
+- **GitHub Actions** – automatizovani testovi i zakazani poslovi.
+- **Resend** – transakcijska e-mail dostava kada su potrebni ključevi i domen pravilno podešeni.
+- **Vercel / GitHub Pages** – objava web-stranice, zavisno od aktivne konfiguracije projekta.
+
+## Supabase i serverska logika
+
+Supabase obavlja serverske provjere i čuva podatke platforme.
+
+### Registracije i aktivnosti
+
+- Registracija se obrađuje kroz serversku funkciju `register_participant`.
+- Serverska logika provjerava datume prijave.
+- Slanje aktivnosti provjerava period događaja i odgovarajući rok prema datumu registracije.
+- Minimalna udaljenost računa se iz prihvaćenih aktivnosti.
+- Aktivnosti se ne računaju u javne rezultate dok ih administrator ne odobri.
+
+### Javne statistike i RPC funkcije
+
+Javni prikazi koriste namjenske RPC funkcije koje vraćaju agregatne ili odobrene podatke. Administratorske RPC funkcije provjeravaju administratorsku ulogu i koriste ograničene privilegije. Neaktivni ili nepotrebni javni endpointi zatvoreni su za anonimne i prijavljene korisnike.
+
+### Kontakt-poruke
+
+Kontakt-forma i prijava problema koriste Supabase Edge Function `submit-contact-message`. Funkcija provjerava unos i saglasnost, ograničava učestalost slanja i pohranjuje poruke u privatnu tabelu `contact_messages`. Opcionalni screenshot prijave problema pohranjuje se u privatni Storage bucket. Poruke su dostupne kroz zaštićeni administratorski panel.
+
+### Migracije baze
+
+SQL migracije nalaze se u direktoriju:
+
+`supabase/migrations/`
+
+Prilikom postavljanja nove Supabase instance potrebno je pregledati i primijeniti migracije redoslijedom prije uključivanja funkcionalnosti koje zavise od njih. Postojeća produkcijska baza već može sadržavati primijenjene migracije; prije ponovnog izvršavanja provjeriti stanje baze.
+
+## Sigurnost i privatnost
+
+- Privatni profili i historija aktivnosti dostupni su kroz odgovarajući učesnički pristupni tok.
+- Pristupni tokeni učesnika ne prikazuju se u administratorskom panelu i ne smiju se izvoziti u javne izvještaje.
+- Privatni dokazi čuvaju se u zaštićenom Storage prostoru.
+- Javni poredak prikazuje ime samo uz saglasnost učesnika; u suprotnom koristi pseudonim.
+- Javni statistički prikazi koriste zbirne podatke.
+- Administratorske tabele imaju RLS politike.
+- Administratorske radnje evidentiraju se kroz audit mehanizam.
+- Operativni JSON izvoz može sadržavati lične podatke i mora se čuvati kao povjerljiv dokument.
+- Tajne i ključevi ne smiju se unositi u frontend, javne fajlove ili Git repozitorij.
+
+Dostupnost funkcionalnosti u aplikaciji nije zamjena za redovnu provjeru Supabase Security Advisora, backup-a, retention politike i zakonskih obaveza u vezi s privatnošću.
+
+## Automatizacije i e-mail
+
+Repozitorij sadrži GitHub Actions workflowe za automatizovane provjere i zakazane poslove.
+
+### Čišćenje podataka
+
+Workflow `Daily data-retention cleanup` poziva Edge Function `cleanup-retention` jednom dnevno u 03:17 UTC. Potrebne su odgovarajuće tajne u GitHub Actions i Supabase:
+
+- `CRON_SECRET`
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `EVENT_END_AT`
+
+### Red transakcijskih e-mailova
+
+Workflow `Transactional email queue` poziva `send-admin-emails` svakih 15 minuta. Za stvarnu dostavu potrebno je podesiti:
+
+- `CRON_SECRET`
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
 - `RESEND_API_KEY`
-- `RESEND_FROM_EMAIL` (verifikovana adresa/domena u Resend)
-- `CRON_SECRET` (duga, nasumična tajna)
-- postojeće `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY`
+- `RESEND_FROM_EMAIL`
 
-Edge Function `send-admin-emails` prihvata samo POST zahtjev sa `Authorization: Bearer <CRON_SECRET>`. GitHub Actions workflow `.github/workflows/send-admin-emails.yml` sada poziva funkciju svakih 15 minuta i može se pokrenuti i ručno. Za aktivaciju dodati `CRON_SECRET` u GitHub repository Settings → Secrets and variables → Actions. U Supabase Edge Function secrets postaviti `CRON_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY` i `RESEND_FROM_EMAIL`. Bez tih tajni poruke ostaju u redu i ništa se ne šalje. `RESEND_FROM_EMAIL` mora biti na verifikovanoj domeni u Resend. Ne unositi tajne u frontend, GitHub repozitorij ili javne fajlove.
+`RESEND_FROM_EMAIL` mora biti adresa na domeni verificiranoj u Resend. Funkcija prihvata samo autorizovane POST zahtjeve. Ako potrebne tajne nisu podešene, poruke ostaju u redu i ne šalju se.
 
-PDF izvještaj se generiše kroz dijalog za štampu preglednika (izabrati „Save as PDF“ / „Sačuvaj kao PDF“). Dostupnost tabela u Admin panelu ne predstavlja zamjenu za provjeru Supabase Security Advisora, backup-a, retention rasporeda i pravne politike privatnosti.
+## Lokalno pokretanje
 
+1. Kloniraj repozitorij:
 
-## Server-side paginacija i agregati Admin panela
+   ```bash
+   git clone https://github.com/MaidCorbic/virtualna-novogodisnja-trka.git
+   cd virtualna-novogodisnja-trka
+   ```
 
-Registracije, aktivnosti i kontakt-poruke učitavaju se po 25 zapisa direktno iz Supabase baze uz tačan broj rezultata i server-side filtere. Dashboard statistika i grafici računaju se agregatno u PostgreSQL funkcijama, umjesto preuzimanja svih redova u preglednik. Pregled aktivnosti dobija provjeru mogućih duplikata na nivou cijele baze. Historija učesnika učitava se tek kada administrator otvori profil, a CSV i završni izvještaji preuzimaju kompletne rezultate tek na zahtjev administratora.
+2. Otvori `index.html` u pregledniku ili pokreni lokalni statički HTTP server.
+3. Za funkcionalnosti povezane sa Supabaseom podesi odgovarajuću konfiguraciju i servise prema postojećem kodu.
+4. Za administratorske funkcije koristi isključivo nalog koji je već registrovan i ovlašten u Supabase bazi.
 
-Nove migracije:
-- `20261202000700_admin_server_pagination_aggregates.sql`
-- `20261202000800_admin_activity_search_aggregates.sql`
-- `20261202000900_admin_activity_duplicate_flags.sql`
-- `20261202001000_remove_redundant_contact_index.sql`
-- `20261202001100_activity_search_localized_labels.sql`
-- `20261202001200_restrict_unused_public_participant_lists.sql`
-- `20261202001300_restrict_unused_public_stats_rpcs.sql`
-- `20261202001400_enforce_registration_open_date.sql`
+Samo otvaranje HTML fajla lokalno omogućava pregled statičkog interfejsa, ali ne garantuje rad serverskih funkcija, autentifikacije, baze, Storage-a ili e-mail dostave.
 
-RPC funkcije su `SECURITY INVOKER`, provjeravaju `public.is_event_admin()` i imaju EXECUTE privilegiju samo za `authenticated`; dodani su indeksi za sortiranje, filtere i provjeru duplikata.
+## Objava i održavanje
 
+- Izvorni kod: [GitHub repozitorij](https://github.com/MaidCorbic/virtualna-novogodisnja-trka)
+- Produkcijska adresa navedena u konfiguraciji projekta: [virtualna-novogodisnja-trka.vercel.app](https://virtualna-novogodisnja-trka.vercel.app/)
+- Kontrolna lista: [PRELAUNCH_CHECKLIST.md](./PRELAUNCH_CHECKLIST.md)
+- Social preview: [assets/social-preview.svg](./assets/social-preview.svg)
 
-Neaktivni javni RPC endpointi za listu odobrenih učesnika i leaderboard više nisu dostupni anonimnim ili prijavljenim korisnicima. Javni status učesnika i provjera finisher diplome ostaju dostupni kroz namjenske tokove koji provjeravaju pristupni token odnosno verifikacijski ID.
+Prije objave promjena provjeriti mobilni i desktop prikaz, registraciju, prijavu aktivnosti, status učesnika, javni poredak, administratorski pristup i serverske provjere. Nakon commita provjeriti status deploymenta na aktivnom hosting servisu; GitHub commit sam po sebi ne znači da je nova verzija već objavljena na javnoj stranici.
 
-Javni agregatni RPC endpointi koji nisu pozivani iz trenutnog repozitorija (klubovi, države i ukupna statistika) također su zatvoreni. Javno su zadržani samo tokenom zaštićen status učesnika i verifikacija finisher kartice.
+## Organizator i kontakt
 
+**Maid Čorbić**  
+Tuzla, Bosna i Hercegovina
 
-## Napredne javne funkcije zajednice
-
-- Rang-lista prikazuje samo odobrene aktivnosti i odobrene učesnike. Ime se prikazuje samo ako je učesnik dao saglasnost za javni prikaz; u suprotnom se koristi pseudonim. Poredak se može promijeniti između ukupnih kilometara i broja aktivnosti.
-- Profil, izmjena dozvoljenih profilnih podataka, privatna historija aktivnosti, napredak prema kilometarskim pragovima i bedževi dostupni su kroz kod učesnika i privatni pristupni token.
-- QR verifikacija diplome/finisher kartice koristi postojeći jedinstveni verifikacijski ID i ne stavlja pristupni token u javni link.
-- Mapa prikazuje samo agregirane podatke po državi, bez lokacije pojedinaca.
-- Zid finishera prikazuje samo priznanja koja su izdata i nisu opozvana; javno ime zavisi od saglasnosti.
-- Sportski kalendar prikazuje objavljene izazove u periodu 15.12.2026–15.01.2027. Dnevni izazovi su dobrovoljni i ne mijenjaju uslov od 4 km.
-- Javni završni izvještaj se automatski otključava nakon 15.01.2027. i može se preuzeti kao CSV. Administratorski panel već sadrži detaljnije analitike i izvoz izvještaja.
-- Javne RPC funkcije vraćaju samo agregate ili pseudonimizovane/izričito odobrene prikaze; privatni profili i aktivnosti ostaju token-zaštićeni.
-
-Nova migracija: `supabase/migrations/20261202095700_public_community_views_and_calendar.sql` i `supabase/migrations/20261202100042_ranking_modes_and_calendar_index_cleanup.sql` i `supabase/migrations/20261202100341_privacy_harden_legacy_leaderboard_and_calendar_policies.sql` i `supabase/migrations/20261202100657_server_gate_final_event_report.sql`. Primijenjene je na povezanu Supabase bazu.
-
-
-## Napredni administratorski operativni centar
-
-- Centralne postavke događaja čuvaju naziv, period događaja, rok prijava, minimalnu distancu i režim održavanja.
-- Rok prijava provjerava se u `register_participant`; period aktivnosti i režim održavanja provjeravaju se na nivou baze prije upisa aktivnosti.
-- Kandidati za diplome i izdavanje diploma koriste centralno podešene datume i minimalnu ukupnu distancu.
-- Operativni JSON izvoz isključuje pristupne tokene, ali sadrži lične podatke; čuvati ga kao povjerljiv dokument. Nije zamjena za Supabase Database Backups/PITR niti uključuje fizičke Storage datoteke ili Auth korisnike.
-- Alat za kampanje priprema listu primalaca i tekst poruke za vanjski servis; ne šalje e-mail. Postojeći e-mail red je ograničen na transakcijske predloške.
-- Provjera spremnosti testira administratorsku sesiju, RPC funkcije i pristup ključnim tabelama. Podsjetnici prikazuju trenutno stanje redova za obradu.
-
-Nove migracije: `20261202123000_admin_event_controls.sql` i `20261202124500_dynamic_diploma_eligibility.sql` i `20261202124900_secure_dynamic_achievement_trigger.sql`.
+Za aktuelne informacije o pravilima, rokovima i načinu učešća koristiti zvaničnu web-stranicu događaja.
