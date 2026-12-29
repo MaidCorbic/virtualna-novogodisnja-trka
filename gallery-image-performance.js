@@ -10,7 +10,9 @@
     img.addEventListener("error", function () { img.classList.add("gallery-image-error"); }, { once: true });
   }
   function observeGallery() {
-    var grid = document.querySelector("#activity-gallery [data-gallery-grid]");
+    var root = document.querySelector("#activity-gallery");
+    if (!root || root.dataset.state === "paused") return;
+    var grid = root.querySelector("[data-gallery-grid]");
     if (!grid || grid.dataset.imageObserverReady === "true") return;
     grid.dataset.imageObserverReady = "true";
     grid.querySelectorAll("img").forEach(prepareImage);
