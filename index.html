@@ -8370,22 +8370,39 @@ html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
       const date = document.querySelector('#tuzla-date');
       if (!clock || !date) return;
       const zone = 'Europe/Sarajevo';
-      const dateFormatter = new Intl.DateTimeFormat('bs-BA', {
+      const numericDate = new Intl.DateTimeFormat('bs-BA', {
+        day: '2-digit', month: '2-digit', year: 'numeric', timeZone: zone
+      });
+      const wordDate = new Intl.DateTimeFormat('bs-BA', {
         weekday: 'short', day: '2-digit', month: 'short', timeZone: zone
       });
       const timeFormatter = new Intl.DateTimeFormat('bs-BA', {
         hour: '2-digit', minute: '2-digit', second: '2-digit',
         hour12: false, timeZone: zone
       });
+      let showWordDate = false;
       const update = () => {
         const now = new Date();
         clock.textContent = timeFormatter.format(now).replace(/\./g, ':');
         clock.setAttribute('datetime', now.toISOString());
-        date.textContent = dateFormatter.format(now).replace(/\.$/, '').toLocaleUpperCase('bs-BA');
+      };
+      const updateDate = () => {
+        const now = new Date();
+        date.textContent = (showWordDate ? wordDate.format(now) : numericDate.format(now))
+          .replace(/\.$/, '').toLocaleUpperCase('bs-BA');
         date.setAttribute('datetime', now.toISOString().slice(0, 10));
       };
       update();
+      updateDate();
       window.setInterval(update, 1000);
+      window.setInterval(() => {
+        date.style.opacity = '0';
+        window.setTimeout(() => {
+          showWordDate = !showWordDate;
+          updateDate();
+          date.style.opacity = '1';
+        }, 220);
+      }, 10000);
     })();
   </script>
 
