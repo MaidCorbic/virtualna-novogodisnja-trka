@@ -482,3 +482,121 @@ html body #ny27-experience .ny27-maker-actions .ny27-btn {
     width:100% !important;
   }
 }
+
+
+/* MOBILE HOTFIX — reset desktop grid coordinates inside "Tvoj potez". */
+@media (max-width:760px) {
+  html body #ny27-experience .ny27-maker {
+    display:block !important;
+    width:100% !important;
+    max-width:100% !important;
+    margin:26px 0 0 !important;
+    padding:18px 14px 20px !important;
+    box-sizing:border-box !important;
+    overflow:visible !important;
+  }
+  html body #ny27-experience .ny27-maker-heading {
+    display:block !important;
+    width:100% !important;
+    max-width:100% !important;
+    margin:0 auto 18px !important;
+    padding:0 !important;
+    text-align:center !important;
+    box-sizing:border-box !important;
+  }
+  html body #ny27-experience .ny27-maker-heading h3 {
+    margin:12px 0 8px !important;
+    font-size:clamp(25px,7vw,32px) !important;
+    line-height:1.12 !important;
+    text-align:center !important;
+  }
+  html body #ny27-experience .ny27-maker-heading p {
+    max-width:34ch !important;
+    margin:0 auto !important;
+    font-size:13px !important;
+    line-height:1.55 !important;
+    text-align:center !important;
+  }
+  html body #ny27-experience .ny27-maker-controls {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-auto-flow:row !important;
+    grid-auto-rows:auto !important;
+    align-items:stretch !important;
+    justify-items:stretch !important;
+    gap:8px !important;
+    width:100% !important;
+    max-width:100% !important;
+    margin:0 !important;
+    padding:0 !important;
+    box-sizing:border-box !important;
+  }
+  html body #ny27-experience .ny27-maker-controls > label,
+  html body #ny27-experience .ny27-maker-controls > label:nth-of-type(2),
+  html body #ny27-experience .ny27-maker-controls > textarea,
+  html body #ny27-experience .ny27-maker-controls > .ny27-maker-meta,
+  html body #ny27-experience .ny27-maker-controls > select,
+  html body #ny27-experience .ny27-maker-controls > .ny27-maker-actions,
+  html body #ny27-experience .ny27-maker-controls > .ny27-maker-status {
+    grid-column:1 / -1 !important;
+    grid-row:auto !important;
+    position:relative !important;
+    inset:auto !important;
+    justify-self:stretch !important;
+    align-self:stretch !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    margin:0 !important;
+    box-sizing:border-box !important;
+  }
+  html body #ny27-experience .ny27-maker-controls > label {
+    padding:5px 0 0 !important;
+    line-height:1.35 !important;
+    text-align:left !important;
+  }
+  html body #ny27-experience .ny27-maker-controls > textarea,
+  html body #ny27-experience .ny27-maker-controls > select,
+  html body #ny27-experience .ny27-maker-controls > .ny27-maker-meta input {
+    display:block !important;
+    min-height:48px !important;
+    font-size:16px !important;
+  }
+  html body #ny27-experience .ny27-maker-controls > textarea {
+    min-height:104px !important;
+    margin-bottom:5px !important;
+  }
+  html body #ny27-experience .ny27-maker-controls > .ny27-maker-meta {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:7px !important;
+  }
+  html body #ny27-experience .ny27-maker-controls > .ny27-maker-meta label {
+    margin:0 !important;
+    text-align:left !important;
+  }
+  html body #ny27-experience .ny27-maker-controls > .ny27-maker-actions {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:10px !important;
+    margin-top:8px !important;
+  }
+  html body #ny27-experience .ny27-maker-controls > .ny27-maker-actions .ny27-btn {
+    display:flex !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:48px !important;
+    justify-content:center !important;
+    box-sizing:border-box !important;
+  }
+  html body #ny27-experience .ny27-maker-controls > .ny27-maker-status {
+    padding:4px 0 0 !important;
+    text-align:center !important;
+    overflow-wrap:anywhere !important;
+  }
+}
+@media (max-width:380px) {
+  html body #ny27-experience .ny27-maker {
+    padding:16px 11px 18px !important;
+  }
+}
