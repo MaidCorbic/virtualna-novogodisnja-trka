@@ -20,13 +20,7 @@
   .site-footer .footer-updated-meta{font-size:12px!important}
 }
 
-/* Lightweight rendering on touch devices; keep the desktop effects intact. */
-@media(max-width:760px),(hover:none) and (pointer:coarse){
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card,
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card img{
-    transition:none!important;animation:none!important;
-  }
-}
+
 
 /* Final small footer typography increase for easier reading. */
 .site-footer .footer-column h3{font-size:13px!important}
