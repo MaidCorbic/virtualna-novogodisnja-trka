@@ -31,7 +31,14 @@
 }
 @media(max-width:640px) {
   :root { --ny-progress-height: 5px; }
-  /* Keep the distance readout away from the mobile menu and make it easy to spot. */
+  /* On phones, remove the top strip entirely and show only the distance chip at the bottom. */
+  .ny-progress {
+    height: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .ny-progress__fill { display: none !important; }
   .ny-progress__value {
     position: fixed;
     top: auto;
