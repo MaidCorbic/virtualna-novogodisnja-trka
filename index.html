@@ -2761,8 +2761,8 @@ html body #glavni-sadrzaj #kontakt #contact-form .contact-form-status{
 
   <style id="mobile-bottom-nav-inline">
     /* Always render the fixed navigation from the initial HTML; no JS or skeleton dependency. */
-    html:not(.mural-ready) .mobile-bottom-nav{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
-    html.mural-ready .mobile-bottom-nav{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+    /* Keep the bottom navigation independent from the page-ready class and JS timing. */
+    .mobile-bottom-nav{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
     .mobile-bottom-nav{
       box-sizing:border-box!important;
       position:fixed!important;
