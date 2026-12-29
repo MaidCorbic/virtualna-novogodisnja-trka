@@ -2832,9 +2832,55 @@ html body #glavni-sadrzaj #kontakt #contact-form .contact-form-status{
     @media (max-width:370px) {
       html body nav.mobile-bottom-nav {left:7px!important;right:7px!important}
     }
+  
+    /* Keep the mobile quick navigation outside the long page content and above the loading skeleton. */
+    @media screen and (max-width:760px) {
+      html body > nav.mobile-bottom-nav {
+        display:grid!important;
+        position:fixed!important;
+        z-index:2147483647!important;
+        left:12px!important;
+        right:12px!important;
+        bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+        grid-template-columns:repeat(5,minmax(0,1fr))!important;
+        visibility:visible!important;
+        opacity:1!important;
+        transform:none!important;
+        pointer-events:auto!important;
+      }
+      html body > nav.mobile-bottom-nav > a {
+        display:flex!important;
+        visibility:visible!important;
+        opacity:1!important;
+        pointer-events:auto!important;
+      }
+    }
+    @media screen and (max-width:370px) {
+      html body > nav.mobile-bottom-nav {left:7px!important;right:7px!important}
+    }
+
   </style>
 </head>
 <body>
+
+  <nav class="mobile-bottom-nav" aria-label="Brza mobilna navigacija">
+    <a class="mobile-bottom-nav__item" href="#pocetak" data-bottom-target="pocetak" data-bottom-link="0" aria-label="Početna" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg><span data-bottom-label="0">Početna</span>
+    </a>
+    <a class="mobile-bottom-nav__item" href="#aktivnosti" data-bottom-target="aktivnosti" data-bottom-link="1" aria-label="Aktivnosti">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-bottom-label="1">Aktivnosti</span>
+    </a>
+    <a class="mobile-bottom-nav__item mobile-bottom-nav__item--primary" href="#dostava-aktivnosti" data-bottom-target="dostava-aktivnosti" data-bottom-link="2" aria-label="Pošalji">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span data-bottom-label="2">Pošalji</span>
+    </a>
+    <a class="mobile-bottom-nav__item" href="#poredak" data-bottom-target="poredak" data-bottom-link="3" aria-label="Poredak">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 7H4v2a4 4 0 0 0 4 4M17 7h3v2a4 4 0 0 1-4 4"/></svg><span data-bottom-label="3">Poredak</span>
+    </a>
+    <a class="mobile-bottom-nav__item" href="#provjera-statusa" data-bottom-target="provjera-statusa" data-bottom-link="4" aria-label="Profil">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-bottom-label="4">Profil</span>
+    </a>
+  </nav>
+
 
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Putanja kroz stranicu, prikazana u kilometrima" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
     <span class="ny-progress__fill" id="ny-progress-fill"></span>
@@ -8553,49 +8599,7 @@ html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
 })();
 
   </script>
-  <style id="mobile-bottom-nav-last-word">
-    /* Final override after every stylesheet: keep the mobile bar visible and tappable. */
-    @media screen and (max-width:760px) {
-      html body nav.mobile-bottom-nav {
-        display:grid!important;
-        position:fixed!important;
-        z-index:2147483647!important;
-        left:12px!important;
-        right:12px!important;
-        bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
-        grid-template-columns:repeat(5,minmax(0,1fr))!important;
-        visibility:visible!important;
-        opacity:1!important;
-        pointer-events:auto!important;
-        transform:translateY(0)!important;
-      }
-      html body nav.mobile-bottom-nav > a {
-        display:flex!important;
-        visibility:visible!important;
-        opacity:1!important;
-        pointer-events:auto!important;
-      }
-    }
-    @media screen and (max-width:370px) {
-      html body nav.mobile-bottom-nav {left:7px!important;right:7px!important}
-    }
-  </style>
-  <nav class="mobile-bottom-nav" aria-label="Brza mobilna navigacija">
-    <a class="mobile-bottom-nav__item" href="#pocetak" data-bottom-target="pocetak" data-bottom-link="0" aria-label="Početna" aria-current="page">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg><span data-bottom-label="0">Početna</span>
-    </a>
-    <a class="mobile-bottom-nav__item" href="#aktivnosti" data-bottom-target="aktivnosti" data-bottom-link="1" aria-label="Aktivnosti">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-bottom-label="1">Aktivnosti</span>
-    </a>
-    <a class="mobile-bottom-nav__item mobile-bottom-nav__item--primary" href="#dostava-aktivnosti" data-bottom-target="dostava-aktivnosti" data-bottom-link="2" aria-label="Pošalji">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span data-bottom-label="2">Pošalji</span>
-    </a>
-    <a class="mobile-bottom-nav__item" href="#poredak" data-bottom-target="poredak" data-bottom-link="3" aria-label="Poredak">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 7H4v2a4 4 0 0 0 4 4M17 7h3v2a4 4 0 0 1-4 4"/></svg><span data-bottom-label="3">Poredak</span>
-    </a>
-    <a class="mobile-bottom-nav__item" href="#provjera-statusa" data-bottom-target="provjera-statusa" data-bottom-link="4" aria-label="Profil">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-bottom-label="4">Profil</span>
-    </a>
-  </nav>
+
+
 </body>
 </html>
