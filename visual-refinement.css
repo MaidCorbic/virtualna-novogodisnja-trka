@@ -3325,3 +3325,19 @@ html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awar
   color:#d0dfe8 !important;
   -webkit-text-fill-color:#d0dfe8 !important;
 }
+
+
+/* The personalized bib artwork is a wide 860:420 asset: match its frame to its natural proportions. */
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid > .finisher-start-number-award > .finisher-start-number-media {
+  aspect-ratio:860 / 420 !important;
+  padding:clamp(8px,1.15vw,14px) !important;
+}
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid > .finisher-start-number-award > .finisher-start-number-media img {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+  object-position:center !important;
+}
