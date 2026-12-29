@@ -220,6 +220,26 @@
       100% { background-position:220% 0,max(28px,calc((100% - 1180px)/2)) 26px,max(124px,calc((100% - 1180px)/2 + 112px)) 20px,center 68px,calc(50% + 265px) 112px,max(28px,calc((100% - 1180px)/2)) 142px,max(28px,calc((100% - 1180px)/2)) 176px,max(28px,calc((100% - 1180px)/2)) 205px,max(28px,calc((100% - 1180px)/2)) 252px,max(28px,calc((100% - 1180px)/2)) 270px,calc(50% + 265px) 112px,max(28px,calc((100% - 1180px)/2)) 322px,max(28px,calc((100% - 1180px)/2)) 370px,calc(50% - 390px) 650px,50% 650px,calc(50% + 390px) 650px,center,center,center,center; }
     }
   </style>
+  <style id="mobile-power-saver-20261229">
+    /* Avoid full-viewport animated shimmer on touch/mobile: it continuously repaints. */
+    @media (max-width: 760px), (prefers-reduced-motion: reduce) {
+      html:not(.mural-ready)::before,
+      html:not(.mural-ready)::after { animation: none !important; }
+      html:not(.mural-ready)::before { background-position: center !important; }
+    }
+    /* Stop decorative motion while the page is backgrounded or the device asks for less motion. */
+    @media (prefers-reduced-motion: reduce) {
+      html *, html *::before, html *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+    html.power-save-mode .snow-layer,
+    html.power-save-mode .snow-layer *,
+    html.power-save-mode .hero-carousel-slide:not(.is-active) { animation-play-state: paused !important; }
+  </style>
   <noscript><style>body { visibility: visible !important; }html::before,html::after{display:none!important}</style></noscript>
   <script>
     (() => {
@@ -8391,6 +8411,21 @@ html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
   <link rel="stylesheet" href="./section-mural-differentiation.css?v=20261229-section-mural-02">
   <link rel="stylesheet" href="./mobile-menu-neon-glitch.css?v=20261229-neon-glitch-01">
   <script src="./race-distance-planner.js?v=20261228-mural-final-04" defer></script>
+  <script id="mobile-power-save-controller-20261229">
+    (() => {
+      const root = document.documentElement;
+      const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const syncPowerSave = () => {
+        const shouldPause = document.hidden || motionQuery.matches;
+        root.classList.toggle("power-save-mode", shouldPause);
+      };
+      document.addEventListener("visibilitychange", syncPowerSave, { passive: true });
+      window.addEventListener("pageshow", syncPowerSave, { passive: true });
+      if (motionQuery.addEventListener) motionQuery.addEventListener("change", syncPowerSave);
+      else motionQuery.addListener(syncPowerSave);
+      syncPowerSave();
+    })();
+  </script>
 
 
 
