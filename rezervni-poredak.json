@@ -6,10 +6,10 @@
       "rank_no": 1,
       "display_name": "Mirza Avdić",
       "bib_number": 40,
-      "total_km": 188.91,
+      "total_km": 199.01,
       "age": 44,
-      "activity_count": 12,
-      "average_pace_seconds_per_km": 357,
+      "activity_count": 13,
+      "average_pace_seconds_per_km": 360,
       "club_name": "Samostalno"
     },
     {
@@ -34,6 +34,16 @@
     },
     {
       "rank_no": 4,
+      "display_name": "Lara Ljubez",
+      "bib_number": 35,
+      "total_km": 107.05,
+      "age": 24,
+      "activity_count": 11,
+      "average_pace_seconds_per_km": 447,
+      "club_name": "Atletski Klub Vodopad"
+    },
+    {
+      "rank_no": 5,
       "display_name": "Sreto Krstic",
       "bib_number": 55,
       "total_km": 81.34,
@@ -43,7 +53,7 @@
       "club_name": "AK Barajevo"
     },
     {
-      "rank_no": 5,
+      "rank_no": 6,
       "display_name": "Azra Jahić",
       "bib_number": 3,
       "total_km": 65,
@@ -53,23 +63,13 @@
       "club_name": "Samostalno"
     },
     {
-      "rank_no": 6,
-      "display_name": "Lara Ljubez",
-      "bib_number": 35,
-      "total_km": 63.72,
-      "age": 24,
-      "activity_count": 8,
-      "average_pace_seconds_per_km": 430,
-      "club_name": "Atletski Klub Vodopad"
-    },
-    {
       "rank_no": 7,
       "display_name": "Denis kličić",
       "bib_number": 12,
-      "total_km": 40.89,
+      "total_km": 45.82,
       "age": 37,
-      "activity_count": 7,
-      "average_pace_seconds_per_km": 371,
+      "activity_count": 8,
+      "average_pace_seconds_per_km": 428,
       "club_name": "St3pskivuk"
     },
     {
@@ -624,16 +624,16 @@
     },
     {
       "rank_no": 4,
-      "club_name": "AK Barajevo",
+      "club_name": "Atletski Klub Vodopad",
       "participant_count": 1,
-      "approved_km": 81.34
+      "approved_km": 107.05
     },
     {
       "rank_no": 5,
-      "club_name": "Atletski Klub Vodopad",
+      "club_name": "AK Barajevo",
       "participant_count": 1,
-      "approved_km": 63.72
+      "approved_km": 81.34
     }
   ],
-  "generated_at": "2026-12-29T03:32:35.427Z"
+  "generated_at": "2026-12-29T19:09:17.618Z"
 }
