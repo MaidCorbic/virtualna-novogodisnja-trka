@@ -117,6 +117,137 @@
  #organizator .organizer-run-arrow:hover,#organizator .organizer-contact-link:hover{transform:none!important}
 }
  
+
+/* ORGANIZER — compact responsive layout: every milestone visible without a carousel. */
+#organizator.organizer-section{
+  padding:clamp(30px,4vw,54px) 0 42px!important;
+}
+#organizator>.organizer-layout{
+  width:min(1080px,calc(100% - 40px))!important;
+}
+#organizator .organizer-header{
+  margin-bottom:16px!important;padding-bottom:10px!important;
+}
+#organizator .organizer-profile{
+  grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr)!important;
+  gap:clamp(22px,3vw,40px)!important;
+  align-items:center!important;
+}
+#organizator .organizer-photo-wrap{
+  height:430px!important;min-height:0!important;
+  transform:none!important;box-shadow:8px 8px 0 var(--org-lime),12px 12px 0 rgba(255,102,133,.2)!important;
+}
+#organizator .organizer-photo-wrap img{
+  width:100%!important;height:100%!important;min-height:0!important;
+  object-fit:cover!important;object-position:center 24%!important;
+}
+#organizator .organizer-photo-caption{right:12px!important;bottom:12px!important;left:12px!important;padding:11px 13px!important}
+#organizator .organizer-photo-stamp{width:66px!important;height:66px!important;top:15px!important;right:14px!important;font-size:10px!important}
+#organizator .organizer-copy{padding:0!important}
+#organizator .organizer-topline{margin-bottom:15px!important}
+#organizator .organizer-copy h2{font-size:clamp(58px,7.2vw,88px)!important;line-height:.82!important}
+#organizator .organizer-copy h2 em{margin-top:6px!important;transform:translateX(8px) rotate(-2deg)!important}
+#organizator .organizer-role-line{margin:15px 0 12px!important}
+#organizator .organizer-lead{font-size:13px!important;line-height:1.65!important}
+#organizator .organizer-manifesto{gap:6px!important;margin:16px 0 13px!important;padding:12px 14px!important}
+#organizator .organizer-manifesto strong{font-size:clamp(12px,1.25vw,15px)!important}
+#organizator .organizer-quick-tags{gap:6px!important}
+#organizator .organizer-quick-tags span{padding:6px 8px!important;font-size:7px!important}
+#organizator .organizer-facts{
+  margin:34px 0 0!important;padding:20px 0 0!important;
+}
+#organizator .organizer-facts-heading{margin-bottom:14px!important}
+#organizator .organizer-facts-heading h3{font-size:clamp(23px,3vw,32px)!important}
+#organizator .organizer-facts-heading p{font-size:11px!important}
+#organizator .organizer-run-track{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-columns:unset!important;grid-auto-flow:row!important;
+  gap:12px!important;overflow:visible!important;scroll-snap-type:none!important;
+  padding:2px 3px 4px!important;scrollbar-width:none!important;
+}
+#organizator .organizer-run-track::-webkit-scrollbar{display:none!important}
+#organizator .organizer-run-card{
+  min-height:220px!important;height:100%!important;padding:14px!important;
+  scroll-snap-align:none!important;box-shadow:3px 3px 0 rgba(0,0,0,.2)!important;
+}
+#organizator .organizer-run-card-tag{margin-top:10px!important}
+#organizator .organizer-run-card>strong{margin:10px 0 7px!important;font-size:clamp(34px,3.5vw,46px)!important}
+#organizator .organizer-run-card>strong.run-card-time{font-size:clamp(27px,3vw,38px)!important}
+#organizator .organizer-run-card h4{font-size:12px!important;line-height:1.3!important}
+#organizator .organizer-run-card p{font-size:10px!important;line-height:1.55!important}
+#organizator .organizer-card-number{font-size:76px!important;bottom:-12px!important}
+#organizator .organizer-run-carousel-controls,
+#organizator .organizer-run-carousel-hint{display:none!important}
+#organizator .organizer-footer{margin-top:20px!important;padding-top:14px!important}
+#organizator .organizer-footer-note{font-size:8px!important}
+#organizator .organizer-contact-link{min-height:42px!important;padding:10px 14px!important;font-size:9px!important}
+@media(max-width:760px){
+  #organizator.organizer-section{padding:25px 0 30px!important}
+  #organizator>.organizer-layout{width:calc(100% - 28px)!important}
+  #organizator .organizer-header{align-items:center!important;flex-direction:row!important;gap:8px!important;margin-bottom:13px!important}
+  #organizator .organizer-eyebrow{font-size:7px!important;letter-spacing:.07em!important;gap:6px!important}
+  #organizator .organizer-header-tag{font-size:7px!important;white-space:nowrap!important}
+  #organizator .organizer-profile{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
+  #organizator .organizer-photo-wrap{
+    height:clamp(220px,62vw,300px)!important;min-height:0!important;
+    width:calc(100% - 8px)!important;margin:0 0 0 2px!important;
+    box-shadow:5px 5px 0 var(--org-lime),8px 8px 0 rgba(255,102,133,.2)!important;
+  }
+  #organizator .organizer-photo-wrap img{height:100%!important;min-height:0!important;object-position:center 23%!important}
+  #organizator .organizer-photo-caption{right:9px!important;bottom:9px!important;left:9px!important;padding:9px 11px!important}
+  #organizator .organizer-photo-caption strong{font-size:19px!important}
+  #organizator .organizer-photo-caption small{font-size:9px!important}
+  #organizator .organizer-photo-stamp{top:10px!important;right:10px!important;width:56px!important;height:56px!important;font-size:9px!important}
+  #organizator .organizer-photo-index{top:10px!important;left:10px!important;font-size:8px!important}
+  #organizator .organizer-copy{padding:0 1px!important}
+  #organizator .organizer-topline{margin-bottom:12px!important}
+  #organizator .organizer-live-label,#organizator .organizer-edition{font-size:7px!important;letter-spacing:.1em!important}
+  #organizator .organizer-name-kicker{font-size:9px!important}
+  #organizator .organizer-copy h2{font-size:clamp(55px,15vw,76px)!important;line-height:.82!important}
+  #organizator .organizer-role-line{gap:7px!important;margin:13px 0 10px!important;font-size:7px!important;letter-spacing:.08em!important}
+  #organizator .organizer-lead{font-size:12px!important;line-height:1.6!important}
+  #organizator .organizer-manifesto{margin:13px 0 11px!important;padding:10px 12px!important;gap:5px!important}
+  #organizator .organizer-manifesto>span:first-child{font-size:7px!important}
+  #organizator .organizer-manifesto strong{font-size:11px!important}
+  #organizator .organizer-manifesto-scribble{font-size:30px!important}
+  #organizator .organizer-quick-tags{gap:5px!important}
+  #organizator .organizer-quick-tags span{font-size:7px!important;padding:5px 7px!important}
+  #organizator .organizer-facts{margin-top:26px!important;padding-top:15px!important}
+  #organizator .organizer-facts-heading{margin-bottom:11px!important}
+  #organizator .organizer-facts-heading h3{font-size:22px!important;margin:5px 0 4px!important}
+  #organizator .organizer-facts-heading p{font-size:10px!important;line-height:1.45!important}
+  #organizator .organizer-facts-kicker{font-size:7px!important}
+  #organizator .organizer-run-track{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;
+    overflow:visible!important;padding:2px!important;
+  }
+  #organizator .organizer-run-card{min-height:0!important;padding:10px!important;box-shadow:2px 2px 0 rgba(0,0,0,.2)!important}
+  #organizator .organizer-run-card-index{font-size:7px!important;letter-spacing:.08em!important}
+  #organizator .organizer-run-card-tag{margin-top:8px!important;padding:4px 5px!important;font-size:7px!important;letter-spacing:.06em!important}
+  #organizator .organizer-run-card>strong{font-size:clamp(28px,8vw,38px)!important;margin:9px 0 6px!important}
+  #organizator .organizer-run-card>strong span{font-size:10px!important}
+  #organizator .organizer-run-card>strong.run-card-time{font-size:clamp(21px,6vw,29px)!important}
+  #organizator .organizer-run-card h4{font-size:10px!important;line-height:1.25!important;margin-bottom:6px!important}
+  #organizator .organizer-run-card p{font-size:9px!important;line-height:1.45!important}
+  #organizator .organizer-card-number{font-size:54px!important;bottom:-8px!important}
+  #organizator .organizer-footer{gap:11px!important;margin-top:15px!important;padding-top:12px!important}
+  #organizator .organizer-footer-note{font-size:7px!important;letter-spacing:.1em!important}
+  #organizator .organizer-contact-link{width:100%!important;min-height:42px!important;font-size:8px!important}
+}
+@media(max-width:360px){
+  #organizator .organizer-eyebrow{font-size:6px!important}
+  #organizator .organizer-header-tag{font-size:6px!important}
+  #organizator .organizer-run-track{gap:6px!important}
+  #organizator .organizer-run-card{padding:8px!important}
+  #organizator .organizer-run-card p{font-size:8px!important}
+}
+@media(min-width:761px) and (max-width:1024px){
+  #organizator .organizer-profile{grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr)!important;gap:24px!important}
+  #organizator .organizer-photo-wrap{height:390px!important}
+  #organizator .organizer-copy h2{font-size:clamp(54px,7vw,74px)!important}
+  #organizator .organizer-run-track{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
 /* Registration: a clear conversion panel paired with the actual working form. */
 #prijava.registration-cta-section {
   position: relative !important;
