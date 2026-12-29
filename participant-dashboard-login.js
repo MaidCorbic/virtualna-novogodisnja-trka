@@ -32,6 +32,40 @@ if (form && legacyForm) {
   let requestSequence = 0;
   let selectedParticipantCode = "";
   let activeOptionIndex = -1;
+  const directoryCache = new Map();
+  const directoryRequests = new Map();
+  const DIRECTORY_CACHE_TTL = 60_000;
+  const DIRECTORY_CACHE_LIMIT = 20;
+
+  const getDirectoryPeople = async (query) => {
+    const key = query.toLocaleLowerCase("bs-BA");
+    const cached = directoryCache.get(key);
+    if (cached && Date.now() - cached.at < DIRECTORY_CACHE_TTL) return cached.people;
+    const pending = directoryRequests.get(key);
+    if (pending) return pending;
+
+    const request = (async () => {
+      const { data, error } = await raceSupabase.functions.invoke("activity-email-auth", {
+        body: { action: "directory", query }
+      });
+      if (error) throw error;
+      const people = (Array.isArray(data?.participants) ? data.participants : [])
+        .filter((person) => person?.participant_code && String(person.display_name || "").trim());
+      directoryCache.set(key, { people, at: Date.now() });
+      if (directoryCache.size > DIRECTORY_CACHE_LIMIT) {
+        const oldestKey = directoryCache.keys().next().value;
+        if (oldestKey !== undefined) directoryCache.delete(oldestKey);
+      }
+      return people;
+    })();
+
+    directoryRequests.set(key, request);
+    try {
+      return await request;
+    } finally {
+      if (directoryRequests.get(key) === request) directoryRequests.delete(key);
+    }
+  };
 
   const normalizeQuery = (value) => String(value || "").trim().replace(/\s+/g, " ");
   const formatVdotScore = (value) => {
@@ -842,13 +876,8 @@ if (form && legacyForm) {
     }
     say("Pretražujemo listu prijavljenih učesnika…");
     try {
-      const { data, error } = await raceSupabase.functions.invoke("activity-email-auth", {
-        body: { action: "directory", query }
-      });
-      if (error) throw error;
+      const validPeople = await getDirectoryPeople(query);
       if (sequence !== searchSequence || normalizeQuery(search.value) !== query) return;
-      const people = Array.isArray(data?.participants) ? data.participants : [];
-      const validPeople = people.filter((person) => person?.participant_code && String(person.display_name || "").trim());
       clearResults();
       validPeople.forEach((person, index) => {
         const option = document.createElement("button");
