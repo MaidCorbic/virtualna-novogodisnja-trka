@@ -1,0 +1,85 @@
+.vnt-connection-notice[hidden],
+.vnt-photo-viewer[hidden] { display: none !important; }
+
+.vnt-connection-notice {
+  position: fixed;
+  z-index: 2147482000;
+  inset: max(12px, env(safe-area-inset-top, 0px)) 12px auto;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 24px));
+  margin-inline: auto;
+  padding: 12px 16px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 12px;
+  background: #172b40;
+  color: #fff;
+  box-shadow: 0 12px 34px rgba(0,0,0,.28);
+  font: 700 13px/1.45 Inter, system-ui, sans-serif;
+  text-align: center;
+}
+.vnt-connection-notice[data-state="offline"] {
+  border-color: #ffb36b;
+  background: #482b20;
+}
+.vnt-connection-notice[data-state="online"] {
+  border-color: #78d9a4;
+  background: #173d32;
+}
+
+.vnt-photo-viewer {
+  position: fixed;
+  z-index: 2147482500;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  gap: 12px;
+  padding: max(16px, env(safe-area-inset-top, 0px)) 12px max(18px, env(safe-area-inset-bottom, 0px));
+  background: rgba(4, 10, 20, .97);
+  color: #fff;
+  overscroll-behavior: contain;
+}
+.vnt-photo-viewer__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: calc(100dvh - 92px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  object-fit: contain;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.vnt-photo-viewer__caption {
+  width: min(100%, 760px);
+  margin: 0;
+  color: rgba(255,255,255,.86);
+  font: 600 12px/1.45 Inter, system-ui, sans-serif;
+  text-align: center;
+}
+.vnt-photo-viewer__close {
+  position: absolute;
+  z-index: 1;
+  top: max(12px, env(safe-area-inset-top, 0px));
+  right: max(12px, env(safe-area-inset-right, 0px));
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 50%;
+  background: rgba(20,35,54,.94);
+  color: #fff;
+  font: 400 30px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.vnt-photo-viewer__close:focus-visible {
+  outline: 3px solid #d8ff4b;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .vnt-connection-notice { font-size: 12px; }
+  .vnt-photo-viewer { padding-inline: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vnt-photo-viewer,
+  .vnt-connection-notice { transition: none !important; }
+}
