@@ -1,0 +1,36 @@
+/* FINALNI MURAL ZA SEKCIJU „OD PRIJAVE DO PRIZNANJA“.
+   Učitava se posljednji kako ga kasniji legacy stilovi ne bi prekrili. */
+html body #glavni-sadrzaj section#ucesce.steps-section{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background-color:#0b1728!important;
+  background-image:
+    linear-gradient(132deg,transparent 0 16%,rgba(75,222,208,.22) 16.2% 17.1%,transparent 17.3% 42%,rgba(216,255,78,.18) 42.2% 43.1%,transparent 43.3%),
+    conic-gradient(from 42deg at 88% 24%,rgba(75,222,208,.34) 0 25%,transparent 0 50%,rgba(255,120,152,.28) 0 75%,transparent 0),
+    linear-gradient(45deg,transparent 0 58%,rgba(185,160,255,.20) 58.2% 59%,transparent 59.2%),
+    radial-gradient(ellipse at 10% 92%,rgba(75,222,208,.22),transparent 36%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 28px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 28px),
+    linear-gradient(135deg,#0b1728 0%,#10283a 48%,#201b39 100%)!important;
+}
+html body #glavni-sadrzaj section#ucesce.steps-section::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  opacity:1!important;
+  pointer-events:none!important;
+  background:
+    linear-gradient(135deg,transparent 0 25%,rgba(75,222,208,.23) 25.2% 25.8%,transparent 26% 52%,rgba(216,255,78,.17) 52.2% 52.8%,transparent 53%),
+    conic-gradient(from 225deg at 78% 55%,rgba(255,120,152,.18) 0 25%,transparent 0 50%,rgba(185,160,255,.18) 0 75%,transparent 0),
+    repeating-linear-gradient(135deg,transparent 0 34px,rgba(255,255,255,.07) 35px 36px,transparent 37px 70px);
+  clip-path:polygon(24% 0,100% 0,100% 100%,0 100%,54% 48%)!important;
+}
+html body #glavni-sadrzaj section#ucesce.steps-section>.wrap{
+  position:relative!important;
+  z-index:1!important;
+}
