@@ -132,6 +132,7 @@
   let bursts = [];
   let running = false;
   let visible = false;
+  let countdownInterval = null;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobile = window.matchMedia("(max-width: 760px)");
 
@@ -413,6 +414,14 @@
   nextButton.hidden = true;
   position.hidden = true;
 
+  function syncCountdownTicker() {
+    window.clearInterval(countdownInterval);
+    countdownInterval = null;
+    if (!document.hidden) {
+      countdownInterval = window.setInterval(updateTimers, 1000);
+    }
+  }
+
   window.addEventListener("resize", () => { if (running) resizeCanvas(); }, { passive: true });
   window.addEventListener("race-language-change", applyLanguage);
   if (typeof mobile.addEventListener === "function") {
@@ -422,7 +431,11 @@
   }
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stopFireworks();
-    else syncFireworks();
+    else {
+      updateTimers();
+      syncFireworks();
+    }
+    syncCountdownTicker();
   });
 
   if ("IntersectionObserver" in window) {
@@ -437,6 +450,14 @@
   applyLanguage();
   showSlide();
   updateTimers();
-  window.setInterval(updateTimers, 1000);
-  window.addEventListener("pageshow", updateTimers);
+  syncCountdownTicker();
+  window.addEventListener("pageshow", () => {
+    updateTimers();
+    syncCountdownTicker();
+  });
+  window.addEventListener("pagehide", () => {
+    window.clearInterval(countdownInterval);
+    countdownInterval = null;
+    stopFireworks();
+  }, { once: true });
 })();
