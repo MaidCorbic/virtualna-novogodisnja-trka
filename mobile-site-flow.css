@@ -342,3 +342,65 @@
     gap: 3px !important;
   }
 }
+
+/* FINAL MOBILE HERO CTA COLOR LOCK
+   Keep the two primary actions visually distinct and deterministic.
+   Presentation only: anchors, destinations and behavior remain unchanged. */
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj #pocetak .hero-actions > a.button.button-register-open {
+    background: #d8ff3e !important;
+    background-image: none !important;
+    border: 2px solid #101827 !important;
+    color: #101827 !important;
+    -webkit-text-fill-color: #101827 !important;
+    text-shadow: none !important;
+    box-shadow: 4px 4px 0 #ff6685, 7px 7px 0 rgba(0,0,0,.25) !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+
+  html body #glavni-sadrzaj #pocetak .hero-actions > a.button.button-how-to {
+    background: #087f78 !important;
+    background-image: none !important;
+    border: 2px solid #8df1d4 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
+    box-shadow: 4px 4px 0 rgba(8,15,22,.42) !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+
+  /* No pseudo-element paint overlays on these two actions. */
+  html body #glavni-sadrzaj #pocetak .hero-actions > a.button.button-register-open::before,
+  html body #glavni-sadrzaj #pocetak .hero-actions > a.button.button-register-open::after,
+  html body #glavni-sadrzaj #pocetak .hero-actions > a.button.button-how-to::before,
+  html body #glavni-sadrzaj #pocetak .hero-actions > a.button.button-how-to::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  /* Preserve the exact assigned colors in every interaction state. */
+  html body #glavni-sadrzaj #pocetak .hero-actions > a.button.button-register-open:is(:hover,:active,:focus-visible) {
+    background: #d8ff3e !important;
+    background-image: none !important;
+    color: #101827 !important;
+    -webkit-text-fill-color: #101827 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  html body #glavni-sadrzaj #pocetak .hero-actions > a.button.button-how-to:is(:hover,:active,:focus-visible) {
+    background: #087f78 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  html body #glavni-sadrzaj #pocetak .hero-actions > a.button:is(.button-register-open,.button-how-to):focus-visible {
+    outline: 3px solid #ffffff !important;
+    outline-offset: 4px !important;
+  }
+}
