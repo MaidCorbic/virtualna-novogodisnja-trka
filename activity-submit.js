@@ -1032,7 +1032,7 @@ if (form) {
     void acquireSubmissionWakeLock();
     button.setAttribute("aria-busy", "true");
     button.textContent = t("ŠALJEMO AKTIVNOST…");
-    setUploadProgress(photo instanceof File && photo.size > 0 ? "Pripremamo fotografiju i šaljemo aktivnost…" : "Šaljemo aktivnost…");
+    setUploadProgress((photo instanceof File && photo.size > 0) || (file instanceof File && file.size > 0) ? "Pripremamo fotografiju i šaljemo aktivnost…" : "Šaljemo aktivnost…");
     message.classList.remove("activity-submit-error");
     message.textContent = t("Sigurno šaljemo aktivnost organizatoru na provjeru…") + (proofCompressionSummary ? " · " + t("Dokaz optimizovan: ") + proofCompressionSummary : "");
     result.hidden = true;
