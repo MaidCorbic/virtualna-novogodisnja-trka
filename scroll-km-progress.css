@@ -1,0 +1,44 @@
+/* Scroll distance indicator: maps the page journey to the event's 4 km challenge. */
+:root { --ny-progress-height: 6px; }
+.ny-progress {
+  height: var(--ny-progress-height);
+  background: rgba(11, 25, 48, .42);
+  box-shadow: 0 1px 0 rgba(255,255,255,.12), 0 3px 14px rgba(0,0,0,.14);
+}
+.ny-progress__fill {
+  background: linear-gradient(90deg,
+    #ff5c8a 0%, #ff8b4a 18%, #ffd84d 36%,
+    #a8e34b 52%, #35dfbd 68%, #38a9ff 84%, #a879ff 100%);
+  box-shadow: 0 0 8px rgba(72,223,208,.52), 0 0 16px rgba(255,92,138,.22);
+  border-radius: 0 99px 99px 0;
+  transition: width .12s linear;
+}
+.ny-progress__value {
+  top: calc(var(--ny-progress-height) + 9px);
+  right: max(12px, env(safe-area-inset-right, 0px));
+  padding: 6px 10px;
+  border: 1px solid rgba(72,223,208,.46);
+  border-radius: 7px 13px;
+  color: #f7fbff;
+  background: rgba(9,25,45,.92);
+  box-shadow: 0 5px 18px rgba(0,0,0,.22), 0 0 18px rgba(72,223,208,.12);
+  font: 850 11px/1.15 "Inter",system-ui,sans-serif;
+  letter-spacing: .025em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+@media(max-width:640px) {
+  :root { --ny-progress-height: 5px; }
+  .ny-progress__value {
+    top: calc(var(--ny-progress-height) + 7px);
+    right: max(9px, env(safe-area-inset-right, 0px));
+    padding: 5px 8px;
+    font-size: 10px;
+    border-radius: 6px 11px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ny-progress__fill { transition: none; }
+}
