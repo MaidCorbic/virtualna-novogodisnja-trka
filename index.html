@@ -8363,5 +8363,31 @@ html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
 
   <link rel="stylesheet" href="./mobile-interaction-enhancements.css?v=20261229-mobile-ux-01">
   <script type="module" src="./mobile-interaction-enhancements.js?v=20261229-mobile-ux-01"></script>
+
+  <script id="mobile-street-art-clock-runtime">
+    (() => {
+      const clock = document.querySelector('#tuzla-clock time:not(.site-meta-date)');
+      const date = document.querySelector('#tuzla-date');
+      if (!clock || !date) return;
+      const zone = 'Europe/Sarajevo';
+      const dateFormatter = new Intl.DateTimeFormat('bs-BA', {
+        weekday: 'short', day: '2-digit', month: 'short', timeZone: zone
+      });
+      const timeFormatter = new Intl.DateTimeFormat('bs-BA', {
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hour12: false, timeZone: zone
+      });
+      const update = () => {
+        const now = new Date();
+        clock.textContent = timeFormatter.format(now).replace(/\./g, ':');
+        clock.setAttribute('datetime', now.toISOString());
+        date.textContent = dateFormatter.format(now).replace(/\.$/, '').toLocaleUpperCase('bs-BA');
+        date.setAttribute('datetime', now.toISOString().slice(0, 10));
+      };
+      update();
+      window.setInterval(update, 1000);
+    })();
+  </script>
+
 </body>
 </html>
