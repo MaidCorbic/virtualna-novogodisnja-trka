@@ -34,3 +34,103 @@ html body #glavni-sadrzaj section#ucesce.steps-section>.wrap{
   position:relative!important;
   z-index:1!important;
 }
+
+
+/* SIX WORKFLOW CARDS — visible geometric mural + controlled glitch treatment.
+   This file loads last so legacy card gradients cannot override the artwork. */
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six>article.step-card{
+  --card-accent:#d8ff4e;
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  min-height:218px!important;
+  border:1px solid color-mix(in srgb,var(--card-accent) 76%,#ffffff 24%)!important;
+  border-top:4px solid var(--card-accent)!important;
+  border-radius:4px 18px 4px 18px!important;
+  background-color:#101a2b!important;
+  background-image:
+    linear-gradient(118deg,transparent 0 47%,color-mix(in srgb,var(--card-accent) 20%,transparent) 47.2% 47.8%,transparent 48%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 23px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 23px),
+    linear-gradient(145deg,#172b43 0%,#101a2b 60%,#1a1b35 100%)!important;
+  box-shadow:0 12px 26px rgba(0,0,0,.28),5px 5px 0 color-mix(in srgb,var(--card-accent) 42%,transparent)!important;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important;
+}
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six>article.step-card:nth-child(2){--card-accent:#4bded0}
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six>article.step-card:nth-child(3){--card-accent:#ffc46b}
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six>article.step-card:nth-child(4){--card-accent:#ff7898}
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six>article.step-card:nth-child(5){--card-accent:#83bdff}
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six>article.step-card:nth-child(6){--card-accent:#b9a0ff}
+
+/* Angular color planes and scanlines are deliberately inside each card. */
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six>article.step-card::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  inset:0!important;
+  pointer-events:none!important;
+  opacity:.9!important;
+  background:
+    linear-gradient(135deg,transparent 0 18%,color-mix(in srgb,var(--card-accent) 27%,transparent) 18.2% 18.8%,transparent 19% 57%,rgba(255,255,255,.12) 57.2% 57.8%,transparent 58%),
+    conic-gradient(from 225deg at 88% 16%,color-mix(in srgb,var(--card-accent) 35%,transparent) 0 25%,transparent 0 50%,rgba(255,255,255,.08) 0 75%,transparent 0),
+    repeating-linear-gradient(0deg,transparent 0 17px,rgba(255,255,255,.075) 18px 19px,transparent 20px 34px);
+  clip-path:polygon(24% 0,100% 0,100% 100%,0 100%,49% 48%)!important;
+}
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six>article.step-card::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  inset:0!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:auto!important;
+  height:auto!important;
+  pointer-events:none!important;
+  opacity:.82!important;
+  border:0!important;
+  border-radius:0!important;
+  transform:none!important;
+  background:
+    linear-gradient(90deg,transparent 0 66%,color-mix(in srgb,var(--card-accent) 52%,transparent) 66% 67%,transparent 67%),
+    linear-gradient(0deg,transparent 0 22%,rgba(255,255,255,.15) 22% 23%,transparent 23% 76%,color-mix(in srgb,var(--card-accent) 34%,transparent) 76% 77%,transparent 77%);
+  clip-path:polygon(68% 0,100% 0,100% 34%,82% 34%,82% 100%,0 100%,0 76%,48% 76%,48% 42%,68% 42%)!important;
+}
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six>article.step-card>.step-copy,
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six>article.step-card>.step-number{
+  position:relative!important;
+  z-index:1!important;
+}
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six>article.step-card>.step-number{
+  display:none!important;
+}
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six>article.step-card .step-eyebrow{
+  color:var(--card-accent)!important;
+  text-shadow:1px 0 rgba(255,80,130,.55),-1px 0 rgba(75,222,208,.55)!important;
+}
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six>article.step-card .step-copy h3{
+  color:#f7fbff!important;
+  -webkit-text-fill-color:#f7fbff!important;
+  text-shadow:2px 0 rgba(255,70,125,.28),-2px 0 rgba(75,222,208,.24)!important;
+}
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six>article.step-card .step-copy p{
+  color:#d6e2ef!important;
+  -webkit-text-fill-color:#d6e2ef!important;
+}
+html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six>article.step-card:hover{
+  transform:translateY(-4px)!important;
+  border-color:#ffffff!important;
+  box-shadow:0 16px 32px rgba(0,0,0,.34),6px 6px 0 var(--card-accent)!important;
+}
+@media(max-width:560px){
+  html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six>article.step-card{
+    min-height:0!important;
+    padding:19px 17px 20px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body #glavni-sadrzaj section#ucesce.steps-section .steps-grid.steps-grid-six>article.step-card{
+    transition:none!important;
+  }
+}
