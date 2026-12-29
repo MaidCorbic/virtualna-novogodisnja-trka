@@ -15194,3 +15194,28 @@ html body #poredak .leaderboard-table tbody tr[hidden]{display:none!important}
   html body .site-meta-clock .site-meta-date { font-size: 9px !important; letter-spacing: .06em !important; }
   html body .site-meta-clock time:not(.site-meta-date) { min-width: 84px !important; font-size: 14px !important; }
 }
+
+
+/* Final visibility fix: keep the mobile date/clock strip visible above the header. */
+@media (max-width: 760px) {
+  html body .site-meta-bar {
+    display: block !important;
+    position: relative !important;
+    z-index: 40 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  html body .site-meta-bar > .site-meta-inner {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    align-items: center !important;
+    justify-content: stretch !important;
+  }
+  html body .site-meta-bar .site-meta-clock {
+    display: flex !important;
+    width: 100% !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
