@@ -102,3 +102,57 @@
   .vnt-photo-viewer,
   .vnt-connection-notice { transition: none !important; }
 }
+
+/* Clear, high-contrast mobile feedback while an activity and its evidence are sent. */
+.activity-upload-progress {
+  width: min(100%, 620px);
+  margin: 14px auto 0;
+  padding: 14px 16px;
+  border: 2px solid #48dfd0;
+  border-radius: 5px 16px 5px 16px;
+  background: linear-gradient(145deg, #172b40, #20394e);
+  color: #fff;
+  box-shadow: 4px 4px 0 #ff6e9e;
+}
+.activity-upload-progress[hidden] { display: none !important; }
+.activity-upload-progress__label {
+  margin: 0 0 10px;
+  color: #fff;
+  font: 800 15px/1.45 Inter, system-ui, sans-serif;
+  text-align: center;
+}
+.activity-upload-progress__track {
+  position: relative;
+  overflow: hidden;
+  height: 12px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 99px;
+  background: rgba(255,255,255,.16);
+}
+.activity-upload-progress__bar {
+  position: absolute;
+  inset: 0 auto 0 -42%;
+  width: 42%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #c7f34a, #48dfd0);
+  animation: vnt-upload-indeterminate 1.25s ease-in-out infinite;
+}
+@keyframes vnt-upload-indeterminate {
+  from { transform: translateX(0); }
+  to { transform: translateX(340%); }
+}
+#activity-submit-form :is(input, select, textarea):focus-visible {
+  outline: 3px solid #ffb454;
+  outline-offset: 3px;
+}
+#activity-submit-form :is(input, select, textarea):user-invalid {
+  border-color: #ff8b70 !important;
+  box-shadow: 0 0 0 2px rgba(255,139,112,.2);
+}
+@media (max-width: 600px) {
+  .activity-upload-progress { padding: 13px 12px; }
+  .activity-upload-progress__label { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .activity-upload-progress__bar { animation: none; inset: 0; width: 100%; opacity: .7; }
+}
