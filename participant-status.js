@@ -234,6 +234,8 @@ if (form) {
       track.setAttribute("aria-valuemin", "0");
       track.setAttribute("aria-valuemax", "4");
       track.setAttribute("aria-valuenow", String(Math.min(4, approvedKm)));
+      track.setAttribute("aria-valuetext", formatKm(Math.min(4, approvedKm)) + " od 4,00 km");
+      track.dataset.progressKm = formatKm(Math.min(4, approvedKm));
       const fill = document.createElement("span");
       fill.style.width = Math.min(100, Math.max(0, approvedKm / 4 * 100)) + "%";
       track.append(fill);
