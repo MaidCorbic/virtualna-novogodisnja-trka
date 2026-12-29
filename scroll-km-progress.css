@@ -30,32 +30,54 @@
   -webkit-backdrop-filter: blur(12px);
 }
 @media(max-width:640px) {
-  :root { --ny-progress-height: 5px; }
-  /* On phones, remove the top strip entirely and show only the distance chip at the bottom. */
-  .ny-progress {
-    height: 0 !important;
-    overflow: visible !important;
-    background: transparent !important;
-    box-shadow: none !important;
+  :root { --ny-progress-height: 4px; }
+
+  /* Compact bottom dock: visible kilometre progress without covering page content. */
+  body {
+    padding-bottom: calc(54px + env(safe-area-inset-bottom, 0px)) !important;
   }
-  .ny-progress__fill { display: none !important; }
+  .ny-progress {
+    position: fixed !important;
+    inset: auto 0 0 !important;
+    height: calc(44px + env(safe-area-inset-bottom, 0px)) !important;
+    overflow: hidden !important;
+    background: rgba(9,25,45,.97) !important;
+    border-top: 1px solid rgba(72,223,208,.30) !important;
+    box-shadow: 0 -5px 18px rgba(0,0,0,.20) !important;
+    z-index: 5000 !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .ny-progress__fill {
+    display: block !important;
+    top: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: 0 !important;
+    height: 4px !important;
+    border-radius: 0 99px 99px 0;
+  }
   .ny-progress__value {
-    position: fixed;
-    top: auto;
-    right: auto;
-    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 8px 13px;
-    border: 1px solid rgba(72,223,208,.72);
+    position: absolute !important;
+    top: 12px !important;
+    right: 0 !important;
+    bottom: auto !important;
+    left: 0 !important;
+    transform: none !important;
+    display: block;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    margin: 0 auto;
+    padding: 5px 12px;
+    border: 1px solid rgba(72,223,208,.42);
     border-radius: 999px;
     color: #f7fbff;
-    background: rgba(9,25,45,.96);
-    box-shadow: 0 5px 20px rgba(0,0,0,.32), 0 0 18px rgba(72,223,208,.18);
+    background: rgba(9,25,45,.72);
+    box-shadow: none;
     font: 900 11px/1.2 "Inter",system-ui,sans-serif;
     letter-spacing: .035em;
     white-space: nowrap;
-    z-index: 100;
+    z-index: 1;
   }
 }
 @media(prefers-reduced-motion:reduce) {
