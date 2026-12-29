@@ -1,7 +1,7 @@
 /* Cache-first for versioned same-origin static assets; network-first for HTML/API.
    This avoids repeated radio activity for CSS/JS/images while keeping deployments fresh
    through the versioned asset URLs used by the site. */
-const CACHE_NAME = "vnt-offline-shell-v7";
+const CACHE_NAME = "vnt-offline-shell-v8";
 const CORE_ASSETS = [
   "./",
   "./index.html",
