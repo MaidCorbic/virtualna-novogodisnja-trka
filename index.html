@@ -6,7 +6,6 @@
     /* Full-page loading skeleton stays visible until initial page resources finish. */
     /* Keep the document visible so the fixed mobile navigation can paint above the skeleton. */
     html:not(.mural-ready) body { visibility: visible !important; }
-    html:not(.mural-ready) body > :not(.mobile-bottom-nav) { visibility: hidden !important; }
     html.mural-ready body { visibility: visible !important; }
     html:not(.mural-ready)::before {
       content:"";position:fixed;z-index:2147483000;inset:0;display:block;
@@ -2749,186 +2748,13 @@ html body #glavni-sadrzaj #kontakt #contact-form .contact-form-status{
 }
 </style>
 
-  <style id="mobile-bottom-nav-single-source">
-@media(max-width:760px){
-  body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
-  .mobile-bottom-nav{
-    position:fixed;z-index:1200;left:12px;right:12px;
-    bottom:calc(10px + env(safe-area-inset-bottom,0px));
-    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;
-    min-height:68px;padding:8px 7px 7px;
-    border:1px solid rgba(72,223,208,.48);border-radius:21px 21px 15px 15px;
-    background:
-      radial-gradient(ellipse at 50% -20%,rgba(199,243,74,.15),transparent 48%),
-      linear-gradient(145deg,rgba(13,29,48,.97),rgba(20,39,59,.97) 58%,rgba(36,34,58,.97));
-    box-shadow:0 12px 34px rgba(2,9,22,.42),0 0 0 3px rgba(72,223,208,.08),inset 0 1px 0 rgba(255,255,255,.10);
-    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-    isolation:isolate;
-  }
-  .mobile-bottom-nav::before{
-    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
-    background:repeating-linear-gradient(132deg,rgba(255,255,255,.018) 0 1px,transparent 1px 10px);
-  }
-  .mobile-bottom-nav__item{
-    position:relative;display:flex;min-width:0;min-height:52px;flex-direction:column;
-    align-items:center;justify-content:center;gap:4px;padding:5px 1px 2px;
-    border:0;border-radius:13px;background:transparent;color:#b8c9d8;
-    font:700 9px/1.15 Inter,system-ui,sans-serif;letter-spacing:.015em;text-align:center;
-    text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
-    transition:color .18s ease,background .18s ease,transform .18s ease;
-  }
-  .mobile-bottom-nav__item svg{width:21px;height:21px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .mobile-bottom-nav__item[aria-current="page"]{color:#d8ff4b;background:rgba(199,243,74,.09)}
-  .mobile-bottom-nav__item[aria-current="page"]::after{
-    content:"";position:absolute;bottom:-2px;width:17px;height:3px;border-radius:4px;
-    background:linear-gradient(90deg,#d8ff4b,#48dfd0);box-shadow:0 0 10px rgba(72,223,208,.45)
-  }
-  .mobile-bottom-nav__item:focus-visible{outline:2px solid #fff;outline-offset:2px}
-  .mobile-bottom-nav__item:active{transform:scale(.94)}
-  .mobile-bottom-nav__item--primary{transform:translateY(-10px);gap:5px;color:#14263a;font-weight:900}
-  .mobile-bottom-nav__item--primary svg{
-    width:48px;height:48px;padding:12px;border:2px solid rgba(255,255,255,.8);border-radius:16px 16px 12px 16px;
-    background:linear-gradient(135deg,#d8ff4b,#48dfd0);color:#10283a;stroke-width:2.2;
-    box-shadow:0 5px 0 #ff6e9e,0 9px 20px rgba(0,0,0,.3),0 0 18px rgba(72,223,208,.24)
-  }
-  .mobile-bottom-nav__item--primary[aria-current="page"]{background:transparent;color:#d8ff4b}
-  .mobile-bottom-nav__item--primary[aria-current="page"]::after{bottom:-8px}
-  .mobile-bottom-nav__item--primary:active{transform:translateY(-8px) scale(.95)}
-  @media(hover:hover){.mobile-bottom-nav__item:hover{color:#d8ff4b;background:rgba(72,223,208,.08)}}
-  body:has(#glavna-navigacija.is-open) .mobile-bottom-nav,
-  body:has(#glavna-navigacija.nav-open) .mobile-bottom-nav{
-    opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px)
-  }
-  .mobile-bottom-nav{transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
-}
-@media(max-width:370px){
-  .mobile-bottom-nav{left:7px;right:7px;padding-inline:4px}
-  .mobile-bottom-nav__item{font-size:8px}
-  .mobile-bottom-nav__item svg{width:19px;height:19px}
-  .mobile-bottom-nav__item--primary svg{width:44px;height:44px;padding:11px}
-}
-@media(prefers-reduced-motion:reduce){.mobile-bottom-nav,.mobile-bottom-nav *{transition:none!important}}
 
-/* Final mobile visibility override: the quick nav must stay visible on phones.
-   The desktop menu state must never hide this fixed bottom navigation. */
-@media (max-width: 760px) {
-  html body nav.mobile-bottom-nav,
-  html body .mobile-bottom-nav {
-    display: grid !important;
-    position: fixed !important;
-    z-index: 2147482000 !important;
-    left: 12px !important;
-    right: 12px !important;
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    transform: none !important;
-  }
-  body:has(#glavna-navigacija.is-open) nav.mobile-bottom-nav,
-  body:has(#glavna-navigacija.nav-open) nav.mobile-bottom-nav {
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    transform: none !important;
-  }
-}
-
-
-/* Always show the complete designed navigation, including during the skeleton and when the header menu is open. */
-@media(max-width:760px){
-  body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
-  html body > nav.mobile-bottom-nav{
-    display:grid!important;position:fixed!important;z-index:2147483647!important;
-    left:12px!important;right:12px!important;
-    bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
-    grid-template-columns:repeat(5,minmax(0,1fr))!important;
-    visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important;
-  }
-  html body > nav.mobile-bottom-nav > a{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
-  body:has(#glavna-navigacija.is-open) nav.mobile-bottom-nav,
-  body:has(#glavna-navigacija.nav-open) nav.mobile-bottom-nav{visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:none!important}
-}
-@media(max-width:760px){
-  /* Explicitly restore the five visible controls; several global mobile rules
-     can otherwise leave the fixed navigation shell visible but its contents hidden. */
-  html body > nav.mobile-bottom-nav{
-    min-height:76px!important;padding:7px 6px 6px!important;
-    align-items:end!important;gap:2px!important;
-    background:linear-gradient(145deg,#0d1d30 0%,#14273b 58%,#24223a 100%)!important;
-  }
-  html body > nav.mobile-bottom-nav > a.mobile-bottom-nav__item{
-    position:relative!important;z-index:2!important;
-    display:flex!important;flex-direction:column!important;
-    align-items:center!important;justify-content:center!important;
-    min-width:0!important;min-height:58px!important;
-    padding:5px 1px 3px!important;margin:0!important;
-    color:#e5eef7!important;-webkit-text-fill-color:#e5eef7!important;
-    font-family:Inter,system-ui,sans-serif!important;
-    font-size:9px!important;font-weight:800!important;line-height:1.2!important;
-    text-align:center!important;text-decoration:none!important;
-    visibility:visible!important;opacity:1!important;
-    overflow:visible!important;
-  }
-  html body > nav.mobile-bottom-nav > a.mobile-bottom-nav__item > svg{
-    display:block!important;visibility:visible!important;opacity:1!important;
-    width:22px!important;height:22px!important;flex:0 0 22px!important;
-    margin:0 auto 4px!important;stroke:#d8ff4b!important;
-    fill:none!important;stroke-width:2!important;
-  }
-  html body > nav.mobile-bottom-nav > a.mobile-bottom-nav__item > span{
-    display:block!important;visibility:visible!important;opacity:1!important;
-    width:100%!important;height:auto!important;overflow:visible!important;
-    color:#e5eef7!important;-webkit-text-fill-color:#e5eef7!important;
-    font-size:9px!important;font-weight:800!important;line-height:1.2!important;
-    white-space:nowrap!important;
-  }
-  html body > nav.mobile-bottom-nav > a.mobile-bottom-nav__item--primary{
-    color:#d8ff4b!important;-webkit-text-fill-color:#d8ff4b!important;
-    transform:translateY(-8px)!important;
-  }
-  html body > nav.mobile-bottom-nav > a.mobile-bottom-nav__item--primary > svg{
-    width:46px!important;height:46px!important;flex-basis:46px!important;
-    padding:11px!important;border:2px solid #fff!important;border-radius:15px!important;
-    background:linear-gradient(135deg,#d8ff4b,#48dfd0)!important;
-    stroke:#10283a!important;
-  }
-  html body > nav.mobile-bottom-nav > a[aria-current="page"]:not(.mobile-bottom-nav__item--primary){
-    color:#d8ff4b!important;-webkit-text-fill-color:#d8ff4b!important;
-    background:rgba(199,243,74,.10)!important;
-  }
-  html body > nav.mobile-bottom-nav > a[aria-current="page"] > span:not(.mobile-bottom-nav__item--primary > span){
-    color:#d8ff4b!important;-webkit-text-fill-color:#d8ff4b!important;
-  }
-}
-@media(max-width:370px){
-  html body > nav.mobile-bottom-nav > a.mobile-bottom-nav__item > span{font-size:8px!important}
-}
-@media(max-width:370px){html body > nav.mobile-bottom-nav{left:7px!important;right:7px!important}}
-  </style>
 
 
 </head>
 <body>
 
-  <nav class="mobile-bottom-nav" aria-label="Brza mobilna navigacija">
-    <a class="mobile-bottom-nav__item" href="#pocetak" data-bottom-target="pocetak" data-bottom-link="0" aria-label="Početna" aria-current="page">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg><span data-bottom-label="0">Početna</span>
-    </a>
-    <a class="mobile-bottom-nav__item" href="#aktivnosti" data-bottom-target="aktivnosti" data-bottom-link="1" aria-label="Aktivnosti">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-bottom-label="1">Aktivnosti</span>
-    </a>
-    <a class="mobile-bottom-nav__item mobile-bottom-nav__item--primary" href="#dostava-aktivnosti" data-bottom-target="dostava-aktivnosti" data-bottom-link="2" aria-label="Pošalji">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span data-bottom-label="2">Pošalji</span>
-    </a>
-    <a class="mobile-bottom-nav__item" href="#poredak" data-bottom-target="poredak" data-bottom-link="3" aria-label="Poredak">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 7H4v2a4 4 0 0 0 4 4M17 7h3v2a4 4 0 0 1-4 4"/></svg><span data-bottom-label="3">Poredak</span>
-    </a>
-    <a class="mobile-bottom-nav__item" href="#provjera-statusa" data-bottom-target="provjera-statusa" data-bottom-link="4" aria-label="Profil">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-bottom-label="4">Profil</span>
-    </a>
-  </nav>
+
 
 
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Putanja kroz stranicu, prikazana u kilometrima" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
@@ -8565,65 +8391,7 @@ html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
   <link rel="stylesheet" href="./section-mural-differentiation.css?v=20261229-section-mural-02">
   <link rel="stylesheet" href="./mobile-menu-neon-glitch.css?v=20261229-neon-glitch-01">
   <script src="./race-distance-planner.js?v=20261228-mural-final-04" defer></script>
-<script id="mobile-bottom-nav-inline-script">
-(() => {
-  "use strict";
-  const init = () => {
-    const nav = document.querySelector("nav.mobile-bottom-nav");
-    if (!nav || nav.dataset.initialized === "true") return;
-    nav.dataset.initialized = "true";
-    const labels = {
-      bs: ["Početna", "Aktivnosti", "Pošalji", "Poredak", "Profil"],
-      en: ["Home", "Activities", "Submit", "Ranking", "Profile"],
-      de: ["Start", "Aktivitäten", "Senden", "Rangliste", "Profil"]
-    };
-    const language = document.getElementById("language-select");
-    const translate = () => {
-      const current = labels[language && labels[language.value] ? language.value : "bs"];
-      nav.querySelectorAll("[data-bottom-label]").forEach(item => {
-        item.textContent = current[Number(item.dataset.bottomLabel)] || item.textContent;
-      });
-      nav.setAttribute("aria-label", language?.value === "en" ? "Quick mobile navigation" :
-        language?.value === "de" ? "Mobile Schnellnavigation" : "Brza mobilna navigacija");
-    };
-    language?.addEventListener("change", translate);
-    translate();
 
-    const links = [...nav.querySelectorAll("a[data-bottom-target]")];
-    const setActive = id => links.forEach(link => {
-      if (link.dataset.bottomTarget === id) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
-    });
-    links.forEach(link => link.addEventListener("click", () => {
-      const target = document.getElementById(link.dataset.bottomTarget);
-      if (target) target.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-        block: "start"
-      });
-      setActive(link.dataset.bottomTarget);
-      const menu = document.getElementById("glavna-navigacija");
-      if (menu?.classList.contains("is-open")) {
-        menu.classList.remove("is-open", "nav-open");
-        document.querySelector(".menu-toggle")?.setAttribute("aria-expanded", "false");
-      }
-    }));
-
-    const targets = links.map(link => document.getElementById(link.dataset.bottomTarget)).filter(Boolean);
-    if ("IntersectionObserver" in window && targets.length) {
-      const observer = new IntersectionObserver(entries => {
-        const visible = entries.filter(entry => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
-      }, { rootMargin: "-20% 0px -62% 0px", threshold: [0, .1, .25, .5] });
-      targets.forEach(target => observer.observe(target));
-    }
-    const initial = location.hash && document.getElementById(location.hash.slice(1));
-    setActive(initial && targets.some(target => target.id === initial.id) ? initial.id : "pocetak");
-  };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
-  else init();
-})();
-</script>
 
 
 </body>
