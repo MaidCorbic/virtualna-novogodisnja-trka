@@ -1,167 +1,288 @@
 
-/* ==========================================================
-   VNT — TUZLA STREET ART AWARDS
-   Mural Edition 2026/2027
-   Samo sekcija priznanja #nagrade
-   ========================================================== */
+/* ============================================================
+   VNT TUZLA 2026/2027
+   FINISHER AWARDS — STREET ART MURAL EDITION
+   Responsive desktop / tablet / mobile
+   Target: #nagrade
+   ============================================================ */
 
 html body #glavni-sadrzaj section#nagrade.finisher-awards-section {
-  --mural-lime: #d8ff4b;
-  --mural-cyan: #48dfd0;
-  --mural-pink: #ff719c;
-  --mural-orange: #ffad61;
-  --mural-ink: #101e2c;
-  --mural-paper: #f0f1e9;
+  --lime: #d8ff3f;
+  --cyan: #48dfd0;
+  --pink: #ff4f91;
+  --orange: #ffad61;
+  --ink: #081522;
+  --wall: #10283b;
+  --paper: #f4f7f2;
 
   position: relative !important;
   isolation: isolate !important;
   overflow: hidden !important;
-  padding: clamp(65px, 8vw, 112px) 18px !important;
+  padding: clamp(64px, 8vw, 116px) clamp(16px, 3vw, 34px) !important;
+
+  color: var(--paper) !important;
 
   background:
-    radial-gradient(ellipse at 5% 18%,
-      rgba(72,223,208,.22), transparent 27%),
-    radial-gradient(ellipse at 95% 75%,
-      rgba(255,113,156,.19), transparent 28%),
-    radial-gradient(ellipse at 52% 0%,
-      rgba(216,255,75,.10), transparent 36%),
-    linear-gradient(145deg,
-      #081522 0%,
-      #10283b 48%,
-      #0b1929 100%) !important;
+    radial-gradient(
+      ellipse at 8% 18%,
+      rgba(72, 223, 208, .22),
+      transparent 31%
+    ),
+    radial-gradient(
+      ellipse at 94% 65%,
+      rgba(255, 79, 145, .20),
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at 48% 100%,
+      rgba(216, 255, 63, .10),
+      transparent 38%
+    ),
+    linear-gradient(
+      140deg,
+      #071522 0%,
+      #102b40 48%,
+      #11172d 100%
+    ) !important;
 }
 
-/* Zidna tekstura */
+/* ------------------------------------------------------------
+   WALL TEXTURE
+   ------------------------------------------------------------ */
+
 html body #glavni-sadrzaj section#nagrade.finisher-awards-section::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  opacity: .25;
+  opacity: .34;
 
   background-image:
-    radial-gradient(rgba(255,255,255,.42) .8px, transparent 1px),
+    radial-gradient(
+      rgba(255,255,255,.38) .8px,
+      transparent 1px
+    ),
     repeating-linear-gradient(
       132deg,
-      transparent 0 28px,
-      rgba(255,255,255,.035) 29px 30px
+      transparent 0 31px,
+      rgba(255,255,255,.045) 32px 33px,
+      transparent 34px 62px
     );
 
   background-size: 17px 17px, auto;
 }
 
-/* Veliki grafički potezi na pozadini */
+/* ------------------------------------------------------------
+   LARGE STREET-ART PAINT STROKES
+   ------------------------------------------------------------ */
+
 html body #glavni-sadrzaj section#nagrade.finisher-awards-section::after {
   content: "";
   position: absolute;
   z-index: -1;
-  top: 11%;
-  right: -75px;
-  width: 250px;
-  height: 75px;
-  transform: rotate(-25deg);
+  top: 8%;
+  right: -100px;
+  width: min(42vw, 470px);
+  height: 95px;
+  transform: rotate(-24deg);
   pointer-events: none;
-  opacity: .20;
+  opacity: .72;
 
-  background: repeating-linear-gradient(
-    90deg,
-    var(--mural-lime) 0 18px,
-    var(--mural-cyan) 18px 36px,
-    var(--mural-pink) 36px 54px
-  );
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0 5%,
+      var(--lime) 5% 28%,
+      var(--cyan) 28% 58%,
+      var(--pink) 58% 88%,
+      transparent 88%
+    );
+
+  filter: drop-shadow(0 9px 0 rgba(0,0,0,.22));
 }
 
-/* Glavni sadržaj iznad dekoracije */
 html body #glavni-sadrzaj section#nagrade > .wrap {
   position: relative !important;
   z-index: 1 !important;
+  width: 100% !important;
+  max-width: 1280px !important;
+  margin-inline: auto !important;
 }
 
-/* ==========================================================
-   NASLOV
-   ========================================================== */
+/* ============================================================
+   SECTION HEADING — HERO MURAL
+   ============================================================ */
 
 html body #glavni-sadrzaj section#nagrade .section-heading.centered {
-  max-width: 900px !important;
-  margin: 0 auto 42px !important;
-  padding: 0 12px !important;
+  position: relative !important;
+  isolation: isolate !important;
+
+  max-width: 940px !important;
+  margin: 0 auto 54px !important;
+  padding: clamp(26px, 4.5vw, 48px) clamp(18px, 4vw, 48px) !important;
+
+  border: 1px solid rgba(72,223,208,.48) !important;
+  border-radius: 7px 32px 7px 32px !important;
+
+  background:
+    radial-gradient(
+      circle at 90% 15%,
+      rgba(255,79,145,.16),
+      transparent 32%
+    ),
+    linear-gradient(
+      125deg,
+      rgba(25,65,82,.95),
+      rgba(25,34,66,.96)
+    ) !important;
+
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.04),
+    9px 9px 0 rgba(255,79,145,.82),
+    0 24px 60px rgba(0,0,0,.28) !important;
 }
+
+/* Small graffiti mark */
+
+html body #glavni-sadrzaj section#nagrade .section-heading.centered::before {
+  content: "VNT / FINISHER CLUB";
+  position: absolute;
+  top: 15px;
+  right: 18px;
+
+  color: rgba(255,255,255,.42);
+  font: 900 9px/1 Inter, sans-serif;
+  letter-spacing: .19em;
+  transform: rotate(2deg);
+}
+
+/* Kicker */
 
 html body #glavni-sadrzaj section#nagrade .section-kicker {
   display: inline-flex !important;
   align-items: center !important;
+  justify-content: center !important;
   gap: 9px !important;
-  padding: 9px 14px !important;
 
-  border: 1px solid rgba(216,255,75,.55) !important;
-  border-radius: 3px !important;
-  background: rgba(216,255,75,.10) !important;
+  margin: 0 auto !important;
+  padding: 10px 16px !important;
 
-  color: var(--mural-lime) !important;
+  border: 1px solid rgba(216,255,63,.72) !important;
+  border-radius: 4px 13px !important;
+
+  background: var(--lime) !important;
+  color: #10202a !important;
+
   font-size: 10px !important;
-  font-weight: 950 !important;
-  letter-spacing: .18em !important;
-  transform: rotate(-1.5deg);
+  font-weight: 1000 !important;
+  letter-spacing: .16em !important;
+  line-height: 1.3 !important;
+
+  box-shadow: 4px 4px 0 var(--pink) !important;
+  transform: rotate(-1deg);
 }
 
-html body #glavni-sadrzaj section#nagrade .section-heading .section-kicker::before {
+html body #glavni-sadrzaj section#nagrade .section-kicker::before {
   content: "✦";
-  color: var(--mural-pink);
+  color: #e52f79;
   font-size: 15px;
 }
 
+/* Main heading */
+
 html body #glavni-sadrzaj section#nagrade .section-heading h2 {
-  margin: 22px 0 15px !important;
+  max-width: 900px !important;
+  margin: 25px auto 17px !important;
 
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 
-  font-size: clamp(36px, 5.5vw, 66px) !important;
-  font-weight: 950 !important;
-  line-height: 1.02 !important;
-  letter-spacing: -.06em !important;
+  font-size: clamp(36px, 6vw, 76px) !important;
+  font-weight: 1000 !important;
+  line-height: .99 !important;
+  letter-spacing: -.065em !important;
+  text-transform: uppercase !important;
+
+  text-wrap: balance !important;
 
   text-shadow:
     3px 3px 0 #087e80,
-    6px 6px 0 rgba(0,0,0,.24) !important;
+    6px 6px 0 rgba(255,79,145,.75),
+    9px 10px 0 rgba(0,0,0,.22) !important;
 }
 
 html body #glavni-sadrzaj section#nagrade .section-heading h2 em {
-  color: var(--mural-lime) !important;
-  -webkit-text-fill-color: var(--mural-lime) !important;
+  color: var(--lime) !important;
+  -webkit-text-fill-color: var(--lime) !important;
   font-style: normal !important;
+
+  text-shadow:
+    3px 3px 0 rgba(255,79,145,.9),
+    6px 6px 0 rgba(0,0,0,.20) !important;
 }
+
+/* Supporting copy */
 
 html body #glavni-sadrzaj section#nagrade .section-heading > p {
-  max-width: 660px !important;
-  margin: 0 auto !important;
+  max-width: 650px !important;
+  margin: 20px auto 0 !important;
 
-  color: #d0e1e9 !important;
-  font-size: clamp(13px, 1.4vw, 16px) !important;
-  line-height: 1.8 !important;
+  color: #d5e4eb !important;
+  -webkit-text-fill-color: #d5e4eb !important;
+
+  font-size: clamp(13px, 1.35vw, 16px) !important;
+  font-weight: 500 !important;
+  line-height: 1.85 !important;
 }
 
-/* ==========================================================
-   RASPORED KARTICA
-   ========================================================== */
+/* FINISHER stamp */
+
+html body #glavni-sadrzaj section#nagrade .section-heading.centered::after {
+  content: "FINISHER  /  TUZLA 2026—27";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 24px;
+  padding: 10px 17px;
+
+  border: 1px solid rgba(216,255,63,.55);
+  border-radius: 3px 13px;
+
+  background: rgba(216,255,63,.09);
+  color: var(--lime);
+
+  font: 900 10px/1.3 Inter, sans-serif;
+  letter-spacing: .2em;
+
+  text-shadow: 2px 2px 0 rgba(255,79,145,.55);
+}
+
+/* ============================================================
+   AWARDS GRID
+   ============================================================ */
 
 html body #glavni-sadrzaj section#nagrade .finisher-awards-grid {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   align-items: stretch !important;
-  gap: clamp(15px, 2.2vw, 26px) !important;
+
+  gap: clamp(17px, 2.3vw, 30px) !important;
 
   width: 100% !important;
   max-width: 1220px !important;
-  margin: 38px auto 0 !important;
+  margin: 0 auto !important;
 }
 
-/* ==========================================================
-   MURAL POSTER KARTICE
-   ========================================================== */
+/* ============================================================
+   AWARD CARDS — STREET ART POSTERS
+   ============================================================ */
 
 html body #glavni-sadrzaj section#nagrade .finisher-award-card {
+  --card-accent: var(--cyan);
+  --card-shadow: var(--pink);
+
   position: relative !important;
   isolation: isolate !important;
 
@@ -171,30 +292,30 @@ html body #glavni-sadrzaj section#nagrade .finisher-award-card {
 
   width: 100% !important;
   min-width: 0 !important;
-  height: 100% !important;
+  min-height: 100% !important;
   box-sizing: border-box !important;
   overflow: hidden !important;
 
-  border: 2px solid rgba(72,223,208,.65) !important;
-  border-radius: 5px 25px 5px 25px !important;
+  border: 1px solid rgba(72,223,208,.55) !important;
+  border-radius: 7px 25px 7px 25px !important;
 
   background:
-    radial-gradient(circle at 90% 8%,
-      rgba(72,223,208,.13), transparent 30%),
-    repeating-linear-gradient(
-      135deg,
-      rgba(255,255,255,.025) 0 2px,
-      transparent 2px 16px
+    radial-gradient(
+      circle at 95% 5%,
+      rgba(72,223,208,.14),
+      transparent 35%
     ),
-    linear-gradient(150deg,
-      #1b3448 0%,
-      #102438 58%,
-      #142d40 100%) !important;
+    linear-gradient(
+      150deg,
+      #19384b,
+      #10263b 58%,
+      #171d34
+    ) !important;
 
   box-shadow:
-    7px 7px 0 var(--mural-pink),
+    7px 7px 0 var(--card-shadow),
     13px 13px 0 rgba(0,0,0,.22),
-    0 20px 45px rgba(0,0,0,.25) !important;
+    0 20px 42px rgba(0,0,0,.28) !important;
 
   transition:
     transform .28s ease,
@@ -202,446 +323,545 @@ html body #glavni-sadrzaj section#nagrade .finisher-award-card {
     box-shadow .28s ease !important;
 }
 
-/* Muralna gornja traka */
-html body #glavni-sadrzaj section#nagrade .finisher-award-card::before {
+/* Different accent per card */
+
+html body #glavni-sadrzaj section#nagrade
+.finisher-award-card:nth-child(1) {
+  --card-accent: var(--lime);
+  --card-shadow: var(--pink);
+}
+
+html body #glavni-sadrzaj section#nagrade
+.finisher-award-card:nth-child(2) {
+  --card-accent: var(--orange);
+  --card-shadow: var(--lime);
+}
+
+html body #glavni-sadrzaj section#nagrade
+.finisher-award-card:nth-child(3) {
+  --card-accent: var(--cyan);
+  --card-shadow: var(--pink);
+}
+
+/* Graffiti texture inside cards */
+
+html body #glavni-sadrzaj section#nagrade
+.finisher-award-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .42;
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 25px,
+      rgba(255,255,255,.035) 26px 27px,
+      transparent 28px 52px
+    );
+}
+
+/* Neon top stripe */
+
+html body #glavni-sadrzaj section#nagrade
+.finisher-award-card::after {
   content: "";
   position: absolute;
   z-index: 3;
   top: 0;
   left: 0;
+
   width: 100%;
-  height: 7px;
-  pointer-events: none;
+  height: 6px;
 
   background: linear-gradient(
     90deg,
-    var(--mural-cyan),
-    var(--mural-lime) 48%,
-    var(--mural-pink)
+    var(--lime) 0 28%,
+    var(--cyan) 28% 65%,
+    var(--pink) 65% 100%
   );
-}
 
-/* Dekorativni ugaoni detalj */
-html body #glavni-sadrzaj section#nagrade .finisher-award-card::after {
-  content: "✳";
-  position: absolute;
-  z-index: 2;
-  top: 15px;
-  right: 16px;
-
-  color: rgba(216,255,75,.35);
-  font-size: 34px;
-  line-height: 1;
-  pointer-events: none;
-  transform: rotate(12deg);
+  box-shadow: 0 0 18px rgba(72,223,208,.45);
 }
 
 /* Hover */
-html body #glavni-sadrzaj section#nagrade .finisher-award-card:hover {
-  transform: translateY(-8px) rotate(-.45deg) !important;
 
-  border-color: var(--mural-lime) !important;
+@media (hover: hover) and (pointer: fine) {
+  html body #glavni-sadrzaj section#nagrade
+  .finisher-award-card:hover {
+    transform: translateY(-8px) rotate(-.35deg) !important;
 
-  box-shadow:
-    8px 8px 0 var(--mural-lime),
-    0 0 30px rgba(72,223,208,.17),
-    0 28px 55px rgba(0,0,0,.34) !important;
+    border-color: var(--card-accent) !important;
+
+    box-shadow:
+      9px 9px 0 var(--lime),
+      0 0 30px rgba(72,223,208,.16),
+      0 28px 55px rgba(0,0,0,.36) !important;
+  }
 }
 
-/* ==========================================================
-   SLIKE I UMJETNIČKI PANELI
-   ========================================================== */
+/* ============================================================
+   IMAGE PANELS
+   ============================================================ */
 
 html body #glavni-sadrzaj section#nagrade .finisher-award-media,
 html body #glavni-sadrzaj section#nagrade .finisher-start-number-media {
   position: relative !important;
+  isolation: isolate !important;
 
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
 
-  flex: 0 0 245px !important;
-  width: calc(100% - 24px) !important;
-  height: 245px !important;
-  min-height: 245px !important;
+  flex: 0 0 250px !important;
+  width: calc(100% - 26px) !important;
+  height: 250px !important;
+  min-height: 250px !important;
 
   box-sizing: border-box !important;
-  margin: 12px 12px 0 !important;
-  padding: 12px !important;
+  margin: 13px 13px 0 !important;
+  padding: 13px !important;
   overflow: hidden !important;
 
-  border: 1px solid rgba(255,255,255,.18) !important;
-  border-radius: 4px 18px 4px 18px !important;
+  border: 1px solid rgba(255,255,255,.24) !important;
+  border-radius: 5px 19px !important;
 
   background:
-    radial-gradient(circle at 50% 45%,
-      rgba(255,255,255,.18), transparent 58%),
-    repeating-linear-gradient(
-      135deg,
-      rgba(255,255,255,.04) 0 2px,
-      transparent 2px 13px
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(255,255,255,.16),
+      transparent 60%
     ),
-    linear-gradient(145deg,
-      #1c5260,
-      #1b354b 60%,
-      #26344b) !important;
+    linear-gradient(
+      145deg,
+      rgba(72,223,208,.18),
+      rgba(255,79,145,.12)
+    ),
+    #122b40 !important;
+
+  box-shadow:
+    inset 0 0 28px rgba(72,223,208,.10),
+    0 12px 25px rgba(0,0,0,.22) !important;
 }
 
-/* Posebna paleta za svaku nagradu */
-html body #glavni-sadrzaj section#nagrade .finisher-award-card:nth-child(1) .finisher-award-media {
+/* Individual image panel colours */
+
+html body #glavni-sadrzaj section#nagrade
+.finisher-award-card:nth-child(1) .finisher-award-media {
   background:
-    radial-gradient(circle at 50% 45%, rgba(216,255,75,.18), transparent 60%),
-    linear-gradient(145deg, #164c4b, #193b4a 65%, #23364a) !important;
+    radial-gradient(circle, rgba(216,255,63,.18), transparent 65%),
+    linear-gradient(145deg, #164d4a, #193a49) !important;
 }
 
-html body #glavni-sadrzaj section#nagrade .finisher-award-card:nth-child(2) .finisher-award-media {
+html body #glavni-sadrzaj section#nagrade
+.finisher-award-card:nth-child(2) .finisher-award-media {
   background:
-    radial-gradient(circle at 50% 45%, rgba(255,173,97,.19), transparent 60%),
-    linear-gradient(145deg, #59452f, #3d3540 65%, #29364a) !important;
+    radial-gradient(circle, rgba(255,173,97,.20), transparent 65%),
+    linear-gradient(145deg, #57432e, #302c3c) !important;
 }
 
-html body #glavni-sadrzaj section#nagrade .finisher-award-card:nth-child(3) .finisher-award-media {
+html body #glavni-sadrzaj section#nagrade
+.finisher-award-card:nth-child(3) .finisher-award-media {
   background:
-    radial-gradient(circle at 50% 45%, rgba(72,223,208,.18), transparent 60%),
-    linear-gradient(145deg, #204d68, #1c394f 65%, #29354b) !important;
+    radial-gradient(circle, rgba(72,223,208,.20), transparent 65%),
+    linear-gradient(145deg, #204d68, #1b344c) !important;
 }
 
-/* Slike ostaju cijele, bez rezanja */
-html body #glavni-sadrzaj section#nagrade .finisher-award-media img,
-html body #glavni-sadrzaj section#nagrade .finisher-start-number-media img {
+/* Images — preserve full artwork */
+
+html body #glavni-sadrzaj section#nagrade
+.finisher-award-media img,
+html body #glavni-sadrzaj section#nagrade
+.finisher-start-number-media img {
   position: relative !important;
   z-index: 1 !important;
 
   display: block !important;
+
   width: auto !important;
   height: auto !important;
+
   max-width: 96% !important;
-  max-height: 225px !important;
+  max-height: 224px !important;
 
   margin: auto !important;
+
   object-fit: contain !important;
   object-position: center !important;
 
-  filter: drop-shadow(0 12px 15px rgba(0,0,0,.35)) !important;
+  filter: drop-shadow(0 12px 15px rgba(0,0,0,.38)) !important;
 
   transition:
     transform .3s ease,
     filter .3s ease !important;
 }
 
-html body #glavni-sadrzaj section#nagrade .finisher-award-card:hover .finisher-award-media img {
-  transform: scale(1.045) rotate(-.7deg) !important;
-  filter: drop-shadow(0 16px 20px rgba(72,223,208,.23)) !important;
+@media (hover: hover) and (pointer: fine) {
+  html body #glavni-sadrzaj section#nagrade
+  .finisher-award-card:hover .finisher-award-media img {
+    transform: scale(1.045) rotate(-.5deg) !important;
+    filter: drop-shadow(0 16px 20px rgba(72,223,208,.25)) !important;
+  }
 }
 
-/* ==========================================================
-   SADRŽAJ KARTICA
-   ========================================================== */
+/* ============================================================
+   CARD COPY
+   ============================================================ */
 
 html body #glavni-sadrzaj section#nagrade .finisher-award-copy {
+  position: relative !important;
+  z-index: 1 !important;
+
   display: flex !important;
   flex: 1 1 auto !important;
   flex-direction: column !important;
   align-items: flex-start !important;
 
-  padding: 21px 22px 27px !important;
+  padding: 23px 23px 28px !important;
   box-sizing: border-box !important;
+
   text-align: left !important;
 }
+
+/* Numbered label */
 
 html body #glavni-sadrzaj section#nagrade .finisher-award-label {
   display: inline-flex !important;
   align-items: center !important;
   align-self: flex-start !important;
 
-  padding: 7px 11px !important;
+  max-width: 100% !important;
+  padding: 8px 11px !important;
 
-  border: 1px solid rgba(216,255,75,.42) !important;
-  border-radius: 3px !important;
-  background: rgba(216,255,75,.10) !important;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 65%, transparent) !important;
+  border-radius: 3px 11px !important;
 
-  color: var(--mural-lime) !important;
+  background: color-mix(in srgb, var(--card-accent) 12%, transparent) !important;
+  color: var(--card-accent) !important;
+  -webkit-text-fill-color: var(--card-accent) !important;
+
   font-size: 9px !important;
   font-weight: 950 !important;
-  letter-spacing: .14em !important;
-  line-height: 1.3 !important;
+  letter-spacing: .13em !important;
+  line-height: 1.4 !important;
 
+  box-shadow: 3px 3px 0 rgba(255,79,145,.48) !important;
   transform: rotate(-1deg);
 }
 
-html body #glavni-sadrzaj section#nagrade .finisher-award-card:nth-child(2) .finisher-award-label {
-  color: #ffd28b !important;
-  background: rgba(255,173,97,.11) !important;
-  border-color: rgba(255,173,97,.43) !important;
-}
-
-html body #glavni-sadrzaj section#nagrade .finisher-award-card:nth-child(3) .finisher-award-label {
-  color: #91f5ed !important;
-  background: rgba(72,223,208,.11) !important;
-  border-color: rgba(72,223,208,.43) !important;
-}
+/* Card title */
 
 html body #glavni-sadrzaj section#nagrade .finisher-award-copy h3 {
-  margin: 15px 0 10px !important;
+  margin: 17px 0 11px !important;
 
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 
-  font-size: clamp(19px, 1.8vw, 25px) !important;
+  font-size: clamp(20px, 1.8vw, 26px) !important;
   font-weight: 950 !important;
-  line-height: 1.2 !important;
-  letter-spacing: -.04em !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.045em !important;
+
+  text-wrap: balance !important;
+
+  text-shadow:
+    2px 2px 0 rgba(255,79,145,.55),
+    -1px 0 rgba(72,223,208,.30) !important;
 }
+
+/* Card description */
 
 html body #glavni-sadrzaj section#nagrade .finisher-award-copy p {
-  max-width: 40ch !important;
+  max-width: 42ch !important;
   margin: 0 !important;
 
-  color: #cbdbe5 !important;
+  color: #d0dfe8 !important;
+  -webkit-text-fill-color: #d0dfe8 !important;
+
   font-size: 13px !important;
   font-weight: 500 !important;
-  line-height: 1.75 !important;
+  line-height: 1.8 !important;
 }
 
-/* ==========================================================
-   NAPOMENA ISPOD PRIZNANJA
-   ========================================================== */
+/* ============================================================
+   NOTE UNDER THE CARDS
+   ============================================================ */
 
 html body #glavni-sadrzaj section#nagrade .awards-note {
   position: relative !important;
-  max-width: 920px !important;
+  max-width: 930px !important;
 
-  margin: 38px auto 0 !important;
-  padding: 17px 20px !important;
+  margin: 43px auto 0 !important;
+  padding: 18px 22px !important;
 
-  border: 1px solid rgba(72,223,208,.35) !important;
-  border-left: 5px solid var(--mural-lime) !important;
-  border-radius: 4px 15px 4px 15px !important;
+  border: 1px solid rgba(72,223,208,.48) !important;
+  border-left: 6px solid var(--lime) !important;
+  border-radius: 5px 18px !important;
 
   background:
-    linear-gradient(110deg,
-      rgba(72,223,208,.08),
-      rgba(255,113,156,.055)),
-    rgba(12,30,46,.92) !important;
+    linear-gradient(
+      110deg,
+      rgba(72,223,208,.11),
+      rgba(255,79,145,.09)
+    ),
+    rgba(8,23,39,.94) !important;
 
-  color: #d8e7ef !important;
+  color: #dce9ef !important;
+  -webkit-text-fill-color: #dce9ef !important;
+
   font-size: 12px !important;
-  line-height: 1.75 !important;
+  line-height: 1.8 !important;
+
+  box-shadow: 5px 5px 0 rgba(255,79,145,.55) !important;
 }
 
-/* ==========================================================
+/* ============================================================
+   LARGE DESKTOP
+   ============================================================ */
+
+@media (min-width: 1440px) {
+  html body #glavni-sadrzaj section#nagrade .finisher-awards-grid {
+    max-width: 1280px !important;
+    gap: 30px !important;
+  }
+
+  html body #glavni-sadrzaj section#nagrade .finisher-award-media,
+  html body #glavni-sadrzaj section#nagrade .finisher-start-number-media {
+    flex-basis: 275px !important;
+    height: 275px !important;
+    min-height: 275px !important;
+  }
+
+  html body #glavni-sadrzaj section#nagrade
+  .finisher-award-media img,
+  html body #glavni-sadrzaj section#nagrade
+  .finisher-start-number-media img {
+    max-height: 248px !important;
+  }
+}
+
+/* ============================================================
    TABLET
-   ========================================================== */
+   ============================================================ */
 
 @media (min-width: 641px) and (max-width: 1024px) {
   html body #glavni-sadrzaj section#nagrade .finisher-awards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     max-width: 850px !important;
-    gap: 20px !important;
+    gap: 21px !important;
   }
 
-  html body #glavni-sadrzaj section#nagrade .finisher-awards-grid > .finisher-award-card:last-child {
+  html body #glavni-sadrzaj section#nagrade
+  .finisher-awards-grid > .finisher-award-card:last-child {
     grid-column: 1 / -1 !important;
     width: min(100%, 410px) !important;
     justify-self: center !important;
   }
+
+  html body #glavni-sadrzaj section#nagrade .finisher-award-media,
+  html body #glavni-sadrzaj section#nagrade .finisher-start-number-media {
+    flex-basis: 235px !important;
+    height: 235px !important;
+    min-height: 235px !important;
+  }
 }
 
-/* ==========================================================
-   MOBITEL
-   ========================================================== */
+/* ============================================================
+   MOBILE
+   ============================================================ */
 
 @media (max-width: 640px) {
   html body #glavni-sadrzaj section#nagrade.finisher-awards-section {
     padding: 54px 14px 65px !important;
   }
 
+  /* Heading */
+
   html body #glavni-sadrzaj section#nagrade .section-heading.centered {
-    margin-bottom: 27px !important;
+    margin-bottom: 32px !important;
+    padding: 27px 17px 25px !important;
+    border-radius: 5px 23px 5px 23px !important;
+
+    box-shadow:
+      5px 5px 0 rgba(255,79,145,.82),
+      0 18px 38px rgba(0,0,0,.25) !important;
   }
 
-  html body #glavni-sadrzaj section#nagrade .section-heading.centered h2 {
+  html body #glavni-sadrzaj section#nagrade
+  .section-heading.centered::before {
+    top: 10px;
+    right: 11px;
+    font-size: 7px;
+    letter-spacing: .12em;
+  }
+
+  html body #glavni-sadrzaj section#nagrade .section-kicker {
+    max-width: 100% !important;
+    padding: 9px 11px !important;
+    font-size: 9px !important;
+    letter-spacing: .11em !important;
+  }
+
+  html body #glavni-sadrzaj section#nagrade
+  .section-heading.centered h2 {
     max-width: 13ch !important;
-    margin: 17px auto 12px !important;
-    font-size: clamp(34px, 9.5vw, 45px) !important;
+    margin: 22px auto 14px !important;
+
+    font-size: clamp(34px, 9.2vw, 47px) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -.06em !important;
   }
 
-  html body #glavni-sadrzaj section#nagrade .section-heading.centered > p {
-    max-width: 35ch !important;
+  html body #glavni-sadrzaj section#nagrade
+  .section-heading.centered > p {
+    max-width: 36ch !important;
+    margin-top: 13px !important;
+
     font-size: 13px !important;
-    line-height: 1.7 !important;
+    line-height: 1.75 !important;
   }
+
+  html body #glavni-sadrzaj section#nagrade
+  .section-heading.centered::after {
+    margin-top: 19px;
+    padding: 8px 11px;
+    font-size: 9px;
+    letter-spacing: .15em;
+  }
+
+  /* One card per row */
 
   html body #glavni-sadrzaj section#nagrade .finisher-awards-grid {
     grid-template-columns: minmax(0, 1fr) !important;
     max-width: 470px !important;
-    gap: 19px !important;
-    margin-top: 28px !important;
+    gap: 22px !important;
+    margin-top: 0 !important;
   }
 
   html body #glavni-sadrzaj section#nagrade .finisher-award-card {
-    border-radius: 5px 21px 5px 21px !important;
+    min-height: 0 !important;
+    border-radius: 5px 22px 5px 22px !important;
+
     box-shadow:
-      5px 5px 0 var(--mural-pink),
-      0 15px 30px rgba(0,0,0,.22) !important;
+      5px 5px 0 var(--card-shadow),
+      0 16px 32px rgba(0,0,0,.25) !important;
   }
+
+  /* Image panel */
 
   html body #glavni-sadrzaj section#nagrade .finisher-award-media,
   html body #glavni-sadrzaj section#nagrade .finisher-start-number-media {
-    flex-basis: clamp(205px, 62vw, 245px) !important;
-    height: clamp(205px, 62vw, 245px) !important;
-    min-height: clamp(205px, 62vw, 245px) !important;
-    margin: 11px 11px 0 !important;
+    flex-basis: clamp(205px, 63vw, 245px) !important;
     width: calc(100% - 22px) !important;
+    height: clamp(205px, 63vw, 245px) !important;
+    min-height: clamp(205px, 63vw, 245px) !important;
+
+    margin: 11px 11px 0 !important;
+    padding: 11px !important;
   }
 
-  html body #glavni-sadrzaj section#nagrade .finisher-award-media img,
-  html body #glavni-sadrzaj section#nagrade .finisher-start-number-media img {
-    max-height: 225px !important;
+  html body #glavni-sadrzaj section#nagrade
+  .finisher-award-media img,
+  html body #glavni-sadrzaj section#nagrade
+  .finisher-start-number-media img {
     max-width: 96% !important;
+    max-height: 225px !important;
   }
+
+  /* Copy */
 
   html body #glavni-sadrzaj section#nagrade .finisher-award-copy {
-    padding: 18px 18px 23px !important;
+    padding: 20px 19px 24px !important;
+  }
+
+  html body #glavni-sadrzaj section#nagrade .finisher-award-label {
+    font-size: 9px !important;
   }
 
   html body #glavni-sadrzaj section#nagrade .finisher-award-copy h3 {
-    font-size: 22px !important;
+    margin-top: 16px !important;
+    font-size: clamp(21px, 6vw, 25px) !important;
+    line-height: 1.2 !important;
   }
 
   html body #glavni-sadrzaj section#nagrade .finisher-award-copy p {
     max-width: none !important;
-    font-size: 14px !important;
-    line-height: 1.7 !important;
+    font-size: 13px !important;
+    line-height: 1.75 !important;
   }
 
+  /* Note */
+
   html body #glavni-sadrzaj section#nagrade .awards-note {
-    margin-top: 24px !important;
-    padding: 14px 15px !important;
+    margin-top: 28px !important;
+    padding: 15px 16px !important;
     font-size: 11px !important;
+    line-height: 1.75 !important;
+  }
+
+  /* Avoid decorative paint overflow */
+
+  html body #glavni-sadrzaj section#nagrade.finisher-awards-section::after {
+    top: 5%;
+    right: -150px;
+    width: 290px;
+    height: 55px;
+    opacity: .48;
   }
 }
 
-/* ==========================================================
-   ACCESSIBILITY
-   ========================================================== */
+/* ============================================================
+   SMALL PHONES
+   ============================================================ */
 
-@media (prefers-reduced-motion: reduce) {
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card,
-  html body #glavni-sadrzaj section#nagrade .finisher-award-media img {
-    transition: none !important;
+@media (max-width: 380px) {
+  html body #glavni-sadrzaj section#nagrade.finisher-awards-section {
+    padding-inline: 11px !important;
   }
 
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card:hover {
+  html body #glavni-sadrzaj section#nagrade
+  .section-heading.centered h2 {
+    font-size: 33px !important;
+  }
+
+  html body #glavni-sadrzaj section#nagrade .finisher-award-copy {
+    padding-inline: 16px !important;
+  }
+
+  html body #glavni-sadrzaj section#nagrade .finisher-award-media,
+  html body #glavni-sadrzaj section#nagrade .finisher-start-number-media {
+    height: 205px !important;
+    min-height: 205px !important;
+    flex-basis: 205px !important;
+  }
+}
+
+/* ============================================================
+   ACCESSIBILITY / REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html body #glavni-sadrzaj section#nagrade *,
+  html body #glavni-sadrzaj section#nagrade *::before,
+  html body #glavni-sadrzaj section#nagrade *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  html body #glavni-sadrzaj section#nagrade
+  .finisher-award-card:hover {
     transform: none !important;
   }
 }
 
+/* Keyboard focus */
 
-/* ==========================================================
-   FINISHER / MURAL GLITCH GLASS — 2026-12-29
-   ========================================================== */
-html body #glavni-sadrzaj section#nagrade.finisher-awards-section{
-  position:relative!important;isolation:isolate!important;overflow:hidden!important;
-  background:
-    radial-gradient(ellipse at 8% 18%,rgba(255,65,160,.17),transparent 31%),
-    radial-gradient(ellipse at 91% 74%,rgba(35,225,220,.16),transparent 34%),
-    linear-gradient(145deg,#080f22 0%,#101a34 54%,#102d3b 100%)!important;
-}
-html body #glavni-sadrzaj section#nagrade.finisher-awards-section:before{
-  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
-  pointer-events:none!important;opacity:.55!important;
-  background:
-    repeating-linear-gradient(132deg,transparent 0 30px,rgba(255,255,255,.035) 31px 32px,transparent 33px 58px),
-    radial-gradient(circle at 15% 80%,rgba(216,255,75,.2) 0 2px,transparent 3px),
-    radial-gradient(circle at 78% 22%,rgba(255,65,160,.2) 0 2px,transparent 3px);
-  background-size:auto,28px 28px,34px 34px!important;
-}
-html body #glavni-sadrzaj section#nagrade .section-heading.centered{
-  position:relative!important;max-width:850px!important;margin:0 auto 42px!important;
-  padding:clamp(22px,4vw,38px)!important;
-  border:1px solid rgba(104,239,235,.42)!important;
-  border-radius:8px 30px 8px 30px!important;
-  background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035))!important;
-  -webkit-backdrop-filter:blur(18px) saturate(145%)!important;backdrop-filter:blur(18px) saturate(145%)!important;
-  box-shadow:0 0 0 1px rgba(255,65,160,.16),0 20px 55px rgba(0,0,0,.3),7px 7px 0 rgba(255,65,160,.78)!important;
-}
-html body #glavni-sadrzaj section#nagrade .section-heading.centered:after{
-  content:"FINISHER / TUZLA 2026—27"!important;display:inline-flex!important;
-  margin-top:20px!important;padding:8px 13px!important;
-  border:1px solid rgba(216,255,75,.55)!important;border-radius:3px 12px!important;
-  background:rgba(216,255,75,.1)!important;color:#d8ff4b!important;
-  font:900 10px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.2em!important;
-  text-shadow:2px 1px 0 rgba(255,65,160,.75)!important;
-}
-html body #glavni-sadrzaj section#nagrade .section-heading.centered h2{
-  color:#fff!important;-webkit-text-fill-color:#fff!important;
-  text-shadow:3px 3px 0 rgba(255,65,160,.65),-2px 0 rgba(54,224,224,.45)!important;
-  letter-spacing:-.055em!important;
-}
-html body #glavni-sadrzaj section#nagrade .section-heading.centered h2 em{
-  color:#d8ff4b!important;-webkit-text-fill-color:#d8ff4b!important;
-  text-shadow:3px 3px 0 rgba(255,65,160,.65)!important;
-}
-html body #glavni-sadrzaj section#nagrade .finisher-awards-grid{
-  position:relative!important;gap:clamp(18px,2.5vw,30px)!important;
-}
-html body #glavni-sadrzaj section#nagrade .finisher-award-card{
-  position:relative!important;isolation:isolate!important;overflow:hidden!important;
-  border:1px solid rgba(111,237,235,.48)!important;
-  border-radius:8px 26px 8px 26px!important;
-  background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.035) 48%,rgba(12,25,48,.74))!important;
-  -webkit-backdrop-filter:blur(16px) saturate(145%)!important;backdrop-filter:blur(16px) saturate(145%)!important;
-  box-shadow:0 18px 44px rgba(0,0,0,.28),6px 6px 0 #ff4f91,9px 9px 0 rgba(72,223,208,.55)!important;
-  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease!important;
-}
-html body #glavni-sadrzaj section#nagrade .finisher-award-card:before{
-  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
-  opacity:.75!important;
-  background:linear-gradient(112deg,transparent 0 35%,rgba(72,223,208,.11) 42%,transparent 49% 72%,rgba(255,79,145,.1) 78%,transparent 84%)!important;
-}
-html body #glavni-sadrzaj section#nagrade .finisher-award-card:after{
-  content:""!important;position:absolute!important;top:0!important;left:0!important;width:100%!important;height:4px!important;
-  background:linear-gradient(90deg,#d8ff3e 0 28%,#49dfcf 28% 66%,#ff4f91 66% 100%)!important;
-  box-shadow:0 0 18px rgba(72,223,208,.65)!important;
-}
-html body #glavni-sadrzaj section#nagrade .finisher-award-card:hover{
-  transform:translateY(-7px) rotate(-.35deg)!important;
-  border-color:rgba(216,255,75,.8)!important;
-  box-shadow:0 24px 55px rgba(0,0,0,.38),7px 7px 0 #ff4f91,11px 11px 0 rgba(72,223,208,.68)!important;
-}
-html body #glavni-sadrzaj section#nagrade .finisher-award-media,
-html body #glavni-sadrzaj section#nagrade .finisher-start-number-media{
-  border:1px solid rgba(255,255,255,.25)!important;border-radius:5px 20px!important;
-  background:
-    radial-gradient(circle at 20% 15%,rgba(216,255,75,.22),transparent 36%),
-    linear-gradient(145deg,rgba(72,223,208,.17),rgba(255,79,145,.13)),
-    rgba(5,13,31,.72)!important;
-  -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
-  box-shadow:inset 0 0 30px rgba(72,223,208,.12),0 10px 28px rgba(0,0,0,.22)!important;
-}
-html body #glavni-sadrzaj section#nagrade .finisher-award-copy{
-  position:relative!important;z-index:1!important;
-}
-html body #glavni-sadrzaj section#nagrade .finisher-award-label{
-  border-radius:3px 11px!important;
-  box-shadow:3px 3px 0 rgba(255,79,145,.65)!important;
-  transform:rotate(-1.4deg)!important;
-}
-html body #glavni-sadrzaj section#nagrade .finisher-award-copy h3{
-  text-shadow:2px 2px 0 rgba(255,79,145,.55),-1px 0 rgba(72,223,208,.4)!important;
-}
-html body #glavni-sadrzaj section#nagrade .awards-note{
-  border:1px solid rgba(72,223,208,.55)!important;border-left:6px solid #d8ff3e!important;
-  border-radius:6px 20px!important;
-  background:linear-gradient(125deg,rgba(72,223,208,.13),rgba(255,79,145,.1)),rgba(8,17,36,.72)!important;
-  -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
-  box-shadow:5px 5px 0 rgba(255,79,145,.72)!important;
-}
-@media(max-width:640px){
- html body #glavni-sadrzaj section#nagrade .section-heading.centered{padding:22px 17px!important;margin-bottom:30px!important}
- html body #glavni-sadrzaj section#nagrade .finisher-award-card{box-shadow:5px 5px 0 #ff4f91,7px 7px 0 rgba(72,223,208,.55)!important}
-}
-@media(prefers-reduced-motion:reduce){
- html body #glavni-sadrzaj section#nagrade .finisher-award-card{transition:none!important}
+html body #glavni-sadrzaj section#nagrade a:focus-visible,
+html body #glavni-sadrzaj section#nagrade button:focus-visible {
+  outline: 3px solid var(--lime) !important;
+  outline-offset: 5px !important;
 }
