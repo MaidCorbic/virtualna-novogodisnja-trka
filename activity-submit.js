@@ -64,6 +64,37 @@ if (form) {
   const result = document.querySelector("#activity-submit-result");
   const button = form.querySelector('button[type="submit"]');
   const buttonOriginalLabel = button?.textContent?.trim() || "POŠALJI AKTIVNOST";
+
+  // Keep the screen awake only while a participant-initiated submission is in progress.
+  // Screen Wake Lock is optional and may be unavailable or denied by the browser.
+  let submissionWakeLock = null;
+  let submissionInProgress = false;
+  const acquireSubmissionWakeLock = async () => {
+    if (!("wakeLock" in navigator) || document.visibilityState !== "visible" || !submissionInProgress) return;
+    try {
+      const lock = await navigator.wakeLock.request("screen");
+      if (!submissionInProgress) {
+        await lock.release();
+        return;
+      }
+      submissionWakeLock = lock;
+      lock.addEventListener("release", () => {
+        if (submissionWakeLock === lock) submissionWakeLock = null;
+      }, { once: true });
+    } catch (_) {
+      // Unsupported or denied: submission continues normally.
+    }
+  };
+  const releaseSubmissionWakeLock = () => {
+    const lock = submissionWakeLock;
+    submissionWakeLock = null;
+    if (lock) void lock.release().catch(() => {});
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (submissionInProgress && document.visibilityState === "visible" && !submissionWakeLock) {
+      void acquireSubmissionWakeLock();
+    }
+  });
   // The offline outbox is a separate status strip below the submission card,
   // not another element inside the activity form.
   const offlineQueuePanel = document.createElement("section");
@@ -961,6 +992,8 @@ if (form) {
 
     data.delete("activity_declaration");
     button.disabled = true;
+    submissionInProgress = true;
+    void acquireSubmissionWakeLock();
     button.setAttribute("aria-busy", "true");
     button.textContent = t("ŠALJEMO AKTIVNOST…");
     message.classList.remove("activity-submit-error");
@@ -1060,6 +1093,7 @@ if (form) {
 
       result.append(confirmationHeader, confirmationCopy, statusBadge);
       result.hidden = false;
+      if (typeof navigator.vibrate === "function") navigator.vibrate([45, 35, 70]);
       message.textContent = "";
       result.focus({ preventScroll: true });
       window.requestAnimationFrame(() => result.scrollIntoView({ behavior: "smooth", block: "center" }));
@@ -1123,6 +1157,8 @@ if (form) {
       }
       message.textContent = messageText;
     } finally {
+      submissionInProgress = false;
+      releaseSubmissionWakeLock();
       button.textContent = buttonOriginalLabel;
       button.disabled = false;
       button.removeAttribute("aria-busy");
