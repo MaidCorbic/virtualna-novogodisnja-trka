@@ -941,7 +941,9 @@ if (form) {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!activityWindowOpen || button.disabled || !form.reportValidity()) return;
+    if (!activityWindowOpen || button.disabled) return;
+    firstInvalidField = null;
+    if (!form.reportValidity()) return;
     const data = new FormData(form);
     const submissionMethod = String(data.get("submission_method") || "evidence");
     const file = data.get("proof");
