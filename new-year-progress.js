@@ -12,9 +12,17 @@
     maximumFractionDigits: 1
   });
 
+  // Keep the indicator completely dormant while the page is still loading.
+  // This prevents image/font/layout shifts during refresh from moving the bar.
+  let pageReady = document.readyState === "complete";
   let frame = 0;
   function render() {
     frame = 0;
+    if (!pageReady) {
+      bar.classList.remove("is-visible");
+      fill.style.width = "0%";
+      return;
+    }
     const root = document.documentElement;
     const scrolling = document.scrollingElement || root;
     const pageHeight = Math.max(root.scrollHeight, document.body ? document.body.scrollHeight : 0);
@@ -40,8 +48,14 @@
 
   window.addEventListener("scroll", requestRender, { passive: true });
   window.addEventListener("resize", requestRender, { passive: true });
-  window.addEventListener("load", requestRender, { once: true });
-  window.addEventListener("pageshow", requestRender);
+  window.addEventListener("load", () => {
+    pageReady = true;
+    requestRender();
+  }, { once: true });
+  window.addEventListener("pageshow", () => {
+    pageReady = true;
+    requestRender();
+  });
   document.addEventListener("load", requestRender, true);
 
   if ("ResizeObserver" in window) {
@@ -50,5 +64,5 @@
     if (document.body) contentObserver.observe(document.body);
   }
 
-  requestRender();
+  if (pageReady) requestRender();
 })();
