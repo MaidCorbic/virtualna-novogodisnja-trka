@@ -8380,6 +8380,7 @@ html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
         hour: '2-digit', minute: '2-digit', second: '2-digit',
         hour12: false, timeZone: zone
       });
+      date.style.transition = 'opacity 220ms ease';
       let showWordDate = false;
       const update = () => {
         const now = new Date();
