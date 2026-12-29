@@ -209,3 +209,136 @@
     transition-duration: .01ms !important;
   }
 }
+
+
+/* FINAL MOBILE VISUAL PASS — layout/readability only; no interaction or workflow changes. */
+@media (max-width: 760px) {
+  /* Keep the page within the visual viewport and respect device safe areas. */
+  html body {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding-inline: 0 !important;
+    overflow-x: clip !important;
+  }
+  html body #glavni-sadrzaj,
+  html body #glavni-sadrzaj > section,
+  html body #glavni-sadrzaj > .homepage-section-group {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Avoid headings and long labels forcing cards wider than the phone. */
+  html body #glavni-sadrzaj :is(h1,h2,h3,h4,p,li,label,small,strong,a,span) {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  html body #glavni-sadrzaj :is(h1,h2,h3) {
+    text-wrap: balance;
+  }
+  html body #glavni-sadrzaj :is(.section-heading,.activity-heading-premium,.participant-zone-heading) {
+    padding-inline: 4px !important;
+  }
+
+  /* Consistent compact spacing without flattening the distinctive section designs. */
+  html body #glavni-sadrzaj :is(
+    #ucesce,#prijava,#registracijski-obrazac,#aktivnosti,#zona-za-ucesnike,
+    #pravila,#rokovi,#pitanja,#rezultati,#nagrade,#dnevni-izazovi,
+    #organizator,#volonteri,#prijavi-problem,#kontakt,#zid-zelja
+  ) {
+    scroll-margin-top: calc(78px + env(safe-area-inset-top, 0px)) !important;
+  }
+
+  /* Hero: preserve the photo and timeline while tightening the vertical rhythm. */
+  html body #glavni-sadrzaj #pocetak .hero-content {
+    gap: 18px !important;
+    padding-top: 26px !important;
+    padding-bottom: 18px !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-actions {
+    gap: 9px !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-actions > :is(a,button) {
+    min-height: 48px !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list > li {
+    align-items: start !important;
+  }
+
+  /* Cards and nested panels must shrink with the viewport, not create overflow. */
+  html body #glavni-sadrzaj :is(
+    .step-card,.participant-action,.rule-card,.finisher-award-card,
+    .activity-card,.date-card,.faq-item,.activity-gallery-card,
+    .public-club-ranking,.awards-note,.race-planner-note,
+    .registration-card,.contact-card,.organizer-run-card
+  ) {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  html body #glavni-sadrzaj :is(
+    .step-card,.rule-card,.finisher-award-card,.activity-card,
+    .date-card,.faq-item,.activity-gallery-card
+  ) {
+    overflow-wrap: anywhere !important;
+  }
+
+  /* Inputs remain readable on iOS/Android and controls retain touch-sized targets. */
+  html body #glavni-sadrzaj :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+    select,textarea
+  ) {
+    font-size: 16px !important;
+    max-width: 100% !important;
+  }
+  html body #glavni-sadrzaj :is(button,a.button,[role="button"]) {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+  /* Tables scroll inside their own viewport; never widen the document. */
+  html body #glavni-sadrzaj :is(
+    .leaderboard-table-wrap,.table-wrap,.table-responsive,.activity-table-wrap
+  ) {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* Keep floating controls clear of the home indicator and safe-area inset. */
+  html body :is(.ny-progress,.race-messenger,.pingu-launcher) {
+    max-width: calc(100vw - 16px) !important;
+  }
+}
+
+@media (max-width: 390px) {
+  html body #glavni-sadrzaj section.wrap,
+  html body #glavni-sadrzaj .wrap {
+    width: calc(100% - 24px) !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-copy h1 {
+    font-size: clamp(32px, 8.8vw, 38px) !important;
+    line-height: 1.06 !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list > li {
+    grid-template-columns: 78px minmax(0,1fr) !important;
+    gap: 7px !important;
+  }
+  html body #glavni-sadrzaj :is(.section-heading h2,.activity-heading-premium h2,.dates-intro h2,.participant-zone-heading h2) {
+    font-size: clamp(23px, 7.2vw, 29px) !important;
+  }
+}
+
+@media (max-width: 340px) {
+  html body #glavni-sadrzaj section.wrap,
+  html body #glavni-sadrzaj .wrap {
+    width: calc(100% - 20px) !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-content {
+    width: calc(100% - 22px) !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list > li {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 3px !important;
+  }
+}
