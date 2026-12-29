@@ -3293,3 +3293,35 @@ html body #glavni-sadrzaj #nagrade .finisher-awards-grid > .finisher-award-card 
 @media (max-width:360px) {
   html body #glavni-sadrzaj #nagrade .section-heading.centered h2 { font-size:15px !important; letter-spacing:-.055em !important; }
 }
+
+
+/* Match medal and diploma cards to the third (start-number) card: same dark mural finish. */
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid > .finisher-award-card:nth-child(1),
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid > .finisher-award-card:nth-child(2) {
+  border-color:rgba(72,223,208,.55) !important;
+  background:
+    radial-gradient(circle at 95% 5%,rgba(72,223,208,.14),transparent 35%),
+    linear-gradient(150deg,#19384b,#10263b 58%,#171d34) !important;
+  box-shadow:7px 7px 0 #ff4f91,13px 13px 0 rgba(0,0,0,.22),0 20px 42px rgba(0,0,0,.28) !important;
+}
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid > .finisher-award-card:nth-child(1) > .finisher-award-media,
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid > .finisher-award-card:nth-child(2) > .finisher-award-media {
+  background:
+    radial-gradient(circle at 50% 45%,rgba(255,255,255,.16),transparent 60%),
+    linear-gradient(145deg,rgba(72,223,208,.18),rgba(255,79,145,.12)),
+    #122b40 !important;
+}
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid > .finisher-award-card:nth-child(1) .finisher-award-label,
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid > .finisher-award-card:nth-child(1) .finisher-award-copy h3,
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid > .finisher-award-card:nth-child(2) .finisher-award-label,
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid > .finisher-award-card:nth-child(2) .finisher-award-copy h3 {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid > .finisher-award-card:nth-child(1) .finisher-award-label { color:#d8ff3f !important; -webkit-text-fill-color:#d8ff3f !important; }
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid > .finisher-award-card:nth-child(2) .finisher-award-label { color:#ffad61 !important; -webkit-text-fill-color:#ffad61 !important; }
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid > .finisher-award-card:nth-child(1) .finisher-award-copy p,
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid > .finisher-award-card:nth-child(2) .finisher-award-copy p {
+  color:#d0dfe8 !important;
+  -webkit-text-fill-color:#d0dfe8 !important;
+}
