@@ -1362,3 +1362,65 @@ html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .parti
 
 /* Street-art treatment for participant name lookup. */
 html body #glavni-sadrzaj #provjera-statusa .participant-email-login{background:linear-gradient(132deg,#102a43,#173d52 52%,#14504d)!important;border:1px solid rgba(221,190,125,.48)!important}
+
+
+/* VNT27 — neutral graphite styling for participant result + activity dashboard. */
+#provjera-statusa .participant-performance-center{
+  --perf-teal:#aeb7c2!important;
+  border:1px solid rgba(177,190,204,.42)!important;
+  background:radial-gradient(ellipse at 92% 0%,rgba(153,169,187,.11),transparent 36%),linear-gradient(145deg,#111820 0%,#171f29 56%,#202a35 100%)!important;
+  color:#f2f5f8!important;
+  box-shadow:0 24px 62px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+#provjera-statusa .participant-performance-center .vnt-perf-header{border-bottom-color:rgba(207,218,228,.2)!important}
+#provjera-statusa .participant-performance-center .vnt-perf-eyebrow,
+#provjera-statusa .participant-performance-center .vnt-perf-bib span,
+#provjera-statusa .participant-performance-center .vnt-perf-record__label{color:#c6ced8!important}
+#provjera-statusa .participant-performance-center .vnt-perf-eyebrow::before,
+#provjera-statusa .participant-performance-center .vnt-perf-record::before{background:linear-gradient(90deg,#c0cad5,#788797)!important;box-shadow:none!important}
+#provjera-statusa .participant-performance-center .vnt-perf-title,
+#provjera-statusa .participant-performance-center .vnt-perf-bib strong,
+#provjera-statusa .participant-performance-center .vnt-perf-stat__value,
+#provjera-statusa .participant-performance-center .vnt-perf-panel__title,
+#provjera-statusa .participant-performance-center .vnt-perf-section-title,
+#provjera-statusa .participant-performance-center .vnt-perf-record__value{color:#f5f7fa!important;text-shadow:none!important}
+#provjera-statusa .participant-performance-center .vnt-perf-intro,
+#provjera-statusa .participant-performance-center .vnt-perf-stat__label,
+#provjera-statusa .participant-performance-center .vnt-perf-stat__hint,
+#provjera-statusa .participant-performance-center .vnt-perf-compare,
+#provjera-statusa .participant-performance-center .vnt-perf-panel__desc,
+#provjera-statusa .participant-performance-center .vnt-perf-section-desc,
+#provjera-statusa .participant-performance-center .vnt-perf-record__hint,
+#provjera-statusa .participant-performance-center .vnt-perf-legend__item>span:last-child,
+#provjera-statusa .participant-performance-center .vnt-perf-privacy{color:#bdc7d2!important}
+#provjera-statusa .participant-performance-center .vnt-perf-bib,
+#provjera-statusa .participant-performance-center .vnt-perf-stat,
+#provjera-statusa .participant-performance-center .vnt-perf-panel,
+#provjera-statusa .participant-performance-center .vnt-perf-record,
+#provjera-statusa .participant-performance-center .vnt-perf-insight{
+  border-color:rgba(190,202,214,.24)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.065),0 12px 28px rgba(0,0,0,.17)!important;
+}
+#provjera-statusa .participant-performance-center .vnt-perf-stat.is-primary,
+#provjera-statusa .participant-performance-center .vnt-perf-insight.is-positive{
+  border-color:rgba(175,190,207,.38)!important;
+  background:linear-gradient(145deg,rgba(125,145,166,.22),rgba(255,255,255,.045))!important;
+}
+#provjera-statusa .participant-performance-center .vnt-perf-ranges{border-color:rgba(190,202,214,.22)!important;background:rgba(0,0,0,.24)!important}
+#provjera-statusa .participant-performance-center .vnt-perf-range{color:#c6ced8!important}
+#provjera-statusa .participant-performance-center .vnt-perf-range[aria-pressed="true"]{
+  color:#111820!important;border-color:#c5cfda!important;background:linear-gradient(135deg,#eef2f6,#aeb9c6)!important;box-shadow:0 4px 14px rgba(0,0,0,.22)!important;
+}
+#provjera-statusa .participant-performance-center .vnt-perf-bar{fill:#b4bfcc!important;filter:none!important}
+#provjera-statusa .participant-performance-center .vnt-perf-hit.is-selected{fill:rgba(185,198,212,.16)!important;stroke:rgba(205,215,226,.82)!important}
+#provjera-statusa .participant-performance-center .vnt-perf-insight__title{color:#d2dae3!important}
+#provjera-statusa .participant-performance-center .vnt-perf-privacy{border-top-color:rgba(190,202,214,.18)!important}
+#provjera-statusa .participant-performance-center :is(.vnt-perf-range,.vnt-perf-hit,.vnt-perf-legend__item):focus-visible{outline-color:#d3dbe4!important}
+@media(max-width:760px){
+  #provjera-statusa .participant-performance-center{border:1px solid rgba(177,190,204,.42)!important;background:linear-gradient(150deg,#111820,#202a35)!important}
+  #provjera-statusa .participant-performance-center .vnt-perf-stat,
+  #provjera-statusa .participant-performance-center .vnt-perf-panel,
+  #provjera-statusa .participant-performance-center .vnt-perf-record,
+  #provjera-statusa .participant-performance-center .vnt-perf-insight{border-color:rgba(190,202,214,.24)!important;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035))!important}
+}
