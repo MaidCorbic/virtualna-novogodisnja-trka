@@ -3341,3 +3341,112 @@ html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awar
   object-fit:contain !important;
   object-position:center !important;
 }
+
+
+/* Awards section: normalize artwork frames and bring the heading back to center. */
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .section-heading.centered {
+  width:min(100%,900px) !important;
+  max-width:900px !important;
+  margin:0 auto clamp(28px,4vw,42px) !important;
+  padding:clamp(20px,3vw,30px) clamp(16px,3vw,28px) !important;
+  box-sizing:border-box !important;
+  text-align:center !important;
+}
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .section-heading.centered h2 {
+  display:block !important;
+  width:100% !important;
+  max-width:22ch !important;
+  margin:14px auto 12px !important;
+  text-align:center !important;
+  font-family:"Trebuchet MS",Arial,sans-serif !important;
+  font-size:clamp(27px,3.4vw,42px) !important;
+  font-weight:900 !important;
+  line-height:1.12 !important;
+  letter-spacing:-.035em !important;
+  text-wrap:balance !important;
+}
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .section-heading.centered h2 em {
+  font-family:"Trebuchet MS",Arial,sans-serif !important;
+  font-style:normal !important;
+  font-weight:900 !important;
+}
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .section-heading.centered p {
+  max-width:66ch !important;
+  margin:0 auto !important;
+  text-align:center !important;
+}
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid {
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  align-items:stretch !important;
+  gap:clamp(14px,2vw,24px) !important;
+}
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid > .finisher-award-card {
+  min-width:0 !important;
+  height:100% !important;
+  box-sizing:border-box !important;
+}
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid > .finisher-award-card > .finisher-award-media {
+  flex:0 0 auto !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  aspect-ratio:3 / 2 !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+}
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid > .finisher-award-card > .finisher-award-media img {
+  width:100% !important;
+  height:100% !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+  object-position:center !important;
+}
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-award-copy {
+  align-items:center !important;
+  text-align:center !important;
+  padding:20px 18px 24px !important;
+}
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-award-copy h3 {
+  width:100% !important;
+  margin:10px 0 9px !important;
+  font-family:"Trebuchet MS",Arial,sans-serif !important;
+  font-size:clamp(18px,1.65vw,22px) !important;
+  font-weight:900 !important;
+  line-height:1.2 !important;
+  letter-spacing:-.025em !important;
+  text-align:center !important;
+  text-wrap:balance !important;
+}
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-award-copy p {
+  max-width:34ch !important;
+  margin:0 auto !important;
+  text-align:center !important;
+}
+@media(max-width:900px) {
+  html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+}
+@media(max-width:640px) {
+  html body #glavni-sadrzaj section#nagrade.finisher-awards-section .section-heading.centered {
+    padding:20px 12px !important;
+    margin-bottom:24px !important;
+  }
+  html body #glavni-sadrzaj section#nagrade.finisher-awards-section .section-heading.centered h2 {
+    max-width:100% !important;
+    margin:13px auto 10px !important;
+    font-size:clamp(21px,6vw,29px) !important;
+    white-space:normal !important;
+    text-wrap:balance !important;
+  }
+  html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-awards-grid {
+    grid-template-columns:minmax(0,1fr) !important;
+    max-width:440px !important;
+    margin-inline:auto !important;
+  }
+  html body #glavni-sadrzaj section#nagrade.finisher-awards-section .finisher-award-copy {
+    padding:17px 16px 21px !important;
+  }
+}
