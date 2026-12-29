@@ -1,20 +1,4 @@
 
-/* Participant workflow refinement — isolated to the existing workflow anchors. */
-.race-workflow-quicklinks{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
-  width:min(100%,1040px);margin:28px auto 0;
-}
-.race-workflow-quicklinks a{
-  display:grid;grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;
-  align-items:center;column-gap:10px;row-gap:2px;min-width:0;padding:15px 16px;
-  border:1px solid #dce5ee;border-radius:14px;background:rgba(255,255,255,.88);
-  color:#17243a;text-decoration:none;box-shadow:0 8px 24px rgba(11,25,48,.06);
-  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
-}
-.race-workflow-quicklinks a:hover{transform:translateY(-2px);border-color:#c5a66c;box-shadow:0 12px 28px rgba(11,25,48,.1)}
-.race-workflow-quicklinks a>span{grid-row:1/3;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#f3ead7;color:#8d682f;font-size:11px;font-weight:900}
-.race-workflow-quicklinks strong{min-width:0;font-size:12px;line-height:1.35}
-.race-workflow-quicklinks small{min-width:0;color:#64748b;font-size:10px;line-height:1.4}
 #prijava.participant-zone,.participant-panel,#dostava-aktivnosti,#provjera-statusa{min-width:0;max-width:100%;box-sizing:border-box}
 #prijava.participant-zone{width:min(1160px,calc(100% - 48px))}
 #prijava .participant-panel{width:100%;max-width:1040px;margin-inline:auto}
@@ -30,23 +14,7 @@
 #dostava-aktivnosti .activity-submit-closed[hidden]{display:none!important}
 #registracijski-obrazac .registration-result,#provjera-statusa .participant-status-result,
 #dostava-aktivnosti .activity-submit-result{min-width:0;max-width:100%;overflow-wrap:anywhere}
-html[data-theme="dark"] .race-workflow-quicklinks a{
-  border-color:rgba(143,177,203,.27);background:linear-gradient(145deg,#172f45,#11263a);
-  color:#f0f6fb;box-shadow:0 10px 28px rgba(0,0,0,.16)
-}
-html[data-theme="dark"] .race-workflow-quicklinks a:hover{border-color:rgba(230,198,133,.62)}
-html[data-theme="dark"] .race-workflow-quicklinks a>span{background:rgba(213,177,104,.15);color:#f0d69d}
-html[data-theme="dark"] .race-workflow-quicklinks small{color:#b9cad8}
-@media(max-width:900px){.race-workflow-quicklinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){
-  #prijava.participant-zone{width:calc(100% - 32px)!important;max-width:620px!important}
-  .race-workflow-quicklinks{grid-template-columns:minmax(0,1fr);gap:9px;margin-top:20px}
-  .race-workflow-quicklinks a{padding:13px 14px}
-  #dostava-aktivnosti .activity-submit-fields{grid-template-columns:minmax(0,1fr)}
-  #dostava-aktivnosti,#provjera-statusa{scroll-margin-top:78px}
-  #registracijski-obrazac,#dostava-aktivnosti,#provjera-statusa{overflow:visible}
-}
-@media(prefers-reduced-motion:reduce){.race-workflow-quicklinks a{transition:none}}
+
 
 /* Keep the optional club field visually grouped with the registration fields. */
 #registracijski-obrazac .registration-fields-simple .registration-club-field {
@@ -189,84 +157,13 @@ html[data-theme="dark"] #registracijski-obrazac .registration-fields-simple .reg
 }
 
 
-/* Participation steps — street-art sequence with a bold route-map identity. */
-#ucesce.race-workflow{
-  --step-accent:#c7f34a;
-  position:relative!important;isolation:isolate!important;
-  padding:clamp(24px,4vw,44px)!important;
-  border:2px solid rgba(199,243,74,.72)!important;border-radius:5px!important;
-  background:
-    radial-gradient(circle at 8% 92%,rgba(255,110,158,.12),transparent 25%),
-    repeating-linear-gradient(0deg,rgba(199,243,74,.035) 0 1px,transparent 1px 15px),
-    linear-gradient(145deg,#102b3c,#071827)!important;
-  box-shadow:9px 9px 0 rgba(0,0,0,.3)!important;
-}
-#ucesce.race-workflow:before{
-  content:"KAKO DO CILJA / 6 POTEZA";
-  position:absolute;top:-12px;left:20px;padding:5px 10px;
-  background:#c7f34a;color:#263d16;border:2px solid #071522;
-  font:950 9px/1.2 Inter,system-ui,sans-serif;letter-spacing:.14em;transform:rotate(-2deg);
-}
-#ucesce .steps-heading .section-kicker{color:#c7f34a!important;font-weight:950!important;letter-spacing:.18em!important}
-#ucesce .steps-heading h2{color:#fff!important;font-weight:1000!important;letter-spacing:-.045em!important}
-#ucesce .steps-grid-six{gap:15px!important;margin-top:28px!important}
-#ucesce .steps-grid-six .step-card{
-  --step-color:#c7f34a;position:relative!important;isolation:isolate!important;overflow:hidden!important;
-  min-height:174px!important;padding:19px!important;border:1px solid color-mix(in srgb,var(--step-color) 65%,#526778)!important;
-  border-top:5px solid var(--step-color)!important;border-radius:3px!important;
-  background:
-    repeating-linear-gradient(135deg,color-mix(in srgb,var(--step-color) 8%,transparent) 0 2px,transparent 2px 12px),
-    linear-gradient(145deg,#163247,#0a1d2b)!important;
-  box-shadow:5px 5px 0 rgba(0,0,0,.28)!important;
-  transition:transform .18s ease,box-shadow .18s ease!important;
-}
-#ucesce .steps-grid-six .step-card:nth-child(2){--step-color:#48dfd0}
-#ucesce .steps-grid-six .step-card:nth-child(3){--step-color:#ffb454}
-#ucesce .steps-grid-six .step-card:nth-child(4){--step-color:#ff6e9e}
-#ucesce .steps-grid-six .step-card:nth-child(5){--step-color:#75b8ff}
-#ucesce .steps-grid-six .step-card:nth-child(6){--step-color:#c7f34a}
-#ucesce .steps-grid-six .step-card:after{
-  content:"";position:absolute;z-index:-1;right:-25px;bottom:-42px;width:110px;height:110px;
-  border:14px solid color-mix(in srgb,var(--step-color) 13%,transparent);border-radius:50%;
-}
-#ucesce .steps-grid-six .step-number{
-  display:grid!important;place-items:center!important;width:43px!important;height:43px!important;
-  border:2px solid #071522!important;outline:2px solid var(--step-color)!important;outline-offset:2px!important;
-  border-radius:2px!important;background:var(--step-color)!important;color:#071522!important;
-  font:1000 12px/1 Inter,system-ui,sans-serif!important;box-shadow:4px 4px 0 rgba(0,0,0,.35)!important;
-}
-#ucesce .steps-grid-six .step-card h3{
-  position:relative!important;margin-top:21px!important;color:#fff!important;
-  font:900 clamp(15px,1.5vw,18px)/1.45 Inter,system-ui,sans-serif!important;
-  letter-spacing:-.02em!important;text-shadow:none!important;
-}
-#ucesce .steps-grid-six .step-card:hover{transform:translate(-2px,-3px)!important;box-shadow:8px 8px 0 rgba(0,0,0,.3)!important}
-#ucesce .race-workflow-quicklinks{gap:10px!important;margin-top:25px!important}
-#ucesce .race-workflow-quicklinks a{
-  border:1px solid rgba(72,223,208,.42)!important;border-left:4px solid #48dfd0!important;
-  border-radius:3px!important;background:rgba(3,15,25,.8)!important;color:#fff!important;
-  box-shadow:4px 4px 0 rgba(0,0,0,.2)!important;
-}
-#ucesce .race-workflow-quicklinks a>span{background:#48dfd0!important;color:#071522!important;border-radius:2px!important;font-weight:950!important}
-#ucesce .race-workflow-quicklinks strong{color:#fff!important}
-#ucesce .race-workflow-quicklinks small{color:#c5d5df!important}
-@media(max-width:760px){
- #ucesce.race-workflow{padding:20px 14px!important;box-shadow:5px 5px 0 rgba(0,0,0,.3)!important}
- #ucesce .steps-grid-six{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:22px!important}
- #ucesce .steps-grid-six .step-card{min-height:155px!important;padding:14px 12px!important}
- #ucesce .steps-grid-six .step-number{width:35px!important;height:35px!important}
- #ucesce .steps-grid-six .step-card h3{margin-top:17px!important;font-size:13px!important;line-height:1.42!important}
-}
-@media(max-width:390px){#ucesce .steps-grid-six{grid-template-columns:minmax(0,1fr)!important}}
-@media(prefers-reduced-motion:reduce){#ucesce .steps-grid-six .step-card{transition:none!important}}
-
-
-/* Responsive conflict reconciliation: virtual race workflow. */
-html body #glavni-sadrzaj :is(#ucesce,#prijava,#zona-za-ucesnike,#dostava-aktivnosti,#provjera-statusa){box-sizing:border-box!important;min-width:0!important;max-width:100%!important}
+/* Shared participant layout constraints; workflow section styles live in race-workflow-unified.css. */
+html body #glavni-sadrzaj :is(#prijava,#zona-za-ucesnike,#dostava-aktivnosti,#provjera-statusa){box-sizing:border-box!important;min-width:0!important;max-width:100%!important}
 html body #glavni-sadrzaj #zona-za-ucesnike :is(.participant-panel,.activity-submit-form,.participant-status-form,.registration-field,.activity-submit-fields>*){min-width:0!important;max-width:100%!important}
 html body #glavni-sadrzaj #zona-za-ucesnike :is(input:not([type=checkbox]):not([type=radio]),select,textarea){width:100%;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;font-size:16px}
-@media(min-width:761px){html body #glavni-sadrzaj #ucesce .steps-grid-six{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-@media(min-width:621px) and (max-width:1000px){html body #glavni-sadrzaj #ucesce .steps-grid-six{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body #glavni-sadrzaj #ucesce .race-workflow-quicklinks{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(max-width:760px){html body #glavni-sadrzaj #prijava.participant-zone{width:calc(100% - 28px)!important}html body #glavni-sadrzaj #ucesce .steps-grid-six{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card{min-width:0!important;min-height:0!important}html body #glavni-sadrzaj #ucesce .race-workflow-quicklinks{grid-template-columns:minmax(0,1fr)!important}html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti .activity-submit-fields{grid-template-columns:minmax(0,1fr)!important}html body #glavni-sadrzaj #zona-za-ucesnike :is(.activity-submit-form,.participant-status-form){width:100%!important}}
-@media(max-width:390px){html body #glavni-sadrzaj #ucesce .steps-grid-six{grid-template-columns:minmax(0,1fr)!important}html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti{padding:17px 12px!important}}
-@media(prefers-reduced-motion:reduce){html body #glavni-sadrzaj #ucesce .step-card,html body #glavni-sadrzaj #ucesce .race-workflow-quicklinks a{transition:none!important}}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #prijava.participant-zone{width:calc(100% - 28px)!important}
+  html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti .activity-submit-fields{grid-template-columns:minmax(0,1fr)!important}
+  html body #glavni-sadrzaj #zona-za-ucesnike :is(.activity-submit-form,.participant-status-form){width:100%!important}
+}
+@media(max-width:390px){html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti{padding:17px 12px!important}}
