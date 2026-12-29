@@ -2850,6 +2850,61 @@ html body #glavni-sadrzaj #kontakt #contact-form .contact-form-status{
   body:has(#glavna-navigacija.is-open) nav.mobile-bottom-nav,
   body:has(#glavna-navigacija.nav-open) nav.mobile-bottom-nav{visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:none!important}
 }
+@media(max-width:760px){
+  /* Explicitly restore the five visible controls; several global mobile rules
+     can otherwise leave the fixed navigation shell visible but its contents hidden. */
+  html body > nav.mobile-bottom-nav{
+    min-height:76px!important;padding:7px 6px 6px!important;
+    align-items:end!important;gap:2px!important;
+    background:linear-gradient(145deg,#0d1d30 0%,#14273b 58%,#24223a 100%)!important;
+  }
+  html body > nav.mobile-bottom-nav > a.mobile-bottom-nav__item{
+    position:relative!important;z-index:2!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;
+    min-width:0!important;min-height:58px!important;
+    padding:5px 1px 3px!important;margin:0!important;
+    color:#e5eef7!important;-webkit-text-fill-color:#e5eef7!important;
+    font-family:Inter,system-ui,sans-serif!important;
+    font-size:9px!important;font-weight:800!important;line-height:1.2!important;
+    text-align:center!important;text-decoration:none!important;
+    visibility:visible!important;opacity:1!important;
+    overflow:visible!important;
+  }
+  html body > nav.mobile-bottom-nav > a.mobile-bottom-nav__item > svg{
+    display:block!important;visibility:visible!important;opacity:1!important;
+    width:22px!important;height:22px!important;flex:0 0 22px!important;
+    margin:0 auto 4px!important;stroke:#d8ff4b!important;
+    fill:none!important;stroke-width:2!important;
+  }
+  html body > nav.mobile-bottom-nav > a.mobile-bottom-nav__item > span{
+    display:block!important;visibility:visible!important;opacity:1!important;
+    width:100%!important;height:auto!important;overflow:visible!important;
+    color:#e5eef7!important;-webkit-text-fill-color:#e5eef7!important;
+    font-size:9px!important;font-weight:800!important;line-height:1.2!important;
+    white-space:nowrap!important;
+  }
+  html body > nav.mobile-bottom-nav > a.mobile-bottom-nav__item--primary{
+    color:#d8ff4b!important;-webkit-text-fill-color:#d8ff4b!important;
+    transform:translateY(-8px)!important;
+  }
+  html body > nav.mobile-bottom-nav > a.mobile-bottom-nav__item--primary > svg{
+    width:46px!important;height:46px!important;flex-basis:46px!important;
+    padding:11px!important;border:2px solid #fff!important;border-radius:15px!important;
+    background:linear-gradient(135deg,#d8ff4b,#48dfd0)!important;
+    stroke:#10283a!important;
+  }
+  html body > nav.mobile-bottom-nav > a[aria-current="page"]:not(.mobile-bottom-nav__item--primary){
+    color:#d8ff4b!important;-webkit-text-fill-color:#d8ff4b!important;
+    background:rgba(199,243,74,.10)!important;
+  }
+  html body > nav.mobile-bottom-nav > a[aria-current="page"] > span:not(.mobile-bottom-nav__item--primary > span){
+    color:#d8ff4b!important;-webkit-text-fill-color:#d8ff4b!important;
+  }
+}
+@media(max-width:370px){
+  html body > nav.mobile-bottom-nav > a.mobile-bottom-nav__item > span{font-size:8px!important}
+}
 @media(max-width:370px){html body > nav.mobile-bottom-nav{left:7px!important;right:7px!important}}
   </style>
 
