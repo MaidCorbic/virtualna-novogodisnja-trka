@@ -18,6 +18,7 @@ const syncOfflineActivityQueue = async ({ withCurrentCredentials = false } = {})
     if (result.sent || result.remaining || result.rejected) window.dispatchEvent(new CustomEvent("activity-offline-queue-synced", { detail: result }));
     const status = document.querySelector("#activity-offline-queue-status");
     if (status) {
+      status.closest(".activity-offline-queue")?.classList.remove("has-error");
       const hasPending = Number(result.remaining) > 0;
       status.closest(".activity-offline-queue")?.classList.toggle("has-pending", hasPending);
       status.closest(".activity-offline-queue")?.classList.toggle("is-empty", !hasPending);
