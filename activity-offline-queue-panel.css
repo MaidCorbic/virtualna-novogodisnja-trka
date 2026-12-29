@@ -1,0 +1,77 @@
+/* Separate, adaptive status for the device-local activity outbox. */
+html body #glavni-sadrzaj .activity-offline-queue {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:min(100% - 28px, 880px);
+  margin:12px auto 28px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  color:#dce9f2;
+}
+html body #glavni-sadrzaj .activity-offline-queue p {
+  margin:0;
+  color:inherit;
+  font:600 12px/1.55 Inter,system-ui,sans-serif;
+}
+html body #glavni-sadrzaj .activity-offline-queue.is-empty {
+  justify-content:center;
+  margin-top:8px;
+  margin-bottom:26px;
+  color:#74879a;
+  text-align:center;
+}
+html body #glavni-sadrzaj .activity-offline-queue.has-pending,
+html body #glavni-sadrzaj .activity-offline-queue.has-error {
+  padding:12px 15px;
+  border:1px solid rgba(72,223,208,.42);
+  border-left:4px solid #d8ff4b;
+  border-radius:5px 14px 5px 14px;
+  background:linear-gradient(120deg,rgba(18,48,67,.96),rgba(20,37,57,.96));
+  box-shadow:4px 4px 0 rgba(255,102,133,.62);
+}
+html body #glavni-sadrzaj .activity-offline-queue.has-error {
+  border-color:rgba(255,164,107,.65);
+  border-left-color:#ffa46b;
+}
+html body #glavni-sadrzaj .activity-offline-queue button {
+  flex:0 0 auto;
+  min-height:40px;
+  padding:9px 13px;
+  border:1px solid #d8ff4b;
+  border-radius:4px 11px 4px 11px;
+  background:linear-gradient(110deg,#d8ff4b,#48dfd0);
+  color:#10283b;
+  font:900 10px/1.2 Inter,system-ui,sans-serif;
+  letter-spacing:.04em;
+  cursor:pointer;
+}
+html body #glavni-sadrzaj .activity-offline-queue button[hidden] {
+  display:none!important;
+}
+html body #glavni-sadrzaj .activity-offline-queue button:focus-visible {
+  outline:3px solid #ffb454;
+  outline-offset:3px;
+}
+@media(max-width:600px) {
+  html body #glavni-sadrzaj .activity-offline-queue {
+    align-items:stretch;
+    flex-direction:column;
+    width:calc(100% - 28px);
+    gap:9px;
+  }
+  html body #glavni-sadrzaj .activity-offline-queue.is-empty {
+    align-items:center;
+  }
+  html body #glavni-sadrzaj .activity-offline-queue button {
+    width:100%;
+    min-height:44px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html body #glavni-sadrzaj .activity-offline-queue * { transition:none!important; }
+}
