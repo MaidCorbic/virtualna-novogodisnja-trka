@@ -152,6 +152,72 @@
       html:not(.mural-ready)::before { animation:none!important; }
     }
     @media(prefers-reduced-motion:reduce) { html:not(.mural-ready)::before { animation:none; } }
+
+    /* Desktop loading skeleton: a recognizable page composition, not generic bars. */
+    @media (min-width:601px) {
+      html:not(.mural-ready)::before {
+        inset:0;
+        background-color:#0b1428;
+        background-image:
+          linear-gradient(108deg,transparent 28%,rgba(255,255,255,.13) 46%,transparent 64%),
+          linear-gradient(90deg,#d8ff4b,#48dfd0),
+          linear-gradient(90deg,rgba(255,255,255,.78),rgba(255,255,255,.78)),
+          linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.10)),
+          linear-gradient(135deg,#172c49,#263b59 52%,#17404a),
+          linear-gradient(90deg,#d8ff4b,#48dfd0),
+          linear-gradient(90deg,rgba(255,255,255,.88),rgba(255,255,255,.88)),
+          linear-gradient(90deg,rgba(255,255,255,.88),rgba(255,255,255,.88)),
+          linear-gradient(90deg,rgba(255,255,255,.30),rgba(255,255,255,.30)),
+          linear-gradient(90deg,rgba(255,255,255,.30),rgba(255,255,255,.30)),
+          linear-gradient(135deg,rgba(72,223,208,.22),rgba(255,102,133,.22)),
+          linear-gradient(90deg,rgba(255,255,255,.72),rgba(255,255,255,.72)),
+          linear-gradient(90deg,rgba(255,255,255,.20),rgba(255,255,255,.20)),
+          linear-gradient(90deg,rgba(255,255,255,.76),rgba(255,255,255,.76)),
+          linear-gradient(90deg,rgba(255,255,255,.76),rgba(255,255,255,.76)),
+          linear-gradient(90deg,rgba(255,255,255,.76),rgba(255,255,255,.76)),
+          radial-gradient(ellipse at 18% 24%,rgba(72,223,208,.19),transparent 42%),
+          radial-gradient(ellipse at 83% 62%,rgba(255,102,133,.18),transparent 44%),
+          repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 1px,transparent 1px 8px),
+          linear-gradient(145deg,#0b1428,#17213a 58%,#0d3039);
+        background-repeat:no-repeat;
+        background-size:
+          220% 100%,78px 4px,132px 16px,34% 1px,
+          44% 47%,96px 4px,34% 22px,29% 22px,38% 9px,30% 9px,
+          39% 42%,142px 36px,24% 8px,
+          27% 150px,27% 150px,27% 150px,
+          100% 100%,100% 100%,100% 100%,100% 100%;
+        background-position:
+          200% 0, max(28px,calc((100% - 1180px)/2)) 26px,
+          max(124px,calc((100% - 1180px)/2 + 112px)) 20px,
+          center 68px,
+          calc(50% + 265px) 112px,
+          max(28px,calc((100% - 1180px)/2)) 142px,
+          max(28px,calc((100% - 1180px)/2)) 176px,
+          max(28px,calc((100% - 1180px)/2)) 205px,
+          max(28px,calc((100% - 1180px)/2)) 252px,
+          max(28px,calc((100% - 1180px)/2)) 270px,
+          calc(50% + 265px) 112px,
+          max(28px,calc((100% - 1180px)/2)) 322px,
+          max(28px,calc((100% - 1180px)/2)) 370px,
+          calc(50% - 390px) 650px,
+          50% 650px,
+          calc(50% + 390px) 650px,
+          center,center,center,center;
+        animation:siteSkeletonDesktopShimmer 1.8s ease-in-out infinite;
+      }
+      html:not(.mural-ready)::after {
+        content:"";display:block;position:fixed;z-index:2147483001;
+        left:50%;bottom:28px;transform:translateX(-50%);
+        width:74px;height:5px;padding:0;border:0;border-radius:99px;
+        background:linear-gradient(90deg,#d8ff4b,#48dfd0,#ff6685);
+        box-shadow:0 0 0 7px rgba(255,255,255,.045),0 0 24px rgba(72,223,208,.24);
+        animation:siteSkeletonMobilePulse 1.5s ease-in-out infinite alternate;
+      }
+    }
+    @keyframes siteSkeletonDesktopShimmer {
+      0% { background-position:-220% 0,max(28px,calc((100% - 1180px)/2)) 26px,max(124px,calc((100% - 1180px)/2 + 112px)) 20px,center 68px,calc(50% + 265px) 112px,max(28px,calc((100% - 1180px)/2)) 142px,max(28px,calc((100% - 1180px)/2)) 176px,max(28px,calc((100% - 1180px)/2)) 205px,max(28px,calc((100% - 1180px)/2)) 252px,max(28px,calc((100% - 1180px)/2)) 270px,calc(50% + 265px) 112px,max(28px,calc((100% - 1180px)/2)) 322px,max(28px,calc((100% - 1180px)/2)) 370px,calc(50% - 390px) 650px,50% 650px,calc(50% + 390px) 650px,center,center,center,center; }
+      100% { background-position:220% 0,max(28px,calc((100% - 1180px)/2)) 26px,max(124px,calc((100% - 1180px)/2 + 112px)) 20px,center 68px,calc(50% + 265px) 112px,max(28px,calc((100% - 1180px)/2)) 142px,max(28px,calc((100% - 1180px)/2)) 176px,max(28px,calc((100% - 1180px)/2)) 205px,max(28px,calc((100% - 1180px)/2)) 252px,max(28px,calc((100% - 1180px)/2)) 270px,calc(50% + 265px) 112px,max(28px,calc((100% - 1180px)/2)) 322px,max(28px,calc((100% - 1180px)/2)) 370px,calc(50% - 390px) 650px,50% 650px,calc(50% + 390px) 650px,center,center,center,center; }
+    }
   </style>
   <noscript><style>body { visibility: visible !important; }html::before,html::after{display:none!important}</style></noscript>
   <script>
