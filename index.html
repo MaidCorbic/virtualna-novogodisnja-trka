@@ -8553,6 +8553,33 @@ html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
 })();
 
   </script>
+  <style id="mobile-bottom-nav-last-word">
+    /* Final override after every stylesheet: keep the mobile bar visible and tappable. */
+    @media screen and (max-width:760px) {
+      html body nav.mobile-bottom-nav {
+        display:grid!important;
+        position:fixed!important;
+        z-index:2147483647!important;
+        left:12px!important;
+        right:12px!important;
+        bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+        grid-template-columns:repeat(5,minmax(0,1fr))!important;
+        visibility:visible!important;
+        opacity:1!important;
+        pointer-events:auto!important;
+        transform:translateY(0)!important;
+      }
+      html body nav.mobile-bottom-nav > a {
+        display:flex!important;
+        visibility:visible!important;
+        opacity:1!important;
+        pointer-events:auto!important;
+      }
+    }
+    @media screen and (max-width:370px) {
+      html body nav.mobile-bottom-nav {left:7px!important;right:7px!important}
+    }
+  </style>
   <nav class="mobile-bottom-nav" aria-label="Brza mobilna navigacija">
     <a class="mobile-bottom-nav__item" href="#pocetak" data-bottom-target="pocetak" data-bottom-link="0" aria-label="Početna" aria-current="page">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg><span data-bottom-label="0">Početna</span>
