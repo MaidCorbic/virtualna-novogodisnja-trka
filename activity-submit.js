@@ -65,6 +65,40 @@ if (form) {
   const button = form.querySelector('button[type="submit"]');
   const buttonOriginalLabel = button?.textContent?.trim() || "POŠALJI AKTIVNOST";
 
+  // Mobile-friendly validation: bring the first invalid field into view and focus it.
+  let firstInvalidField = null;
+  form.addEventListener("invalid", (event) => {
+    if (!firstInvalidField) firstInvalidField = event.target;
+    window.requestAnimationFrame(() => {
+      firstInvalidField?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+      firstInvalidField?.focus?.({ preventScroll: true });
+    });
+  }, true);
+
+  // The current Supabase Functions upload API does not expose byte-level upload
+  // progress. Show an honest indeterminate transfer state rather than inventing %.
+  const uploadProgress = document.createElement("div");
+  uploadProgress.className = "activity-upload-progress";
+  uploadProgress.hidden = true;
+  uploadProgress.setAttribute("role", "status");
+  uploadProgress.setAttribute("aria-live", "polite");
+  const uploadProgressLabel = document.createElement("p");
+  uploadProgressLabel.className = "activity-upload-progress__label";
+  const uploadProgressTrack = document.createElement("div");
+  uploadProgressTrack.className = "activity-upload-progress__track";
+  uploadProgressTrack.setAttribute("role", "progressbar");
+  uploadProgressTrack.setAttribute("aria-label", t("Slanje fotografije"));
+  uploadProgressTrack.setAttribute("aria-valuetext", t("Slanje je u toku"));
+  const uploadProgressBar = document.createElement("span");
+  uploadProgressBar.className = "activity-upload-progress__bar";
+  uploadProgressTrack.append(uploadProgressBar);
+  uploadProgress.append(uploadProgressLabel, uploadProgressTrack);
+  button?.insertAdjacentElement("afterend", uploadProgress);
+  const setUploadProgress = (text, visible = true) => {
+    uploadProgressLabel.textContent = t(text);
+    uploadProgress.hidden = !visible;
+  };
+
   // Keep the screen awake only while a participant-initiated submission is in progress.
   // Screen Wake Lock is optional and may be unavailable or denied by the browser.
   let submissionWakeLock = null;
@@ -996,6 +1030,7 @@ if (form) {
     void acquireSubmissionWakeLock();
     button.setAttribute("aria-busy", "true");
     button.textContent = t("ŠALJEMO AKTIVNOST…");
+    setUploadProgress(photo instanceof File && photo.size > 0 ? "Pripremamo fotografiju i šaljemo aktivnost…" : "Šaljemo aktivnost…");
     message.classList.remove("activity-submit-error");
     message.textContent = t("Sigurno šaljemo aktivnost organizatoru na provjeru…") + (proofCompressionSummary ? " · " + t("Dokaz optimizovan: ") + proofCompressionSummary : "");
     result.hidden = true;
@@ -1093,6 +1128,7 @@ if (form) {
 
       result.append(confirmationHeader, confirmationCopy, statusBadge);
       result.hidden = false;
+      setUploadProgress("Slanje je završeno.", false);
       if (typeof navigator.vibrate === "function") navigator.vibrate([45, 35, 70]);
       message.textContent = "";
       result.focus({ preventScroll: true });
@@ -1157,6 +1193,7 @@ if (form) {
       }
       message.textContent = messageText;
     } finally {
+      uploadProgress.hidden = true;
       submissionInProgress = false;
       releaseSubmissionWakeLock();
       button.textContent = buttonOriginalLabel;
