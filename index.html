@@ -10,6 +10,12 @@
     html:not(.mural-ready) body { visibility: visible !important; }
     html:not(.mural-ready) body > :not(.mobile-bottom-nav) { visibility: hidden !important; }
     html.mural-ready body { visibility: visible !important; }
+    /* On mobile, keep the skeleton above the page but leave the bottom-nav strip unobstructed. */
+    @media (max-width:980px) {
+      html:not(.mural-ready)::before {
+        clip-path:inset(0 0 calc(88px + env(safe-area-inset-bottom,0px)) 0);
+      }
+    }
     html:not(.mural-ready)::before {
       content:"";position:fixed;z-index:2147483000;inset:0;display:block;
       background-color:#101a31;
@@ -228,7 +234,9 @@
   <script>
     (() => {
       const reveal = () => document.documentElement.classList.add("mural-ready");
-      window.addEventListener("load", reveal, { once: true });
+      if (document.readyState === "complete") reveal();
+      else window.addEventListener("load", reveal, { once: true });
+      window.addEventListener("pageshow", reveal, { once: true });
       window.setTimeout(reveal, 6500);
     })();
   </script>
