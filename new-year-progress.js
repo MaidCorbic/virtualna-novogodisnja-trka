@@ -14,6 +14,19 @@
 
   // Keep the indicator completely dormant while the page is still loading.
   // This prevents image/font/layout shifts during refresh from moving the bar.
+  const milestoneLayer = document.createElement("span");
+  milestoneLayer.className = "ny-progress__milestones";
+  milestoneLayer.setAttribute("aria-hidden", "true");
+  const milestones = [1, 2, 3, 4].map((km) => {
+    const marker = document.createElement("span");
+    marker.className = "ny-progress__milestone";
+    marker.style.left = km === TOTAL_KM ? "calc(100% - 2px)" : (km / TOTAL_KM * 100) + "%";
+    milestoneLayer.appendChild(marker);
+    return marker;
+  });
+  bar.insertBefore(milestoneLayer, value || null);
+
+  let lastMilestone = null;
   let pageReady = document.readyState === "complete";
   let frame = 0;
   function render() {
@@ -34,6 +47,17 @@
 
     bar.classList.toggle("is-visible", position > 0);
     fill.style.width = (progress * 100) + "%";
+    bar.classList.toggle("is-finished", progress >= 1);
+    const reachedMilestone = Math.floor(progress * TOTAL_KM + 1e-8);
+    milestones.forEach((marker, index) => {
+      const reached = index < reachedMilestone;
+      marker.classList.toggle("is-reached", reached);
+      if (lastMilestone !== null && reached && index + 1 > lastMilestone) {
+        marker.classList.add("is-celebrating");
+        window.setTimeout(() => marker.classList.remove("is-celebrating"), 950);
+      }
+    });
+    lastMilestone = reachedMilestone;
     bar.setAttribute("aria-valuemin", "0");
     bar.setAttribute("aria-valuemax", String(TOTAL_KM));
     bar.setAttribute("aria-valuenow", String(roundedKm));
