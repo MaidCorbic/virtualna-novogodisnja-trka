@@ -952,76 +952,156 @@ html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__
     backdrop-filter: blur(12px) saturate(145%) !important;
   }
 </style>
+/* Clean premium welcome gallery — override the previous street-art skin. */
 <style id="race-welcome-gallery-styles">
-  .race-welcome-overlay{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;padding:clamp(12px,3vw,30px);background:rgba(5,10,20,.88);backdrop-filter:blur(10px) saturate(120%);-webkit-backdrop-filter:blur(10px) saturate(120%);overscroll-behavior:none;touch-action:none}
-  .race-welcome-overlay[hidden]{display:none}
-  .race-welcome-dialog{--ink:#10191b;--paper:#f4f0df;--acid:#d5ff42;--cyan:#53eadc;--pink:#ff5b91;position:relative;isolation:isolate;display:flex;flex-direction:column;width:min(900px,100%);max-height:calc(100dvh - 32px);overflow:hidden;border:1px solid rgba(255,255,255,.25);border-radius:5px;background:var(--ink);color:var(--paper);box-shadow:0 0 0 1px rgba(213,255,66,.45),12px 12px 0 rgba(255,91,145,.88),0 34px 100px rgba(0,0,0,.55)}
-  .race-welcome-dialog:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:radial-gradient(circle,rgba(244,240,223,.8) 1px,transparent 1.5px),linear-gradient(115deg,transparent 0 48%,rgba(83,234,220,.35) 49% 50%,transparent 51%);background-size:19px 19px,100% 100%;mix-blend-mode:screen}
-  .race-welcome-dialog:after{content:"";position:absolute;z-index:0;pointer-events:none;top:0;right:13%;width:1px;height:100%;background:linear-gradient(180deg,transparent,var(--cyan),transparent);opacity:.45;transform:rotate(18deg)}
-  .race-welcome-close{position:absolute;top:14px;right:14px;z-index:5;width:42px;height:42px;border:1px solid var(--acid);border-radius:2px;background:var(--acid);color:var(--ink);font:900 26px/1 system-ui;cursor:pointer;box-shadow:4px 4px 0 var(--pink);transition:transform .18s ease,box-shadow .18s ease}
-  .race-welcome-close:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--pink)}
-  .race-welcome-street-header{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:clamp(25px,4vw,42px) clamp(22px,5vw,54px) 20px;border-bottom:1px solid rgba(244,240,223,.18);background:linear-gradient(110deg,rgba(213,255,66,.08),transparent 55%)}
-  .race-welcome-kicker{display:flex;align-items:center;gap:10px;color:var(--cyan);font:850 10px/1.2 system-ui;letter-spacing:.2em;text-transform:uppercase}
-  .race-welcome-kicker:before{content:"";width:25px;height:3px;background:var(--pink);box-shadow:7px 4px 0 var(--acid);transform:skew(-28deg)}
-  .race-welcome-title{max-width:680px;margin:13px 0 8px;color:var(--paper);font:1000 clamp(31px,6vw,64px)/.91 Impact,"Arial Black",system-ui,sans-serif;letter-spacing:-.035em;text-transform:uppercase;text-shadow:3px 3px 0 var(--pink),6px 6px 0 rgba(83,234,220,.58)}
-  .race-welcome-title em{color:var(--acid);font-style:normal}
-  .race-welcome-subtitle{margin:0;color:rgba(244,240,223,.72);font:650 clamp(11px,1.5vw,13px)/1.5 system-ui;letter-spacing:.045em}
-  .race-welcome-stamp{align-self:center;display:grid;place-items:center;width:86px;height:86px;border:2px solid var(--acid);border-radius:50%;color:var(--acid);font:950 10px/1.2 system-ui;text-align:center;letter-spacing:.08em;transform:rotate(11deg);box-shadow:0 0 0 5px rgba(213,255,66,.1),inset 0 0 18px rgba(213,255,66,.1)}
-  .race-welcome-stamp strong{font-size:21px;line-height:1}
-  .race-welcome-track{position:relative;z-index:1;display:flex;width:100%;min-height:0;max-height:calc(100dvh - 270px);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;overscroll-behavior-y:none;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;-webkit-overflow-scrolling:touch}
-  .race-welcome-track::-webkit-scrollbar{display:none}
-  .race-welcome-slide{flex:0 0 100%;min-width:0;display:grid;place-items:center;padding:18px clamp(14px,4vw,42px) 20px;scroll-snap-align:center}
-  .race-welcome-slide img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 330px);object-fit:contain;border:1px solid rgba(83,234,220,.8);border-radius:2px;background:#f4f0df;box-shadow:7px 7px 0 var(--pink),0 0 26px rgba(83,234,220,.14)}
-  .race-welcome-controls{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px clamp(18px,4vw,42px) 20px;border-top:1px solid rgba(244,240,223,.16)}
-  .race-welcome-controls button{min-height:38px;border:1px solid var(--acid);border-radius:2px;padding:8px 15px;background:transparent;color:var(--acid);font:900 10px/1 system-ui;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s ease}
-  .race-welcome-controls button:hover{background:var(--acid);color:var(--ink);transform:translateY(-2px)}
-  .race-welcome-dots{display:flex;align-items:center;gap:9px}
-  .race-welcome-dots button{width:8px;min-width:8px;height:8px;min-height:8px;padding:0;border:0;border-radius:50%;background:rgba(244,240,223,.35)}
-  .race-welcome-dots button[aria-current="true"]{width:25px;background:var(--pink);border-radius:8px;box-shadow:0 0 12px rgba(255,91,145,.7)}
-  .race-welcome-hint{color:rgba(244,240,223,.55);font:750 9px/1 system-ui;letter-spacing:.12em;text-transform:uppercase}
-  @media(max-width:600px){
-    .race-welcome-overlay{padding:8px}
-    .race-welcome-dialog{width:100%;max-height:calc(100dvh - 16px);box-shadow:5px 5px 0 var(--pink),0 18px 65px rgba(0,0,0,.55)}
-    .race-welcome-street-header{grid-template-columns:1fr auto;gap:9px;padding:27px 17px 14px}
-    .race-welcome-title{font-size:clamp(29px,9vw,42px);max-width:calc(100% - 8px)}
-    .race-welcome-kicker{font-size:8px;letter-spacing:.14em}
-    .race-welcome-subtitle{font-size:10px;max-width:290px}
-    .race-welcome-stamp{width:57px;height:57px;font-size:7px;border-width:1px}
-    .race-welcome-stamp strong{font-size:15px}
-    .race-welcome-close{top:7px;right:7px;width:35px;height:35px}
-    .race-welcome-track{max-height:calc(100dvh - 218px)}
-    .race-welcome-slide{padding:12px 9px 14px}
-    .race-welcome-slide img{max-height:calc(100dvh - 260px);max-width:100%;background:transparent;border:0;border-radius:0;box-shadow:none}
-    .race-welcome-controls{gap:8px;padding:10px 11px 12px}
-    .race-welcome-controls button{min-height:34px;padding:7px 9px;font-size:9px;letter-spacing:.07em}
-    .race-welcome-hint{display:none}
+  #race-welcome-overlay {
+    --welcome-ink:#101c2b;
+    --welcome-panel:#14263a;
+    --welcome-paper:#f7f9fc;
+    --welcome-muted:#b7c5d4;
+    --welcome-gold:#e8c77b;
+    --welcome-teal:#60d7cb;
+    position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;
+    padding:clamp(12px,3vw,30px);
+    background:rgba(5,12,22,.78);
+    backdrop-filter:blur(14px) saturate(110%);
+    -webkit-backdrop-filter:blur(14px) saturate(110%);
+    overscroll-behavior:none;touch-action:none;
+  }
+  #race-welcome-overlay[hidden]{display:none}
+  #race-welcome-overlay .race-welcome-dialog {
+    position:relative;isolation:isolate;display:flex;flex-direction:column;
+    width:min(900px,100%);max-height:calc(100dvh - 32px);overflow:hidden;
+    border:1px solid rgba(232,199,123,.32);border-radius:22px;
+    background:linear-gradient(145deg,#14263a 0%,#0e1b2a 100%);
+    color:var(--welcome-paper);
+    box-shadow:0 28px 90px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.035);
+  }
+  #race-welcome-overlay .race-welcome-dialog:before {
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    background:radial-gradient(ellipse at 6% 0%,rgba(96,215,203,.12),transparent 35%),
+      radial-gradient(ellipse at 100% 100%,rgba(232,199,123,.09),transparent 38%);
+  }
+  #race-welcome-overlay .race-welcome-dialog:after{content:none}
+  #race-welcome-overlay .race-welcome-close {
+    position:absolute;top:16px;right:16px;z-index:5;display:grid;place-items:center;
+    width:42px;height:42px;border:1px solid rgba(255,255,255,.20);border-radius:50%;
+    background:rgba(8,18,30,.74);color:#fff;font:500 25px/1 system-ui;
+    cursor:pointer;box-shadow:none;transition:background .18s ease,transform .18s ease;
+  }
+  #race-welcome-overlay .race-welcome-close:hover{background:#263d53;transform:rotate(90deg)}
+  #race-welcome-overlay .race-welcome-street-header {
+    position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;gap:22px;padding:clamp(24px,4vw,42px) clamp(22px,5vw,48px) 22px;
+    border-bottom:1px solid rgba(255,255,255,.10);
+    background:linear-gradient(110deg,rgba(96,215,203,.055),transparent 60%);
+  }
+  #race-welcome-overlay .race-welcome-kicker {
+    display:flex;align-items:center;gap:10px;color:var(--welcome-teal);
+    font:800 10px/1.3 Inter,system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase;
+  }
+  #race-welcome-overlay .race-welcome-kicker:before {
+    content:"";width:24px;height:2px;border-radius:3px;background:var(--welcome-gold);
+  }
+  #race-welcome-overlay .race-welcome-title {
+    max-width:680px;margin:16px 0 10px;color:var(--welcome-paper);
+    font:800 clamp(32px,5.5vw,61px)/1.02 Sora,Inter,system-ui,sans-serif;
+    letter-spacing:-.055em;text-transform:none;text-shadow:none;
+  }
+  #race-welcome-overlay .race-welcome-title em{color:var(--welcome-gold);font-style:normal}
+  #race-welcome-overlay .race-welcome-subtitle {
+    margin:0;color:var(--welcome-muted);
+    font:500 clamp(12px,1.5vw,14px)/1.6 Inter,system-ui,sans-serif;letter-spacing:.01em;
+  }
+  #race-welcome-overlay .race-welcome-stamp {
+    align-self:center;display:grid;place-items:center;gap:3px;
+    width:82px;height:82px;border:1px solid rgba(232,199,123,.55);border-radius:50%;
+    color:var(--welcome-gold);font:800 8px/1.2 Inter,system-ui,sans-serif;
+    text-align:center;letter-spacing:.12em;transform:none;box-shadow:none;
+  }
+  #race-welcome-overlay .race-welcome-stamp strong{font:700 25px/1 Sora,Inter,sans-serif}
+  #race-welcome-overlay .race-welcome-track {
+    position:relative;z-index:1;display:flex;width:100%;min-height:0;
+    max-height:calc(100dvh - 270px);overflow-x:auto;overflow-y:hidden;
+    overscroll-behavior-x:contain;overscroll-behavior-y:none;
+    scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;
+    -webkit-overflow-scrolling:touch;
+  }
+  #race-welcome-overlay .race-welcome-track::-webkit-scrollbar{display:none}
+  #race-welcome-overlay .race-welcome-slide {
+    flex:0 0 100%;min-width:0;display:grid;place-items:center;
+    padding:22px clamp(16px,4vw,42px) 24px;scroll-snap-align:center;
+  }
+  #race-welcome-overlay .race-welcome-slide img {
+    display:block;width:auto;max-width:100%;height:auto;
+    max-height:calc(100dvh - 330px);object-fit:contain;
+    border:1px solid rgba(255,255,255,.12);border-radius:14px;
+    background:#101c2b;box-shadow:0 16px 42px rgba(0,0,0,.27);
+  }
+  #race-welcome-overlay .race-welcome-controls {
+    position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;
+    gap:14px;padding:14px clamp(18px,4vw,42px) 18px;
+    border-top:1px solid rgba(255,255,255,.09);
+  }
+  #race-welcome-overlay .race-welcome-controls button {
+    appearance:none!important;-webkit-appearance:none!important;min-height:40px;
+    border:1px solid rgba(232,199,123,.65)!important;border-radius:999px!important;
+    padding:9px 17px;background:transparent!important;color:var(--welcome-gold)!important;
+    font:700 10px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+    cursor:pointer;box-shadow:none!important;transition:background .18s ease,color .18s ease;
+  }
+  #race-welcome-overlay .race-welcome-controls button:hover {
+    background:var(--welcome-gold)!important;color:#172436!important;
+  }
+  #race-welcome-overlay .race-welcome-dots{display:flex;align-items:center;gap:9px}
+  #race-welcome-overlay .race-welcome-dots button {
+    width:7px;min-width:7px;height:7px;min-height:7px;padding:0;border:0!important;
+    border-radius:50%!important;background:rgba(255,255,255,.30)!important;
+  }
+  #race-welcome-overlay .race-welcome-dots button[aria-current="true"] {
+    width:23px;min-width:23px;background:var(--welcome-teal)!important;border-radius:8px!important;
+  }
+  #race-welcome-overlay .race-welcome-hint {
+    color:rgba(255,255,255,.48);font:700 9px/1 Inter,system-ui,sans-serif;
+    letter-spacing:.10em;text-transform:uppercase;
   }
   @media(max-width:600px){
-    /* Mobile gallery uses swipe gestures; hide previous/next controls and pagination dots. */
+    #race-welcome-overlay{padding:8px}
+    #race-welcome-overlay .race-welcome-dialog{
+      width:100%;max-height:calc(100dvh - 16px);border-radius:18px;
+      box-shadow:0 18px 55px rgba(0,0,0,.48);
+    }
+    #race-welcome-overlay .race-welcome-street-header{
+      grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:27px 17px 17px;
+    }
+    #race-welcome-overlay .race-welcome-title{
+      font-size:clamp(27px,8.4vw,39px);line-height:1.04;max-width:calc(100% - 4px);
+      margin:13px 0 8px;
+    }
+    #race-welcome-overlay .race-welcome-kicker{font-size:8px;letter-spacing:.12em}
+    #race-welcome-overlay .race-welcome-subtitle{font-size:10px;max-width:270px}
+    #race-welcome-overlay .race-welcome-stamp{width:56px;height:56px;font-size:6px}
+    #race-welcome-overlay .race-welcome-stamp strong{font-size:17px}
+    #race-welcome-overlay .race-welcome-close{top:8px;right:8px;width:34px;height:34px}
+    #race-welcome-overlay .race-welcome-track{max-height:calc(100dvh - 218px)}
+    #race-welcome-overlay .race-welcome-slide{padding:13px 10px 16px}
+    #race-welcome-overlay .race-welcome-slide img{
+      max-height:calc(100dvh - 260px);max-width:100%;border-radius:10px;
+      box-shadow:0 10px 26px rgba(0,0,0,.28);
+    }
+    #race-welcome-overlay .race-welcome-controls{gap:8px;padding:10px 12px 13px}
+    #race-welcome-overlay .race-welcome-controls button{min-height:34px;padding:7px 10px;font-size:9px;letter-spacing:.04em}
+    #race-welcome-overlay .race-welcome-hint{display:none}
+  }
+  @media(max-width:600px){
     #race-welcome-overlay .race-welcome-controls{display:none!important}
     #race-welcome-overlay .race-welcome-track{max-height:calc(100dvh - 170px)}
   }
-  /* Keep welcome gallery navigation transparent; prevent global button skins from adding white boxes. */
-  #race-welcome-overlay .race-welcome-controls{background:transparent!important;box-shadow:none!important}
-  #race-welcome-overlay .race-welcome-controls > button{
-    appearance:none!important;-webkit-appearance:none!important;
-    background:transparent!important;background-color:transparent!important;
-    color:var(--acid)!important;border:1px solid var(--acid)!important;
-    border-radius:2px!important;box-shadow:none!important;
+  @media(prefers-reduced-motion:reduce){
+    #race-welcome-overlay .race-welcome-close,
+    #race-welcome-overlay .race-welcome-controls button{transition:none!important}
+    #race-welcome-overlay .race-welcome-track{scroll-behavior:auto}
   }
-  #race-welcome-overlay .race-welcome-controls > button:hover,
-  #race-welcome-overlay .race-welcome-controls > button:focus-visible{
-    background:var(--acid)!important;background-color:var(--acid)!important;
-    color:var(--ink)!important;box-shadow:none!important;
-  }
-  #race-welcome-overlay .race-welcome-dots button{
-    appearance:none!important;-webkit-appearance:none!important;
-    background:rgba(244,240,223,.35)!important;border:0!important;box-shadow:none!important;
-  }
-  #race-welcome-overlay .race-welcome-dots button[aria-current="true"]{
-    background:var(--pink)!important;box-shadow:0 0 12px rgba(255,91,145,.7)!important;
-  }
-  @media(prefers-reduced-motion:reduce){.race-welcome-close,.race-welcome-controls button{transition:none!important}.race-welcome-track{scroll-behavior:auto}}
 </style>
   <link rel="stylesheet" href="./requested-homepage-readability.css?v=20261228-mural-final-04">
   <link rel="stylesheet" href="./street-art-hero-buttons.css?v=20261228-mural-final-04">
