@@ -1,0 +1,53 @@
+/* Final CTA color separation — presentation only. */
+html body #glavni-sadrzaj .hero-actions a.button-how-to,
+html body #glavni-sadrzaj a.extended-countdown-cta {
+  background: #087f78 !important;
+  background-image: none !important;
+  border: 2px solid #8df1d4 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.28) !important;
+  box-shadow: 5px 5px 0 rgba(8,15,22,.34) !important;
+  filter: none !important;
+}
+html body #glavni-sadrzaj .hero-actions a.button-how-to *,
+html body #glavni-sadrzaj a.extended-countdown-cta * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body #glavni-sadrzaj .hero-actions a.button-how-to:is(:hover,:active,:focus-visible),
+html body #glavni-sadrzaj a.extended-countdown-cta:is(:hover,:active,:focus-visible) {
+  background: #087f78 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  filter: brightness(1.08) !important;
+}
+html body #registracijski-obrazac button.registration-submit[type="submit"] {
+  background: #7655d9 !important;
+  background-image: none !important;
+  border: 2px solid #c9b8ff !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.28) !important;
+  box-shadow: 5px 5px 0 #35245f !important;
+}
+html body #registracijski-obrazac button.registration-submit[type="submit"] *,
+html body #registracijski-obrazac button.registration-submit[type="submit"]:is(:hover,:active,:focus-visible) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body #registracijski-obrazac button.registration-submit[type="submit"]:is(:hover,:active,:focus-visible) {
+  background: #7655d9 !important;
+  background-image: none !important;
+  filter: brightness(1.08) !important;
+}
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj .hero-actions a.button-how-to,
+  html body #glavni-sadrzaj a.extended-countdown-cta {
+    background: #087f78 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+}
