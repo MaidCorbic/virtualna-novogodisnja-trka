@@ -18,7 +18,12 @@ const syncOfflineActivityQueue = async ({ withCurrentCredentials = false } = {})
     if (result.sent || result.remaining || result.rejected) window.dispatchEvent(new CustomEvent("activity-offline-queue-synced", { detail: result }));
     const status = document.querySelector("#activity-offline-queue-status");
     if (status) {
-      if (result.remaining) {
+      const hasPending = Number(result.remaining) > 0;
+      status.closest(".activity-offline-queue")?.classList.toggle("has-pending", hasPending);
+      status.closest(".activity-offline-queue")?.classList.toggle("is-empty", !hasPending);
+      const syncButton = document.querySelector("#activity-offline-sync");
+      if (syncButton) syncButton.hidden = !hasPending;
+      if (hasPending) {
         const authHint = result.needsAuth ? "; za prijavu s dokazom potvrdi identitet u obrascu." : "";
         const failureHint = result.failure ? " Razlog: " + result.failure : "";
         const rejectedHint = result.rejected ? " " + result.rejected + " odbijenih prijava izdvojeno je iz reda; detalji su sačuvani na ovom uređaju." : "";
@@ -33,7 +38,11 @@ const syncOfflineActivityQueue = async ({ withCurrentCredentials = false } = {})
   } catch (error) {
     console.warn("Offline activity queue could not be checked.", error);
     const status = document.querySelector("#activity-offline-queue-status");
-    if (status) status.textContent = "Ne možemo provjeriti sačuvane prijave: " + (error?.message || "privremena greška.");
+    if (status) {
+      status.textContent = "Ne možemo provjeriti sačuvane prijave: " + (error?.message || "privremena greška.");
+      status.closest(".activity-offline-queue")?.classList.remove("is-empty");
+      status.closest(".activity-offline-queue")?.classList.add("has-error");
+    }
     return { sent: 0, remaining: 0, needsAuth: 0, failure: error?.message || "Privremena greška." };
   }
 };
@@ -54,8 +63,11 @@ if (form) {
   const result = document.querySelector("#activity-submit-result");
   const button = form.querySelector('button[type="submit"]');
   const buttonOriginalLabel = button?.textContent?.trim() || "POŠALJI AKTIVNOST";
-  const offlineQueuePanel = document.createElement("div");
+  // The offline outbox is a separate status strip below the submission card,
+  // not another element inside the activity form.
+  const offlineQueuePanel = document.createElement("section");
   offlineQueuePanel.className = "activity-offline-queue";
+  offlineQueuePanel.setAttribute("aria-label", "Status sačuvanih prijava");
   const offlineQueueStatus = document.createElement("p");
   offlineQueueStatus.id = "activity-offline-queue-status";
   offlineQueueStatus.setAttribute("role", "status");
@@ -66,8 +78,11 @@ if (form) {
   offlineSyncButton.id = "activity-offline-sync";
   offlineSyncButton.className = "activity-submit-button";
   offlineSyncButton.textContent = "POŠALJI SAČUVANE PRIJAVE";
+  offlineSyncButton.hidden = true;
   offlineQueuePanel.append(offlineQueueStatus, offlineSyncButton);
-  message?.insertAdjacentElement("afterend", offlineQueuePanel);
+  const submissionCard = document.querySelector("#dostava-aktivnosti");
+  if (submissionCard?.parentElement) submissionCard.insertAdjacentElement("afterend", offlineQueuePanel);
+  else form.insertAdjacentElement("afterend", offlineQueuePanel);
   offlineSyncButton.addEventListener("click", async () => {
     if (!navigator.onLine) { offlineQueueStatus.textContent = "Nema internet veze. Prijave ostaju sačuvane na ovom uređaju."; return; }
     offlineSyncButton.disabled = true;
