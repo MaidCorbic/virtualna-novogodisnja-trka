@@ -1,845 +1,184 @@
-
-      <!doctype html>
+<!doctype html>
 <html lang="bs">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#123d31">
-  <title>Kompletan dnevnik razvoja · Virtualna novogodišnja trka</title>
-      <style>
- 
-:root {
-  color-scheme: dark;
-  --lime: #d8ff3e;
-  --cyan: #48dfd0;
-  --pink: #ff6685;
-  --purple: #a978ff;
-  --ink: #f3f1e9;
-  --muted: #d0deea;
-  --surface: #10283a;
-  --background: #061522;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  min-height: 100%;
-  scroll-behavior: smooth;
-  scroll-padding-top: 24px;
-}
-
-body {
-  min-width: 320px;
-  min-height: 100vh;
-  margin: 0;
-  padding: clamp(16px, 4vw, 55px);
-  overflow-x: hidden;
-  color: var(--ink);
-  background:
-    radial-gradient(ellipse at 10% 5%, rgba(72,223,208,.13), transparent 30%),
-    radial-gradient(ellipse at 90% 15%, rgba(169,120,255,.14), transparent 32%),
-    radial-gradient(ellipse at 50% 100%, rgba(255,102,133,.09), transparent 38%),
-    var(--background);
-  font-family: Inter, Sora, system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 1.75;
-}
-
-/* GORNJA LINIJA NAPRETKA */
-
-body::before {
-  content: "";
-  position: fixed;
-  z-index: 1000;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--lime),
-    var(--cyan),
-    var(--pink),
-    var(--purple)
-  );
-  transform: scaleX(0);
-  transform-origin: left;
-  pointer-events: none;
-}
-
-@supports (animation-timeline: scroll()) {
-  body::before {
-    animation: journal-progress linear both;
-    animation-timeline: scroll(root);
-  }
-
-  @keyframes journal-progress {
-    to {
-      transform: scaleX(1);
+  <meta name="theme-color" content="#081321">
+  <meta name="description" content="Changelog — dodano i uklonjeno na platformi Virtualne novogodišnje trke.">
+  <title>Changelog · Virtualna novogodišnja trka</title>
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#07111f;
+      --panel:#0d1b2d;
+      --panel2:#11253a;
+      --text:#f4f8ff;
+      --muted:#aebed0;
+      --lime:#d8ff3e;
+      --cyan:#48dfd0;
+      --pink:#ff6685;
+      --purple:#a978ff;
+      --line:rgba(255,255,255,.14);
     }
-  }
-}
-
-/* GLAVNI POSTER */
-
-main {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  max-width: 1120px;
-  min-width: 0;
-  margin: 0 auto;
-  padding: clamp(24px, 5vw, 58px);
-  border: 2px solid rgba(72,223,208,.55);
-  border-radius: 8px;
-  background:
-    radial-gradient(circle, rgba(216,255,62,.07) 0 1px, transparent 2px) 0 0 / 19px 19px,
-    repeating-linear-gradient(135deg, rgba(255,255,255,.018) 0 1px, transparent 1px 17px),
-    linear-gradient(145deg, #0b2132, #071827 60%, #17152e);
-  box-shadow:
-    0 0 22px rgba(72,223,208,.13),
-    0 0 55px rgba(169,120,255,.10),
-    10px 10px 0 rgba(255,102,133,.75),
-    16px 16px 0 rgba(216,255,62,.55);
-}
-
-main::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 12px;
-  border: 1px solid rgba(72,223,208,.2);
-  pointer-events: none;
-}
-
-main > * {
-  position: relative;
-}
-
-/* UVOD */
-
-.kicker {
-  display: inline-flex;
-  max-width: 100%;
-  padding: 8px 12px;
-  border: 1px solid var(--lime);
-  border-radius: 3px;
-  background: rgba(216,255,62,.1);
-  color: var(--lime);
-  font-size: 10px;
-  font-weight: 950;
-  letter-spacing: .14em;
-}
-
-h1 {
-  max-width: 850px;
-  margin: 20px 0 17px;
-  color: #fff;
-  font-family: Bangers, Sora, Inter, sans-serif;
-  font-size: clamp(36px, 6.5vw, 70px);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: .015em;
-  text-shadow:
-    3px 3px 0 #101323,
-    6px 6px 0 var(--pink),
-    0 0 22px rgba(72,223,208,.24);
-  overflow-wrap: anywhere;
-}
-
-.intro {
-  max-width: 780px;
-  margin: 0;
-  color: var(--muted);
-  font-size: clamp(14px, 1.5vw, 16px);
-  line-height: 1.85;
-}
-
-.intro strong {
-  color: var(--lime);
-  font-weight: 850;
-}
-
-/* STATISTIKA */
-
-.summary {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 34px 0;
-}
-
-.summary div {
-  min-width: 0;
-  padding: 20px;
-  border: 1px solid rgba(72,223,208,.4);
-  border-top: 4px solid var(--cyan);
-  border-radius: 4px;
-  background: linear-gradient(145deg, #122e41, #0a1c2b);
-  box-shadow: 4px 4px 0 rgba(0,0,0,.28);
-}
-
-.summary div:nth-child(2) {
-  border-top-color: var(--pink);
-}
-
-.summary div:nth-child(3) {
-  border-top-color: var(--lime);
-}
-
-.summary strong {
-  display: block;
-  color: #fff;
-  font-size: clamp(16px, 2vw, 24px);
-  font-weight: 900;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}
-
-.summary span {
-  display: block;
-  margin-top: 7px;
-  color: var(--cyan);
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: .12em;
-}
-
-/* NAVIGACIJA */
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 9px;
-  margin: 30px 0 42px;
-  padding: 17px;
-  border: 1px solid rgba(72,223,208,.35);
-  border-radius: 5px;
-  background: rgba(4,17,28,.85);
-}
-
-nav::before {
-  content: "BRZI SKOK NA DATUM";
-  display: block;
-  flex: 0 0 100%;
-  margin-bottom: 5px;
-  color: var(--lime);
-  font-size: 10px;
-  font-weight: 950;
-  letter-spacing: .16em;
-}
-
-nav a {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  min-height: 37px;
-  padding: 8px 13px;
-  border: 1px solid rgba(72,223,208,.45);
-  border-radius: 3px;
-  background: #102b3c;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 850;
-  text-decoration: none;
-  transition: background .2s ease, color .2s ease, border-color .2s ease;
-}
-
-nav a:hover {
-  border-color: var(--lime);
-  background: #203b43;
-  color: var(--lime);
-  box-shadow: 0 0 12px rgba(216,255,62,.2);
-}
-
-/* HRONOLOŠKE KARTICE */
-
-article {
-  --entry-accent: var(--lime);
-  position: relative;
-  min-width: 0;
-  margin: 28px 0 28px 30px;
-  padding: clamp(20px, 3vw, 32px);
-  border: 1px solid rgba(255,255,255,.12);
-  border-left: 6px solid var(--entry-accent);
-  border-radius: 5px;
-  background:
-    repeating-linear-gradient(
-      135deg,
-      rgba(255,255,255,.018) 0 1px,
-      transparent 1px 16px
-    ),
-    linear-gradient(145deg, #122c3c, #091b2a);
-  box-shadow:
-    5px 5px 0 rgba(0,0,0,.3),
-    0 0 20px rgba(72,223,208,.07);
-  scroll-margin-top: 25px;
-  overflow-wrap: anywhere;
-}
-
-article:nth-of-type(3n+2) {
-  --entry-accent: var(--cyan);
-}
-
-article:nth-of-type(3n) {
-  --entry-accent: var(--pink);
-}
-
-article::before {
-  content: "";
-  position: absolute;
-  left: -43px;
-  top: 27px;
-  width: 17px;
-  height: 17px;
-  border: 3px solid var(--background);
-  border-radius: 50%;
-  background: var(--entry-accent);
-  box-shadow:
-    0 0 0 2px var(--entry-accent),
-    0 0 14px var(--entry-accent);
-}
-
-article h2 {
-  margin: 14px 0 15px;
-  color: #fff;
-  font-family: Sora, Inter, sans-serif;
-  font-size: clamp(20px, 2.8vw, 29px);
-  font-weight: 900;
-  line-height: 1.25;
-  letter-spacing: -.035em;
-}
-
-article h3 {
-  margin: 25px 0 10px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(255,255,255,.12);
-  color: var(--entry-accent);
-  font-size: 13px;
-  font-weight: 950;
-  line-height: 1.5;
-}
-
-article p,
-article li {
-  color: #d3e0e9;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-article p {
-  margin: 10px 0;
-}
-
-/* NUMERISANE STAVKE */
-
-article ul {
-  display: grid;
-  gap: 10px;
-  margin: 13px 0 18px;
-  padding: 0;
-  list-style: none;
-  counter-reset: change-item;
-}
-
-article li {
-  counter-increment: change-item;
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
-  align-items: start;
-  gap: 12px;
-  min-width: 0;
-  margin: 0;
-  padding: 13px;
-  border: 1px solid rgba(72,223,208,.2);
-  border-left: 4px solid var(--entry-accent);
-  border-radius: 3px;
-  background: rgba(3,15,25,.76);
-  overflow-wrap: anywhere;
-}
-
-article li::before {
-  content: counter(change-item, decimal-leading-zero);
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 1px solid #101323;
-  border-radius: 3px;
-  background: var(--entry-accent);
-  color: #101323;
-  font-size: 10px;
-  font-weight: 950;
-  line-height: 1;
-}
-
-/* DATUMI I OZNAKE */
-
-.date {
-  display: inline-flex;
-  align-items: center;
-  max-width: 100%;
-  padding: 8px 12px;
-  border: 1px solid var(--entry-accent);
-  border-radius: 3px;
-  background: var(--entry-accent);
-  color: #101323;
-  font-size: 10px;
-  font-weight: 950;
-  letter-spacing: .12em;
-}
-
-.tag {
-  display: inline-flex;
-  align-items: center;
-  margin: 8px 5px 0 0;
-  padding: 6px 9px;
-  border: 1px solid rgba(255,255,255,.18);
-  border-radius: 3px;
-  background: rgba(3,15,25,.85);
-  color: var(--entry-accent);
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: .06em;
-}
-
-article strong {
-  color: #fff;
-  font-weight: 850;
-}
-
-article code,
-.signoff code {
-  padding: 2px 5px;
-  border: 1px solid rgba(72,223,208,.25);
-  border-radius: 3px;
-  background: rgba(3,15,25,.8);
-  color: var(--lime);
-  overflow-wrap: anywhere;
-}
-
-/* INFO BOX */
-
-.note {
-  margin-top: 20px;
-  padding: 15px 17px;
-  border: 1px solid rgba(72,223,208,.3);
-  border-left: 5px solid var(--entry-accent);
-  border-radius: 3px;
-  background: rgba(3,15,25,.82);
-  color: #d3e0e9;
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-.note strong {
-  color: var(--lime);
-}
-
-/* ZAVRŠETAK */
-
-.signoff {
-  margin: 42px 0 0;
-  padding: 24px 0 0;
-  border-top: 1px solid rgba(72,223,208,.3);
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.signoff strong {
-  color: var(--lime);
-}
-
-a {
-  color: var(--cyan);
-  text-underline-offset: 3px;
-}
-
-.back {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 46px;
-  max-width: 100%;
-  margin-top: 28px;
-  padding: 12px 20px;
-  border: 2px solid #101323;
-  border-radius: 3px;
-  background: var(--lime);
-  color: #101323;
-  font-size: 12px;
-  font-weight: 950;
-  text-decoration: none;
-  box-shadow: 5px 5px 0 var(--pink);
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-
-.back:hover {
-  transform: translateY(-2px);
-  box-shadow: 7px 7px 0 var(--pink);
-}
-
-/* FOKUS I PRISTUPAČNOST */
-
-a:focus-visible {
-  outline: 3px solid var(--lime);
-  outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-}
-
-/* TABLET */
-
-@media (max-width: 850px) {
-  body {
-    padding: 24px 15px;
-  }
-
-  main {
-    padding: 30px 23px;
-  }
-
-  .summary {
-    gap: 9px;
-  }
-
-  article {
-    margin-left: 27px;
-  }
-}
-
-/* MOBILNI */
-
-@media (max-width: 700px) {
-  body {
-    padding: 12px 9px 20px;
-    font-size: 14px;
-  }
-
-  main {
-    padding: 24px 15px 28px;
-    border-radius: 5px;
-    box-shadow:
-      0 0 16px rgba(72,223,208,.12),
-      6px 6px 0 rgba(255,102,133,.7),
-      10px 10px 0 rgba(216,255,62,.45);
-  }
-
-  main::before {
-    inset: 6px;
-  }
-
-  h1 {
-    margin-top: 17px;
-    font-size: clamp(35px, 10vw, 48px);
-  }
-
-  .intro {
-    font-size: 13px;
-    line-height: 1.8;
-  }
-
-  .summary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    margin: 24px 0;
-  }
-
-  .summary div {
-    padding: 13px;
-  }
-
-  .summary div:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .summary strong {
-    font-size: 17px;
-  }
-
-  .summary span {
-    font-size: 8px;
-  }
-
-  /* Naslov navigacije ostaje iznad linkova.
-     Linkovi se skroluju horizontalno. */
-
-  nav {
-    display: block;
-    margin: 23px 0 32px;
-    padding: 12px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    white-space: nowrap;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: var(--cyan) #102b3c;
-  }
-
-  nav::before {
-    display: block;
-    margin-bottom: 10px;
-    white-space: normal;
-  }
-
-  nav a {
-    display: inline-flex;
-    margin: 0 5px 5px 0;
-    min-height: 36px;
-    padding: 8px 11px;
-    font-size: 10px;
-  }
-
-  article {
-    margin: 23px 0 23px 18px;
-    padding: 17px 12px;
-    border-left-width: 4px;
-  }
-
-  article::before {
-    left: -29px;
-    top: 22px;
-    width: 13px;
-    height: 13px;
-  }
-
-  article h2 {
-    font-size: 20px;
-    line-height: 1.35;
-  }
-
-  article h3 {
-    margin-top: 21px;
-    font-size: 12px;
-  }
-
-  article p,
-  article li {
-    font-size: 12px;
-    line-height: 1.75;
-  }
-
-  article li {
-    grid-template-columns: 27px minmax(0, 1fr);
-    gap: 9px;
-    padding: 11px 9px;
-  }
-
-  article li::before {
-    width: 25px;
-    height: 25px;
-    font-size: 9px;
-  }
-
-  .date {
-    font-size: 9px;
-  }
-
-  .tag {
-    font-size: 8px;
-  }
-
-  .note {
-    padding: 12px;
-    font-size: 11px;
-  }
-
-  .signoff {
-    font-size: 12px;
-  }
-}
-
-/* USKI TELEFONI */
-
-@media (max-width: 380px) {
-  body {
-    padding-inline: 7px;
-  }
-
-  main {
-    padding: 21px 12px 24px;
-  }
-
-  .kicker {
-    font-size: 9px;
-    letter-spacing: .08em;
-  }
-
-  article {
-    margin-left: 16px;
-    padding-inline: 10px;
-  }
-
-  article::before {
-    left: -27px;
-  }
-
-  article li {
-    grid-template-columns: 24px minmax(0, 1fr);
-    gap: 7px;
-    padding: 10px 7px;
-  }
-
-  article li::before {
-    width: 23px;
-    height: 23px;
-  }
-}
-
-/* ŠTAMPA */
-
-@media print {
-  @page {
-    margin: 16mm;
-  }
-
-  body {
-    padding: 0;
-    background: #fff;
-    color: #111;
-  }
-
-  body::before {
-    display: none;
-  }
-
-  main {
-    max-width: none;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: #fff;
-    box-shadow: none;
-  }
-
-  main::before,
-  article::before {
-    display: none;
-  }
-
-  nav,
-  .back {
-    display: none;
-  }
-
-  article {
-    margin: 12px 0;
-    padding: 14px;
-    break-inside: avoid;
-    border: 1px solid #aaa;
-    border-left: 4px solid #555;
-    background: #fff;
-    box-shadow: none;
-  }
-
-  article h2,
-  article h3,
-  article p,
-  article li,
-  article strong,
-  .signoff {
-    color: #111;
-  }
-
-  article li,
-  .note {
-    background: #fff;
-    border-color: #bbb;
-  }
-
-  .date,
-  .tag {
-    color: #111;
-    background: #eee;
-    border-color: #777;
-  }
-}
-
-</style>
+    *{box-sizing:border-box}
+    html{min-height:100%;scroll-behavior:smooth}
+    body{
+      min-width:320px;min-height:100vh;margin:0;padding:clamp(14px,3vw,42px);
+      display:grid;place-items:center;overflow-x:hidden;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 12% 12%,rgba(72,223,208,.13),transparent 30%),
+        radial-gradient(circle at 90% 82%,rgba(169,120,255,.15),transparent 32%),
+        linear-gradient(145deg,#050c17,#0a1929 55%,#111329);
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    }
+    .changelog-shell{width:min(1080px,100%);margin:auto}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px}
+    .eyebrow,.branch{
+      display:inline-flex;align-items:center;min-height:32px;padding:7px 11px;
+      border:1px solid rgba(72,223,208,.42);background:rgba(8,25,40,.78);
+      color:var(--cyan);font-size:9px;font-weight:950;letter-spacing:.16em;text-transform:uppercase
+    }
+    .branch{border-color:rgba(216,255,62,.5);color:var(--lime);letter-spacing:.12em}
+    .main-box{
+      position:relative;isolation:isolate;overflow:hidden;
+      padding:clamp(22px,5vw,58px);
+      border:1px solid rgba(72,223,208,.55);
+      background:
+        linear-gradient(135deg,rgba(72,223,208,.08),transparent 34%),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 25px),
+        repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 25px),
+        linear-gradient(145deg,#10263a 0%,#0a192a 58%,#17152e 100%);
+      box-shadow:0 0 28px rgba(72,223,208,.12),0 0 72px rgba(169,120,255,.1),9px 9px 0 rgba(255,102,133,.65),15px 15px 0 rgba(216,255,62,.42);
+    }
+    .main-box::before,.main-box::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+    .main-box::before{
+      inset:0;opacity:.85;
+      background:
+        linear-gradient(132deg,transparent 0 18%,rgba(72,223,208,.2) 18.2% 18.8%,transparent 19% 61%,rgba(216,255,62,.15) 61.2% 61.8%,transparent 62%),
+        conic-gradient(from 225deg at 91% 12%,rgba(255,102,133,.22) 0 25%,transparent 0 50%,rgba(169,120,255,.2) 0 75%,transparent 0),
+        repeating-linear-gradient(135deg,transparent 0 34px,rgba(255,255,255,.045) 35px 36px,transparent 37px 70px);
+      clip-path:polygon(27% 0,100% 0,100% 100%,0 100%,56% 48%);
+    }
+    .main-box::after{
+      inset:12px;border:1px solid rgba(72,223,208,.16)
+    }
+    .header{position:relative;max-width:760px;margin-bottom:clamp(25px,4vw,42px)}
+    h1{
+      margin:17px 0 10px;font-size:clamp(42px,8vw,82px);line-height:.98;
+      font-weight:1000;letter-spacing:-.065em;text-transform:uppercase;
+      text-shadow:3px 0 rgba(255,102,133,.55),-3px 0 rgba(72,223,208,.42),0 0 24px rgba(72,223,208,.2)
+    }
+    .header p{max-width:58ch;margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+    .header p strong{color:var(--lime)}
+    .change-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .change-panel{
+      position:relative;min-width:0;padding:clamp(18px,3vw,27px);
+      border:1px solid var(--line);background:rgba(4,14,25,.78);
+      box-shadow:inset 0 0 24px rgba(0,0,0,.16),5px 5px 0 rgba(0,0,0,.22)
+    }
+    .change-panel.added{border-top:4px solid var(--lime)}
+    .change-panel.removed{border-top:4px solid var(--pink)}
+    .panel-title{display:flex;align-items:center;gap:12px;margin:0 0 20px}
+    .signal{
+      flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;
+      border:1px solid currentColor;font-size:20px;font-weight:950
+    }
+    .added .signal{color:var(--lime);box-shadow:3px 3px 0 rgba(216,255,62,.2)}
+    .removed .signal{color:var(--pink);box-shadow:3px 3px 0 rgba(255,102,133,.2)}
+    h2{margin:0;font-size:clamp(21px,3vw,29px);font-weight:950;letter-spacing:-.04em;text-transform:uppercase}
+    .added h2{color:var(--lime);text-shadow:2px 0 rgba(72,223,208,.25)}
+    .removed h2{color:var(--pink);text-shadow:2px 0 rgba(169,120,255,.28)}
+    ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+    li{
+      position:relative;min-width:0;padding:12px 13px 12px 17px;
+      border:1px solid rgba(255,255,255,.09);background:rgba(16,36,55,.72);
+      color:#dce7f2;font-size:13px;line-height:1.7;overflow-wrap:anywhere
+    }
+    li::before{content:"";position:absolute;top:0;bottom:0;left:0;width:3px}
+    .added li::before{background:var(--cyan)}
+    .removed li::before{background:var(--pink)}
+    li strong{color:#fff}
+    .footer{
+      display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+      margin-top:25px;padding-top:18px;border-top:1px solid rgba(72,223,208,.25);
+      color:var(--muted);font-size:11px
+    }
+    .footer strong{color:var(--lime);letter-spacing:.1em}
+    .back{
+      display:inline-flex;align-items:center;justify-content:center;min-height:42px;
+      padding:10px 15px;border:1px solid var(--lime);background:var(--lime);
+      color:#101827;font-size:10px;font-weight:950;letter-spacing:.08em;text-decoration:none;text-transform:uppercase;
+      box-shadow:4px 4px 0 var(--pink);transition:transform .18s ease,box-shadow .18s ease
+    }
+    .back:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--pink)}
+    a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+    @media(max-width:700px){
+      body{padding:13px 10px 20px}
+      .topline{align-items:flex-start;flex-wrap:wrap}
+      .main-box{padding:24px 16px;margin-right:5px;box-shadow:0 0 20px rgba(72,223,208,.12),6px 6px 0 rgba(255,102,133,.58),10px 10px 0 rgba(216,255,62,.34)}
+      .main-box::after{inset:7px}
+      h1{font-size:clamp(39px,12vw,58px)}
+      .header p{font-size:12px}
+      .change-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+      .change-panel{padding:17px 13px}
+      li{font-size:12px;padding:11px 11px 11px 15px}
+      .footer{align-items:flex-start;flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition:none!important;animation:none!important}
+    }
+  </style>
 </head>
 <body>
-  <main>
-    <div class="kicker">VIRTUALNA NOVOGODIŠNJA TRKA · ARHIVA PROJEKTA</div>
-    <h1>Kompletan dnevnik razvoja</h1>
-    <p class="intro"><strong>Hronološki pregled razvoja platforme, uključujući izmjene od 28. decembra 2026.</strong> Dnevnik je usklađen sa spojenim izmjenama na grani <strong>main</strong>. Funkcionalnosti su grupisane po danu prema historiji commitova i PR-ova; kasnija uklanjanja i zamjene navedeni su odvojeno, kako arhiva ne bi prikazivala privremene funkcije kao dio aktuelne stranice.</p>
-
-    <div class="summary">
-      <div><strong>Jedan pregled</strong><span>NAJVAŽNIJE PROMJENE</span></div>
-      <div><strong>14–29.12.2026.</strong><span>PERIOD RAZVOJA</span></div>
-      <div><strong>main</strong><span>GLAVNA GRANA</span></div>
+  <div class="changelog-shell">
+    <div class="topline">
+      <span class="eyebrow">Virtualna novogodišnja trka</span>
+      <span class="branch">BRANCH · MAIN</span>
     </div>
+    <main class="main-box">
+      <header class="header">
+        <span class="eyebrow">CHANGELOG / IZMJENE PLATFORME</span>
+        <h1>Šta je novo?</h1>
+        <p>Jedan pregled najvažnijih promjena na platformi. Bez hronoloških kartica i dodatnih statistika — samo ono što je <strong>dodano</strong> i ono što je <strong>uklonjeno</strong>.</p>
+      </header>
 
-    <article id="pregled" class="changelog-overview">
-      <div class="date">PREGLED PLATFORME · DECEMBAR 2026.</div>
-      <h2>Šta je novo na Virtualnoj novogodišnjoj trci?</h2>
-      <p>Najvažnije funkcije i unapređenja objedinjeni su na jednom mjestu. Umjesto ponavljanja istih tema iz dana u dan, promjene su grupisane prema dijelu platforme na koji se odnose.</p>
+      <div class="change-grid">
+        <section class="change-panel added" aria-labelledby="added-title">
+          <div class="panel-title">
+            <span class="signal" aria-hidden="true">+</span>
+            <h2 id="added-title">Dodano</h2>
+          </div>
+          <ul>
+            <li><strong>Jasniji tok učešća</strong> — prijava, izbor aktivnosti, slanje dokaza i praćenje odobrenih kilometara.</li>
+            <li><strong>Profili učesnika</strong> — pregled aktivnosti, napretka i digitalnih priznanja.</li>
+            <li><strong>Rezultati i statistika</strong> — javni poredak, pretraga učesnika i zbirni prikazi zajednice.</li>
+            <li><strong>Prostor za zajednicu</strong> — razgovori, objave, reakcije i galerija fotografija.</li>
+            <li><strong>Mobilna i pristupačna iskustva</strong> — prilagođeni obrasci, navigacija, kontrast i kontrole prikaza.</li>
+            <li><strong>Geometrijski glitch dizajn</strong> — mural teksture, slojeviti oblici i naglašeni vizuelni detalji.</li>
+          </ul>
+        </section>
 
-      <h3>Učešće i profil takmičara</h3>
-      <ul>
-        <li>Uređeni su registracija, slanje aktivnosti, dodavanje dokaza i praćenje statusa prijava.</li>
-        <li>Unaprijeđeni su profili učesnika, prikaz napretka, historija rezultata i personalizovane diplome.</li>
-        <li>Dodani su jasniji tokovi za učesnike i organizatora, uz preglednije obrasce na telefonu i računaru.</li>
-      </ul>
+        <section class="change-panel removed" aria-labelledby="removed-title">
+          <div class="panel-title">
+            <span class="signal" aria-hidden="true">−</span>
+            <h2 id="removed-title">Uklonjeno</h2>
+          </div>
+          <ul>
+            <li><strong>Brojevi 01–06</strong> — uklonjeni su kružići/oznake sa šest kartica toka učešća.</li>
+            <li><strong>Preklapajući CSS stilovi</strong> — uklonjeni su stari linkovi ka neaktivnim stilovima koji su se nadmetali za izgled kartica.</li>
+            <li><strong>Suvišni elementi dnevnika</strong> — uklonjene su hronološke kartice, dodatne statistike i navigacija kroz datume.</li>
+            <li><strong>Zastarjeli opisi</strong> — dnevnik je sveden na dvije jasne grupe: dodano i uklonjeno.</li>
+          </ul>
+        </section>
+      </div>
 
-      <h3>Rezultati i statistika zajednice</h3>
-      <ul>
-        <li>Javna rang-lista prikazuje odobrene aktivnosti, kilometre i dodatne podatke, uz pretragu učesnika i načine rangiranja.</li>
-        <li>Dodani su prikazi klubova, zbirnih rezultata, zajedničkog kilometarskog cilja i zemalja učesnika.</li>
-        <li>Mobilni prikaz rang-liste, filtera, pretrage i tabele dodatno je prilagođen manjim ekranima.</li>
-      </ul>
-
-      <h3>Zajednica i interakcije</h3>
-      <ul>
-        <li>Race Chat je proširen profilima, privatnim razgovorima, reakcijama, fotografijama, anketama, događajima i kontrolama privatnosti.</li>
-        <li>Zid želja omogućava objave uz moderaciju, kategorije, reakcije i dijeljenje sadržaja.</li>
-        <li>Galerija prikazuje aktivnosti zajednice, uz optimizovano učitavanje fotografija i prilagođavanje mobilnim uređajima.</li>
-      </ul>
-
-      <h3>Dizajn, navigacija i pristupačnost</h3>
-      <ul>
-        <li>Ključne sekcije, uključujući Zonu za učesnike, pravila, rokove, rang-listu i obrasce, dobile su usklađen street-art/mural izgled.</li>
-        <li>Ujednačeni su kontrast, tipografija, dugmad, kartice i raspored sadržaja na desktopu i telefonu.</li>
-        <li>Postavke pristupačnosti uključuju veći tekst, kontrast, podvlačenje linkova, smanjeno kretanje i druge prilagodbe prikaza.</li>
-      </ul>
-
-      <h3>Pouzdanost i sigurnost</h3>
-      <ul>
-        <li>Unaprijeđeno je učitavanje stranice i pojedinih sadržaja kroz skeleton prikaze, optimizaciju resursa i rezervne načine učitavanja.</li>
-        <li>Podržano je privremeno čuvanje prijava aktivnosti na uređaju kada veza nije dostupna, uz naknadni pokušaj slanja; server i dalje potvrđuje prijavu.</li>
-        <li>Uvedeni su rezervni javni prikaz rezultata, optimizacije opterećenja i dodatne provjere privatnosti.</li>
-      </ul>
-
-      <h3>Najnovije vizuelne dorade</h3>
-      <ul>
-        <li>Rang-lista, polje „Pronađi učesnika“ i njihovi okviri usklađeni su sa mural dizajnom klupske statistike.</li>
-        <li>Filteri rang-liste na telefonu organizovani su u četiri kolone, uz prelamanje dodatnih kontrola u naredne redove.</li>
-        <li>Sa globalnog skeletona uklonjeni su tekst „Virtualna novogodišnja trka · Učitavanje“ i okvir oko njega; animirana pozadina je zadržana.</li>
-      </ul>
-
-      <p class="note"><strong>Napomena:</strong> Ovo je sažeti pregled najvažnijih funkcionalnosti i izmjena, a ne dnevna lista svakog pojedinačnog commita. Privremene funkcije koje su kasnije uklonjene nisu predstavljene kao dio aktuelnog iskustva.</p>
-    </article>
-
-    <p class="signoff"><strong>Dnevnik se nastavlja.</strong> Pregled je usklađen sa stanjem grane <code>main</code> zaključno sa 28. decembrom 2026. Privremeno uvedene pa uklonjene funkcije navedene su u historijskom kontekstu, a ne kao dio aktuelnog proizvoda.</p>
-    <a class="back" href="./index.html">← Povratak na početnu</a>
-  </main>
+      <footer class="footer">
+        <span>Pregled izmjena za glavnu granu: <strong>MAIN</strong></span>
+        <a class="back" href="./index.html">← Povratak na početnu</a>
+      </footer>
+    </main>
+  </div>
 </body>
 </html>
