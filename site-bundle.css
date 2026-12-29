@@ -15122,3 +15122,75 @@ html body table tbody tr[hidden]{display:none!important}
 
 /* Preserve the native hidden state for filtered leaderboard rows. The winter edition skin sets display:table-row on every row, so explicitly override it here in the critical stylesheet. */
 html body #poredak .leaderboard-table tbody tr[hidden]{display:none!important}
+
+
+/* Mobile street-art date + digital clock strip above the site header. */
+@media (max-width: 620px) {
+  html body .site-meta-bar {
+    min-height: 42px !important;
+    padding: 0 10px !important;
+    color: #f4f8ff !important;
+    background:
+      radial-gradient(circle at 12% 50%, rgba(217,255,0,.13), transparent 26%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 2px, transparent 2px 10px),
+      linear-gradient(105deg, #101d2d 0%, #172c43 52%, #101b2b 100%) !important;
+    border-top: 2px solid #d9ff00 !important;
+    border-bottom: 2px solid #00e8ff !important;
+    box-shadow: 0 3px 0 rgba(255,22,139,.28), 0 7px 18px rgba(0,0,0,.18) !important;
+  }
+  html body .site-meta-inner {
+    width: 100% !important;
+    min-height: 38px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: stretch !important;
+    gap: 0 !important;
+  }
+  html body .site-meta-clock {
+    width: 100% !important;
+    min-height: 38px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    color: #f5f8ff !important;
+    font-size: 11px !important;
+    font-weight: 900 !important;
+    letter-spacing: .09em !important;
+    text-transform: uppercase !important;
+  }
+  html body .site-meta-clock .site-meta-date {
+    order: 1 !important;
+    color: #d9ff00 !important;
+    font-size: 10px !important;
+    font-weight: 950 !important;
+    letter-spacing: .1em !important;
+    text-shadow: 0 0 10px rgba(217,255,0,.22) !important;
+  }
+  html body .site-meta-clock time:not(.site-meta-date) {
+    order: 2 !important;
+    min-width: 91px !important;
+    padding: 5px 9px !important;
+    border: 1px solid rgba(0,232,255,.7) !important;
+    border-radius: 4px 10px 4px 10px !important;
+    color: #00f0ff !important;
+    background: rgba(3,12,22,.72) !important;
+    box-shadow: inset 0 0 12px rgba(0,232,255,.09), 3px 3px 0 rgba(255,22,139,.72) !important;
+    font-family: "Courier New", ui-monospace, monospace !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    letter-spacing: .12em !important;
+    text-align: center !important;
+    text-shadow: 0 0 9px rgba(0,232,255,.42) !important;
+  }
+  html body .site-meta-weather,
+  html body .site-meta-countdown,
+  html body .site-meta-status {
+    display: none !important;
+  }
+}
+@media (max-width: 360px) {
+  html body .site-meta-clock .site-meta-date { font-size: 9px !important; letter-spacing: .06em !important; }
+  html body .site-meta-clock time:not(.site-meta-date) { min-width: 84px !important; font-size: 14px !important; }
+}
