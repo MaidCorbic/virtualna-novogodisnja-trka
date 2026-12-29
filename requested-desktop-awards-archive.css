@@ -89,41 +89,6 @@ html[data-palette="dark"] body #glavni-sadrzaj .activity-review-flow .activity-r
 html[data-theme="dark"] body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(4),
 html[data-palette="dark"] body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(4) {background:linear-gradient(150deg,#3c2e4b,#30273e)!important;border-color:#705589!important}
 
-/* Award artwork zoom is deliberately limited to desktop hover/focus devices. */
-@media (hover:hover) and (pointer:fine) and (min-width:761px) {
-  html body #glavni-sadrzaj section#nagrade .finisher-awards-grid>.finisher-award-card {
-    overflow:visible!important;
-  }
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-media,
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-start-number-media {
-    position:relative!important;
-    z-index:1!important;
-    overflow:visible!important;
-    transition:z-index 0s!important;
-  }
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-media img,
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-start-number-media img {
-    position:relative!important;
-    z-index:1!important;
-    cursor:zoom-in!important;
-    transform:scale(1)!important;
-    transform-origin:center!important;
-    transition:transform .24s ease,filter .24s ease!important;
-    filter:drop-shadow(0 5px 9px rgba(15,35,55,.10))!important;
-  }
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-media:hover,
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-start-number-media:hover,
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-media:focus-within,
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-start-number-media:focus-within {z-index:8!important}
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-media:hover img,
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-start-number-media:hover img,
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-media:focus-within img,
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-start-number-media:focus-within img {
-    z-index:9!important;transform:scale(1.42)!important;
-    filter:drop-shadow(0 15px 24px rgba(8,25,42,.28))!important;
-  }
-}
-
 /* Useful archive companion: a local-only 4 km progress calculator. */
 .tuzla-archive-tool {
   width:min(1160px,calc(100% - 44px));
