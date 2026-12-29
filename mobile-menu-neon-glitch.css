@@ -1,0 +1,148 @@
+/* Neon Glitch hamburger — mobile only; preserves the existing menu state logic. */
+@media (max-width: 760px) {
+  html body header.site-header .menu-toggle {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: visible !important;
+    border: 2px solid #48dfd0 !important;
+    border-radius: 7px 13px 6px 11px !important;
+    background: linear-gradient(135deg, #102b3d 0%, #123d4c 52%, #172d45 100%) !important;
+    box-shadow:
+      3px 4px 0 rgba(5,17,35,.42),
+      0 0 9px rgba(72,223,208,.34),
+      0 0 19px rgba(199,243,74,.16) !important;
+    animation: menu-neon-breathe 3.2s ease-in-out infinite !important;
+    transition:
+      transform .22s cubic-bezier(.2,.8,.2,1),
+      border-color .18s ease,
+      background .18s ease,
+      box-shadow .22s ease !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html body header.site-header .menu-toggle::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -5px;
+    border: 1px solid rgba(72,223,208,.38);
+    border-radius: 9px 15px 8px 13px;
+    opacity: .5;
+    pointer-events: none;
+    animation: menu-neon-ring 2.8s ease-in-out infinite;
+  }
+  html body header.site-header .menu-toggle::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 3px;
+    border-radius: 3px 8px 3px 7px;
+    pointer-events: none;
+    opacity: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 5px,
+      rgba(255,110,158,.42) 5px 6px,
+      transparent 6px 10px
+    );
+    mix-blend-mode: screen;
+  }
+  html body header.site-header .menu-toggle span {
+    position: relative !important;
+    z-index: 1 !important;
+    width: 19px !important;
+    height: 2.5px !important;
+    border-radius: 2px !important;
+    background: #48dfd0 !important;
+    box-shadow: 0 0 5px rgba(72,223,208,.68), 1px 1px 0 rgba(199,243,74,.45) !important;
+    transition:
+      transform .22s cubic-bezier(.2,.8,.2,1),
+      opacity .14s ease,
+      background-color .18s ease,
+      box-shadow .18s ease !important;
+  }
+  html body header.site-header .menu-toggle span:nth-child(2) {
+    background: #c7f34a !important;
+    box-shadow: 0 0 6px rgba(199,243,74,.72), -1px 1px 0 rgba(72,223,208,.4) !important;
+  }
+  html body header.site-header .menu-toggle span:nth-child(3) {
+    background: #48dfd0 !important;
+  }
+  html body header.site-header .menu-toggle:focus-visible {
+    outline: 3px solid #fff !important;
+    outline-offset: 5px !important;
+  }
+  @media (hover: hover) {
+    html body header.site-header .menu-toggle:hover {
+      transform: translateY(-2px) rotate(-1deg) !important;
+      border-color: #c7f34a !important;
+      box-shadow:
+        3px 5px 0 rgba(5,17,35,.42),
+        0 0 10px rgba(199,243,74,.55),
+        0 0 23px rgba(72,223,208,.34) !important;
+    }
+    html body header.site-header .menu-toggle:hover::after {
+      opacity: .8;
+      animation: menu-glitch-scan .32s steps(2,end) 1;
+    }
+  }
+  html body header.site-header .menu-toggle:active {
+    transform: translate(1px,1px) scale(.97) !important;
+  }
+  html body header.site-header .menu-toggle[aria-expanded="true"] {
+    border-color: #ff6e9e !important;
+    background: linear-gradient(135deg, #3b2443 0%, #472849 55%, #26304a 100%) !important;
+    box-shadow:
+      3px 4px 0 rgba(5,17,35,.42),
+      0 0 10px rgba(255,110,158,.5),
+      0 0 22px rgba(72,223,208,.24) !important;
+    animation: menu-open-flash .28s ease-out 1 !important;
+  }
+  html body header.site-header .menu-toggle[aria-expanded="true"]::before {
+    border-color: rgba(255,110,158,.65);
+    animation: menu-neon-ring 1.8s ease-in-out infinite;
+  }
+  html body header.site-header .menu-toggle[aria-expanded="true"]::after {
+    opacity: .75;
+    animation: menu-glitch-scan .38s steps(2,end) 1;
+  }
+  html body header.site-header .menu-toggle[aria-expanded="true"] span {
+    background: #ff6e9e !important;
+    box-shadow: 0 0 7px rgba(255,110,158,.8), 1px 0 0 #48dfd0 !important;
+  }
+  html body header.site-header .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    background: #c7f34a !important;
+  }
+}
+@keyframes menu-neon-breathe {
+  0%, 100% {
+    box-shadow: 3px 4px 0 rgba(5,17,35,.42), 0 0 7px rgba(72,223,208,.3), 0 0 14px rgba(199,243,74,.12);
+  }
+  50% {
+    box-shadow: 3px 4px 0 rgba(5,17,35,.42), 0 0 10px rgba(199,243,74,.48), 0 0 21px rgba(72,223,208,.28);
+  }
+}
+@keyframes menu-neon-ring {
+  0%, 100% { opacity: .28; transform: scale(.98); }
+  50% { opacity: .72; transform: scale(1.035); }
+}
+@keyframes menu-glitch-scan {
+  0% { clip-path: inset(0 0 78% 0); transform: translateX(-2px); }
+  35% { clip-path: inset(34% 0 38% 0); transform: translateX(2px); }
+  70% { clip-path: inset(72% 0 8% 0); transform: translateX(-1px); }
+  100% { clip-path: inset(0 0 0 0); transform: translateX(0); }
+}
+@keyframes menu-open-flash {
+  0% { filter: brightness(1); }
+  35% { filter: brightness(1.5) saturate(1.5); }
+  65% { filter: brightness(.92); }
+  100% { filter: brightness(1); }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  html body header.site-header .menu-toggle,
+  html body header.site-header .menu-toggle::before,
+  html body header.site-header .menu-toggle::after,
+  html body header.site-header .menu-toggle span {
+    animation: none !important;
+    transition: none !important;
+  }
+}
