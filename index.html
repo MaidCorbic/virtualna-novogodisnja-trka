@@ -4601,10 +4601,45 @@ html body #glavni-sadrzaj #kontakt #contact-form .contact-form-status{
   <script type="module" src="./script.js?v=20261228-mural-final-04"></script>
   <script src="./site-meta.js?v=20261228-mural-final-04" defer></script>
   <script src="./i18n.js?v=20261228-mural-final-04" defer></script>
-  <script src="./tuzla-history-book.js?v=20261228-mural-final-04" defer></script>
-  <script src="./tuzla-video.js?v=20261228-mural-final-04" defer></script>
-  <script src="./tuzla-postcards.js?v=20261228-mural-final-04" defer></script>
-  <script src="./prominent-tuzlans.js?v=20261228-mural-final-04" defer></script>
+  <!-- Load non-critical cultural features only shortly before they enter view. -->
+  <script id="lazy-cultural-features-20261229">
+    (() => {
+      "use strict";
+      const features = [
+        { selector: "#tuzla-history-book", src: "./tuzla-history-book.js?v=20261228-mural-final-04" },
+        { selector: "#tuzla-postcards", src: "./tuzla-postcards.js?v=20261228-mural-final-04" },
+        { selector: "#tuzla-notable-people", src: "./prominent-tuzlans.js?v=20261228-mural-final-04" }
+      ];
+      const loadFeature = (feature) => {
+        if (feature.loaded) return;
+        feature.loaded = true;
+        const script = document.createElement("script");
+        script.src = feature.src;
+        script.async = false;
+        script.onerror = () => { feature.loaded = false; };
+        document.head.appendChild(script);
+      };
+      if (!("IntersectionObserver" in window)) {
+        features.forEach((feature) => {
+          if (document.querySelector(feature.selector)) loadFeature(feature);
+        });
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const feature = features.find((item) => item.target === entry.target);
+          if (!feature) return;
+          observer.unobserve(entry.target);
+          loadFeature(feature);
+        });
+      }, { rootMargin: "600px 0px", threshold: 0 });
+      features.forEach((feature) => {
+        feature.target = document.querySelector(feature.selector);
+        if (feature.target) observer.observe(feature.target);
+      });
+    })();
+  </script>
   <script src="./hero-typewriter.js?v=20261228-mural-final-04" defer></script>
 <script src="./new-year-progress.js?v=20261229-km-06" defer></script>
   <script type="module" src="./participant-status.js?v=20261228-mural-final-04"></script>
