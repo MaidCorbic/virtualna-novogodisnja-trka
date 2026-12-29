@@ -39,7 +39,7 @@
     bar.setAttribute("aria-valuenow", String(roundedKm));
     bar.setAttribute("aria-valuetext", formatKm(distanceKm) + " od " + formatKm(TOTAL_KM) + " kilometara");
 
-    if (value) value.textContent = formatKm(distanceKm) + " / " + formatKm(TOTAL_KM) + " km";
+    if (value) value.textContent = "PREĐENO · " + formatKm(distanceKm) + " / " + formatKm(TOTAL_KM) + " km";
   }
 
   function requestRender() {
