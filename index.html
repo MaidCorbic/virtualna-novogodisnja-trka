@@ -2812,7 +2812,10 @@ html body #glavni-sadrzaj #kontakt #contact-form .contact-form-status{
   </style>
   <style id="mobile-bottom-nav-visibility-fix">
     @media (max-width:760px) {
-      .mobile-bottom-nav {
+      html body nav.mobile-bottom-nav,
+      html body .mobile-bottom-nav,
+      body:has(#glavna-navigacija.is-open) nav.mobile-bottom-nav,
+      body:has(#glavna-navigacija.nav-open) nav.mobile-bottom-nav {
         position:fixed!important;
         z-index:2147482000!important;
         left:12px!important;
@@ -2827,7 +2830,7 @@ html body #glavni-sadrzaj #kontakt #contact-form .contact-form-status{
       }
     }
     @media (max-width:370px) {
-      .mobile-bottom-nav {left:7px!important;right:7px!important}
+      html body nav.mobile-bottom-nav {left:7px!important;right:7px!important}
     }
   </style>
 </head>
