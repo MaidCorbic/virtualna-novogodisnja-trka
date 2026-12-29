@@ -21,18 +21,20 @@
   border-bottom:1px solid rgba(255,255,255,.18);border-radius:0 0 0 12px;
   background:var(--wf-lime);color:#142033;font:850 9px/1.2 Inter,system-ui,sans-serif;letter-spacing:.14em;
 }
-#ucesce.steps-section::after{
-  content:"";position:absolute;z-index:-1;top:2%;right:-5%;width:min(58%,680px);height:96%;
-  pointer-events:none;opacity:.55;
+/* Mural je zaseban vidljivi sloj: iznad pozadine sekcije, ispod sadržaja. */
+html body #glavni-sadrzaj #ucesce.steps-section::after{
+  content:"";position:absolute;z-index:0;top:0;right:0;width:88%;height:100%;
+  pointer-events:none;opacity:.88;
   background:
-    linear-gradient(135deg,transparent 0 24%,rgba(75,222,208,.16) 24.2% 24.8%,transparent 25% 49%,rgba(216,255,78,.12) 49.2% 49.8%,transparent 50%),
-    conic-gradient(from 45deg at 68% 34%,rgba(75,222,208,.22) 0 25%,transparent 0 50%,rgba(255,120,152,.16) 0 75%,transparent 0),
-    linear-gradient(45deg,transparent 39%,rgba(255,255,255,.07) 39.2% 39.8%,transparent 40%),
-    repeating-linear-gradient(135deg,transparent 0 28px,rgba(255,255,255,.045) 29px 30px,transparent 31px 58px);
-  clip-path:polygon(30% 0,100% 0,100% 100%,0 100%,55% 48%);
-  mask-image:linear-gradient(90deg,transparent 0%,#000 36%,#000 100%);
+    linear-gradient(135deg,transparent 0 17%,rgba(75,222,208,.30) 17.2% 17.8%,transparent 18% 43%,rgba(216,255,78,.23) 43.2% 43.8%,transparent 44%),
+    conic-gradient(from 45deg at 70% 35%,rgba(75,222,208,.34) 0 25%,transparent 0 50%,rgba(255,120,152,.27) 0 75%,transparent 0),
+    linear-gradient(45deg,transparent 38%,rgba(255,255,255,.16) 38.2% 38.8%,transparent 39%),
+    repeating-linear-gradient(135deg,transparent 0 27px,rgba(255,255,255,.09) 28px 30px,transparent 31px 57px);
+  clip-path:polygon(22% 0,100% 0,100% 100%,0 100%,52% 48%);
 }
-#ucesce .wrap{position:relative;z-index:1;min-width:0}
+html body #glavni-sadrzaj #ucesce.steps-section>.wrap{
+  position:relative;z-index:1;min-width:0;
+}
 #ucesce .steps-heading{max-width:850px;margin:0 auto 30px;text-align:left}
 #ucesce .steps-heading .section-kicker{
   display:inline-flex;align-items:center;margin:0;padding:8px 12px;
