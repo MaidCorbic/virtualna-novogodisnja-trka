@@ -1,0 +1,184 @@
+/* Distinct mural identity for every major public section.
+   Keep information architecture and functionality intact; only presentation changes. */
+:root {
+  --section-display-font: "Sora", "Inter", system-ui, sans-serif;
+  --section-label-font: "Inter", system-ui, sans-serif;
+}
+html body #glavni-sadrzaj > section[id] {
+  --mural-accent: #48dfd0;
+  --mural-secondary: #ff6e9e;
+  --mural-ink: #102236;
+  position: relative;
+  isolation: isolate;
+}
+html body #glavni-sadrzaj > section[id] > :is(.section-heading, .steps-heading, .activity-heading-premium, .registration-card-heading, .contact-copy, .wrap > .section-heading) {
+  position: relative;
+  z-index: 1;
+}
+html body #glavni-sadrzaj > section[id] :is(.section-kicker, .section-eyebrow, .activity-gallery-eyebrow) {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  max-width: 100%;
+  margin: 0 0 13px !important;
+  padding: 8px 13px !important;
+  border: 2px solid var(--mural-accent) !important;
+  border-radius: 4px 13px 4px 13px !important;
+  background:
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--mural-accent) 12%, transparent) 0 4px, transparent 4px 10px),
+    rgba(8, 24, 39, .94) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font: 850 11px/1.3 var(--section-label-font) !important;
+  letter-spacing: .075em !important;
+  text-align: center;
+  text-wrap: balance;
+  box-shadow: 4px 4px 0 var(--mural-secondary), 0 0 0 4px color-mix(in srgb, var(--mural-accent) 12%, transparent);
+  text-shadow: 1px 1px 0 rgba(0,0,0,.45);
+}
+html body #glavni-sadrzaj > section[id] :is(h1,h2,h3):not(.step-copy h3) {
+  font-family: var(--section-display-font) !important;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+html body #glavni-sadrzaj > section[id] :is(p, li, label, small) {
+  font-family: var(--section-label-font);
+}
+
+/* Sections receive their own palette and mural paint marks. */
+html body #glavni-sadrzaj > #ucesce {
+  --mural-accent: #d8ff4e;
+  --mural-secondary: #ff6e9e;
+}
+html body #glavni-sadrzaj > #ucesce::before,
+html body #glavni-sadrzaj > #aktivnosti::before,
+html body #glavni-sadrzaj > #dostava-aktivnosti::before,
+html body #glavni-sadrzaj > #provjera-statusa::before,
+html body #glavni-sadrzaj > #pravila::before,
+html body #glavni-sadrzaj > #pitanja::before,
+html body #glavni-sadrzaj > #kontakt::before,
+html body #glavni-sadrzaj > #plan-4km::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: .78;
+  background:
+    linear-gradient(124deg, transparent 0 17%, color-mix(in srgb, var(--mural-accent) 18%, transparent) 17.2% 17.9%, transparent 18.1% 66%, color-mix(in srgb, var(--mural-secondary) 14%, transparent) 66.2% 67%, transparent 67.2%),
+    radial-gradient(ellipse at 95% 7%, color-mix(in srgb, var(--mural-accent) 16%, transparent), transparent 34%),
+    repeating-linear-gradient(135deg, transparent 0 41px, color-mix(in srgb, var(--mural-accent) 7%, transparent) 42px 43px, transparent 44px 82px);
+  clip-path: polygon(0 0, 100% 0, 100% 30%, 72% 54%, 100% 70%, 100% 100%, 0 100%);
+}
+html body #glavni-sadrzaj > #aktivnosti {
+  --mural-accent: #48dfd0;
+  --mural-secondary: #c7f34a;
+}
+html body #glavni-sadrzaj > #dostava-aktivnosti {
+  --mural-accent: #ff7898;
+  --mural-secondary: #83bdff;
+}
+html body #glavni-sadrzaj > #provjera-statusa {
+  --mural-accent: #83bdff;
+  --mural-secondary: #b9a0ff;
+}
+html body #glavni-sadrzaj > #pravila {
+  --mural-accent: #ffc46b;
+  --mural-secondary: #48dfd0;
+}
+html body #glavni-sadrzaj > #pitanja {
+  --mural-accent: #b9a0ff;
+  --mural-secondary: #ff7898;
+}
+html body #glavni-sadrzaj > #kontakt {
+  --mural-accent: #c7f34a;
+  --mural-secondary: #83bdff;
+}
+html body #glavni-sadrzaj > #plan-4km {
+  --mural-accent: #ffb454;
+  --mural-secondary: #48dfd0;
+}
+html body #glavni-sadrzaj > #ucesce .steps-heading .section-kicker,
+html body #glavni-sadrzaj > #aktivnosti .activity-heading-premium .section-kicker,
+html body #glavni-sadrzaj > #dostava-aktivnosti .registration-card-heading .section-kicker,
+html body #glavni-sadrzaj > #provjera-statusa .registration-card-heading .section-kicker,
+html body #glavni-sadrzaj > #pravila .section-heading .section-kicker,
+html body #glavni-sadrzaj > #pitanja .section-heading .section-kicker,
+html body #glavni-sadrzaj > #kontakt .contact-copy .section-kicker,
+html body #glavni-sadrzaj > #plan-4km .section-kicker {
+  border-color: var(--mural-accent) !important;
+  box-shadow: 4px 4px 0 var(--mural-secondary), 0 0 0 4px color-mix(in srgb, var(--mural-accent) 14%, transparent);
+  transform: rotate(-1deg);
+}
+
+/* Six cards: clear labels, accessible heading type and a different mural frame per step. */
+html body #glavni-sadrzaj > #ucesce .steps-grid.steps-grid-six > article.step-card {
+  --card-accent: #d8ff4e;
+  border: 2px solid var(--card-accent) !important;
+  border-top-width: 5px !important;
+  box-shadow: 0 13px 28px rgba(0,0,0,.24), 5px 5px 0 color-mix(in srgb, var(--card-accent) 46%, transparent) !important;
+}
+html body #glavni-sadrzaj > #ucesce .steps-grid.steps-grid-six > article.step-card:nth-child(2) { --card-accent:#48dfd0; }
+html body #glavni-sadrzaj > #ucesce .steps-grid.steps-grid-six > article.step-card:nth-child(3) { --card-accent:#ffc46b; }
+html body #glavni-sadrzaj > #ucesce .steps-grid.steps-grid-six > article.step-card:nth-child(4) { --card-accent:#ff7898; }
+html body #glavni-sadrzaj > #ucesce .steps-grid.steps-grid-six > article.step-card:nth-child(5) { --card-accent:#83bdff; }
+html body #glavni-sadrzaj > #ucesce .steps-grid.steps-grid-six > article.step-card:nth-child(6) { --card-accent:#b9a0ff; }
+html body #glavni-sadrzaj > #ucesce .steps-grid.steps-grid-six > article.step-card .step-eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 7px 10px;
+  border: 2px solid var(--card-accent);
+  border-radius: 3px 10px;
+  background: rgba(5, 17, 30, .92);
+  color: var(--card-accent) !important;
+  font: 850 10px/1.3 var(--section-label-font) !important;
+  letter-spacing: .09em !important;
+  text-shadow: none !important;
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--card-accent) 35%, transparent);
+}
+html body #glavni-sadrzaj > #ucesce .steps-grid.steps-grid-six > article.step-card .step-copy h3 {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-family: var(--section-display-font) !important;
+  font-size: clamp(17px, 1.5vw, 21px) !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.025em !important;
+  text-shadow: 1px 1px 0 rgba(0,0,0,.3) !important;
+}
+html body #glavni-sadrzaj > #ucesce .steps-grid.steps-grid-six > article.step-card .step-copy p {
+  color: #e7eef6 !important;
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+}
+
+/* Activity options echo the same color-coded mural identity without sacrificing readability. */
+html body #glavni-sadrzaj > #aktivnosti .activity-tile-premium {
+  --tile-accent: #48dfd0;
+  border: 2px solid var(--tile-accent) !important;
+  box-shadow: 0 10px 25px rgba(17,42,67,.1), 4px 4px 0 color-mix(in srgb,var(--tile-accent) 42%,transparent) !important;
+}
+html body #glavni-sadrzaj > #aktivnosti .activity-tile-premium:nth-child(3n+2) { --tile-accent:#ff7898; }
+html body #glavni-sadrzaj > #aktivnosti .activity-tile-premium:nth-child(3n+3) { --tile-accent:#ffc46b; }
+html body #glavni-sadrzaj > #aktivnosti .activity-tile-premium::before { background:var(--tile-accent)!important; }
+
+/* Global readability: keep display titles modern rather than novelty graffiti fonts. */
+html body #glavni-sadrzaj > section[id] :is(.section-heading h2,.steps-heading h2,.activity-heading-premium h2,.registration-card-heading h2,.contact-copy h2) {
+  font-family: "Sora", "Inter", system-ui, sans-serif !important;
+  font-weight: 800 !important;
+  line-height: 1.14 !important;
+}
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj > section[id] :is(.section-kicker,.section-eyebrow,.activity-gallery-eyebrow) {
+    min-height: 32px;
+    padding: 7px 10px !important;
+    font-size: 10px !important;
+    letter-spacing: .055em !important;
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #glavni-sadrzaj > section[id] * { scroll-behavior: auto !important; }
+}
