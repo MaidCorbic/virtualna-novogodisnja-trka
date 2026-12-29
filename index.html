@@ -2750,117 +2750,85 @@ html body #glavni-sadrzaj #kontakt #contact-form .contact-form-status{
 </style>
 
   <style id="mobile-bottom-nav-inline">
-/* Mobile bottom navigation — Tuzla Virtual Race mural palette */
-.mobile-bottom-nav{display:none}
-@media(max-width:760px){
-  body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
-  .mobile-bottom-nav{
-    position:fixed;z-index:1200;left:12px;right:12px;
-    bottom:calc(10px + env(safe-area-inset-bottom,0px));
-    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;
-    min-height:68px;padding:8px 7px 7px;
-    border:1px solid rgba(72,223,208,.48);border-radius:21px 21px 15px 15px;
-    background:
-      radial-gradient(ellipse at 50% -20%,rgba(199,243,74,.15),transparent 48%),
-      linear-gradient(145deg,rgba(13,29,48,.97),rgba(20,39,59,.97) 58%,rgba(36,34,58,.97));
-    box-shadow:0 12px 34px rgba(2,9,22,.42),0 0 0 3px rgba(72,223,208,.08),inset 0 1px 0 rgba(255,255,255,.10);
-    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-    isolation:isolate;
-  }
-  .mobile-bottom-nav::before{
-    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
-    background:repeating-linear-gradient(132deg,rgba(255,255,255,.018) 0 1px,transparent 1px 10px);
-  }
-  .mobile-bottom-nav__item{
-    position:relative;display:flex;min-width:0;min-height:52px;flex-direction:column;
-    align-items:center;justify-content:center;gap:4px;padding:5px 1px 2px;
-    border:0;border-radius:13px;background:transparent;color:#b8c9d8;
-    font:700 9px/1.15 Inter,system-ui,sans-serif;letter-spacing:.015em;text-align:center;
-    text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
-    transition:color .18s ease,background .18s ease,transform .18s ease;
-  }
-  .mobile-bottom-nav__item svg{width:21px;height:21px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .mobile-bottom-nav__item[aria-current="page"]{color:#d8ff4b;background:rgba(199,243,74,.09)}
-  .mobile-bottom-nav__item[aria-current="page"]::after{
-    content:"";position:absolute;bottom:-2px;width:17px;height:3px;border-radius:4px;
-    background:linear-gradient(90deg,#d8ff4b,#48dfd0);box-shadow:0 0 10px rgba(72,223,208,.45)
-  }
-  .mobile-bottom-nav__item:focus-visible{outline:2px solid #fff;outline-offset:2px}
-  .mobile-bottom-nav__item:active{transform:scale(.94)}
-  .mobile-bottom-nav__item--primary{transform:translateY(-10px);gap:5px;color:#14263a;font-weight:900}
-  .mobile-bottom-nav__item--primary svg{
-    width:48px;height:48px;padding:12px;border:2px solid rgba(255,255,255,.8);border-radius:16px 16px 12px 16px;
-    background:linear-gradient(135deg,#d8ff4b,#48dfd0);color:#10283a;stroke-width:2.2;
-    box-shadow:0 5px 0 #ff6e9e,0 9px 20px rgba(0,0,0,.3),0 0 18px rgba(72,223,208,.24)
-  }
-  .mobile-bottom-nav__item--primary[aria-current="page"]{background:transparent;color:#d8ff4b}
-  .mobile-bottom-nav__item--primary[aria-current="page"]::after{bottom:-8px}
-  .mobile-bottom-nav__item--primary:active{transform:translateY(-8px) scale(.95)}
-  @media(hover:hover){.mobile-bottom-nav__item:hover{color:#d8ff4b;background:rgba(72,223,208,.08)}}
-  body:has(#glavna-navigacija.is-open) .mobile-bottom-nav,
-  body:has(#glavna-navigacija.nav-open) .mobile-bottom-nav{
-    opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px)
-  }
-  .mobile-bottom-nav{transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
-}
-@media(max-width:370px){
-  .mobile-bottom-nav{left:7px;right:7px;padding-inline:4px}
-  .mobile-bottom-nav__item{font-size:8px}
-  .mobile-bottom-nav__item svg{width:19px;height:19px}
-  .mobile-bottom-nav__item--primary svg{width:44px;height:44px;padding:11px}
-}
-@media(prefers-reduced-motion:reduce){.mobile-bottom-nav,.mobile-bottom-nav *{transition:none!important}}
-
-  </style>
-  <style id="mobile-bottom-nav-visibility-fix">
-    @media (max-width:760px) {
-      html body nav.mobile-bottom-nav,
-      html body .mobile-bottom-nav,
-      body:has(#glavna-navigacija.is-open) nav.mobile-bottom-nav,
-      body:has(#glavna-navigacija.nav-open) nav.mobile-bottom-nav {
-        position:fixed!important;
-        z-index:2147482000!important;
-        left:12px!important;
-        right:12px!important;
-        bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
-        display:grid!important;
-        grid-template-columns:repeat(5,minmax(0,1fr))!important;
-        visibility:visible!important;
-        opacity:1!important;
-        transform:none!important;
-        pointer-events:auto!important;
-      }
-    }
-    @media (max-width:370px) {
-      html body nav.mobile-bottom-nav {left:7px!important;right:7px!important}
-    }
-  
-    /* Keep the mobile quick navigation outside the long page content and above the loading skeleton. */
-    @media screen and (max-width:760px) {
-      html body > nav.mobile-bottom-nav {
-        display:grid!important;
+    /* Premium fixed mobile navigation — critical first-paint styles. */
+    .mobile-bottom-nav{display:none}
+    @media screen and (max-width:760px){
+      body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+      html body > nav.mobile-bottom-nav{
+        box-sizing:border-box!important;
         position:fixed!important;
         z-index:2147483647!important;
         left:12px!important;
         right:12px!important;
-        bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+        bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;
+        display:grid!important;
         grid-template-columns:repeat(5,minmax(0,1fr))!important;
+        align-items:center!important;
+        min-height:70px;
+        padding:6px 6px 5px;
+        overflow:visible;
+        border:1px solid rgba(72,223,208,.48);
+        border-radius:21px;
+        background:
+          radial-gradient(ellipse at 50% -30%,rgba(216,255,75,.13),transparent 52%),
+          linear-gradient(145deg,rgba(13,29,48,.98),rgba(20,38,58,.98) 58%,rgba(31,35,58,.98));
+        box-shadow:0 12px 34px rgba(2,9,22,.42),0 0 0 3px rgba(72,223,208,.07),inset 0 1px 0 rgba(255,255,255,.10);
+        -webkit-backdrop-filter:blur(18px);
+        backdrop-filter:blur(18px);
+        isolation:isolate;
         visibility:visible!important;
         opacity:1!important;
+        pointer-events:auto!important;
         transform:none!important;
-        pointer-events:auto!important;
       }
-      html body > nav.mobile-bottom-nav > a {
-        display:flex!important;
-        visibility:visible!important;
-        opacity:1!important;
-        pointer-events:auto!important;
+      .mobile-bottom-nav::before{
+        content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+        background:repeating-linear-gradient(132deg,rgba(255,255,255,.018) 0 1px,transparent 1px 10px);
       }
+      .mobile-bottom-nav__item{
+        position:relative;display:flex;box-sizing:border-box;min-width:0;min-height:56px;
+        flex-direction:column;align-items:center;justify-content:center;gap:3px;
+        padding:4px 1px 3px;border:0;border-radius:13px;background:transparent;
+        color:#A7B3C8;font:700 9px/1.15 Inter,system-ui,sans-serif;
+        letter-spacing:.005em;text-align:center;text-decoration:none;
+        -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+        transition:color .18s ease,background .18s ease,transform .18s ease;
+      }
+      .mobile-bottom-nav__item svg{
+        display:block;width:22px;height:22px;flex:0 0 auto;fill:none;
+        stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+      }
+      .mobile-bottom-nav__item span{display:block;max-width:100%;white-space:nowrap}
+      .mobile-bottom-nav__item[aria-current="page"]{
+        color:#D8FF4B;background:rgba(216,255,75,.085);
+      }
+      .mobile-bottom-nav__item[aria-current="page"]::after{
+        content:"";position:absolute;bottom:-1px;width:17px;height:3px;border-radius:4px;
+        background:linear-gradient(90deg,#D8FF4B,#48DFD0);
+        box-shadow:0 0 10px rgba(72,223,208,.42);
+      }
+      .mobile-bottom-nav__item:focus-visible{outline:2px solid #fff;outline-offset:2px}
+      .mobile-bottom-nav__item:active{transform:scale(.95)}
+      .mobile-bottom-nav__item--primary{color:#fff;font-weight:800}
+      .mobile-bottom-nav__item--primary svg{
+        box-sizing:content-box;width:22px;height:22px;padding:6px;
+        border:1px solid rgba(255,255,255,.78);border-radius:12px;
+        background:linear-gradient(135deg,#D8FF4B,#48DFD0);
+        color:#10263A;stroke-width:2.1;
+        box-shadow:0 4px 12px rgba(72,223,208,.20);
+      }
+      .mobile-bottom-nav__item--primary[aria-current="page"]{color:#D8FF4B;background:transparent}
+      @media(hover:hover){.mobile-bottom-nav__item:hover{color:#D8FF4B;background:rgba(72,223,208,.08)}}
     }
-    @media screen and (max-width:370px) {
-      html body > nav.mobile-bottom-nav {left:7px!important;right:7px!important}
+    @media screen and (max-width:370px){
+      html body > nav.mobile-bottom-nav{left:7px!important;right:7px!important;padding-inline:3px}
+      .mobile-bottom-nav__item{font-size:8.5px;gap:2px}
+      .mobile-bottom-nav__item svg{width:20px;height:20px}
+      .mobile-bottom-nav__item--primary svg{width:20px;height:20px}
     }
-
+    @media(prefers-reduced-motion:reduce){
+      .mobile-bottom-nav,.mobile-bottom-nav *{transition:none!important}
+    }
   </style>
 </head>
 <body>
@@ -8519,58 +8487,65 @@ html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
   <link rel="stylesheet" href="./mobile-menu-neon-glitch.css?v=20261229-neon-glitch-01">
   <script src="./race-distance-planner.js?v=20261228-mural-final-04" defer></script>
   <script id="mobile-bottom-nav-inline-script">
-/* Functional mobile bottom navigation. Links point to existing page sections. */
+/* First-paint HTML is static; this script only enhances existing navigation. */
 (() => {
   "use strict";
   const start = () => {
-    const existingNav = document.querySelector(".mobile-bottom-nav");
     const labels = {
-      bs: ["Početna","Aktivnosti","Pošalji","Poredak","Profil"],
-      en: ["Home","Activities","Submit","Ranking","Profile"],
-      de: ["Start","Aktivitäten","Senden","Rangliste","Profil"]
+      bs:["Početna","Aktivnosti","Pošalji","Poredak","Profil"],
+      en:["Home","Activities","Submit","Ranking","Profile"],
+      de:["Start","Aktivitäten","Senden","Rangliste","Profil"]
     };
     const entries = [
-      { id:"pocetak", key:0, icon:'<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/>' },
-      { id:"aktivnosti", key:1, icon:'<path d="M3 12h4l3-8 4 16 3-8h4"/>' },
-      { id:"dostava-aktivnosti", key:2, primary:true, icon:'<path d="M12 5v14M5 12h14"/>' },
-      { id:"poredak", key:3, icon:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 7H4v2a4 4 0 0 0 4 4M17 7h3v2a4 4 0 0 1-4 4"/>' },
-      { id:"provjera-statusa", key:4, icon:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>' }
+      {id:"pocetak",key:0,icon:'<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/>'},
+      {id:"aktivnosti",key:1,icon:'<path d="M3 12h4l3-8 4 16 3-8h4"/>'},
+      {id:"dostava-aktivnosti",key:2,primary:true,icon:'<path d="M12 5v14M5 12h14"/>'},
+      {id:"poredak",key:3,icon:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 7H4v2a4 4 0 0 0 4 4M17 7h3v2a4 4 0 0 1-4 4"/>'},
+      {id:"provjera-statusa",key:4,icon:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'}
     ];
-    const nav = existingNav || document.createElement("nav");
-    if (!existingNav) {
+    let nav = document.querySelector(".mobile-bottom-nav");
+    if (!nav) {
+      nav = document.createElement("nav");
       nav.className = "mobile-bottom-nav";
       nav.setAttribute("aria-label","Brza mobilna navigacija");
       nav.innerHTML = entries.map(item => {
-        const text = labels.bs[item.key];
-        return '<a class="mobile-bottom-nav__item'+(item.primary?' mobile-bottom-nav__item--primary':'')+'" href="#'+item.id+'" data-bottom-target="'+item.id+'" aria-label="'+text+'">'+
+        const label = labels.bs[item.key];
+        return '<a class="mobile-bottom-nav__item'+(item.primary?' mobile-bottom-nav__item--primary':'')+'" href="#'+item.id+'" data-bottom-target="'+item.id+'" aria-label="'+label+'">'+
           '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+item.icon+'</svg>'+
-          '<span data-bottom-label="'+item.key+'">'+text+'</span></a>';
+          '<span data-bottom-label="'+item.key+'">'+label+'</span></a>';
       }).join("");
       document.body.appendChild(nav);
     }
 
+    const links = [...nav.querySelectorAll("a[data-bottom-target]")];
     const language = document.getElementById("language-select");
     const translate = () => {
-      const lang = labels[language && labels[language.value] ? language.value : "bs"];
+      const selected = language && labels[language.value] ? language.value : "bs";
+      const translated = labels[selected];
       nav.querySelectorAll("[data-bottom-label]").forEach(el => {
-        el.textContent = lang[Number(el.dataset.bottomLabel)];
+        const index = Number(el.dataset.bottomLabel);
+        if (Number.isInteger(index) && translated[index]) {
+          el.textContent = translated[index];
+          const link = el.closest("a");
+          if (link) link.setAttribute("aria-label",translated[index]);
+        }
       });
-      nav.setAttribute("aria-label", language && language.value === "en" ? "Quick mobile navigation" : language && language.value === "de" ? "Mobile Schnellnavigation" : "Brza mobilna navigacija");
+      nav.setAttribute("aria-label",selected==="en"?"Quick mobile navigation":selected==="de"?"Mobile Schnellnavigation":"Brza mobilna navigacija");
     };
-    if (language) language.addEventListener("change", translate);
+    if (language) language.addEventListener("change",translate);
     translate();
 
-    const links = [...nav.querySelectorAll("a[data-bottom-target]")];
     const setActive = id => {
+      if (!links.some(link => link.dataset.bottomTarget===id)) return;
       links.forEach(link => {
-        if (link.dataset.bottomTarget === id) link.setAttribute("aria-current","page");
+        if (link.dataset.bottomTarget===id) link.setAttribute("aria-current","page");
         else link.removeAttribute("aria-current");
       });
     };
-    links.forEach(link => link.addEventListener("click", () => {
+    links.forEach(link => link.addEventListener("click",() => {
       setActive(link.dataset.bottomTarget);
       const menu = document.getElementById("glavna-navigacija");
-      if (menu && menu.classList.contains("is-open")) {
+      if (menu && (menu.classList.contains("is-open") || menu.classList.contains("nav-open"))) {
         menu.classList.remove("is-open","nav-open");
         const toggle = document.querySelector(".menu-toggle");
         if (toggle) toggle.setAttribute("aria-expanded","false");
@@ -8580,26 +8555,29 @@ html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
     const targets = entries.map(item => document.getElementById(item.id)).filter(Boolean);
     if ("IntersectionObserver" in window && targets.length) {
       const observer = new IntersectionObserver(items => {
-        const visible = items.filter(item => item.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+        const visible = items.filter(item => item.isIntersecting)
+          .sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
         if (visible) setActive(visible.target.id);
-      }, { rootMargin:"-22% 0px -58% 0px", threshold:[0,.15,.35,.6] });
+      },{rootMargin:"-22% 0px -58% 0px",threshold:[0,.15,.35,.6]});
       targets.forEach(target => observer.observe(target));
     } else {
       const update = () => {
         let current = "pocetak";
-        targets.forEach(target => { if (target.getBoundingClientRect().top < window.innerHeight * .42) current = target.id; });
+        targets.forEach(target => {
+          if (target.getBoundingClientRect().top < window.innerHeight*.42) current=target.id;
+        });
         setActive(current);
       };
       window.addEventListener("scroll",update,{passive:true});
       update();
     }
-    if (location.hash) setActive(location.hash.slice(1));
-    else setActive("pocetak");
+    const syncHash = () => setActive(location.hash.slice(1) || "pocetak");
+    window.addEventListener("hashchange",syncHash);
+    syncHash();
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",start,{once:true});
+  if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",start,{once:true});
   else start();
 })();
-
   </script>
 
 
