@@ -9,7 +9,8 @@
   const MIN_KEY_INTERVAL_MS = 42;
   const SEND_DEBOUNCE_MS = 320;
 
-  let keyboardAudio;
+  const keyboardPlayers = [];
+  let keyboardPlayerIndex = 0;
   let sendAudio;
   let lastKeyAt = 0;
   let lastSendAt = 0;
@@ -33,9 +34,12 @@
   const unlockAudio = () => {
     if (audioUnlocked) return;
     audioUnlocked = true;
-    keyboardAudio = makeAudio(KEYBOARD_AUDIO, 0.32);
+    for (let i = 0; i < 4; i += 1) {
+      const player = makeAudio(KEYBOARD_AUDIO, 0.32);
+      player.load();
+      keyboardPlayers.push(player);
+    }
     sendAudio = makeAudio(SEND_AUDIO, 0.28);
-    keyboardAudio.load();
     sendAudio.load();
   };
 
@@ -45,17 +49,16 @@
     if (now - lastKeyAt < MIN_KEY_INTERVAL_MS) return;
     lastKeyAt = now;
 
-    // A fresh player per press prevents rapid typing from cutting off the previous click.
-    const click = makeAudio(KEYBOARD_AUDIO, 0.32);
+    // A small preloaded voice pool keeps rapid typing responsive without re-downloading audio.
+    const click = keyboardPlayers[keyboardPlayerIndex];
+    keyboardPlayerIndex = (keyboardPlayerIndex + 1) % keyboardPlayers.length;
+    if (!click) return;
     try {
+      click.pause();
+      click.currentTime = 0;
       const play = click.play();
       if (play && typeof play.then === "function") {
-        play.then(() => {
-          window.setTimeout(() => {
-            click.pause();
-            click.src = "";
-          }, KEYBOARD_CLIP_SECONDS * 1000);
-        }).catch(() => {});
+        play.then(() => window.setTimeout(() => click.pause(), KEYBOARD_CLIP_SECONDS * 1000)).catch(() => {});
       }
     } catch (_) {}
   };
