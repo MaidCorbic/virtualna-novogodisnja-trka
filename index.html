@@ -227,8 +227,14 @@
   <script>
     (() => {
       const reveal = () => document.documentElement.classList.add("mural-ready");
-      window.addEventListener("load", reveal, { once: true });
-      window.setTimeout(reveal, 6500);
+      // Reveal the existing skeleton as soon as the document is parsed; do not wait
+      // for below-the-fold images, analytics, or other non-critical resources.
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", reveal, { once: true });
+      } else {
+        requestAnimationFrame(reveal);
+      }
+      window.setTimeout(reveal, 4200);
     })();
   </script>
 
@@ -4607,25 +4613,20 @@ html body #glavni-sadrzaj #kontakt #contact-form .contact-form-status{
     }
   </script>
   <script type="module">
-    // Keep the participant dashboard and public leaderboard independent: a failure in one
-    // core module must never prevent the other from initializing.
-    try {
-      await import("./participant-dashboard-login.js?v=20261228-mural-final-04");
-    } catch (error) {
-      console.warn("Trkački napredak trenutno nije dostupan.", error);
-    }
-    // The public leaderboard is core page content; initialize it directly, not through an observer on a collapsible section.
-    try {
-      await import("./event-extras.js?v=20261228-mural-final-04");
-    } catch (error) {
-      console.warn("Javni poredak trenutno nije dostupan.", error);
-    }
-    // The public activity gallery is covered by mobile smoke checks; initialize it directly rather than waiting for viewport observer timing.
-    try {
-      await import("./activity-gallery.js?v=20261228-mural-final-04");
-    } catch (error) {
-      console.warn("Galerija aktivnosti trenutno nije dostupna.", error);
-    }
+    // Start the three initial-view modules together. Each failure is isolated so
+    // one optional feature cannot hold up the other first-screen content.
+    const initialModules = [
+      ["./participant-dashboard-login.js?v=20261228-mural-final-04", "Trkački napredak trenutno nije dostupan."],
+      ["./event-extras.js?v=20261228-mural-final-04", "Javni poredak trenutno nije dostupan."],
+      ["./activity-gallery.js?v=20261228-mural-final-04", "Galerija aktivnosti trenutno nije dostupna."]
+    ];
+    await Promise.all(initialModules.map(async ([source, message]) => {
+      try {
+        await import(source);
+      } catch (error) {
+        console.warn(message, error);
+      }
+    }));
     // Load data-heavy features shortly before their sections enter the viewport.
     const jobs = [
       { selector: ".community-stats", sources: ["./public-data.js?v=20261228-mural-final-04"] },
