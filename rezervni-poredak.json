@@ -16,9 +16,9 @@
       "rank_no": 2,
       "display_name": "Ivana Gudelj",
       "bib_number": 14,
-      "total_km": 160.34,
+      "total_km": 165.45,
       "age": 40,
-      "activity_count": 29,
+      "activity_count": 30,
       "average_pace_seconds_per_km": null,
       "club_name": "Ind"
     },
@@ -56,10 +56,10 @@
       "rank_no": 6,
       "display_name": "Azra Jahić",
       "bib_number": 3,
-      "total_km": 65,
+      "total_km": 74,
       "age": 44,
-      "activity_count": 8,
-      "average_pace_seconds_per_km": 825,
+      "activity_count": 9,
+      "average_pace_seconds_per_km": 829,
       "club_name": "Samostalno"
     },
     {
@@ -74,22 +74,22 @@
     },
     {
       "rank_no": 8,
+      "display_name": "Vahid Puškarević",
+      "bib_number": 52,
+      "total_km": 42.28,
+      "age": 37,
+      "activity_count": 6,
+      "average_pace_seconds_per_km": 324,
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 9,
       "display_name": "Jovana Nikić",
       "bib_number": 54,
       "total_km": 37.8,
       "age": 24,
       "activity_count": 10,
       "average_pace_seconds_per_km": 705,
-      "club_name": "Samostalno"
-    },
-    {
-      "rank_no": 9,
-      "display_name": "Vahid Puškarević",
-      "bib_number": 52,
-      "total_km": 36.26,
-      "age": 37,
-      "activity_count": 5,
-      "average_pace_seconds_per_km": 325,
       "club_name": "Samostalno"
     },
     {
@@ -620,7 +620,7 @@
       "rank_no": 3,
       "club_name": "Ind",
       "participant_count": 1,
-      "approved_km": 160.34
+      "approved_km": 165.45
     },
     {
       "rank_no": 4,
@@ -635,5 +635,5 @@
       "approved_km": 81.34
     }
   ],
-  "generated_at": "2026-12-29T19:09:17.618Z"
+  "generated_at": "2026-12-30T15:25:10.089Z"
 }
