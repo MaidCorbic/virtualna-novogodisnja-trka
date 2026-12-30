@@ -14,6 +14,7 @@
   let keyboardAudio;
   let enterAudio;
   let lastKeyAt = 0;
+  let lastSubmitAt = 0;
   let audioUnlocked = false;
 
   const isEditable = (target) => {
@@ -60,6 +61,9 @@
   };
 
   const playSubmit = () => {
+    const now = performance.now();
+    if (now - lastSubmitAt < 260) return;
+    lastSubmitAt = now;
     unlockAudio();
     if (!enterAudio) return;
     try {
@@ -84,7 +88,9 @@
     const button = event.target instanceof Element
       ? event.target.closest("button[type='submit'], input[type='submit'], .registration-submit, [data-sound-send]")
       : null;
-    if (button && !button.disabled && !button.getAttribute("aria-disabled")) playSubmit();
+    if (button && !button.disabled && button.getAttribute("aria-disabled") !== "true") {
+      if (!button.form || button.form.checkValidity()) playSubmit();
+    }
   }, true);
 
   document.addEventListener("submit", (event) => {
