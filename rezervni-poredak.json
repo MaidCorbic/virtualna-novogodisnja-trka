@@ -601,6 +601,16 @@
       "activity_count": 0,
       "average_pace_seconds_per_km": null,
       "club_name": null
+    },
+    {
+      "rank_no": 61,
+      "display_name": "Ernad Đulić",
+      "bib_number": 68,
+      "total_km": 0,
+      "age": 42,
+      "activity_count": 0,
+      "average_pace_seconds_per_km": null,
+      "club_name": "Samostalno"
     }
   ],
   "clubs": [
@@ -635,5 +645,5 @@
       "approved_km": 81.34
     }
   ],
-  "generated_at": "2026-12-31T09:13:57.780Z"
+  "generated_at": "2026-12-31T17:21:25.500Z"
 }
