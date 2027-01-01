@@ -16,9 +16,9 @@
       "rank_no": 2,
       "display_name": "Ivana Gudelj",
       "bib_number": 14,
-      "total_km": 176.15,
+      "total_km": 182.4,
       "age": 40,
-      "activity_count": 32,
+      "activity_count": 33,
       "average_pace_seconds_per_km": null,
       "club_name": "Ind"
     },
@@ -630,7 +630,7 @@
       "rank_no": 3,
       "club_name": "Ind",
       "participant_count": 1,
-      "approved_km": 176.15
+      "approved_km": 182.4
     },
     {
       "rank_no": 4,
@@ -645,5 +645,5 @@
       "approved_km": 81.34
     }
   ],
-  "generated_at": "2027-01-01T03:20:24.195Z"
+  "generated_at": "2027-01-01T11:35:56.140Z"
 }
