@@ -16,9 +16,9 @@
       "rank_no": 2,
       "display_name": "Ivana Gudelj",
       "bib_number": 14,
-      "total_km": 182.4,
+      "total_km": 187.42,
       "age": 40,
-      "activity_count": 33,
+      "activity_count": 34,
       "average_pace_seconds_per_km": null,
       "club_name": "Ind"
     },
@@ -44,6 +44,16 @@
     },
     {
       "rank_no": 5,
+      "display_name": "Azra Jahić",
+      "bib_number": 3,
+      "total_km": 88,
+      "age": 44,
+      "activity_count": 11,
+      "average_pace_seconds_per_km": 837,
+      "club_name": "Samostalno"
+    },
+    {
+      "rank_no": 6,
       "display_name": "Sreto Krstic",
       "bib_number": 55,
       "total_km": 81.34,
@@ -51,16 +61,6 @@
       "activity_count": 7,
       "average_pace_seconds_per_km": 284,
       "club_name": "AK Barajevo"
-    },
-    {
-      "rank_no": 6,
-      "display_name": "Azra Jahić",
-      "bib_number": 3,
-      "total_km": 74,
-      "age": 44,
-      "activity_count": 9,
-      "average_pace_seconds_per_km": 829,
-      "club_name": "Samostalno"
     },
     {
       "rank_no": 7,
@@ -630,7 +630,7 @@
       "rank_no": 3,
       "club_name": "Ind",
       "participant_count": 1,
-      "approved_km": 182.4
+      "approved_km": 187.42
     },
     {
       "rank_no": 4,
@@ -645,5 +645,5 @@
       "approved_km": 81.34
     }
   ],
-  "generated_at": "2027-01-02T00:38:29.859Z"
+  "generated_at": "2027-01-02T14:38:24.818Z"
 }
